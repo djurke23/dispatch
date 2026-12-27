@@ -670,6 +670,7 @@ const ACH=[
  ['majstor',['Majstorski ispit','Master’s Exam'],['Dovedi nekoga do nivoa 5.','Bring someone to level 5.'],5,s=>Math.max(...IDS.map(i=>s.h[i].l)),2],
  ['dispecer',['Glas centrale','Voice of the Switchboard'],['Dostigni svoj nivo 5.','Reach your own level 5.'],5,s=>s.me.l,2],
  ['obracun',['Tri u sredinu','Three Dead Centre'],['Zadaj tri savršena udarca u jednom obračunu.','Land three perfect strikes in one showdown.'],1,s=>s.ace,3],
+ ['uho',['Oštro uho','A Sharp Ear'],['Prozri osam pozivalaca koji ne govore istinu.','See through eight callers who are not telling the truth.'],8,s=>s.tels||0,2],
  ['radio',['Čist prijem','Clear Reception'],['Uhvati pet savršenih frekvencija.','Find five perfect frequencies.'],5,s=>s.radio,2],
  ['zice',['Majstor za struju','Good with Wires'],['Prespoji pet tabli.','Rewire five boards.'],5,s=>s.hacks,2],
  ['teren',['Kocka je bačena','The Die Is Cast'],['Izvuci tim iz pet nevolja na terenu.','Get the team out of five troubles in the field.'],5,s=>s.jams,2],

@@ -118,4 +118,4 @@ const defCrew=F=>F.town?[...riders(),...F.tod>1?SEAIDS:[]]:crew();
 const filmHTML=()=>{const s=shotOf(),x=shotTx();return`<div class="film" data-a="filmtap"><i class="fb"></i><button class="btn ghost fsk" data-a="filmskip">${_('Preskoči','Skip')}</button>${s.T?`<h2 class="fti">${tr(s.T)}</h2>`:''}${s.q?`<button class="qte" data-a="qte"><i></i><b>${tr(s.q)}</b><small>${_('Pritisni kad se krug poklopi','Press when the ring lines up')}</small></button>`:''}<div class="fb lo">${x&&!s.q?`${s.w?`<b>${nm(s.w)}</b>`:''}<p data-ty="${s.w||'film'}">${tr(x)}</p>`:''}</div></div>`};
 /* album: filmovi koji su viđeni mogu da se puste ponovo */
 const filmList=()=>{const ks=Object.keys(FILM),n=ks.filter(k=>S.film[k]);return`<h3>${_('Filmske scene','Film scenes')} ${n.length} / ${ks.length}</h3>${n.length?`<div class="flm">${n.map(k=>`<button class="btn" data-film="${k}">${tr(FILM[k].n)}</button>`).join('')}</div>`:`<small>${_('Scene se skupljaju dok igraš, a ovde možeš da ih pustiš ponovo.','Scenes collect here as you play, and you can watch them again.')}</small>`}`};
-const FVIEW={film:filmHTML};
+const FVIEW={film:filmHTML,tel:()=>telHTML()};
