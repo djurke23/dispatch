@@ -33,6 +33,21 @@ const { problems, images } = run(() => {
     for (const j of [-1, 0, 1, 2]) { S = fresh(); S.flags.vuk = 1; S.stars.fill(1); S.lv = LAST; for (const x of SCN) if (x != s) S.scn[x.id] = [j, j]; start(0, s.at + 1); ok(V.t == 'scn' && V.id == s.id, m + ' does not start'); let n = 0; while (V.t == 'scn' && n++ < 40) { VIEW.scn(); if (stepOf().w && !V.rep) answer(j); else sceneNext(); }
       ok(G && G.lvl == s.at + 1 && V.t == 'say', m + ' does not lead to the shift'); ok(S.scn[s.id].length == s.s.filter(c => c.w).length, m + ': answers not kept'); ok(IDS.every(i => bond(i) >= 0 && bond(i) <= 100), m + ': trust out of range'); ok(!pending(s.at + 1), m + ' plays twice'); } }
   { const o = fresh(); delete o.scn; delete o.bond; const n = load(o); ok(n.scn && n.bond.todorac == 50, 'old save has no trust'); }
+  // departures: texts, and every choice leads to the shift with the right team
+  for (const i of IDS) { const p = PART[i], m = 'PART ' + i; ok(p, m); for (const k of i == 'kvar' ? ['cut', 'bye', 'back'] : ['quit', 'stay', 'bye', 'cut', 'back']) pair(p[k], m + ' ' + k); ok(p.fate.length == 2, m + ' fate'); p.fate.forEach(f => pair(f, m + ' fate')); }
+  const at = l => { S = fresh(); S.flags.vuk = 1; S.coins = 100; S.lv = l; for (let n = 0; n < l; n++) S.stars[n] = 1; for (const x of SCN) S.scn[x.id] = [0, 0]; };
+  const go = (...a) => { for (const x of a) { VIEW.part(); partDo(x); } ok(V.st == 'end', 'departure does not end: ' + a); VIEW.part(); partDo('go'); };
+  for (const i of IDS.filter(i => i != 'kvar')) for (const x of ['sorry', 'pay', 'let']) { at(8); S.bond[i] = 20; start(0, 8); ok(V.t == 'part' && V.id == i, i + ' does not offer to quit'); go(x); ok(V.t == 'say' && G.team.includes(i) == (x == 'pay'), `quit ${i} ${x}: wrong team`); ok(!!S.gone[i] == (x == 'let'), `quit ${i} ${x}`); newGame(0, 9); ok(G.team.includes(i) == (x != 'let'), `quit ${i} ${x}: wrong team next shift`); newGame(1, 0); ok(G.team.includes(i) == (x != 'let'), i + ' in endless'); newGame(2, 0); ok(G.team.length == 6, 'daily team changed'); }
+  at(8); S.coins = 0; S.bond.roga = 20; start(0, 8); partDo('pay'); ok(V.st == 'ask' && S.coins == 0, 'raise without coins');
+  at(3); S.bond.roga = 5; start(0, 3); ok(V.t == 'say', 'quits too early');
+  at(8); S.lv = 9; S.bond.roga = 20; start(0, 8); ok(V.t == 'say', 'quits on a replay');
+  for (const i of IDS) { at(CUTAT); start(0, CUTAT); ok(V.k == 'cut', 'no council letter'); go('pick', 'undo', 'pick', i, 'pick', i, 'yes'); ok(S.gone[i] == CUTAT && !G.team.includes(i) && G.trust == 5 && S.coins == 250, 'cut ' + i);
+    at(LAST); S.gone[i] = CUTAT; start(0, LAST); ok(V.k == 'back', 'nobody to call back'); go(i); ok(!S.gone[i] && G.team.includes(i) && S.came[0] == i, 'back ' + i); }
+  at(CUTAT); start(0, CUTAT); go('sign'); ok(!gone().length && G.trust == 4 && S.bond.roga == 56, 'signature');
+  at(LAST); S.gone.roga = 8; start(0, LAST); go('none'); ok(!G.team.includes('roga'), 'none');
+  // endings: all four can be reached, and each one plays to the last page
+  for (const k in ENDS) { pair(ENDS[k].n, k); ENDS[k].x.forEach(x => pair(x, k)); at(LAST); S.stars[LAST] = 1; const b = { zajedno: 65, tisina: 40 }[k] || 50; for (const i of IDS) S.bond[i] = b; S.loy = b;
+    if (k != 'zajedno') { finale(); finDo('share'); ok(V.st == 'ask', 'shared without trust'); } finale(); VIEW.fin(); finDo({ zajedno: 'share', stolica: 'chair' }[k] || 'close'); ok(S.end == k, 'ending ' + k + ' became ' + S.end); let n = 0; while (V.st == 'txt' && n++ < 9) { VIEW.fin(); finDo('next'); } VIEW.fin(); ok(V.st == 'fate', 'ending stops: ' + k); VIEW.album(); VIEW.menu(); }
   S = fresh(); G = null; V = { t: 'menu' };
   // an old save, from before talents and chapter two
   const old = fresh(); delete old.tal; delete old.ev; delete old.cat; delete old.echo; old.stars = Array(10).fill(3); old.lv = 9; const s = load(old);
@@ -75,6 +90,9 @@ const result = run(() => {
     for (let n = 0; n < 5; n++) { S = fresh(); for (let l = 0; l < LEVEL.length; l++) { let t = 0, r; do { r = run(l, skill); t++; spend(); learn(); } while (r <= 0 && t < 12); rows[l].tries += t / 5; rows[l].trust += r / 5; } }
     out.push({ skill, shifts: rows.map(r => `${r.tries.toFixed(1)} tries / trust ${r.trust.toFixed(1)}`) });
   }
+  // the worst case: three people gone, average player
+  const rows = []; for (let n = 0; n < 5; n++) { S = fresh(); S.gone = { todorac: 6, moruna: 8, bezimeni: 11 }; LEVEL.forEach((_, l) => { let t = 0, r; do { r = run(l, .6); t++; spend(); learn(); } while (r <= 0 && t < 12); rows[l] = (rows[l] || 0) + t / 5; }); }
+  out.push({ skill: '0.6, three people gone', shifts: rows.map(t => t.toFixed(1) + ' tries') });
   return out;
 });
 for (const r of result) { console.log(`\nBot skill ${r.skill}`); r.shifts.forEach((s, i) => console.log(`  shift ${i + 1}: ${s}`)); }

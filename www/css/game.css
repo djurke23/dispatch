@@ -150,6 +150,12 @@ img{display:block}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{padding:4px 10px;border-radius:3px;font-weight:700;font-size:14px;animation:in .4s var(--out)}.up1{background:#2f7a45;color:#fff}.dn1{background:#8f2a1c;color:#fff}
 .bond{display:flex;align-items:center;justify-content:space-between;gap:8px}
 
+.vna.opts .btn small{font-weight:500;font-size:14px;color:var(--mut)}.vna.opts .btn:disabled{opacity:.6}
+.deck .v{padding:0 8px 7px;font-size:12px}.lone{width:130px;border-radius:5px;box-shadow:0 0 0 2px #7c5a26}.t.row{flex-wrap:nowrap;align-items:center;gap:18px}
+.vn.cap{grid-template-columns:minmax(0,860px)}.vn.cap .vnb{margin:0;padding:26px 30px;min-height:0;border-radius:5px}
+.fates{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}.fates>div{display:flex;gap:12px;align-items:center;background:#0d152699;border-radius:5px;overflow:hidden}.fates img{width:92px;height:116px;object-fit:cover;object-position:50% 10%;flex:none}.fates p{font-size:15px;line-height:1.35;padding:8px 10px 8px 0}.fates b{display:block;color:var(--lamp);font-family:var(--slab)}.fates p small{display:block}.fates .left img{filter:grayscale(1) brightness(.7)}
+@media(max-width:859px) and (orientation:portrait){[data-v=part] .deck{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}}
+@media(max-height:560px) and (min-width:560px){.vna.opts{gap:5px}.vna.opts .btn{padding-top:5px;padding-bottom:5px;min-height:44px;font-size:15px;line-height:1.2}.vna.opts .btn small{font-size:12.5px}}
 /* ---------- obračun ---------- */
 #ov.fight{background:linear-gradient(#060a15b0,#0000 24%,#0000 52%,#060a15d9 82%);place-items:stretch;animation:none}
 body[data-v=duel] :is(#bar,#calls,#log){opacity:0}body[data-v=duel] #roster{translate:0 115%}
