@@ -1,0 +1,111 @@
+// Razgovori u bazi: po jedan sa svakim između dve smene. / Chats at the base: one with each person between two shifts.
+// CHAT[ko] = [[rečenica, [odgovor, poverenje, šta kaže na to], [odgovor, poverenje, šta kaže na to]], ...], IDLE[ko] = kad je sve za noćas rečeno.
+// Igrač nema rod: bez oblika kao "bio/bila si". / Never gender the player.
+const CHAT={
+todorac:[
+ [['Šefe, ovaj sanduk držim već dvadeset minuta. Niko mi nije rekao gde ide.','Boss, I’ve been holding this crate for twenty minutes. Nobody told me where it goes.'],
+  [['Spusti ga i sedi. Zaslužen odmor.','Put it down and sit. You’ve earned a rest.'],5,['Da sednem? Dobro. Ali ako stolica pukne, imam dozvolu. Svi su čuli.','Sit? All right. But if the chair breaks, I had permission. Everyone heard it.']],
+  [['Lepo stoji kod tebe, drži još malo.','It suits you, hold it a bit longer.'],1,['Hm. Je l’ to bila šala? Razmisliću do jutra, pa ću se uvrediti ako treba.','Hm. Was that a joke? I’ll think it over until morning and take offence if necessary.']]],
+ [['Baba Roga kaže da mi pletenica visi nakrivo. Ti ćeš mi reći istinu, je l’ da?','Baba Roga says my braid hangs crooked. You’d tell me the truth, wouldn’t you?'],
+  [['Visi malo levo, ali ti lepo stoji.','A little to the left, but it looks good.'],5,['Malo levo. To mogu da podnesem. Hvala što nije bilo „ko metla“.','A little to the left. That I can live with. Thanks for not saying broom.']],
+  [['Savršena je.','It’s perfect.'],2,['Sad znam da lažeš, ali lepo lažeš.','Now I know you’re lying, but you lie kindly.']]]],
+promaja:[
+ [['Zatvoriš prozor, a ja ga čujem kako plače. Smem li da ga držim odškrinutog?','You close a window and I can hear it crying. May I keep it open just a crack?'],
+  [['Drži, uzeću džemper.','Go on, I’ll take a jumper.'],5,['Znaš, u devet gradova su mi rekli ne. U desetom si ti.','You know, nine towns told me no. The tenth has you in it.']],
+  [['Samo dok papiri ne polete.','Only until the papers take off.'],2,['Papiri su slobodna bića. Ali u redu, stavićemo šolju na njih.','Papers are free creatures. But fine, we’ll put a cup on them.']]],
+ [['Nekad sam leteo iznad mora i niko me nije zvao kući. Sad me zovu svake noći. Čudan osećaj.','I used to fly over the sea and nobody called me home. Now they call every night. Strange feeling.'],
+  [['Lep ili loš?','Good or bad?'],4,['Kao topla promaja. Nije trebalo da postoji, a prija.','Like a warm draught. It shouldn’t exist, and it’s lovely.']],
+  [['Zato ti plaćamo kafu.','That’s what the coffee is for.'],2,['A, znači zato je uvek hladna. Stignem do nje poslednji.','Ah, so that’s why it’s always cold. I get to it last.']]]],
+roga:[
+ [['Pletem ti nešto. Ne pitaj šta. I ja saznam tek kod drugog rukava.','I’m knitting you something. Don’t ask what. I only find out myself at the second sleeve.'],
+  [['Nosiću šta god da bude.','I’ll wear it, whatever it is.'],5,['Tako je rekao i onaj sa tri ruke. Još ga nosi, dušo.','So said the one with three arms. He still wears it, dear.']],
+  [['Samo da nije crveno.','As long as it isn’t red.'],1,['Vuna je crvena, dete. Zima ne bira.','The wool is red, child. Winter isn’t picky.']]],
+ [['Deca me se plaše. A ja sam im ispod kreveta samo skupljala čarape, da se ne prehlade.','Children are afraid of me. I only went under their beds to collect the socks, so they wouldn’t catch cold.'],
+  [['Neko će im to jednom reći.','Somebody will tell them one day.'],5,['Možda baš ti. Tebi ljudi veruju, telefon ti zvoni cele noći.','Maybe you. People trust you, your phone rings all night.']],
+  [['Gde su te čarape sada?','Where are the socks now?'],3,['Pogledaj džemper pažljivije.','Take a closer look at the jumper.']]]],
+ajvar:[
+ [['Dvadeset kila paprike, jedna noć i nijedna kap krvi. Moja porodica bi se okrenula u kovčezima, da ne spavaju.','Twenty kilos of peppers, one night, and not a drop of blood. My family would turn in their coffins if they weren’t asleep in them.'],
+  [['Miriše na jesen kod kuće.','It smells like autumn at home.'],5,['To je najlepše što mi je neko rekao od 1743. godine. Prva tegla je tvoja.','The nicest thing anyone has told me since 1743. The first jar is yours.']],
+  [['Jesi li stavio beli luk?','Did you put garlic in?'],2,['Jedan čen, u rukavicama i sa suzama. Umetnost traži žrtvu.','One clove, wearing gloves, in tears. Art demands sacrifice.']]],
+ [['Reci mi iskreno: da li je plašt previše?','Tell me honestly: is the cape too much?'],
+  [['Za kafanu da, za tebe ne.','For a tavern yes, for you no.'],4,['Kakva diplomatija. Trebalo bi da si na dvoru, a ne na telefonu.','Such diplomacy. You belong at a court, not a switchboard.']],
+  [['Zapinje za ručku od šporeta.','It keeps catching on the stove.'],3,['Znam. Prošle noći smo goreli obojica, i ja i gulaš.','I know. Last night we both burned, the goulash and I.']]]],
+drekavka:[
+ [['...ovde je lepo. Tiho je. Hvala što lampa ne zuji.','...it’s nice here. Quiet. Thank you for the lamp that doesn’t hum.'],
+  [['(Klimneš i ne kažeš ništa.)','(Nod and say nothing.)'],6,['...da. Baš tako.','...yes. Exactly like that.']],
+  [['Hoćeš li da pustim muziku?','Shall I put some music on?'],1,['...tiho. Tiše. Još tiše. Sad je dobro, sad je ugašena.','...quietly. Quieter. Quieter still. That’s good, now it’s off.']]],
+ [['...jednom sam se nasmejala. Pukla su tri prozora. Od tada pazim.','...I laughed once. Three windows broke. I’ve been careful since.'],
+  [['Prozori se menjaju. Smej se.','Windows can be replaced. Laugh.'],5,['...ha. Vidiš? Samo jedna čaša.','...ha. See? Only one glass.']],
+  [['Mogu da nađem čepove za sve.','I can get earplugs for everyone.'],3,['...to je najlepši poklon. Uzmi roze.','...that’s the best present. Get pink ones.']]]],
+moruna:[
+ [['Kada je mala, ali je moja. Reka je velika i ničija, a stalno neko nešto baca u nju.','The tub is small, but it’s mine. The river is big and nobody’s, and people keep throwing things in it.'],
+  [['Reci ko, pa ću ih zvati u tri ujutru.','Tell me who and I’ll ring them at three in the morning.'],5,['Sviđaš mi se. Imam spisak. Imam i njihove bicikle.','I like you. I have a list. I also have their bicycles.']],
+  [['Hoćeš li još jednu kofu?','Do you want another bucket?'],3,['Ledenu. I neka bude rečna, česma ima ukus na račune.','Ice cold. And from the river, the tap tastes of bills.']]],
+ [['Pecaroši kažu da sam dugačka tri metra. Ja ih ne ispravljam.','The fishermen say I’m three metres long. I don’t correct them.'],
+  [['Čujem da je četiri.','I heard four.'],5,['Eto, tako nastaje legenda. Sipaj još malo vode, zaslužuješ.','That is how legends are made. Pour some more water, you’ve earned it.']],
+  [['A koliko si zapravo?','And how long are you really?'],1,['Dovoljno da dohvatim tvoju stolicu odavde.','Long enough to reach your chair from here.']]]],
+mrak:[
+ [['Kafa je treća. Senka pije četvrtu. Ne znam ko joj sipa.','This is my third coffee. The shadow is on its fourth. I don’t know who’s pouring.'],
+  [['Ja. Lepo je zamolila.','I am. It asked nicely.'],4,['Znači sa tobom priča. Meni samo maše.','So it talks to you. All I get is waving.']],
+  [['Idi da odspavaš sat vremena.','Go and get an hour’s sleep.'],4,['Kad ja zaspim, ona izlazi. Ali hvala. Odavno mi to niko nije rekao.','When I sleep, it goes out. But thank you. Nobody has said that in a long time.']]],
+ [['Dvadeset godina rešavam slučajeve. Jedini koji nisam rešio je gde nestaju kašičice.','Twenty years of solving cases. The only one I never cracked is where the teaspoons go.'],
+  [['Pogledaj senci u džep.','Check the shadow’s pocket.'],5,['...Dvanaest komada. Dobro, od sutra radiš u istrazi.','...Twelve of them. Right, from tomorrow you’re on the investigation.']],
+  [['Možda ne žele da budu nađene.','Maybe they don’t want to be found.'],2,['To mi je rekla i bivša žena. O kašičicama, mislim.','My ex-wife said the same. About the teaspoons, I think.']]]],
+kvar:[
+ [['Popravljam kombi. Kad sam bila zla, kvarila bih ga. Isti ključ, isti šraf, samo u drugu stranu.','I’m repairing the van. When I was evil I’d have broken it. Same wrench, same bolt, just the other way.'],
+  [['Drago mi je što znaš na koju je stranu.','Glad you know which way it goes.'],5,['Uglavnom. Kočnice proveri za svaki slučaj. Šalim se. Proveri ih.','Mostly. Do check the brakes, just in case. I’m joking. Check them.']],
+  [['Držim te na oku.','I’ve got my eye on you.'],-2,['Kao i svi. Bar ti to kažeš naglas.','So does everyone. At least you say it out loud.']]],
+ [['Imam ideju. Nije opasna. Uglavnom nije opasna. Zašto odmah to lice?','I have an idea. It isn’t dangerous. Mostly it isn’t. Why the face already?'],
+  [['Pričaj, slušam.','Go on, I’m listening.'],5,['Toster koji se izvinjava kad zagori. Eto. Nekad sam imala laser na Mesecu, a ovo me više raduje.','A toaster that apologises when it burns. There. I once had a laser on the Moon, and this makes me happier.']],
+  [['Da li ima dugme za gašenje?','Does it have an off switch?'],3,['Prvi put u karijeri: da. Crveno je. Ne diraj ga.','For the first time in my career: yes. It’s red. Don’t touch it.']]]],
+bezimeni:[
+ [['Stojim. Vrata su iza mene. Dobra su vrata.','I stand. The door is behind me. It is a good door.'],
+  [['Hvala što ih čuvaš.','Thank you for guarding it.'],5,['Niko nije zahvalio od poslednje opsade. Zapisaću. Kad nađem olovku. I ruku.','No one has thanked me since the last siege. I will write it down. When I find a pen. And a hand.']],
+  [['Možeš i da sedneš, znaš.','You can sit down, you know.'],2,['Jednom sam seo. Trajalo je sto godina.','I sat down once. It lasted a hundred years.']]],
+ [['Ptica u gnezdu na mom ramenu ima troje mladih. Ja nemam ime, a oni me nekako zovu.','The bird on my shoulder has three chicks. I have no name, and yet they call me something.'],
+  [['Kako te zovu?','What do they call you?'],5,['Ćiu. Dostojanstveno je. Molim da ostane među nama.','Chirp. It is dignified. I ask that it stay between us.']],
+  [['Hoćeš li da ti nađemo ime?','Shall we find you a name?'],3,['Ne žurim. Dobro ime dođe samo, kao mačka.','I am in no hurry. A good name comes by itself, like a cat.']]]],
+vule:[
+ [['Trosed je moj samo do ponoći. Posle ponoći sam ja njegov, po dlakama se vidi.','The sofa is mine until midnight. After midnight I am the sofa’s, judging by the hair.'],
+  [['Ostani, niko se ne buni.','Stay, nobody minds.'],5,['Prvi posao gde nisam morao da biram između kravate i repa. Hvala, stvarno.','The first job where I didn’t have to choose between the tie and the tail. Thank you, really.']],
+  [['Usisivač je iza vrata.','The vacuum cleaner is behind the door.'],1,['Usisivač i ja nismo u dobrim odnosima. On zavija kad mu nije vreme.','The vacuum and I are not on good terms. It howls at the wrong hours.']]],
+ [['Poštar me izbegava. Danju sam bankar, a noću... pa, i on je danju poštar. Kako da mu priđem?','The postman avoids me. By day I work at a bank, and by night... well, he’s only a postman by day too. How do I approach him?'],
+  [['Pozdravi ga prvi, i bez zuba.','Say hello first, and without the teeth.'],5,['Bez zuba. Vežbam pred ogledalom, ogledalo se još uvek trza.','Without the teeth. I practise in the mirror. The mirror still flinches.']],
+  [['Pošalji mu pismo.','Send him a letter.'],4,['Moraće sam sebi da ga donese! Genijalno.','He’ll have to deliver it to himself! Brilliant.']]]],
+osma:[
+ [['Ja vam ovde držim tri veze, pletem šal i jedem krofnu. A vi se čudite što mi treba osam ruku.','Here I am holding three lines, knitting a scarf and eating a doughnut. And people wonder why I need eight arms.'],
+  [['Ima li još jedna krofna?','Is there another doughnut?'],5,['U petoj ruci, dušo. Čuvala sam je baš za tebe.','In the fifth hand, dear. I was saving it for you.']],
+  [['A šta radi osma ruka?','And what is the eighth arm doing?'],4,['Drži mene. Neko mora.','Holding me. Somebody has to.']]],
+ [['Kod nas u pošti svako pismo ima miris. Tvoji nalozi mirišu na kafu i brigu.','At our post office every letter has a smell. Your orders smell of coffee and worry.'],
+  [['Brinem za sve vas.','I worry about all of you.'],5,['Znam. Zato ih nosim prve.','I know. That’s why I carry them first.']],
+  [['To je samo jaka kafa.','It’s just strong coffee.'],2,['Naravno, dušo. I meni je mastilo samo od umora.','Of course, dear. And my ink is only tiredness.']]]],
+dubina:[
+ [['Kopno se ne ljulja. Ne mogu da spavam na nečemu što ne diše.','Dry land doesn’t rock. I can’t sleep on something that isn’t breathing.'],
+  [['Mogu da gurkam krevet nogom.','I could nudge the bed with my foot.'],6,['Kapetan ne traži takve stvari. Ali ako se desi, neće biti prijave.','A captain doesn’t ask for such things. But if it happens, there will be no report.']],
+  [['Todorac hrče u talasima.','Todorac snores in waves.'],3,['Čuo sam. Jačina pet, sa juga. Od njega sam i zadremao.','I heard. Force five, from the south. It’s the only reason I dozed off.']]],
+ [['Lula je ugašena sedamdeset godina. Pod vodom ne gori, a na kopnu nemam srca.','The pipe has been out for seventy years. It won’t burn under water, and on land I haven’t the heart.'],
+  [['Lepo stoji i ovako.','It looks good as it is.'],4,['Tako je govorio i moj kormilar. Dobar čovek. Loše je kormilario.','My helmsman used to say that. A good man. Terrible at steering.']],
+  [['Šta te čeka da je zapališ?','What are you waiting for to light it?'],4,['Da svi brodovi budu u luci. Ti to razumeš, i ti brojiš svoje do jutra.','For every ship to be in port. You understand, you count yours until morning too.']]]],
+soljana:[
+ [['Sela sam malo dalje od kade. Ona i voda me gledaju kao kocku šećera.','I sat a little away from the tub. The water looks at me like a lump of sugar.'],
+  [['Pomeriću ti stolicu do peći.','I’ll move your chair to the stove.'],5,['Tamo je suvo i miriše na paprike. Ti pamtiš šta kome treba.','It’s dry there and it smells of peppers. You remember what each of us needs.']],
+  [['Moruna pazi da ne prska.','Moruna is careful not to splash.'],3,['Pazi, znam. Obećala mi je, i držala je reč do ručka.','She is, I know. She promised, and kept it until lunch.']]],
+ [['Svi me mole za prstohvat, za supu. Niko ne pita da li me to boli.','Everyone asks me for a pinch, for the soup. Nobody asks whether it hurts.'],
+  [['Da li boli?','Does it hurt?'],6,['Ne. Ali sada, kad je neko pitao, supa će biti bolja.','No. But now that somebody has asked, the soup will be better.']],
+  [['Reći ću im da kupe so.','I’ll tell them to buy salt.'],4,['Kaži im i da je vrate gde su je našli. Šalim se. Malo.','Tell them to put it back where they found it, too. I’m joking. A little.']]]]};
+const IDLE={
+todorac:[['Ne brini za sanduk. Upoznali smo se.','Don’t worry about the crate. We’ve got to know each other.'],['Ako čuješ škripu, to je pod. Ja ne škripim.','If you hear creaking, that’s the floor. I don’t creak.']],
+promaja:[['Osećaš li? Jugozapad, blag, sa ukusom na krofne.','Feel that? South-west, gentle, with a hint of doughnut.'],['Vrata su se sama zalupila. Moje reči protiv njihovih.','The door slammed by itself. My word against the door’s.']],
+roga:[['Jedan pravo, jedan krivo. Kao život, samo toplije.','One plain, one purl. Like life, only warmer.'],['Jesi li za nešto toplo, dete?','Fancy something warm, child?']],
+ajvar:[['Polako. Ajvar oseti kad se žuriš.','Slowly. The peppers can tell when you rush.'],['Zora je u pola šest. Pitam bez razloga.','Dawn is at half past five. No reason for mentioning it.']],
+drekavka:[['...','...'],['...dobro sam. Hvala što pitaš.','...I’m fine. Thank you for asking.']],
+moruna:[['Voda je taman. Ne ulazi.','The water is perfect. Don’t come in.'],['Čujem reku odavde. Kaže da kasniš sa spavanjem.','I can hear the river from here. It says you’re late for bed.']],
+mrak:[['Sve je mirno. Ne volim kad je sve mirno.','All quiet. I don’t like all quiet.'],['Ako ti senka mahne, mahni i ti. Osetljiva je.','If the shadow waves, wave back. It’s sensitive.']],
+kvar:[['Ne diraj to. Ni to. Ovo možeš.','Don’t touch that. Or that. This one is fine.'],['Iskre su normalne. Dok su žute.','Sparks are normal. As long as they’re yellow.']],
+bezimeni:[['Stojim.','I stand.'],['Vrata su i dalje dobra.','The door is still good.']],
+vule:[['Mesec je večeras pun sebe.','The moon is full of itself tonight.'],['Kravata je na meni, rep je na trosedu. Ravnoteža.','The tie is on me, the tail is on the sofa. Balance.']],
+osma:[['Linija dva te traži, a linija tri kaže da ne ideš.','Line two wants you, and line three says don’t go.'],['Sačekaj, dušo, imam punu ruku posla. Šestu.','One moment, dear, I have my hands full. The sixth.']],
+dubina:[['Barometar kaže lepo. Barometar laže.','The barometer says fair. The barometer lies.'],['Mirna noć, kapetane telefona.','A calm night, captain of telephones.']],
+soljana:[['Tiho je kao na dnu, samo suvo.','Quiet as the seabed, only dry.'],['Čuvam ti mesto pored peći.','I’m saving you a place by the stove.']],
+radoje:[['Ja se samo javljam na telefon. Ti si taj deo sa mozgom.','I only answer the phone. You’re the part with the brain.'],['Kafa je na šporetu, izveštaji su ispod kafe. Zato su braon.','Coffee’s on the stove, reports are under the coffee. That’s why they’re brown.'],['Kad sam ja počinjao, imali smo jedan telefon i nijednog zmaja. Bilo je dosadno.','When I started we had one phone and no dragons. It was dull.'],['Uloži u bazu, kažem ti. Zadovoljan tim ređe zaboravlja kombi.','Put money into the base, I tell you. A happy team forgets the van less often.']]};
+const PURR=[['Mačka dozvoljava. Ovog puta.','The cat allows it. This time.'],['Prede u ritmu linije tri.','It purrs in time with line three.'],['Pogledala te je kao mlađeg referenta.','It looked at you as if you were a junior clerk.']];

@@ -9,7 +9,7 @@ const fake = () => { const own = {}; const p = new Proxy(function () {}, {
   set: (_, k, v) => (own[k] = v, true), apply: () => p }); return p; };
 const ctx = vm.createContext({ console, document: fake(), window: {}, localStorage: { getItem: () => null, setItem() {} },
   addEventListener() {}, setInterval() {}, setTimeout() {}, clearTimeout() {}, requestAnimationFrame() {}, matchMedia: () => ({ matches: true }) });
-for (const f of ['art', 'data', 'sea', 'news', 'voice', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+for (const f of ['art', 'data', 'sea', 'chat', 'news', 'voice', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
 const run = fn => vm.runInContext(`(${fn})()`, ctx);
 
 const { problems, images } = run(() => {
@@ -162,6 +162,13 @@ const { problems, images } = run(() => {
     ok(l(MLVL - 1) == 0 && l(MLVL) == 1, 'power shown at the wrong level or twice'); newGame(2, 0); power('todorac'); ok(!cutQ.length, 'power shown in the daily shift'); }
   // voices: everyone who speaks has one, and no two sound the same
   for (const i of [...ALL, ...Object.keys(NPC)]) ok(VOICE[i], 'no voice: ' + i); ok(new Set(Object.values(VOICE).map(v => [v.f, v.o, v.fx, v.n].join())).size == Object.keys(VOICE).length, 'two people share a voice');
+  // the base: everyone has two chats and something to say after, once a night each, and trust moves
+  { const pair = p => ok(Array.isArray(p) && p.length == 2 && p.every(x => typeof x == 'string' && x), 'chat text');
+    for (const i of ALL) { ok(CHAT[i]?.length == 2, 'chats: ' + i); for (const t of CHAT[i] || []) { ok(t.length == 3, 'chat shape ' + i); pair(t[0]); for (const o of t.slice(1)) { pair(o[0]); pair(o[2]); ok(Math.abs(o[1]) <= 6 && o[1], 'chat trust ' + i); } ok(t[1][1] > 0 || t[2][1] > 0, 'no kind answer ' + i); } }
+    for (const i of [...ALL, 'radoje']) { ok(IDLE[i]?.length, 'idle: ' + i); IDLE[i]?.forEach(pair); } PURR.forEach(pair);
+    G = null; S = fresh(); prev = []; const b = bond('roga'); ok(chatty('roga') && !chatty('radoje'), 'who can chat'); talkTo('roga'); ok(V.q?.length == 2, 'chat has answers'); for (const l of ['sr', 'en']) { S.lang = l; ok(!/undefined|NaN/.test(VIEW.chat() + VIEW.gear() + VIEW.base()), 'base text'); }
+    reply(0); ok(bond('roga') == b + CHAT.roga[0][1][1] && !chatty('roga') && !V.q, 'chat answer'); reply(0); ok(S.chat.k.roga == 1, 'answered twice'); talkTo('roga'); ok(!V.q, 'a second chat in one night'); S.chat.who = []; talkTo('roga'); ok(V.l == CHAT.roga[1][0], 'second chat'); reply(1); S.chat.who = []; ok(!chatty('roga'), 'chats never end');
+    const o = fresh(); delete o.chat; ok(load(o).chat.who.length == 0, 'old save without chats'); S = fresh(); V = { t: 'menu' }; }
   // the morning paper: every call makes news in both languages, with every outcome
   { for (const a of [NEWS.mast, NEWS.sub, NEWS.price, NEWS.mood, NEWS.win, NEWS.bad, NEWS.miss, NEWS.quiet, NEWS.wx, NEWS.seawx]) a.forEach(p => pair(p, 'NEWS')); [...NEWS.ads, ...NEWS.seaads].forEach(a => pair([a[1], a[2]], 'NEWS ad')); ok(NEWS.mood.length == 6, 'NEWS mood');
     const say = () => { let h = ''; for (const l of ['sr', 'en']) { S.lang = l; h += newsHTML(G.paper); } return h; };

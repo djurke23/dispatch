@@ -229,7 +229,7 @@ const prog=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER
 function mesh(d,l){const a=gl.createVertexArray(),b=gl.createBuffer();gl.bindVertexArray(a);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,d.length?gl.STATIC_DRAW:gl.DYNAMIC_DRAW);const st=l.reduce((x,y)=>x+y)*4;let o=0;l.forEach((n,i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,st,o);o+=n*4});return{a,b}}
 const own=f=>{V=[];ox=oy=oz=0;cr=1;sr=0;f();return new Float32Array(V)};
 /* pravi grad koji je sada na redu: mreža, mapa svetla i senke. Svaki se pravi samo jednom, kad prvi put zatreba */
-let STORE=[],shF=null;
+let STORE=[],shF=null,room=null;
 function raise(){seed=7;V=[];lamps=[];smokes=[];const d=tn?buildSea():build();V=[];nSt=d.length/10;st=mesh(d,[3,3,3,1]);
  /* mapa svetla: tople lokve ispod svetiljki */
  const k=document.createElement('canvas');k.width=1200;k.height=768;const x=k.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,1200,768);x.globalCompositeOperation='lighter';for(const[X,Y,Z,r,g,b,s]of lamps){if(Y>7)continue;const px=X*10+600,py=Z*10+380,R=34+26*s,G=x.createRadialGradient(px,py,0,px,py,R),q=(a)=>`rgba(${r*255|0},${g*255|0},${b*255|0},${a*min(1,.35+s*.35)})`;G.addColorStop(0,q(.8));G.addColorStop(.3,q(.38));G.addColorStop(1,q(0));x.fillStyle=G;x.fillRect(px-R,py-R,R*2,R*2)}
@@ -250,6 +250,7 @@ function init(c,lo){low=lo;cv=c;try{
  const wd=own(()=>{const S=40;for(let i=0;i<72;i++)for(let j=0;j<30;j++){const a=-140+i*4,b=8+j*4;quad([a,0,b],[a+4,0,b],[a+4,0,b+4],[a,0,b+4],[.02,.06,.12],-1,null,1)}});nWat=wd.length/10;wat=mesh(wd,[3,3,3,1]);
  BM={};ptB=mesh(new Float32Array(0),[3,4,1]);fxB=mesh(new Float32Array(0),[3,4]);
  STORE=[];tn=-tn-1;go(-tn-1);
+ room=window.RoomOf?.({gl,P,mesh,own,set:(x=0,y=0,z=0,r=0)=>{ox=x;oy=y;oz=z;cr=cos(r);sr=sin(r)},box,cone,blob,quad,disc,pan,Pt,hex,M,mul,model,look,eyeOf,px,ft,flush:sprites,lm:()=>lmT,low,WARM,WOOD,STONE,INK});
  V=[];if(!ok)c.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});if(!ok)c.addEventListener('webglcontextrestored',()=>{lost=false;init(cv,low)});ok=true;api.ok=true;return true}catch(e){console.warn('3D off:',e);api.ok=false;return false}}
 
 /* ---------- kamera / camera ---------- */
@@ -271,7 +272,7 @@ const beastMesh=k=>BM[k]??=Object.fromEntries(Object.entries(BE[k].parts).map(([
 function beam(p){const c=[1,.86,.5];px(p,c,0,5);px(p,c,0,2.2);for(const o of[0,Math.PI]){const a=(calm3?.6:T*.55)+o,d=[cos(a),sin(a)],q=(k,y)=>[p[0]+d[0]*26-d[1]*k,p[1]+y,p[2]+d[1]*26+d[0]*k];ft([p,c,.42],[q(-3.4,-2),c,0],[q(3.4,-2),c,0]);ft([p,c,.42],[q(0,-4.6),c,0],[q(0,1.4),c,0])}}
 let calm3=false;
 function frame(dt,s){if(!ok||lost)return;T+=dt;const calm=calm3=!!s.calm;
- const dpr=min(devicePixelRatio||1,low?1:2),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(cv.width!=(w*dpr|0)||cv.height!=(h*dpr|0)){cv.width=w*dpr|0;cv.height=h*dpr|0}W=w;HH=h;
+ const dpr=min(devicePixelRatio||1,low?1:2),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(cv.width!=(w*dpr|0)||cv.height!=(h*dpr|0)){cv.width=w*dpr|0;cv.height=h*dpr|0}W=w;HH=h;if(s.room){pt.length=fx.length=0;return room.frame(dt,s.room,w,h,cv,mx,my)}
  if(s.menu)Object.assign(goal,w>h?{x:2,y:5.5,z:0,d:66,p:.2,a:.32+(calm?0:sin(T*.05)*.22),ox:.24,oy:-.2}:{x:2,y:5,z:0,d:86,p:.22,a:.3+(calm?0:sin(T*.05)*.2),ox:0,oy:.08});
  else{const f=fit(s.rect);Object.assign(goal,f);if(s.focus){const[x,y]=LOC[s.focus]||HQP,k=TOP[s.focus]??6;Object.assign(goal,{x:(x-500)/10,y:max(hgt(x,y),tn?-3.4:-99)+k*.35,z:(y-320)/10,ox:f.ox,oy:f.oy,d:36*max(1,min(2.6,.5*HH/s.rect.h)),p:.5,a:calm?0:-.35+sin(T*.12)*.1});if(s.near){goal.d=min(goal.d,40)*.72;goal.p=.24;/* kod pijace gleda sa druge strane, da sat-kula ne zakloni kadar */goal.a=(calm?.2:.3+sin(T*.07)*.16)*(s.focus=='pijaca'?2.6:1)}if(s.view){const[a,p,d]=s.view;goal.a=a+(calm?0:sin(T*.1)*.07);goal.p=p;goal.d=d*max(1,min(2.6,.5*HH/s.rect.h))}if(s.beast&&s.beast.loc==s.focus){const b=BE[s.beast.k];const o=b.at(s.focus);goal.x+=o[0];goal.y=gy(x,y)+o[1]+b.cy;goal.z+=o[2]*.6;goal.d*=b.d||1.12;goal.p=.3}if(s.tower){goal.y+=5;goal.d*=1.45;goal.p=.2}}else if(!calm)goal.a=mx*-.09,goal.p=f.p+my*.05}
  const k=first||calm?1:1-exp(-dt*(s.menu?1.5:2.6));for(const i in goal)cam[i]=mix(cam[i],goal[i],k);first=false;shk=max(0,shk-dt*2.2);
@@ -316,10 +317,12 @@ function frame(dt,s){if(!ok||lost)return;T+=dt;const calm=calm3=!!s.calm;
  if(wx.snow>.03){snow??=Array.from({length:low?350:900},()=>[Math.random(),Math.random(),Math.random(),.6+Math.random()*.6]);const r=cam.d*.62;for(const z of snow){const y=((z[1]-T*.045*z[3]*(calm?0:1))%1+1)%1,X=c.x+(((z[0]+sin(T*.3+z[2]*9)*.02)%1)-.5)*r*2.2,Z=c.z+(z[2]-.35)*r*1.7;px([X,y*r*.8-1,Z],[.75*wx.snow,.85*wx.snow,wx.snow],0,.24*z[3]*cam.d/60)}}
  else if(!calm&&wx.mist<.4)for(let i=0;i<34;i++){const a=i*2.4;px([sin(a*3.1)*46+sin(T*.3+a)*1.6,.9+sin(T*.7+a*2)*.6,cos(a*1.7)*24+4+cos(T*.25+a)*1.4],[.35,.45,.12].map(v=>v*(.5+.5*sin(T*1.7+a*5))),0,.55)}
  for(let i=bursts.length;i--;){const b=bursts[i];b.t+=dt;if(b.t>b.l){bursts.splice(i,1);continue}b.v[1]-=dt*b.g;for(let a=0;a<3;a++)b.p[a]+=b.v[a]*dt;const f=1-b.t/b.l;px(b.p,b.c.map(v=>v*f*1.5),0,b.s*(.5+f))}
- gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+ sprites(VP,cv.height/2/t)}
+/* sjajni oblici i tačke, na kraju svakog kadra */
+function sprites(VP,pxl){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
  if(fx.length){gl.useProgram(P.x.p);gl.uniformMatrix4fv(P.x.u('uVP'),false,VP);gl.bindVertexArray(fxB.a);gl.bindBuffer(gl.ARRAY_BUFFER,fxB.b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(fx),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,fx.length/7)}
- gl.useProgram(P.p.p);gl.uniformMatrix4fv(P.p.u('uVP'),false,VP);gl.uniform1f(P.p.u('uPx'),cv.height/2/t);gl.bindVertexArray(ptB.a);gl.bindBuffer(gl.ARRAY_BUFFER,ptB.b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pt),gl.DYNAMIC_DRAW);gl.drawArrays(gl.POINTS,0,pt.length/8);gl.depthMask(true)}
+ gl.useProgram(P.p.p);gl.uniformMatrix4fv(P.p.u('uVP'),false,VP);gl.uniform1f(P.p.u('uPx'),pxl);gl.bindVertexArray(ptB.a);gl.bindBuffer(gl.ARRAY_BUFFER,ptB.b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pt),gl.DYNAMIC_DRAW);gl.drawArrays(gl.POINTS,0,pt.length/8);gl.depthMask(true)}
 /* tačka na mapi u pikselima ekrana */
 function screen(x,y,up=0){const p=[(x-500)/10,max(hgt(x,y),tn?max(sea,-4.4):-.9)+up,(y-320)/10],m=VP,w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];return[((m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12])/w*.5+.5)*W,(.5-(m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13])/w*.5)*HH]}
 function burst(loc,good){if(!ok)return;const[x,y]=LOC[loc],Y=gy(x,y)+TOP[loc]*.6;if(!good)shk=1;for(let i=0;i<(good?110:46);i++){const a=Math.random()*TAU,v=2+Math.random()*(good?8:4);bursts.push({p:[(x-500)/10,Y,(y-320)/10],v:[cos(a)*v,good?6+Math.random()*9:2+Math.random()*3,sin(a)*v],c:good?[[1,.72,.25],[.5,1,.6],[1,.45,.25],[1,.95,.7]][i%4]:[[.9,.16,.08],[.25,.22,.25]][i%2],t:0,l:1.1+Math.random()*1.1,g:good?9:4,s:.5+Math.random()*.6})}}
-const api={ok:false,init,frame,go:n=>{if(ok&&!lost)go(n)},route,screen,burst,shake:a=>{shk=max(shk,a)},top:k=>TOP[k]+(bt&&bt.loc==k?BE[bt.k].up*bg:0),beast:beastAct,ways:PATH};return api})();
+const api={ok:false,init,frame,get room(){return room},go:n=>{if(ok&&!lost)go(n)},route,screen,burst,shake:a=>{shk=max(shk,a)},top:k=>TOP[k]+(bt&&bt.loc==k?BE[bt.k].up*bg:0),beast:beastAct,ways:PATH};return api})();
