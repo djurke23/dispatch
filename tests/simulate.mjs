@@ -179,11 +179,15 @@ const { problems, images } = run(() => {
   return { problems, images: ['svraka-full', 'obrad-full', 'radoje-full', 'nona-full', ...ALL.flatMap(i => [i, i + '-full']), ...Object.keys(POSE).flatMap(p => POSE[p].map(i => i + '-' + p)), ...new Set(Object.keys(CALL).map(PIC).filter(Boolean))] };
 });
 // what every call looks like in 3D: a row of known actions, things and people, and no broken numbers in the shapes
-for (const f of ['room', 'deeds']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+for (const f of ['room', 'deeds', 'desk']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
 const shapes = run(() => {
   const bad = [], no = () => {}, m = () => new Float32Array(16), P = (...a) => { if (a.flat(3).some(v => typeof v == 'number' && !Number.isFinite(v))) throw Error('NaN'); return [0, 0, 0]; };
   const K = { hex: h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), mul: m, model: m, M: m, look: () => ({ m: m() }), eyeOf: no, own: f => (f(), new Float32Array(10)), mesh: no, set: no, box: P, cone: P, blob: P, quad: P, disc: P, pan: P, Pt: P, px: P, ring: P, ft: no, shade: no, light: no, ground: () => 0, face: () => 0, site: j => (j.van = [3, 3], [0, 0, 0]), WARM: [[1, 1, 1], [1, 1, 1], [1, 1, 1]], WOOD: [1, 1, 1], STONE: [1, 1, 1], INK: [0, 0, 0] };
-  K.room = window.RoomOf(K); const X = window.DeedsOf(K);
+  K.room = window.RoomOf(K); const X = K.deeds = window.DeedsOf(K), Y = window.DeskOf(K);
+  for (const k in Y.PARTS) try { Y.PARTS[k](); } catch (e) { bad.push('desk part ' + k + ': ' + e.message); }
+  for (const k in Y.DRAW) try { Y.DRAW[k](1, .5, q => { if (!Y.PARTS[q]) bad.push('no desk part: ' + q); }, [], m()); } catch (e) { bad.push('desk ' + k + ': ' + e.message); }
+  for (const [w, h] of [[390, 844], [375, 667], [844, 390], [1200, 800]]) for (let n = 8; n < 11; n++) { const c = Y.grid(n, w, h, h * .3); if (c.length != n + 1 || c.some(q => q[1] + q[3] / 2 > h + 4 || q[0] - q[2] / 2 < -12 || q[0] + q[2] / 2 > w + 12)) bad.push(`desk does not fit: ${n} on ${w}x${h}`); }
+  ROAD.flat().forEach(k => { if (!LOC[k]) bad.push('road through an unknown place: ' + k); });
   for (const id of ALL) if (!K.room.MOVE[K.room.TRADE[id]]) bad.push('no work in the field: ' + id);
   for (const k in CALL) { if (!X.D[k]) { if (!foeOf(k)) bad.push('no 3D scene: ' + k); continue; }
     for (const st of ['wait', 'work', 'done', 'win', 'lose']) try { for (let t = 0; t < 3; t++) if (!X.frame([{ id: k, k, loc: CALL[k].loc, foe: false, st, team: st == 'wait' ? [] : ['roga', 'kvar', 'osma'] }], t, .4, false).length) bad.push('empty 3D scene: ' + k); } catch (e) { bad.push(`3D scene ${k} ${st}: ${e.message}`); } }
