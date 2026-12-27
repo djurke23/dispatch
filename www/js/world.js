@@ -312,6 +312,7 @@ function frame(dt,s){if(!ok||lost)return;T+=dt;const calm=calm3=!!s.calm;
  top=l3(top,[.16,.3,.6],dawn);hor=l3(hor,[1.05,.5,.24],dawn);mc=l3(mc,[1.7,1.05,.62],dawn);sky=l3(sky,[.42,.42,.55],dawn);gnd=l3(gnd,[.22,.16,.14],dawn);if(wx.eho>.01){hor=l3(hor,[.26,.1,.46],wx.eho*.8);sky=l3(sky,[.27,.15,.56],wx.eho*.85);mc=l3(mc,[.85,.5,1.6],wx.eho*.8)}const dk=1-(1-wx.pow)*.5;if(s.film?.flash){const z=s.film.flash;sky=sky.map(v=>v+z*.5);mc=mc.map(v=>v+z);hor=hor.map(v=>v+z*.35);top=top.map(v=>v+z*.2)}
  let fog=l3(hor.map(v=>v*.62),[.4,.47,.62],wx.mist*.95);
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.DEPTH_BUFFER_BIT);gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);
+ /* iza stola se grad ne vidi, pa se taj deo i ne crta */if(s.desk){const y=max(0,h-s.desk.top-h*.04)*dpr|0;gl.enable(gl.SCISSOR_TEST);gl.scissor(0,y,cv.width,cv.height-y)}
  gl.useProgram(P.k.p);const K=P.k.u;gl.uniform3fv(K('uF'),L.f);gl.uniform3fv(K('uR'),L.r);gl.uniform3fv(K('uU'),L.u);gl.uniform4f(K('uK'),c.ox,c.oy,t*as,t);gl.uniform3fv(K('uTop'),top);gl.uniform3fv(K('uHor'),hor);gl.uniform1f(K('uT'),calm?0:T);gl.uniform1f(K('uDawn'),dawn);gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);
  /* dinamička svetla: pozivi i kombiji */
  const D=new Float32Array(40),C=new Float32Array(30);let q=0;const light=(p,c,i,k)=>{if(q<10){D.set([...p,k],q*4);C.set(c.map(v=>v*i),q*3);q++}};pt.length=fx.length=0;
@@ -352,7 +353,7 @@ function frame(dt,s){if(!ok||lost)return;T+=dt;const calm=calm3=!!s.calm;
  for(let i=bursts.length;i--;){const b=bursts[i];b.t+=dt;if(b.t>b.l){bursts.splice(i,1);continue}b.v[1]-=dt*b.g;for(let a=0;a<3;a++)b.p[a]+=b.v[a]*dt;const f=1-b.t/b.l;px(b.p,b.c.map(v=>v*f*1.5),0,b.s*(.5+f))}
  /* put kroz sve smene: tačkice od mesta do mesta */
  if(s.road)s.road.keys.forEach((k,i,a)=>{if(!i)return;const[x0,y0]=LOC[a[i-1]],[x1,y1]=LOC[k],n=Math.round(hypot(x1-x0,y1-y0)/9),on=i<=s.road.done;for(let j=1;j<n;j++){const u=j/n,x=mix(x0,x1,u),y=mix(y0,y1,u)+14,X=(x-500)/10,Z=(y-320)/10,q=on?.65+.5*sin(T*3-j*.5-i*3):.3;px([X,max(flr(X,Z),0)+1.4+sin(u*Math.PI)*1.6,Z],on?[1.5*q,.9*q,.3*q]:[.5*q,.65*q,1.1*q],0,(on?2.1:1.7)*c.d/90)}});
- sprites(VP,cv.height/2/t);
+ sprites(VP,cv.height/2/t);if(s.desk)gl.disable(gl.SCISSOR_TEST);
  if(s.desk||s.stage){pt.length=fx.length=0;if(s.desk)api.cells=desk.frame(dt,{...s.desk,calm},w,h,cv);else desk.stage(dt,{...s.stage,calm},w,h,cv)}}
 /* sjajni oblici i tačke, na kraju svakog kadra */
 function sprites(VP,pxl){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
