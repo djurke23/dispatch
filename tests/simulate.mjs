@@ -152,8 +152,13 @@ const { problems, images } = run(() => {
   // an old save, from before talents and chapter two
   const old = fresh(); delete old.tal; delete old.ev; delete old.cat; delete old.echo; old.stars = Array(10).fill(3); old.lv = 9; const s = load(old);
   ok(s.lv == 10 && s.stars.length == LEVEL.length && s.tal && s.ev && s.cat === 0 && s.echo === 0, 'old save does not load');
+  // master portraits: only from level 5, only where the picture exists, never in the daily shift
+  { const keep = ART5.splice(0); ART5.push('roga'); S = fresh(); G = null; const l = n => { S.h.roga.l = n; return look('roga'); };
+    ok(l(MLVL - 1) == 'roga' && l(MLVL) == 'roga5' && l(MLVL + 2) == 'roga5' && look('nona') == 'nona', 'master portrait at the wrong level');
+    V = { t: 'lvl', q: ['roga'] }; S.h.roga.l = MLVL; ok(/was.*roga-full.*roga5-full/.test(VIEW.lvl()), 'master portrait not revealed');
+    newGame(2, 0); ok(look('roga') == 'roga', 'master portrait in the daily shift'); ART5.splice(0, 9, ...keep); ok(ART5.every(i => ALL.includes(i)), 'master portrait for nobody'); }
   S = fresh(); G = null; V = { t: 'menu' };
-  return { problems, images: ['svraka-full', 'obrad-full', 'radoje-full', 'nona-full', ...ALL.flatMap(i => [i, i + '-full']), ...new Set(Object.keys(CALL).map(PIC).filter(Boolean))] };
+  return { problems, images: ['svraka-full', 'obrad-full', 'radoje-full', 'nona-full', ...ALL.flatMap(i => [i, i + '-full']), ...ART5.flatMap(i => [i + 5, i + '5-full']), ...new Set(Object.keys(CALL).map(PIC).filter(Boolean))] };
 });
 // saves: the permanent copy is never written before it is read, and the newer copy wins
 const saves = await vm.runInContext(`(async () => { const bad = [], K = KEY, mk = (sv, coins) => { const o = fresh(); o.sv = sv; o.coins = coins; return o; };

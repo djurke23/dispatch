@@ -1,7 +1,7 @@
 // Likovi i grad, crtani kao SVG / characters and town as SVG
 const ART={};
 const TINT={todorac:'#e0b655',promaja:'#c98a34',roga:'#0f4450',ajvar:'#9c3a24',drekavka:'#54304a',moruna:'#1f3160',mrak:'#c3b498',kvar:'#55507a',bezimeni:'#a45a58',vule:'#1b3463',radoje:'#2c3020'};
-const face=id=>ART[id]?`<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="background:${ART[id][0]}"><rect width="100" height="100" fill="${ART[id][0]}"/>${ART[id][1]}</svg>`:`<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="background:${TINT[id]}"><image href="img/${id}.webp" width="100" height="100"/></svg>`;
+const face=(id,f=id)=>ART[id]?`<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="background:${ART[id][0]}"><rect width="100" height="100" fill="${ART[id][0]}"/>${ART[id][1]}</svg>`:`<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="background:${TINT[id]}"><image href="img/${f}.webp" width="100" height="100"/></svg>`;
 
 const HQ=[500,335];
 function town(p){
