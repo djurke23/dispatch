@@ -9,7 +9,7 @@ const fake = () => { const own = {}; const p = new Proxy(function () {}, {
   set: (_, k, v) => (own[k] = v, true), apply: () => p }); return p; };
 const ctx = vm.createContext({ console, document: fake(), window: {}, localStorage: { getItem: () => null, setItem() {} },
   addEventListener() {}, setInterval() {}, setTimeout() {}, clearTimeout() {}, requestAnimationFrame() {}, matchMedia: () => ({ matches: true }) });
-for (const f of ['art', 'data', 'sea', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+for (const f of ['art', 'data', 'sea', 'news', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
 const run = fn => vm.runInContext(`(${fn})()`, ctx);
 
 const { problems, images } = run(() => {
@@ -160,6 +160,12 @@ const { problems, images } = run(() => {
     hero('roga', 'ready', 0); G.h.roga.hurt = 5; ok(p('roga') == 'roga-low', 'no tired pose when hurt'); POSE.low = keep; ok(pose('nona', 'talk') == 'nona-full', 'missing pose has no fallback');
     const l = v => { S.h.todorac.l = v; newGame(0, 0); power('todorac'); power('todorac'); return cutQ.length; };
     ok(l(MLVL - 1) == 0 && l(MLVL) == 1, 'power shown at the wrong level or twice'); newGame(2, 0); power('todorac'); ok(!cutQ.length, 'power shown in the daily shift'); }
+  // the morning paper: every call makes news in both languages, with every outcome
+  { for (const a of [NEWS.mast, NEWS.sub, NEWS.price, NEWS.mood, NEWS.win, NEWS.bad, NEWS.miss, NEWS.quiet, NEWS.wx, NEWS.seawx]) a.forEach(p => pair(p, 'NEWS')); [...NEWS.ads, ...NEWS.seaads].forEach(a => pair([a[1], a[2]], 'NEWS ad')); ok(NEWS.mood.length == 6, 'NEWS mood');
+    const say = () => { let h = ''; for (const l of ['sr', 'en']) { S.lang = l; h += newsHTML(G.paper); } return h; };
+    for (const k in CALL) for (const w of [1, 0, -1]) { S = fresh(); newGame(0, atSea(k) ? SEA + 2 : 9); const t = w < 0 ? [] : G.team.slice(0, CALL[k].n), r = jot(w > 0, k, t, w); r.hurt = t[0]; r.cold = t[1]; r.ace = 1; G.did = { k: 'macka', r: ['Prvo. Drugo.', 'First. Second.'] }; V = {}; G.paper = makePaper(w > 0); const h = say();
+      ok(!/undefined|NaN|\bnull\b|\.\.|  /.test(h), 'news text: ' + k + ' ' + (/.{30}(undefined|NaN|null|\.\.|  ).{20}/s.exec(h) || [])[0]); G.paper.lead.head.forEach(x => ok(x && x.length < 110, 'news headline: ' + k + ' ' + x)); }
+    S = fresh(); newGame(1, 0); G.paper = makePaper(false); ok(!/undefined/.test(say()), 'empty paper'); newGame(0, 2); G.queue = []; jot(1, 'zmaj1', ['roga']); jot(1, 'zmaj3', ['roga', 'todorac']); jot(0, 'koza', ['promaja']); G.trust = 4; finish(true); ok(V.t == 'news' && S.issue == 1 && G.paper.img == 'zmaj' && G.paper.items.length == 1, 'paper after a shift'); ACT.toend(); ok(V.t == 'end' && V.win, 'no result after the paper'); }
   S = fresh(); G = null; V = { t: 'menu' };
   return { problems, images: ['svraka-full', 'obrad-full', 'radoje-full', 'nona-full', ...ALL.flatMap(i => [i, i + '-full']), ...Object.keys(POSE).flatMap(p => POSE[p].map(i => i + '-' + p)), ...new Set(Object.keys(CALL).map(PIC).filter(Boolean))] };
 });
