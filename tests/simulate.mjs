@@ -20,7 +20,13 @@ const { problems, images } = run(() => {
   // every event: texts, a free option, and a consequence that returns a translated outcome
   for (const k in EVT) { const e = EVT[k]; ok(e.who == 'radoje' || HERO[e.who], 'unknown speaker: ' + k); pair(e.n, k); pair(e.x, k); ok(e.o.some(o => !o[2]), 'no free option: ' + k);
     e.o.forEach((o, j) => { pair(o[0], k); pair(o[1], k); for (let n = 0; n < 30; n++) { S = fresh(); S.flags.vuk = 1; S.coins = 99; newGame(0, 8); step(3); pair(doEvt(k, j), k + ' outcome'); ok(S.coins >= 0 && G.trust > 0 && G.trust < 6, 'bad state: ' + k); } }); }
-  S = fresh(); G = null;
+  // showdowns: every foe has texts and an answer for each stat, and the bonus stays in range
+  for (const k of Object.keys(CALL).filter(k => BOSS.test(k))) { const F = FOE[foeOf(k)]; ok(F, 'no showdown: ' + k); if (!F) continue; pair(F.n, k); pair(F.hit, k); pair(F.miss, k);
+    for (let s = 0; s < 4; s++) ok(F.mv.some(m => m[0] == s), `showdown ${k}: no move for stat ${s}`); F.mv.forEach(m => pair(m.slice(1), k + ' move'));
+    for (const q of [0, 1, 2]) { S = fresh(); newGame(0, 9); G.queue = []; G.calls = [{ id: 1, k, s: 'duel', t: 20, T: 20, go: 3, team: G.team.slice(0, CALL[k].n) }]; const c = G.calls[0]; V = newDuel(c);
+      for (let r = 0; r < 3; r++) { aim(c.team[r % c.team.length]); ok(V.w > .1 && V.c - V.w / 2 >= 0 && V.c + V.w / 2 <= 1, 'bad zone: ' + k); V.x = q == 2 ? V.c : q ? V.c + V.w * .4 : V.c > .5 ? 0 : 1; strike(); ok(c.bonus == [-2, 5, 8][q] * (r + 1), `showdown bonus: ${k}`); duelNext(); }
+      ok(V.t == (CALL[k].ch ? 'ask' : 'res'), 'showdown does not end: ' + k); ok(S.duels == 1 && S.ace == (q == 2 ? 1 : 0), 'showdown is not counted'); } }
+  S = fresh(); G = null; V = { t: 'menu' };
   // an old save, from before talents and chapter two
   const old = fresh(); delete old.tal; delete old.ev; delete old.cat; delete old.echo; old.stars = Array(10).fill(3); old.lv = 9; const s = load(old);
   ok(s.lv == 10 && s.stars.length == LEVEL.length && s.tal && s.ev && s.cat === 0 && s.echo === 0, 'old save does not load');
@@ -46,7 +52,7 @@ const result = run(() => {
       if (G.evt && G.t > G.evt) { G.evt = 0; const k = pickEvt(); if (k && !doEvt(k, Math.random() * 2 | 0)) doEvt(k, 1) || doEvt(k, 0); }
       if (n % 15) continue;
       for (const c of [...G.calls]) {
-        if (/done|ask|mini/.test(c.s)) resolve(c);
+        if (/done|ask|mini|duel/.test(c.s)) resolve(c);
         else if (c.s == 'wait') {
           const free = G.team.filter(can); if (!free.length) continue;
           if (Math.random() < skill) { const b = best(c); if (b[1] && (b[0] > 50 || c.t < 8)) dispatch(c, b[1]); }
