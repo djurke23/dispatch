@@ -282,6 +282,13 @@ const foeOf=k=>BOSS.test(k)?k.slice(0,-1):null;
    at: posle koje smene (indeks), loc: mesto u gradu ('hq' je centrala), wx: vreme, if: uslov
    korak: [ko, sr, en, uslov?] ili izbor {w:[ko, sr, en], o:[[[sr, en], {ko: poverenje}, [ko, sr, en]]...], s:[{...}, [...]]}, gde je s ćutanje */
 const said=(id,n)=>(S.scn[id]||[])[n];
+/* objašnjenje kad se znak prvi put pojavi na mapi */
+const TIP={
+ ask:['Krug sa „?“: tim traži tvoju odluku. Pritisni ga pre nego što vreme istekne, ili će odlučiti sami.','A circle with “?”: the team needs a decision. Tap it before time runs out, or they will decide alone.'],
+ mini:['Krug sa „~“: veza puca. Uhvati frekvenciju i tim dobija veću šansu.','A circle with “~”: the signal is breaking up. Find the frequency and the team gets better odds.'],
+ hack:['Krug sa „#“: treba spojiti žice. Okreći releje dok struja ne stigne do sijalice.','A circle with “#”: the wires need fixing. Turn the relays until power reaches the bulb.'],
+ jam:['Krug sa „!?“: tim je u nevolji. Javi se brzo i reci im šta da rade.','A circle with “!?”: the team is in trouble. Answer quickly and tell them what to do.'],
+ duel:['Krug sa „!!“: obračun. Izaberi ko odgovara i zaustavi kazaljku u zelenom.','A circle with “!!”: a showdown. Choose who answers and stop the needle in the green.']};
 const SCN=[
  {id:'krov',at:0,loc:'hq',n:['Krov centrale','The office roof'],s:[
   ['roga','Sedi, dete. Ovde pijemo čaj kad grad utihne. To je do sada bilo dvaput.','Sit down, child. We have tea up here when the town goes quiet. That has happened twice.'],
