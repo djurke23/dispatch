@@ -39,6 +39,9 @@ const F={
   head(){const l=hex('#6b574c'),s=skin.iron;tap(0,-.04,0,.44,.3,.46,.5,.5,s);box(0,.24,.02,.42,.2,.4,c.black);tap(0,.42,0,.54,.32,.54,.1,.1,l);for(const x of[-.24,.24])box(x,.22,0,.06,.24,.48,l);box(0,.24,-.2,.5,.24,.1,l);box(0,.4,.25,.52,.06,.06,s);box(0,.08,.24,.05,.18,.05,s);eyes(.31,.225,.1,.045,[.9,.22,.08],2);box(0,.72,0,.06,.12,.06,s)}},
  vule:{k:1.1,w:1.08,arm:c.navy,hand:skin.wolf,leg:c.navy,shoe:c.black,torso(){tap(0,0,0,.52,.74,.36,.68,.36,c.navy);tap(0,.1,.13,.2,.62,.12,.3,.1,c.white);tap(0,.22,.22,.1,.46,.04,.06,.03,hex('#5a4a9a'))},
   head(){const w=skin.wolf,d=hex('#5a4638'),l=hex('#a58a6c');blob(0,.28,0,.31,.58,9,w);tap(0,-.12,0,.42,.3,.4,.5,.46,l);tap(0,.08,.3,.24,.2,.36,.3,.2,l,0,-.06);box(0,.24,.46,.1,.08,.08,INK);box(0,.07,.34,.2,.03,.2,INK);eyes(.36,.25,.12,.075,hex('#f0b030'));brow(.45,.25,.13,d);for(const x of[-1,1]){tap(x*.21,.5,-.02,.18,.32,.12,.03,.03,w,x*.05);tap(x*.21,.52,.045,.09,.2,.03,.02,.02,hex('#c9907a'),x*.04);for(let i=0;i<3;i++)tap(x*.3,.06+i*.15,-.02,.14,.16,.24,.03,.05,d,x*.1,-.05)}tap(0,.5,.02,.3,.16,.4,.16,.2,d,0,-.1)}},
+ /* Vule kao zver: pogrbljen, širok, sa kandžama i ostacima košulje */
+ zver:{k:1.42,w:1.62,arm:hex('#4a3527'),hand:hex('#2b1f18'),leg:hex('#4a3527'),shoe:hex('#2b1f18'),torso(){const f=hex('#4a3527'),d=hex('#33241a');tap(0,0,0,.56,.42,.44,.84,.56,f);tap(0,.38,.02,.9,.42,.6,.66,.44,f,0,.06);tap(0,.12,.2,.34,.5,.2,.4,.16,hex('#8a7058'));for(let i=0;i<6;i++)tap(-.4+i*.16,.6+(i%2)*.06,-.12,.2,.3,.24,.03,.03,d,0,-.14);tap(0,-.2,0,.68,.26,.48,.6,.44,c.navy);for(const x of[-.36,.36])tap(x,.3,.12,.16,.36,.42,.2,.36,c.white);tap(.1,.34,.33,.09,.34,.03,.05,.03,hex('#5a4a9a'),.05)},
+  head(){const w=hex('#5a4230'),d=hex('#2f2118'),l=hex('#8a7058');blob(0,.3,.08,.36,.62,9,w);tap(0,-.16,-.04,.56,.36,.5,.64,.56,d);tap(0,.12,.36,.27,.19,.44,.33,.22,l,0,-.08);tap(0,.0,.34,.22,.1,.36,.25,.3,l);box(0,.27,.58,.12,.1,.09,INK);box(0,.105,.42,.24,.05,.3,hex('#6d1f1a'));for(const x of[-.09,-.03,.03,.09])cone(x,.17,.57,.02,-.08,4,c.white);for(const x of[-.1,.1])cone(x,.08,.52,.025,.1,4,c.white);eyes(.38,.35,.14,.085,[1,.62,.1],2.6);for(const x of[-1,1]){box(x*.085,.425,.375,.09,.05,.07,d);box(x*.16,.455,.37,.08,.055,.07,d);box(x*.23,.49,.355,.08,.055,.07,d);tap(x*.24,.54,.0,.2,.42,.13,.03,.03,w,x*.12,-.1);for(let i=0;i<4;i++)tap(x*.34,.0+i*.16,-.02,.18,.2,.3,.03,.05,d,x*.16,-.1)}for(let i=0;i<4;i++)tap(0,.62-i*.18,-.16-i*.05,.26,.26,.22,.05,.05,d,0,-.16)}},
  osma:{k:.98,w:1.1,arm:hex('#1f7a78'),hand:skin.pink,leg:skin.pink,shoe:skin.pink,squid:1,torso(){tap(0,0,0,.6,.72,.42,.62,.34,hex('#1f7a78'));tap(0,.34,.16,.16,.36,.1,.24,.08,c.paper);for(const y of[.1,.24])box(.0,y,.215,.06,.06,.03,c.brass)},
   head(){const s=skin.pink;skull(s,.3,.56);blob(0,.5,-.08,.37,.6,10,s);eyes(.27,.27,.12,.08,hex('#f0b030'));nose(s,.15,.28);box(0,.1,.28,.16,.03,.03,c.red);for(const x of[-.12,.12]){for(const[a,b,w,q]of[[0,.09,.2,.02],[0,-.08,.2,.02],[-.1,0,.02,.18],[.1,0,.02,.18]])box(x+a,.3+b,.3,w,q,.02,c.brass);blob(x*2.8,.1,.1,.06,.16,6,s)}cyl(-.36,.2,0,.12,.2,8,c.dark);for(let i=0;i<14;i++){const a=PI*(i+.5)/14;box(cos(a)*.38,.34+sin(a)*.46,.02,.1,.07,.07,c.dark)}box(-.2,.05,.3,.3,.03,.03,c.dark)}},
  dubina:{k:1.18,w:1.26,arm:c.navy,hand:skin.sea,leg:hex('#2a3346'),shoe:c.black,torso(){tap(0,0,0,.68,.74,.48,.74,.42,c.navy);tap(0,-.42,0,.8,.44,.54,.68,.48,c.navy);for(const y of[.1,.3,.5])for(const x of[-.14,.14])box(x,y,.235,.06,.06,.03,c.brass);cone(.26,.5,.23,.09,.03,5,hex('#e07a35'))},
@@ -182,7 +185,7 @@ function person(id,t,s,out){const f=F[id],p=partsOf(id),[x,z,rot,seat,k]=SPOT[id
 
 /* ---------- na terenu / out on a job ----------
    Kako ko radi svoj posao: [napred, u stranu] za ruke, nagib, okret glave, poskok i ljuljanje celog tela. */
-const TRADE={todorac:'push',promaja:'blow',roga:'talk',ajvar:'bow',drekavka:'scream',moruna:'spell',mrak:'look',kvar:'fix',bezimeni:'guard',vule:'sniff',osma:'stamp',dubina:'haul',soljana:'calm'};
+const TRADE={todorac:'push',promaja:'blow',roga:'talk',ajvar:'bow',drekavka:'scream',moruna:'spell',mrak:'look',kvar:'fix',bezimeni:'guard',vule:'sniff',zver:'maul',osma:'stamp',dubina:'haul',soljana:'calm'};
 const MOVE={
  stand:(t,r)=>{r.turn=sin(t*.6)*.4},
  push:(t,r)=>{const q=sin(t*3.2);r.l=r.r=[-1.45+q*.1,-.05];r.lean=.38+q*.08;r.z=max(0,q)*.12;r.nod=-.25},
@@ -195,6 +198,7 @@ const MOVE={
  fix:(t,r)=>{const q=sin(t*7)*(sin(t*.9)>-.4?1:0);r.r=[-1.4+q*.22,0];r.l=[-1.2,-.1];r.lean=.22;r.nod=.12},
  guard:(t,r)=>{r.l=[-1.1,.35];r.r=[-1.1,.35];r.turn=sin(t*.7)*.3;r.lean=.05},
  sniff:(t,r)=>{r.lean=.72+sin(t*5)*.05;r.turn=sin(t*2)*.6;r.nod=-.35;r.l=r.r=[-.9,.15];r.y=-.12},
+ maul:(t,r)=>{const q=sin(t*4.2),a=max(0,q),b=max(0,-q);r.lean=.42+abs(q)*.12;r.r=[-.7-a*1.7,.5-a*.6];r.l=[-.7-b*1.7,.5-b*.6];r.nod=-.35;r.turn=q*.3;r.y=abs(q)*.06},
  stamp:(t,r)=>{r.r=[-1.2-max(0,sin(t*6))*.9,.05];r.l=[-1.2-max(0,-sin(t*6))*.9,.05];r.nod=.12},
  haul:(t,r)=>{const q=sin(t*2);r.l=r.r=[-1.3+q*.3,-.2];r.lean=-.25-q*.16;r.nod=.1},
  calm:(t,r)=>{r.l=r.r=[-1.25+sin(t*1.4)*.12,.12];r.nod=.05;r.lean=.05},

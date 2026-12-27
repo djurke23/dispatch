@@ -9,7 +9,7 @@ const fake = () => { const own = {}; const p = new Proxy(function () {}, {
   set: (_, k, v) => (own[k] = v, true), apply: () => p }); return p; };
 const ctx = vm.createContext({ console, document: fake(), window: {}, localStorage: { getItem: () => null, setItem() {} },
   addEventListener() {}, setInterval() {}, setTimeout() {}, clearTimeout() {}, requestAnimationFrame() {}, matchMedia: () => ({ matches: true }) });
-for (const f of ['art', 'data', 'sea', 'chat', 'news', 'voice', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+for (const f of ['art', 'data', 'sea', 'chat', 'news', 'voice', 'tactics', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
 const run = fn => vm.runInContext(`(${fn})()`, ctx);
 
 const { problems, images } = run(() => {
@@ -43,17 +43,47 @@ const { problems, images } = run(() => {
     both('todorac', () => (resolve(call('ormar', ['todorac'])), G.h.todorac.s), (a, b) => a == 'back' && b == 'ready'); both('promaja', () => { const c = call('ormar', ['todorac']); dispatch(c, ['todorac']); return c.go; }, (a, b) => Math.abs(b / a - .8) < .01);
     both('roga', () => { const c = call('ormar', [], { s: 'wait' }); sel = ['todorac']; V = { t: 'call', id: 1 }; return VIEW.call().includes('class="pc"'); }, (a, b) => !a && b); both('ajvar', () => { G.t = G.dur * .8; return chance(call('racun', ['ajvar']), ['ajvar']); }, (a, b) => b > a + 11);
     both('drekavka', () => { const c = call('ormar', [], { s: 'wait', t: .01 }); step(.1); return G.calls.length; }, (a, b) => a == 0 && b == 1); both('moruna', () => force(['moruna'], 'suma').join(), (a, b) => a == '2,2,1,3,3' && b == '4,4,3,5,5'); both('mrak', () => jamable(call('ormar', ['mrak'])), (a, b) => a && !b);
-    both('kvar', () => risk({ team: ['kvar'] }), (a, b) => a == 65 && b == 85); both('bezimeni', () => (hitTrust(), G.trust), (a, b) => b == a + 1); both('vule', () => (G.t = G.dur * .5, can('vule')), (a, b) => !a && b);
+    both('kvar', () => risk({ team: ['kvar'] }), (a, b) => a == 65 && b == 85); both('bezimeni', () => (hitTrust(), G.trust), (a, b) => b == a + 1); both('vule', () => (G.t = G.dur * .5, moonTick(.1), G.h.vule.beast || 0), (a, b) => a == 2 && !b);
     M('kvar'); newGame(2, 0); ok(risk({ team: ['kvar'] }) == 65 && G.again === undefined, 'master power in the daily shift'); }
   // your own level: skills are picked once per level and do what they say
   { S = fresh(); meUp(10); ok(S.me.l == 2 && meFree() == 1, 'own level'); meUp(9999); ok(S.me.l == 10 && meFree() == 9, 'own level has no top'); for (const lang of ['sr', 'en']) { S.lang = lang; ok(!/undefined|NaN/.test(meBox()), 'own level text'); } S.me.sk = [3, 3, 3]; ok(meFree() == 0 && !/data-me/.test(meBox()), 'skills left over');
     newGame(0, 3); const b = (S.me.sk = [0, 0, 0], newGame(0, 3), { ...G.mods }); S.me.sk = [3, 3, 3]; newGame(0, 3); const m = G.mods; ok(m.wait > b.wait && m.luck > b.luck && m.rest < b.rest && m.heal > b.heal && m.mood > b.mood && G.miss == 1 && G.again == 2, 'skills do nothing');
     const c = call('ormar', [], { s: 'wait', t: .01 }); step(.1); ok(G.trust == 5 && G.bad == 1 && !G.miss, 'missed call is not forgiven'); resolve(call('ormar', ['todorac'], { roll: 99.9, sure: 0 })); ok(G.again == 1, 'no second try'); }
+  // powers on a button: texts, a real effect, once a shift, twice after training, never without a use
+  { for (const i of ALL) { ok(POWER[i], 'no power: ' + i); pair(POWER[i].n, 'POWER ' + i); pair(POWER[i].x, 'POWER ' + i); ok(LEAD[i] >= 0, 'no leading stat: ' + i); }
+    const go = (i, tr = 0) => { S = fresh(); S.lv = 14; S.flags.vuk = 1; S.tr[i] = tr; newGame(0, SEAIDS.includes(i) ? SEAEND : 8); G.queue = []; if (!G.team.includes(i)) G.team.push(i), G.h[i] = { s: 'ready', t: 0, T: 1, hurt: 0, mood: 85, no: 0 }; const [a, b] = G.team.filter(x => x != i); V = { t: '' }; call('ormar', [a], { s: 'go', t: 5 }); G.calls.push({ id: 2, k: 'duh', s: 'wait', t: 5, T: 28, team: [] }); G.h[b].s = 'rest'; G.h[b].t = 9; G.h[b].hurt = 9; G.h[b].mood = 20; G.trust = 3; return [a, b]; };
+    const state = () => JSON.stringify([G.calls, G.h, G.trust, G.queue.length]);
+    for (const i of ALL) for (const lang of ['sr', 'en']) { go(i); S.lang = lang; const c = targets(i)[0], was = state(); ok(ready4(i), 'power not ready: ' + i); V = { t: 'pow', id: i }; ok(!/undefined|NaN|null/.test(VIEW.pow()), 'power text ' + i); V = { t: '' }; ok(usePower(i, c) && state() != was && S.pows == 1, 'power does nothing: ' + i); if (i != 'vule') ok(!usable(i) && !usePower(i, targets(i)[0]), 'power works twice: ' + i); V = { t: 'pow', id: i }; ok(!/undefined|NaN|null/.test(VIEW.pow()), 'power text after ' + i); V = { t: '' }; }
+    for (const i of ALL.filter(i => i != 'vule')) { go(i, 3); ok(charges(i) == 2, 'training gives no second use: ' + i); } go('roga', 3); newGame(2, 0); ok(charges('roga') == 1, 'training counts in the daily shift');
+    newGame(0, 0); ok(!usable('roga'), 'powers in the first shift');
+    // the beast: stats swap, no wounds, a worse talker, back in the suit after the job; the moon wakes it on its own
+    go('vule'); const e = eff('vule'); usePower('vule'); ok(eff('vule')[0] == e[0] + 3 && eff('vule')[2] == Math.max(0, e[2] - 1), 'beast stats'); ok(traits({ k: 'vuk' }, ['vule']).some(x => x.v == -15), 'the beast talks too well'); resolve(call('ormar', ['vule'], { sure: 0 })); ok(!G.h.vule.hurt && !G.h.vule.beast && G.h.vule.cd > 0 && !usable('vule'), 'beast after the job');
+    go('vule'); usePower('vule'); usePower('vule'); ok(!G.h.vule.beast && G.h.vule.cd > 0, 'the beast cannot be calmed');
+    go('vule'); G.t = G.dur * .5; moonTick(.1); ok(G.h.vule.beast == 2 && can('vule'), 'the moon does not wake the beast'); G.t = G.dur * .7; moonTick(.1); ok(!G.h.vule.beast, 'the beast stays after the moon'); }
+  // seats, streaks, pairs, delicate jobs, signature moves
+  { S = fresh(); S.lv = 14; newGame(0, 8); const f = t => force(t, 'most'); ok(f(['todorac', 'ajvar'])[0] == f(['ajvar', 'todorac'])[0] + 2, 'the leader brings nothing'); ok(f(['ajvar', 'kvar'])[2] == f(['kvar', 'ajvar'])[2] + 4, 'Dr Breakdown does not double the leader'); ok(f(['todorac'])[0] == eff('todorac')[0], 'a lone hero leads nobody');
+    const c = call('ormar', ['todorac']), a = chance(call('riba', []), ['todorac']); G.h.todorac.run = 3; ok(chance(call('riba', []), ['todorac']) == Math.min(98, a + 10), 'streak'); resolve(call('ormar', ['todorac'], { sure: 0 })); ok(!G.h.todorac.run && G.h.todorac.daze, 'a failure keeps the streak');
+    for (let n = 0; n < 15; n++) { newGame(0, 8); resolve(call('most2', ['todorac', 'ajvar'], { sure: 100 })); } ok(pairL('todorac', 'ajvar') == 3 && traits({ k: 'most2' }, ['ajvar', 'todorac']).some(x => x.v == 10) && /pips/.test(pairRow('ajvar')), 'pairs do not grow');
+    for (const [k, q] of Object.entries(SOFT)) { ok(CALL[k] && q[0] < 5, 'SOFT ' + k); pair(q[2], 'SOFT ' + k); ok(q[2].every(x => x.includes('#')), 'no limit in the text: ' + k); for (const l of [2, 9, 14]) { newGame(0, l); ok(softMax({ k }) >= need({ k })[q[0]] + 2, 'impossible delicate job: ' + k); } }
+    for (const [k, o] of Object.entries(TABU)) for (const i in o) { ok(CALL[k] && ALL.includes(i), 'TABU ' + k); pair(o[i], 'TABU ' + k); } for (const i in RASH) { ok(ALL.includes(i), 'RASH ' + i); pair(RASH[i], 'RASH ' + i); }
+    for (const [k, s] of Object.entries(STAR)) { ok(CALL[k] && ALL.includes(s[0]) && !HACK[k] && !TABU[k]?.[s[0]], 'STAR ' + k); pair(s[1], 'STAR ' + k); pair(s[2], 'STAR ' + k); } for (const i of ALL) ok(Object.values(STAR).filter(s => s[0] == i).length > 1, 'too few signature moves: ' + i);
+    newGame(0, 8); G.queue = []; const w = { id: 4, k: 'ormar', s: 'work', t: .01, T: 5, go: 3, team: ['todorac'] }; G.calls = [w]; step(.1); ok(w.s == 'ask', 'no signature move'); V = { t: 'ask', id: 4 }; ok(/data-opt="9"/.test(VIEW.ask()) && !/undefined/.test(VIEW.ask()), 'signature move is not offered');
+    newGame(0, 8); G.queue = [{ at: 1e9, k: 'koza' }]; G.evt = G.off = 0; G.calls = [{ id: 5, k: 'ormar', s: 'wait', t: 10, T: 28, team: [] }]; G.rash = .1; V = { t: '' }; step(.2); ok(V.t == 'rash' && !/undefined/.test(VIEW.rash()), 'nobody sets off alone'); rashDo('go'); ok(G.calls[0].s == 'go' && G.calls[0].aid == 8, 'setting off alone'); }
+  // the pentagon of luck: its green part is as large as the odds, and the ball stops on the right side
+  for (let n = 0; n < 120; n++) { const ch = 4 + n % 95, win = n % 2, v = { need: [5, 0, 3, 0, n % 5], f: [n % 9, 2, 1, 4, 2], ch, win }, F = makeFate(v); ok(Math.abs(pentArea(F.q) - ch / 100) < .04, `green area ${ch}: ${pentArea(F.q)}`); const p = F.path.at(-1); ok(inPent(p[0], p[1], F.q) == !!win && inPent(p[0], p[1], [1, 1, 1, 1, 1]), 'ball on the wrong side: ' + ch); ok(!/NaN|undefined/.test(fateSVG({ ...v, fate: F }, 1)), 'pentagon picture'); }
+  // the maze: always solvable by the moves the player has, reversed or not, and the bug only costs time
+  { for (const lvl of [7, 10]) for (let n = 0; n < 40; n++) { S = fresh(); S.hacks = 1; newGame(0, lvl); V = newHack(call('trafo', n % 3 ? ['todorac'] : ['kvar'])); ok(V.maze && V.key.length == 2, 'no maze'); if (!n) ok(!/undefined|NaN/.test(VIEW.hack()), 'maze text');
+      let g = 0; while (!V.end && g++ < 3000) { if (!V.mv.length) { const to = V.key.find(k => !V.got.includes(k)) ?? V.to, w = mazeWay(V.m, V.at, to)[0], d = [1, 2, 4, 8].find(d => V.at + DV[d][0] + DV[d][1] * MW == w); mazeGo(V.rev > 0 ? opp(d) : d); } mazeStep(.05); } ok(V.ok, 'maze cannot be solved'); } }
+  for (const n of [0, 1]) { S = fresh(); S.hacks = n; newGame(0, 7); const c = call('trafo', ['todorac'], { s: 'hack' }); V = newHack(c); ok(!!V.maze == !!n, 'boards do not alternate'); V.end = .5; V.ok = n; hackTick(.3); ok(V.t == 'hack', 'board closes too soon'); hackTick(.3); ok(c.s == 'done' && c.bonus > 13 && S.hacks == n + 1, 'a solved board brings nothing: ' + n); }
+  // training: two hits of three count, at most twice a shift
+  { S = fresh(); S.lv = 9; newGame(0, 5); G.queue = [{ at: 1e9, k: 'koza' }]; trainStart('roga'); for (let r = 0; r < 3; r++) { ok(V.st == 'aim' && !/undefined|NaN/.test(VIEW.train()), 'training text'); V.x = r ? V.c : 0; if (!r && V.c - V.w / 2 <= 0) V.x = 1; trainHit(); trainTick(1); } ok(V.st == 'end' && V.ok && S.tr.roga == 1 && G.h.roga.s == 'rest', 'training'); V = { t: '' }; ok(!trainable('roga') && trainable('kvar'), 'training while resting'); G.trn = 2; ok(!trainable('kvar'), 'endless training'); }
+  // the crisis night can be lost and won, and pays each star once
+  { S = fresh(); S.lv = 9; S.stars[4] = 1; ok(crisisOn(0) && !crisisOn(1), 'crisis levels'); CRISIS.forEach(c => pair(c.n, 'CRISIS')); V = { t: 'nights' }; for (const l of ['sr', 'en']) { S.lang = l; ok(!/undefined|NaN/.test(VIEW.nights()), 'crisis text'); } newGame(3, 0); V = { t: 'bot' }; let n = 0; while (!G.over && n++ < 9000) step(.1); ok(G.city <= 0 && V.t == 'news' && !V.win && !S.cri[0], 'an empty desk survives the crisis'); G.over = 0; G.city = 90; finish(true); ok(S.cri[0] == 3 && crisisOn(1), 'crisis stars'); const v = V; for (const t of ['news', 'end']) { V = { ...v, t }; ok(!/undefined|NaN/.test(VIEW[t]()), 'crisis ' + t); } }
   // achievements: texts, icons, a reachable goal, paid once, and nothing gives the story away
   { ok(new Set(ACH.map(a => a[0])).size == ACH.length && ACH.every(a => GLYPH[a[0]]) && Object.keys(GLYPH).length == ACH.length, 'achievement icons'); for (const a of ACH) { pair(a[1], 'ACH ' + a[0]); pair(a[2], 'ACH ' + a[0]); ok(a[3] > 0 && ACHPAY[a[5]] > 0, 'ACH goal ' + a[0]); }
     const view = () => { let h = ''; for (const l of ['sr', 'en']) for (const tab of ['ach', 'cases', 'more']) { S.lang = l; V = { t: 'album', tab }; h += VIEW.album(); } ok(!/undefined|NaN|null/.test(h), 'album text'); return h; };
     S = fresh(); G = null; popQ = []; ok(!achieve().length, 'achievement on an empty save: ' + S.ach); for (const a of ACH) ok(Number.isFinite(a[4](S)) && a[4](S) < a[3], 'ACH progress ' + a[0]); ok(!/Obrad/.test(ACH.map(achCard).join()), 'achievements name Obrad too early'); view();
-    S.stars.fill(3); S.lv = LAST; Object.keys(CALL).forEach(k => S.solved[k] = 1); IDS.forEach(i => { S.pm[i] = 1; S.tal[i] = 0; S.bond[i] = 90; S.h[i].l = 6; }); Object.assign(S, { ace: 1, radio: 5, hacks: 5, jams: 5, cat: 2, dailies: 1, wave: 10, echo: 5, items: Object.keys(ITEM), trin: Object.keys(TRINK), ev: Object.keys(EVT), duos: DUO.map(d => d[0] + d[1]), came: ['roga'], ends: Object.keys(ENDS) }); S.me.l = 6; S.shop.tk = TALKS.length; S.base.garaza = 3; Object.assign(S.flags, { zmaj3: 1, vuk: 1, kvarok: 1, rak3: 1 });
+    S.stars.fill(3); S.lv = LAST; Object.keys(CALL).forEach(k => S.solved[k] = 1); IDS.forEach(i => { S.pm[i] = 1; S.tal[i] = 0; S.bond[i] = 90; S.h[i].l = 6; }); Object.assign(S, { ace: 1, radio: 5, hacks: 5, jams: 5, cat: 2, dailies: 1, pows: 25, pair: { 'a+b': 15 }, cri: [1, 1, 1], wave: 10, echo: 5, items: Object.keys(ITEM), trin: Object.keys(TRINK), ev: Object.keys(EVT), duos: DUO.map(d => d[0] + d[1]), came: ['roga'], ends: Object.keys(ENDS) }); S.me.l = 6; S.shop.tk = TALKS.length; S.base.garaza = 3; Object.assign(S.flags, { zmaj3: 1, vuk: 1, kvarok: 1, rak3: 1 });
     ok(achieve().length == ACH.length, 'cannot earn: ' + ACH.filter(a => !S.ach.includes(a[0])).map(a => a[0])); ok(!achieve().length && popQ.length == ACH.length, 'earned twice'); view(); const sum = ACH.reduce((a, x) => a + ACHPAY[x[5]], 0); S.coins = 0; ok(claim('prva') == 10 && !claim('prva') && claim('all') == sum - 10 && !claim('all') && S.coins == sum, 'rewards'); view();
     S = fresh(); ok(!claim('prva') && !S.coins, 'reward without earning'); popQ = []; popT = 0; newGame(0, 0); G.queue = []; const c = { id: 1, k: 'koza', s: 'done', t: 9, T: 9, go: 3, team: ['roga'], sure: 100 }; S.stars[0] = 1; G.calls = [c]; V = resolve(c); ok(popQ[0] == 'prva' && G.ach[0] == 'prva', 'not noticed during the shift'); popTick(.1); ok(popQ.length, 'spoils the outcome'); V.seen = 1; popTick(.1); ok(!popQ.length && popT > 0, 'no banner'); popQ = []; popT = 0;
     const o = fresh(); delete o.paid; o.ach = ['prva']; const n = load(o); S = n; ok(unpaid().length == 1, 'old achievements are not paid'); S = fresh(); G = null; V = { t: 'menu' }; }
@@ -214,12 +244,13 @@ const result = run(() => {
   };
   const spend = () => { for (const i of ALL) while (S.h[i].pts) { S.h[i].pts--; const st = S.h[i].st, order = HERO[i].st.map((v, k) => [v, k]).sort((a, b) => b[0] - a[0]); const k = order.find(x => st[x[1]] < 9)[1]; st[k]++; } };
   const learn = () => { while (meFree() > 0) { const k = [0, 1, 2].filter(k => S.me.sk[k] < 3); S.me.sk[k[Math.random() * k.length | 0]]++; } for (const i of ALL) if (S.h[i].l >= TLVL && S.tal[i] == null) S.tal[i] = Math.random() * 2 | 0; };
-  const run = (lvl, skill) => {
-    newGame(0, lvl); if (LEVEL[lvl].dec && !S.decs[lvl]) decide(0); V = { t: 'bot' }; let n = 0;
+  const runCrisis = (l, skill) => run(l, skill, 3), run = (lvl, skill, mode = 0) => {
+    newGame(mode, lvl); if (!mode && LEVEL[lvl].dec && !S.decs[lvl]) decide(0); V = { t: 'bot' }; let n = 0;
     while (!G.over && n++ < 60000) {
       step(.1);
       if (G.evt && G.t > G.evt) { G.evt = 0; const k = pickEvt(); if (k && !doEvt(k, Math.random() * 2 | 0)) doEvt(k, 1) || doEvt(k, 0); }
       if (n % 15) continue;
+      for (const i of G.team) if (Math.random() < skill * .02 && ready4(i)) { const c = targets(i)[0]; if (i != 'kvar' && usePower(i, c)) used++; }
       for (const c of [...G.calls]) {
         if (c.s == 'jam') { seen++; const h = G.team.filter(can).sort((a, b) => jamHelp(c, b) - jamHelp(c, a))[0], x = Math.random() < skill ? jamRisk(c) > 65 ? 'risk' : h ? 'help' : chance(c, c.team) < 45 ? 'back' : 'risk' : pickR(['risk', 'back', 'none']); jamDo(c, x, h); }
         else if (c.s == 'duel') { c.bonus = 0; for (let r = 0; r < 3; r++) c.bonus += PTS[Math.random() < skill * .4 ? 2 : Math.random() < .25 + skill * .6 ? 1 : 0]; odds.push(chance(c, c.team)); resolve(c); }
@@ -231,15 +262,17 @@ const result = run(() => {
         }
       }
     }
-    const trust = G.trust; G = null; clearMap(); return trust;
+    const trust = mode ? G.city : G.trust; G = null; clearMap(); return trust;
   };
-  const out = [], odds = []; let seen = 0;
+  const out = [], odds = []; let seen = 0, used = 0;
   for (const skill of [1, .6, .2]) {
     odds.length = 0;
     const rows = LEVEL.map(() => ({ tries: 0, trust: 0 }));
     for (let n = 0; n < 5; n++) { S = fresh(); for (let l = 0; l < LEVEL.length; l++) { let t = 0, r; do { r = run(l, skill); t++; spend(); learn(); } while (r <= 0 && t < 12); rows[l].tries += t / 5; rows[l].trust += r / 5; } }
     out.push({ skill, foes: Math.round(odds.reduce((a, b) => a + b, 0) / odds.length), shifts: rows.map(r => `${r.tries.toFixed(1)} tries / trust ${r.trust.toFixed(1)}`) });
   }
+  // the crisis night: hard, but a good desk gets through
+  for (const [skill, min] of [[1, .8], [.6, .3], [.2, 0]]) { const r = [0, 0, 0], left = [0, 0, 0]; for (let l = 0; l < 3; l++) for (let n = 0; n < 20; n++) { S = fresh(); S.lv = 10; S.flags.vuk = 1; for (const i of ALL) { S.h[i].l = 4; S.h[i].pts = 3; } spend(); const v = runCrisis(l, skill); if (v > 0) r[l] += .05; left[l] += v / 20; } out.push({ skill: skill + ', crisis night', shifts: r.map((x, l) => `${Math.round(x * 100)}% survived, stability ${Math.round(left[l])}%`) }); if (r[0] < min) out.push({ skill: 'ERROR: crisis too hard for ' + skill, shifts: [] }), run.bad = 1; }
   if (!seen) out.push({ skill: 'ERROR: no trouble in the field', shifts: [] });
   
   // the worst case: three people gone, average player

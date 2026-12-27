@@ -66,7 +66,7 @@ function frame(dt,s,w,h,cv){T+=dt;const t=s.calm?1:T,D=20,c={x:0,y:0,z:0,d:D,p:w
 /* postolje: s.id lik, rect gde treba da stane */
 function stage(dt,s,w,h,cv){T+=dt;const t=s.calm?1:T,r=s.rect;if(s.id!=lastId){lastId=s.id;act0=T;spinV=s.calm?0:5;spinA=-1.2}
  if(!held){spinA+=spinV*dt;spinV*=Math.exp(-dt*2.6);const o=spinA-TAU*Math.round(spinA/TAU)-.12;if(abs(spinV)<.6)spinA-=o*(1-Math.exp(-dt*2.2))}
- const tl=room.F[s.id].k*2.05,q=h/(2*TN),d=max((tl+1.1)*q/r.h,3.1*q/r.w),c={x:0,y:tl*.46,z:0,d,p:.16,a:0},eye=eyeOf(c),L=look(eye,[0,c.y,0]),ox=(r.x+r.w/2)/w*2-1,oy=1-(r.y+r.h/2)/h*2,VP=proj(L,w/h,ox,oy);
+ const tl=room.F[s.id].k*(s.id=='zver'?2.35:2.05),q=h/(2*TN),d=max((tl+1.1)*q/r.h,3.1*q/r.w),c={x:0,y:tl*.46,z:0,d,p:.16,a:0},eye=eyeOf(c),L=look(eye,[0,c.y,0]),ox=(r.x+r.w/2)/w*2-1,oy=1-(r.y+r.h/2)/h*2,VP=proj(L,w/h,ox,oy);
  const list=[[part('desk'),model([0,-.24,-3.2],0)],[part('plinth'),model([0,0,0],spinA)]],md=T-act0<1.7?'wave':T-act0<5?room.TRADE[s.id]:'stand';room.figure(s.id,t,s.calm?'stand':md,model([0,0,0],spinA),list);
  const sh=cast(list.slice(1),4.5,[-5,12,7]);paint(list,0,cv,VP,eye,sh,[[[2.6,3.4,3.2],[1,.78,.5],4,.08],[[-3.4,2.4,1],[.45,.6,1],2.4,.08],[[.4,2.2,4.4],[1,.9,.78],2.4,.08]],t,[.85,.78,.76],[.2,.2,.29]);
  if(!s.calm)for(let i=0;i<10;i++){const u=(t*.12+i*.1)%1,a=i*2.4;px([cos(a)*1.7,u*tl*1.2,sin(a)*1.5],[1,.7,.35].map(v=>v*.35*sin(u*PI)),0,.09)}

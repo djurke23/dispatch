@@ -70,7 +70,7 @@ function makePaper(win){const sea=seaside()?1:0,r=rng(S.issue+'/'+G.mode+G.lvl+G
  const item=(x,lead)=>{const C=CALL[x.k],t=caseOf(x.k),o=C.x[x.w>0?2:3],team=x.t.length?joinP(['Na terenu:','On the scene:'],duo(namesP(x.t),s=>s+'.')):null;
   return{kick:own(x.k)?['Lična priča','A personal story']:LOC[C.loc][2],bad:x.w<1,head:x.w<0?[`Niko nije stigao: ${t[0]}`,`Nobody came: ${t[1]}`]:headOf(o),
    body:x.w<0?joinP(say(-1),o):joinP(lead?duo(t,s=>/[.!?]$/.test(s)?s:s+'.'):null,lead?headDot(C.x[1]):null,restOf(o),team,lead||!restOf(o)[0]?say(x.w):null)}},headDot=p=>duo(p,s=>twoOf(s)[0]);
- const L=rep[0],P={sea,no:S.issue,win,day:G.mode==1?['Beskrajna noć','Endless Night']:G.mode==2?['Dnevna smena','Daily Shift']:LEVEL[G.lvl].n,price:one(NEWS.price),ok:G.ok,bad:G.bad};
+ const L=rep[0],P={sea,no:S.issue,win,day:G.mode==1?['Beskrajna noć','Endless Night']:G.mode==2?['Dnevna smena','Daily Shift']:G.mode==3?['Krizna noć','Crisis Night']:LEVEL[G.lvl].n,price:one(NEWS.price),ok:G.ok,bad:G.bad};
  P.lead=L?item(L,1):{kick:LOC.pijaca[2],head:['Noćas se nije desilo ništa','Nothing happened last night'],body:['Redakcija je zbunjena i objavljuje ovu vest velikim slovima.','The editors are baffled and are printing this news in capitals.']};
  const f=L&&PIC(L.k),who=L&&L.t.length?L.t[0]:null;P.img=f||(who?who+'-full':'radoje-full');P.cap=f?caseOf(L.k):who?nameP(who):['Radoje, dežurna centrala','Radoje, night desk'];
  P.items=rep.slice(1,5).map(x=>item(x));
