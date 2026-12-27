@@ -96,7 +96,7 @@ const HEART={
   ef:['U punom mesecu grad čuje dva zavijanja: jedno savršeno i jedno malo ispod tona. Komšije su se navikle, a neki i zapljeskaju.','At full moon the town hears two howls: one perfect, one slightly flat. The neighbours are used to it, and some applaud.'],el:['U tvom hodniku stoje četiri cipele i jedna činija za posebne prilike. Kravate su sada pod ključem, zbog njega i na njegov zahtev.','In your hallway there are four shoes and one bowl for special occasions. The ties are locked away now, because of him and at his own request.']}};
 
 /* ---------- pravila ---------- */
-const nearL=i=>S.near.l[i]||0,nearOn=()=>S.stars[2]>0,nearFree=()=>nearOn()&&!(G&&!G.over)&&S.near.n!=S.issue,nearOf=()=>crew().filter(i=>OUT[i]);
+const nearL=i=>S.near.l[i]||0,nearOn=()=>past(2),nearFree=()=>nearOn()&&!(G&&!G.over)&&S.near.n!=S.issue,nearOf=()=>crew().filter(i=>OUT[i]);
 const nearOk=i=>nearFree()&&nearL(i)<3&&bond(i)>=NEARB[nearL(i)],nearAny=()=>nearFree()&&nearOf().some(nearOk);
 /* ta osoba je u ovom timu: +5% */
 const dear=t=>!daily()&&S.near.who&&t.includes(S.near.who)&&!S.gone[S.near.who];

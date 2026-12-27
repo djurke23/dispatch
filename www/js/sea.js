@@ -185,7 +185,7 @@ Object.assign(PART,{osma:{fate:[['Pošta sada ima osam službenika. Ona im svima
 
 /* ---------- dostignuća / achievements ---------- */
 ACH.push(
- ['oseka',['Kofer za more','A Suitcase for the Sea'],['Preživi prvu noć u Suvom Zatonu.','Survive the first night in Dry Cove.'],1,s=>+(s.stars[SEA]>0),1,10],
+ ['oseka',['Kofer za more','A Suitcase for the Sea'],['Preživi prvu noć u Suvom Zatonu.','Survive the first night in Dry Cove.'],1,s=>+(starry(s)[SEA]>0),1,10],
  ['dno',['Šetnja po dnu','A Walk on the Bottom'],['Reši osam različitih slučajeva na dnu mora.','Solve eight different cases on the sea floor.'],8,s=>Object.keys(s.solved).filter(k=>CALL[k]&&bed(CALL[k].loc)).length,2,10],
  ['svetlo',['Laku noć, more','Good Night, Sea'],['Uspavaj more u Suvom Zatonu.','Put the sea in Dry Cove to sleep.'],1,s=>+(s.flags.rak3>0),3,10]);
 Object.assign(GLYPH,{oseka:'<path fill-rule="evenodd" d="M8 6V4.500q0-2 2-2h4q2 0 2 2V6h5v14H3V6zM10 6h4V4.500h-4zM6 14.500q1.500-2.500 3 0t3 0 3 0 3 0v-2.200q-1.500 2.500-3 0t-3 0-3 0-3 0z"/>',

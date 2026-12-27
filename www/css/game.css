@@ -494,3 +494,10 @@ body.cbl .paper .rad g.n{fill:#a85400}body.cbl .paper .rad polygon.r{stroke:#a85
 .nr{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:8px;border-radius:7px;background:#0f1a35;box-shadow:inset 0 0 0 1.5px var(--line)}.nr img,.nr svg:not(.hrt){width:74px;height:74px;object-fit:cover;border-radius:5px}.nr span{display:grid;gap:3px;justify-items:start}.nr .hrs{display:inline-flex}.nr small{color:var(--mut)}.nr:disabled{opacity:.62}.nr.dear{box-shadow:inset 0 0 0 2px #ff7a6b;opacity:1}
 .nrb{display:flex;align-items:center;gap:12px;text-align:left}.nrb .hrt{width:26px;height:26px;color:#ff7a6b;flex:none}.nrb small{display:block;font-weight:500}.where .hrs{margin-left:8px}.where .hrs i{color:#55608a}.where .hrs i.on{color:#ff7a6b}
 @media(max-width:600px) and (orientation:portrait){[data-v=date] .vnp{width:34vw;margin-left:14px}}
+/* ---------- nova igra plus ---------- */
+.ngr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:9px}.ngr .sw{color:inherit}.ngr .sw>b{color:var(--mut);white-space:nowrap}.ngr .sw.on{box-shadow:inset 0 0 0 2px #f0b64a;background:#f0b64a1f}.ngr .sw.on>b{color:#ffc766}.ngr .sw:disabled{opacity:.45}
+.ngk{display:grid;gap:8px}.ngk b{color:#ffc766}.ngp{display:flex;align-items:center;gap:14px}.ngp b{font-size:calc(34px*var(--z,1));color:#ffc766;font-family:var(--slab)}
+.ngp b{flex:none}.sheet:has(.ngr) .acts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;background:linear-gradient(#0e183000,#0e1830 22%)}
+.sheet:has(.ngr){padding-bottom:0}@media(max-height:500px){.sheet:has(.ngr) .acts{position:static}}
+.tw .soft{color:#ff9a80}@media(max-height:500px){.su .cll{aspect-ratio:auto;height:92px}}
+.ngr .sw>b{flex:none}.ngr .sw>span{min-width:0}

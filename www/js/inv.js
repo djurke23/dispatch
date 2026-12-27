@@ -54,7 +54,7 @@ const newInvs=()=>({ok:0,bad:0,last:-1});
 /* nov slučaj, sa drugim krivcem nego prošli put */
 function newCase(n=S.invs.ok+S.invs.bad){let who;do who=Math.random()*SUS.length|0;while(who==S.invs.last);const st=shuffle([0,0,0,1,1]),s=st.map((v,i)=>v?i:-1).filter(i=>i>=0),lie=Math.random()<.6?pickR(s):-1,T=SUS[who].t;
  return{n,who,st,lie,lv:lie<0?0:pickR(TRAIT[lie][1].map((_x,i)=>i).filter(i=>i!=T[lie])),got:[],out:[],no:0,end:0}}
-const invOn=()=>S.stars[1]>0,inv=()=>S.inv||(invOn()?S.inv=newCase():null),caseNo=i=>CASES[i.n%CASES.length];
+const invOn=()=>past(1),inv=()=>S.inv||(invOn()?S.inv=newCase():null),caseNo=i=>CASES[i.n%CASES.length];
 const invWants=()=>{const i=!daily()&&!real&&inv();return!!i&&!i.end&&(i.got.length<TRAIT.length||i.got.some(g=>g.s==1))};
 /* najviše jedan trag po smeni ili talasu, na običnom pozivu; šala nikad ne nosi trag */
 function clueFor(c){if(G.mode==2||!plain(c.k)||c.echo||c.vs||c.tel?.lie==2||G.clue==G.wave||!invWants()||Math.random()>.4&&G.queue.length>2)return;c.clue=1;G.clue=G.wave}
