@@ -1,6 +1,20 @@
 import UIKit
 import Capacitor
 
+/// The game fills the whole screen: no clock or battery, and a swipe from an edge
+/// has to be made twice, so nobody leaves a shift by accident.
+class GameViewController: CAPBridgeViewController {
+    override var prefersStatusBarHidden: Bool { true }
+    override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { .all }
+
+    override func capacitorDidLoad() {
+        super.capacitorDidLoad()
+        webView?.scrollView.isScrollEnabled = false
+        webView?.allowsLinkPreview = false
+        webView?.allowsBackForwardNavigationGestures = false
+    }
+}
+
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
 
@@ -8,7 +22,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = scene as? UIWindowScene else { return }
 
         window = UIWindow(windowScene: windowScene)
-        let bridge = CAPBridgeViewController()
+        let bridge = GameViewController()
         window?.rootViewController = bridge
         window?.makeKeyAndVisible()
         coverWhileLoading(bridge)
