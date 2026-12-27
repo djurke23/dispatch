@@ -32,6 +32,10 @@ const { problems, images } = run(() => {
       if (V.f != null) ok(Math.abs(V.f - V.c) >= V.w, 'false zone overlaps: ' + k); for (let s = 0; s < 400 && V.st == 'aim'; s++) { duelTick(.02); if (V.st == 'aim') ok(V.x >= 0 && V.x <= 1 && V.w > .05 && V.c - V.w / 2 > -.001 && V.c + V.w / 2 < 1.001, 'zone off the bar: ' + k); } ok(V.st == 'after', 'aim never ends: ' + k); }
     // the best possible team: strong, but never a sure thing without a showdown
     for (const i of IDS) S.h[i].st = [9, 9, 9, 9]; const c = { id: 2, k, s: 'done', team: G.team.filter(i => i != 'ajvar').slice(0, CALL[k].n) }; ok(chance(c, c.team) <= 94, 'foe too easy: ' + k); if (CALL[k].ch) for (const j of [1, 2]) ok(optP(c, j) <= 94, 'sure win against ' + k); }
+  // showdown music: every foe has a theme of its own, whole bars, safe tones, faster as the foe weakens
+  ok(Object.keys(FOE).every(k => THEME[k]) && new Set(Object.values(THEME).map(t => t.m.join())).size == 6, 'foes without their own music');
+  for (const k in THEME) { const T = THEME[k]; ok(T.m.length % T.d.length == 0 && (T.m.length % T.b.length == 0 || T.b.length % T.m.length == 0), 'uneven bars: ' + k); ok([...T.b, ...T.m].every(x => x == null || Number.isInteger(x)) && T.d.every(x => x == null || 'kshto'.includes(x)), 'bad note: ' + k);
+    for (const r of [0, 1, 2]) for (let n = 0; n < 96; n++) { const q = duelStep(k, n, r * 2, r, 3); ok(q.e > .08 && q.l.every(x => typeof x == 'string' || x[0] > 45 && x[0] < 3000 && x[1] > 0 && x[2] > 0 && x[2] < .1), 'bad tone: ' + k); } ok(duelStep(k, 0, 6, 2).e < duelStep(k, 0, 0, 2).e * .8, 'music does not speed up: ' + k); }
   // the guided first call: every step appears in order, time stands still, nothing else rings
   for (const lang of ['sr', 'en']) for (const good of [1, 0]) { S = fresh(); S.lang = lang; for (const x of SCN) S.scn[x.id] = [0, 0]; start(0, 0); ok(G.tut, 'no intro'); begin(); const saw = []; let n = 0;
     while (G.tut && n++ < 4000) { const g = guide(), k = g?.k; if (k && saw.at(-1) != k) saw.push(k); if (g) ok(g.x && !/undefined|null/.test(g.x), 'intro text ' + k); ok(G.calls.length < 2, 'second call during the intro');

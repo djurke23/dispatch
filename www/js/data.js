@@ -239,6 +239,23 @@ const LEVEL=[
 const LAST=LEVEL.length-1;
 
 /* Obračun sa velikim protivnikom: potezi [osobina, sr, en], po bar jedan za svaku osobinu; hit i miss su odgovori na udarac */
+/* muzika za obračune: e trajanje koraka u sekundama, r osnovni ton, o boja melodije, len dužina note u koracima.
+   b bas, m melodija (polutonovi od osnove, tačka je pauza), d bubnjevi: k bas, s doboš, h činela, t i o kucanje sata.
+   v je drugi glas: [pomeraj u polutonovima, kašnjenje u koracima, jačina] */
+const THEME={
+ /* spor i težak korak */
+ zmaj:{e:.155,r:73.4,o:'sawtooth',len:2.2,b:'0 . 0 0 . 0 . 0 0 . 0 0 1 . 1 .',m:'0 . . 1 . . 0 . 3 . 1 . 0 . . . 0 . . 1 . . 5 . 4 . 3 . 1 . . .',d:'k . h . s . h k k . h . s . h h',v:[-12,0,.7]},
+ /* vrtlog u 12/8 */
+ ala:{e:.125,r:82.4,o:'triangle',len:1.6,b:'0 . . 0 . . -5 . . -4 . .',m:'0 3 7 12 11 8 7 8 7 3 2 3 0 3 5 8 7 5 3 5 3 2 -1 2',d:'k . h h . h s . h h . h',v:[12,3,.35]},
+ /* točkovi po šinama i sirena */
+ voz:{e:.128,r:98,o:'square',len:1.3,b:'0 . 0 . 0 . 0 . 3 . 3 . 5 . 3 .',m:'7 . . 7 . . 10 . 7 . 5 . 3 . . . 7 . . 7 . . 12 . 10 . 7 . 5 . 3 .',d:'k t s t k t s t k t s t k s s t',v:[3,0,.5]},
+ /* valcer sa otkucajima i zvonom */
+ sat:{e:.18,r:87.3,o:'sine',len:5,b:'0 . . 7 . 7 -4 . . 3 . 3 -7 . . 0 . 0 -5 . . 2 . 2',m:'12 . . 7 . . 8 . . . . . 12 . . 7 . . 3 . . 2 . . 5 . . 8 . . 7 . . 3 . . 2 . . -1 . . 0 . . . . .',d:'t . h o . h',v:[12,0,.5]},
+ /* trinaest otkucaja, i druga linija koja laže */
+ obrad:{e:.142,r:69.3,o:'triangle',len:1.8,b:'0 . . 0 . . 0 . . 0 . 1 .',m:'0 . 3 . 6 . 5 . 3 . 2 . -1 0 . 3 . 6 . 8 . 6 . 5 3 2',d:'k . t k . t k . t s . s h',v:[1,1,.4]},
+ /* mašina u 5/4 koja preskače */
+ kvar:{e:.145,r:77.8,o:'square',len:.8,b:'0 . . 0 . -2 . . -2 . 0 . . 0 . 1 . . 1 .',m:'0 0 . 7 . 6 . 0 . 3 0 0 . 10 . 9 . 7 6 3',d:'k . s . h k . s h h',v:[12,2,.45]}};
+for(const t of Object.values(THEME))for(const k of['b','m','d'])t[k]=t[k].split(' ').map(x=>x=='.'?null:k=='d'?x:+x);
 const FOE={
  zmaj:{n:['Zmaj iz kotlarnice','The Boiler Dragon'],trick:'burn',tr:['Vatra: zeleno polje sagoreva dok čekaš.','Fire: the green zone burns away while you wait.'],mv:[
   [0,'Repom gura kotao sa postolja. Neko mora da ga zadrži.','His tail is shoving the boiler off its base. Someone has to hold it.'],[0,'Naslonio se na zid, a zid se predomišlja.','He leans on the wall, and the wall is having second thoughts.'],

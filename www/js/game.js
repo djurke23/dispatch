@@ -153,7 +153,23 @@ function beep(f,d,w=0){if(S.mute||!AC)return;try{note(f,d,AC.currentTime+w,.09,'
 addEventListener('pointerdown',()=>{try{AC=AC||new AudioContext();if(AC.state!='running')AC.resume()}catch(e){}});
 /* originalna tema: takt 7/8, melodija se sklapa u hodu i ubrzava kad ima više poziva */
 const SC=[0,1,4,5,7,8,10,12],BA=[0,0,5,1];let mu={at:0,n:0,mel:[],p:3};
-setInterval(()=>{if(!AC||AC.state!='running'||S.nomusic||document.hidden)return;const busy=G&&!G.over?G.calls.filter(c=>c.s=='wait').length:0,e=G?clamp(.235-busy*.022,.16,.235):.27;
+/* bubnjevi: k spušta ton, ostalo je kratak šum */
+let nb;function drum(x,t){if(x=='k'){const o=AC.createOscillator(),g=AC.createGain();g.gain.value=0;o.frequency.setValueAtTime(135,t);o.frequency.exponentialRampToValueAtTime(42,t+.13);g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.0008,t+.2);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.2);return}
+ if(x=='t'||x=='o')return note(x=='t'?2100:1500,.035,t,.022,'square');
+ if(!nb||nb.sampleRate!=AC.sampleRate){nb=AC.createBuffer(1,AC.sampleRate*.2|0,AC.sampleRate);const a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
+ const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),l=x=='s'?.14:.045;s.buffer=nb;g.gain.value=0;/* bez ovoga prvi uzorak pukne */f.type='highpass';f.frequency.value=x=='s'?1400:7000;g.gain.setValueAtTime(x=='s'?.07:.026,t);g.gain.exponentialRampToValueAtTime(.0008,t+l);s.connect(f).connect(g).connect(AC.destination);s.start(t);s.stop(t+l)}
+/* korak n teme za obračun: e je trajanje, a l tonovi i bubnjevi. Što je protivnik slabiji (pw 0 do 6), muzika je brža,
+   a svaka runda r dodaje sloj: činele, pa drugi glas */
+function duelStep(k,n,pw,r,part=1){const T=THEME[k],at=a=>a[n%a.length],e=T.e*(1-.045*pw)*(1.06-.03*part),l=[],hz=(s,o)=>T.r*2**(o+s/12),b=at(T.b),m=at(T.m),d=at(T.d),v=T.m[(n-T.v[1]+T.m.length)%T.m.length],vol={sawtooth:.026,square:.02,triangle:.05,sine:.055}[T.o];
+ if(b!=null)l.push([hz(b,0),e*1.7,.085,'triangle']);if(d&&(d!='h'||r>0))l.push(d);if(m!=null)l.push([hz(m,2),e*T.len,vol,T.o]);
+ if(r>1&&v!=null)l.push([hz(v+T.v[0],2),e*T.len,vol*T.v[2],T.o]);return{e,l}}
+/* kraj obračuna: uspon ili pad u tonu protivnika */
+function duelEnd(k,pw){if(!AC||S.nomusic)return;const T=THEME[k],t=AC.currentTime+.32;(pw>=3?[0,4,7,12,16]:[7,6,3,1,0]).forEach((s,i,a)=>{const z=i==a.length-1;note(T.r*2**(2+s/12),z?1:.26,t+i*.13,.06,'triangle');if(z)note(T.r,1.1,t+i*.13,.1,'triangle')});drum('k',t+.52)}
+setInterval(()=>{if(!AC||AC.state!='running'||S.nomusic||document.hidden)return;
+ const dc=V.t=='duel'&&duelCall();if(dc){const k=foeOf(dc.k);if(mu.k!=k){mu.k=k;mu.n=0;mu.at=0}if(mu.at<AC.currentTime)mu.at=AC.currentTime+.05;if(V.st=='after'&&V.r>1)return;
+  while(mu.at<AC.currentTime+.2){const q=duelStep(k,mu.n++,V.res.reduce((a,x)=>a+x,0),V.r,+dc.k.slice(-1));for(const x of q.l)typeof x=='string'?drum(x,mu.at):note(x[0],x[1],mu.at,x[2],x[3]);mu.at+=q.e}return}
+ if(mu.k){mu.k='';mu.n=0;mu.at=AC.currentTime+.6}
+ const busy=G&&!G.over?G.calls.filter(c=>c.s=='wait').length:0,e=G?clamp(.235-busy*.022,.16,.235):.27;
  if(mu.at<AC.currentTime)mu.at=AC.currentTime+.05;
  while(mu.at<AC.currentTime+.25){const s=mu.n%7,bar=(mu.n/7|0)%4;
   if(mu.n%56==0){mu.mel=Array.from({length:14},(_,i)=>{mu.p=clamp(mu.p+pickR([-2,-1,-1,1,1,2]),0,7);return i%7==0||Math.random()<.62?mu.p:-1})}
@@ -317,7 +333,7 @@ function trickTick(dt){const e=V.el+=dt,p=V.pw;let v=1,dim=1;
  else if(V.trick=='dark')dim=e%1.7<.45+.35*p&&e>.8?0:1;
  const z=$('#zn'),f=$('#fz');if(z){z.style.left=(V.c-V.w/2)*100+'%';z.style.width=V.w*100+'%';z.style.opacity=dim}if(f)f.style.opacity=clamp(1-(e-1.1*p)*2,0,1);
  return v*V.dir}
-function strike(){const c=duelCall();if(!c||V.st!='aim')return;const q=grade(V.x,V.c,V.w);V.res.push(q);c.bonus+=PTS[q];if(!q)mood(V.who,-6);V.st='after';V.left=1.7;W3?.beast(q?'hit':'atk',q==2);
+function strike(){const c=duelCall();if(!c||V.st!='aim')return;const q=grade(V.x,V.c,V.w);V.res.push(q);c.bonus+=PTS[q];if(!q)mood(V.who,-6);V.st='after';V.left=1.7;if(V.r>1)duelEnd(foeOf(c.k),V.res.reduce((a,x)=>a+x,0));W3?.beast(q?'hit':'atk',q==2);
  if(q)beep(q==2?990:700,.15),q==2&&beep(1320,.2,.1);else beep(120,.35);show()}
 function duelNext(){const c=duelCall();if(!c)return close();V.used[V.who]=(V.used[V.who]||0)+1;if(V.r<2){V.r++;V.st='pick';V.who=null;return show()}
  S.duels++;if(V.res.every(q=>q==2))S.ace++;achieve();save();if(CALL[c.k].ch){c.s='ask';c.t=c.T=14;openPin(c.id)}else show(resolve(c))}
