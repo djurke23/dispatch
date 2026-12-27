@@ -9,7 +9,7 @@ const fake = () => { const own = {}; const p = new Proxy(function () {}, {
   set: (_, k, v) => (own[k] = v, true), apply: () => p }); return p; };
 const ctx = vm.createContext({ console, document: fake(), window: {}, localStorage: { getItem: () => null, setItem() {} },
   addEventListener() {}, setInterval() {}, setTimeout() {}, clearTimeout() {}, requestAnimationFrame() {}, matchMedia: () => ({ matches: true }) });
-for (const f of ['art', 'data', 'sea', 'news', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+for (const f of ['art', 'data', 'sea', 'news', 'voice', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
 const run = fn => vm.runInContext(`(${fn})()`, ctx);
 
 const { problems, images } = run(() => {
@@ -160,6 +160,8 @@ const { problems, images } = run(() => {
     hero('roga', 'ready', 0); G.h.roga.hurt = 5; ok(p('roga') == 'roga-low', 'no tired pose when hurt'); POSE.low = keep; ok(pose('nona', 'talk') == 'nona-full', 'missing pose has no fallback');
     const l = v => { S.h.todorac.l = v; newGame(0, 0); power('todorac'); power('todorac'); return cutQ.length; };
     ok(l(MLVL - 1) == 0 && l(MLVL) == 1, 'power shown at the wrong level or twice'); newGame(2, 0); power('todorac'); ok(!cutQ.length, 'power shown in the daily shift'); }
+  // voices: everyone who speaks has one, and no two sound the same
+  for (const i of [...ALL, ...Object.keys(NPC)]) ok(VOICE[i], 'no voice: ' + i); ok(new Set(Object.values(VOICE).map(v => [v.f, v.o, v.fx, v.n].join())).size == Object.keys(VOICE).length, 'two people share a voice');
   // the morning paper: every call makes news in both languages, with every outcome
   { for (const a of [NEWS.mast, NEWS.sub, NEWS.price, NEWS.mood, NEWS.win, NEWS.bad, NEWS.miss, NEWS.quiet, NEWS.wx, NEWS.seawx]) a.forEach(p => pair(p, 'NEWS')); [...NEWS.ads, ...NEWS.seaads].forEach(a => pair([a[1], a[2]], 'NEWS ad')); ok(NEWS.mood.length == 6, 'NEWS mood');
     const say = () => { let h = ''; for (const l of ['sr', 'en']) { S.lang = l; h += newsHTML(G.paper); } return h; };
