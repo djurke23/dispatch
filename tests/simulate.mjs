@@ -33,6 +33,13 @@ const { problems, images } = run(() => {
     for (const j of [-1, 0, 1, 2]) { S = fresh(); S.flags.vuk = 1; S.stars.fill(1); S.lv = LAST; for (const x of SCN) if (x != s) S.scn[x.id] = [j, j]; start(0, s.at + 1); ok(V.t == 'scn' && V.id == s.id, m + ' does not start'); let n = 0; while (V.t == 'scn' && n++ < 40) { VIEW.scn(); if (stepOf().w && !V.rep) answer(j); else sceneNext(); }
       ok(G && G.lvl == s.at + 1 && V.t == 'say', m + ' does not lead to the shift'); ok(S.scn[s.id].length == s.s.filter(c => c.w).length, m + ': answers not kept'); ok(IDS.every(i => bond(i) >= 0 && bond(i) <= 100), m + ': trust out of range'); ok(!pending(s.at + 1), m + ' plays twice'); } }
   { const o = fresh(); delete o.scn; delete o.bond; const n = load(o); ok(n.scn && n.bond.todorac == 50, 'old save has no trust'); }
+  // trouble in the field: texts, and what every choice does
+  for (const i of IDS) { ok(JAM[i]?.length == 2, 'JAM ' + i); pair(BACK[i], 'BACK ' + i); JAM[i].forEach((m, j) => { for (const k of 'xrwl') pair(m[k], `JAM ${i} ${j} ${k}`); ok(m.k >= 0 && m.k < 4 && m.n > 0, 'JAM stat ' + i);
+    for (const x of ['help', 'risk', 'back', 'none']) { S = fresh(); S.flags.vuk = 1; newGame(0, 11); G.queue = []; const h = G.team.find(k => k != i), c = { id: 1, k: 'koza', s: 'jam', t: 9, T: 12, go: 3, team: [i], jam: { i, j } }; G.calls = [c]; hero(i, 'out', 99); V = { t: 'jam', id: 1, loc: 'pijaca' }; VIEW.jam();
+      if (x == 'none') { c.t = .01; step(.1); ok(V.t == '' && c.s == 'done' && c.bonus == -10, 'jam silence ' + i); }
+      else if (x == 'help') { jamPick('help'); VIEW.jam(); jamPick(h); VIEW.jam(); close(); ok(c.s == 'help' && G.h[h].s == 'out', 'jam help ' + i); for (let n = 0; n < 99 && c.s == 'help'; n++) step(.1); ok(c.s == 'done' && c.team.length == 2 && c.bonus == 6, 'help does not arrive ' + i); }
+      else { jamPick(x); VIEW.jam(); if (x == 'back') { ok(!G.calls.length && G.queue[0].k == 'koza' && G.h[i].s == 'back' && G.bad == 0, 'jam back ' + i); for (let n = 0; n < 200 && !G.calls.length; n++) step(.1); ok(G.calls[0]?.jam == -1 && !jamable(G.calls[0]), 'call does not return ' + i); } else ok(c.s == 'done' && [15, -20].includes(c.bonus), 'jam risk ' + i); }
+      if (x != 'back') { resolve(c); ok(G.team.every(k => G.h[k].s != 'out'), 'left in the field ' + i + x); } } }); }
   // departures: texts, and every choice leads to the shift with the right team
   for (const i of IDS) { const p = PART[i], m = 'PART ' + i; ok(p, m); for (const k of i == 'kvar' ? ['cut', 'bye', 'back'] : ['quit', 'stay', 'bye', 'cut', 'back']) pair(p[k], m + ' ' + k); ok(p.fate.length == 2, m + ' fate'); p.fate.forEach(f => pair(f, m + ' fate')); }
   const at = l => { S = fresh(); S.flags.vuk = 1; S.coins = 100; S.lv = l; for (let n = 0; n < l; n++) S.stars[n] = 1; for (const x of SCN) S.scn[x.id] = [0, 0]; };
@@ -74,7 +81,8 @@ const result = run(() => {
       if (G.evt && G.t > G.evt) { G.evt = 0; const k = pickEvt(); if (k && !doEvt(k, Math.random() * 2 | 0)) doEvt(k, 1) || doEvt(k, 0); }
       if (n % 15) continue;
       for (const c of [...G.calls]) {
-        if (/done|ask|mini|duel/.test(c.s)) resolve(c);
+        if (c.s == 'jam') { seen++; const h = G.team.filter(can).sort((a, b) => jamHelp(c, b) - jamHelp(c, a))[0], x = Math.random() < skill ? jamRisk(c) > 65 ? 'risk' : h ? 'help' : chance(c, c.team) < 45 ? 'back' : 'risk' : pickR(['risk', 'back', 'none']); jamDo(c, x, h); }
+        else if (/done|ask|mini|duel/.test(c.s)) resolve(c);
         else if (c.s == 'wait') {
           const free = G.team.filter(can); if (!free.length) continue;
           if (Math.random() < skill) { const b = best(c); if (b[1] && (b[0] > 50 || c.t < 8)) dispatch(c, b[1]); }
@@ -84,17 +92,20 @@ const result = run(() => {
     }
     const trust = G.trust; G = null; clearMap(); return trust;
   };
-  const out = [];
+  const out = []; let seen = 0;
   for (const skill of [1, .6, .2]) {
     const rows = LEVEL.map(() => ({ tries: 0, trust: 0 }));
     for (let n = 0; n < 5; n++) { S = fresh(); for (let l = 0; l < LEVEL.length; l++) { let t = 0, r; do { r = run(l, skill); t++; spend(); learn(); } while (r <= 0 && t < 12); rows[l].tries += t / 5; rows[l].trust += r / 5; } }
     out.push({ skill, shifts: rows.map(r => `${r.tries.toFixed(1)} tries / trust ${r.trust.toFixed(1)}`) });
   }
+  if (!seen) out.push({ skill: 'ERROR: no trouble in the field', shifts: [] });
+  
   // the worst case: three people gone, average player
   const rows = []; for (let n = 0; n < 5; n++) { S = fresh(); S.gone = { todorac: 6, moruna: 8, bezimeni: 11 }; LEVEL.forEach((_, l) => { let t = 0, r; do { r = run(l, .6); t++; spend(); learn(); } while (r <= 0 && t < 12); rows[l] = (rows[l] || 0) + t / 5; }); }
   out.push({ skill: '0.6, three people gone', shifts: rows.map(t => t.toFixed(1) + ' tries') });
-  return out;
+  out.trouble = (seen / 300).toFixed(1); return out;
 });
 for (const r of result) { console.log(`\nBot skill ${r.skill}`); r.shifts.forEach((s, i) => console.log(`  shift ${i + 1}: ${s}`)); }
+console.log(`\nCalls from the field per shift: ${result.trouble}`);
 console.log('\nProblems:', problems.length ? problems : 'none');
 process.exit(problems.length ? 1 : 0);

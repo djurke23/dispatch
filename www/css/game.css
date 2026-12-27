@@ -58,7 +58,7 @@ img{display:block}
 .hero.busy>img{filter:grayscale(.85) brightness(.5)}.hero.out small{color:#9fd0ff}.hero.back small{color:var(--lamp)}.hero.rest small{color:#b7c0dd}.hero.ready.busy small,.hero.hurt small{color:#ff9d88}.hero.hurt{box-shadow:0 0 0 2px var(--red),0 10px 22px #000b}
 .deal .hero{animation:deal .6s var(--out) backwards;animation-delay:calc(var(--i)*55ms)}@keyframes deal{from{transform:translateY(190px) rotate(9deg)}}
 
-#roster,#calls,#log{transition:translate .45s var(--out),opacity .3s}body:is([data-v=call],[data-v=say],[data-v=evt],[data-v=off],[data-v=dec],[data-v=res],[data-v=end],[data-v=boss],[data-v=wave]) #roster{translate:0 115%}body:is([data-v=say],[data-v=evt],[data-v=off],[data-v=dec],[data-v=end],[data-v=boss],[data-v=wave]) :is(#calls,#log){opacity:0}
+#roster,#calls,#log{transition:translate .45s var(--out),opacity .3s}body:is([data-v=call],[data-v=jam],[data-v=say],[data-v=evt],[data-v=off],[data-v=dec],[data-v=res],[data-v=end],[data-v=boss],[data-v=wave]) #roster{translate:0 115%}body:is([data-v=say],[data-v=evt],[data-v=off],[data-v=dec],[data-v=end],[data-v=boss],[data-v=wave]) :is(#calls,#log){opacity:0}
 
 /* ---------- ekrani ---------- */
 #ov{position:fixed;inset:0;z-index:10;display:none;overflow:auto;padding:var(--st) 0 var(--sb)}
@@ -154,7 +154,7 @@ img{display:block}
 .deck .v{padding:0 8px 7px;font-size:12px}.lone{width:130px;border-radius:5px;box-shadow:0 0 0 2px #7c5a26}.t.row{flex-wrap:nowrap;align-items:center;gap:18px}
 .vn.cap{grid-template-columns:minmax(0,860px)}.vn.cap .vnb{margin:0;padding:26px 30px;min-height:0;border-radius:5px}
 .fates{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}.fates>div{display:flex;gap:12px;align-items:center;background:#0d152699;border-radius:5px;overflow:hidden}.fates img{width:92px;height:116px;object-fit:cover;object-position:50% 10%;flex:none}.fates p{font-size:15px;line-height:1.35;padding:8px 10px 8px 0}.fates b{display:block;color:var(--lamp);font-family:var(--slab)}.fates p small{display:block}.fates .left img{filter:grayscale(1) brightness(.7)}
-@media(max-width:859px) and (orientation:portrait){[data-v=part] .deck{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}}
+@media(max-width:859px) and (orientation:portrait){:is([data-v=part],[data-v=jam]) .deck{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}}
 @media(max-height:560px) and (min-width:560px){.vna.opts{gap:5px}.vna.opts .btn{padding-top:5px;padding-bottom:5px;min-height:44px;font-size:15px;line-height:1.2}.vna.opts .btn small{font-size:12.5px}}
 /* ---------- obračun ---------- */
 #ov.fight{background:linear-gradient(#060a15b0,#0000 24%,#0000 52%,#060a15d9 82%);place-items:stretch;animation:none}
