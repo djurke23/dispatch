@@ -93,7 +93,7 @@ function applyDec(){if(!G.mode&&S.flags.potpis&&G.lvl>=CUTAT&&G.lvl<LAST)G.trust
 const pool=all=>Object.keys(CALL).filter(k=>!BOSS.test(k)&&!own(k)&&!atSea(k)&&k!='vukbes'&&k!='porez'&&(all||S.lv>=10||!CH2.includes(k))&&(all||S.lv>=3||!NEWLOC.includes(CALL[k].loc)));
 function waveQ(){const w=G.wave,gap=Math.max(4.5,10.5-w*.8),n=Math.min(16,6+w);let bag=[];const p=pool().filter(k=>CALL[k].n<=(w<2?2:3));G.queue=[];
  for(let i=0;i<n;i++){if(!bag.length)bag=shuffle(p);G.queue.push({at:2+i*gap,k:bag.pop()})}
- if(w%3==0)G.queue.push({at:4+n*gap,k:(S.stars[LAST]?['zmaj1','ala1','voz1','obrad1']:['zmaj1','ala1','voz1'])[(w/3-1)%(S.stars[LAST]?4:3)]});
+ if(w%3==0)G.queue.push({at:4+n*gap,k:(l=>l[(w/3-1)%l.length])(['zmaj1','ala1','voz1',...S.stars[11]?['kara1']:[],...S.stars[LAST]?['obrad1']:[]])});
  G.t=0;G.jams=0;G.dur=n*gap+14;G.evt=w>1?G.dur*(.2+Math.random()*.5):0;if(w>1)mission();G.wx=w>1&&Math.random()<.6?pickR(S.lv>=10?['magla','sneg','struja','eho']:['magla','sneg','struja']):'';G.off=w>2?G.dur*(.3+Math.random()*.3):0}
 function spawn(q){const k=q.k,C=CALL[k];if(G.calls.some(c=>CALL[c.k].loc==C.loc))return false;
  const w=(own(k)?60:C.n>2?34:28)*G.mods.wait*(G.mode==1?Math.max(.6,1-G.wave*.04):1);
@@ -397,8 +397,8 @@ const skill=(c,i,k)=>Math.max(0,eff(i)[k]-(G.h[i].hurt?1:0)+local(i,CALL[c.k].lo
 const grade=(x,c,w)=>{const d=Math.abs(x-c);return d<w*.15?2:d<w/2?1:0};
 const duelCall=()=>G.calls.find(c=>c.id==V.id);
 function aim(i){const c=duelCall();if(!c||V.st!='pick'||!c.team.includes(i))return;const w=zone(skill(c,i,V.mv[V.r][0]));aimAt(i,w,FOE[foeOf(c.k)].trick,+c.k.slice(-1));beep(620,.06);show()}
-function aimAt(i,w,trick,part){let c,f=null;if(trick=='fake'){w=Math.min(w,.4);c=w/2+.02+Math.random()*(.46-w);f=c+.5;if(Math.random()<.5)[c,f]=[f,c]}else c=w/2+.06+Math.random()*(.88-w);
- Object.assign(V,{st:'aim',who:i,w,w0:w,c,c0:c,f,x:0,tt:0,el:0,dir:1,flip:.7+Math.random(),left:7,trick,pw:[0,.7,1,1.3][part]*(calm?.6:1)})}
+function aimAt(i,w,trick,part){let c,f=null;if(trick=='fake'){w=Math.min(w,.4);c=w/2+.02+Math.random()*(.46-w);f=c+.5;if(Math.random()<.5)[c,f]=[f,c]}else{if(trick=='hop')w=Math.min(w,.42);c=w/2+.06+Math.random()*(.88-w)}
+ Object.assign(V,{st:'aim',who:i,w,w0:w,c,c0:c,f,x:0,tt:0,el:0,dir:1,flip:.7+Math.random(),hop:1.3,left:7,trick,pw:[0,.7,1,1.3][part]*(calm?.6:1)})}
 function trickTick(dt){const e=V.el+=dt,p=V.pw;let v=1,dim=1;
  if(V.trick=='burn')V.w=V.w0*Math.max(.45,1-.13*p*e);
  else if(V.trick=='wind')V.c=clamp(V.c0+Math.sin(e*1.5)*.15*p,V.w/2,1-V.w/2);
@@ -406,6 +406,8 @@ function trickTick(dt){const e=V.el+=dt,p=V.pw;let v=1,dim=1;
  else if(V.trick=='rush')v=1+Math.min(1.4,e*.24*p);
  else if(V.trick=='back'){V.flip-=dt;if(V.flip<=0){V.dir*=-1;V.flip=(.5+Math.random()*1.1)/p}}
  else if(V.trick=='dark')dim=e%1.7<.45+.35*p&&e>.8?0:1;
+ /* pre skoka polje zatreperi, pa pređe na drugu polovinu */
+ else if(V.trick=='hop'){V.hop-=dt;if(V.hop<=0){const lo=V.w/2,hi=1-V.w/2,far=V.c<.5?[Math.min(hi,V.c+.22),hi]:[lo,Math.max(lo,V.c-.22)];V.c=far[0]+Math.random()*(far[1]-far[0]);V.hop=(1+Math.random()*.7)/p}dim=V.hop<.24?.35:1}
  const z=$('#zn'),f=$('#fz');if(z){z.style.left=(V.c-V.w/2)*100+'%';z.style.width=V.w*100+'%';z.style.opacity=dim}if(f)f.style.opacity=clamp(1-(e-1.1*p)*2,0,1);
  return v*V.dir}
 function strike(){const c=duelCall();if(!c||V.st!='aim')return;const q=grade(V.x,V.c,V.w);V.res.push(q);c.bonus+=PTS[q];if(!q)mood(V.who,-6);if(q==2)cutQ.unshift([V.who,['Savršen udarac','Perfect strike'],'duel']);V.st='after';V.left=1.7;if(V.r>1)duelEnd(foeOf(c.k),V.res.reduce((a,x)=>a+x,0));W3?.beast(q?'hit':'atk',q==2);

@@ -80,5 +80,7 @@ const GLYPH=(()=>{const f=d=>`<path fill-rule="evenodd" d="${d}"/>`,l=(d,x='')=>
  voz:f('M6 2.5h12q2 0 2 2V17H4V4.5q0-2 2-2zM7 6v5h10V6zM7 13v2h2.5v-2zM14.5 13v2H17v-2zM6 18.5h4l-2 3H4zM14 18.5h4l2 3h-4z'),kvarok:c(5.5,4)+c(9.5,3.4,'stroke-dasharray="3.7 3.760"'),
  zora:f('M5.5 16a6.5 6.5 0 0 1 13 0zM1.5 18h21v2.5h-21zM11 2.5h2.2V7H11zM2.5 7.5 5.5 11l1.7-1.5L4.2 6zM21.5 7.5l-3 3.5-1.7-1.5 3-3.5z'),
  eho:f('M12 2.5q6.5 1 6.5 9.5l2.5 5H3l2.5-5q0-8.5 6.5-9.5zM9.5 18.5h5q0 3.5-2.5 3.5t-2.5-3.5z'),nazad:l('M9 4 4 9l5 5M4 9h10a5.5 5.5 0 0 1 0 11h-5'),obrad:c(9.3)+l('M12 6.5V12l4 3'),
+ /* praporac sa rogovima */
+ kara:f('M12 7a7.5 7.5 0 0 1 7.5 7.5A7.5 7.5 0 0 1 12 22a7.5 7.5 0 0 1-7.5-7.5A7.5 7.5 0 0 1 12 7zM7 13.2v2.2h10v-2.2zM10.8 16.8v3h2.4v-3z')+l('M7.5 7.5Q3 6.500 3.500 2M16.500 7.500Q21 6.500 20.500 2'),
  kraj:f('M4.5 2h15v20h-3V5h-9v17h-3zM9 7.5l5.5-1.5v16L9 20.5z'),krajevi:f('M12 1.5l3 7.5 7.5 3-7.5 3-3 7.5L9 15l-7.5-3L9 9zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z')}})();
 const medal=(k,t,c='')=>`<svg class="md m${t} ${c}" viewBox="0 0 64 64" aria-hidden="true"><path class="rb" d="M18 40 12 62l9-4 5 6 5-16zM46 40l6 22-9-4-5 6-5-16z"/><circle class="o" cx="32" cy="27" r="25"/><circle class="i" cx="32" cy="27" r="20"/><g transform="translate(18 13) scale(1.167)">${GLYPH[k]}</g></svg>`;
