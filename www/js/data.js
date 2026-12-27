@@ -240,37 +240,37 @@ const LAST=LEVEL.length-1;
 
 /* Obračun sa velikim protivnikom: potezi [osobina, sr, en], po bar jedan za svaku osobinu; hit i miss su odgovori na udarac */
 const FOE={
- zmaj:{n:['Zmaj iz kotlarnice','The Boiler Dragon'],mv:[
+ zmaj:{n:['Zmaj iz kotlarnice','The Boiler Dragon'],trick:'burn',tr:['Vatra: zeleno polje sagoreva dok čekaš.','Fire: the green zone burns away while you wait.'],mv:[
   [0,'Repom gura kotao sa postolja. Neko mora da ga zadrži.','His tail is shoving the boiler off its base. Someone has to hold it.'],[0,'Naslonio se na zid, a zid se predomišlja.','He leans on the wall, and the wall is having second thoughts.'],
   [1,'Udahnuo je. Imate tri sekunde do plamena.','He has breathed in. You have three seconds until the flame.'],[1,'Varnice lete ka skladištu uglja.','Sparks are flying toward the coal store.'],
   [2,'Žali se da ga trista godina niko nije pitao kako je.','He complains that nobody has asked how he is in three hundred years.'],[2,'Uvređen je. Rekli ste „gušter“.','He is offended. Somebody said “lizard”.'],
   [3,'Psuje na jeziku starijem od grada. Odgovorite na istom.','He is swearing in a tongue older than the town. Answer in kind.']],
   hit:['Zmaj je trepnuo. To se ne dešava često.','The dragon blinked. That does not happen often.'],miss:['Osmudio vam je obrve i rečenicu.','He singed your eyebrows and your sentence.']},
- ala:{n:['Ala iz oblaka','The Ala of the Clouds'],mv:[
+ ala:{n:['Ala iz oblaka','The Ala of the Clouds'],trick:'wind',tr:['Vihor: zeleno polje nosi vetar.','Whirlwind: the wind carries the green zone around.'],mv:[
   [0,'Usisava krovove. Drži sve što nije zakucano!','She is sucking up roofs. Hold on to anything not nailed down!'],[0,'Povukla je konopac na svoju stranu.','She has pulled the rope her way.'],
   [1,'Vihor se okreće ka školi. Pretekni ga.','The whirlwind is turning toward the school. Outrun it.'],[1,'Baca crepove, i to precizno.','She is throwing roof tiles, and she is accurate.'],
   [2,'Gladna je i neće da sluša. Zabavi je pričom.','She is hungry and not listening. Keep her busy with a story.'],
   [3,'Postavila ti je zagonetku. Pogrešan odgovor se jede.','She has asked you a riddle. Wrong answers get eaten.'],[3,'Kruži levo, a stare priče kažu šta to znači.','She is circling left, and the old tales say what that means.']],
   hit:['Ala je zaboravila šta je htela da pojede.','The Ala forgot what she was about to eat.'],miss:['Progutala je vaš plan. Kaže da je suv.','She swallowed your plan. Says it was dry.']},
- voz:{n:['Voz bez šina','The Train Without Rails'],mv:[
+ voz:{n:['Voz bez šina','The Train Without Rails'],trick:'rush',tr:['Bez kočnice: kazaljka stalno ubrzava.','No brakes: the needle keeps speeding up.'],mv:[
   [0,'Kočnica je zarđala. Povuci je celim telom.','The brake is rusted. Put your whole body into it.'],[0,'Vrata vagona se zatvaraju na putnicima.','The carriage doors are closing on the passengers.'],
   [1,'Ubrzava! Skoči na sledeći vagon.','It is speeding up! Jump to the next carriage.'],[1,'Signal je crven, a voz to shvata lično.','The signal is red, and the train takes it personally.'],
   [2,'Kondukter traži kartu za 1911. godinu. Objasni mu.','The conductor wants a ticket for 1911. Explain yourself.'],[2,'Putnici aplaudiraju i neće da siđu.','The passengers are clapping and won’t get off.'],
   [3,'Skretnica vodi u prošlost. Koja ručica je prava?','The points lead into the past. Which lever is the right one?']],
   hit:['Voz je zviznuo, ali tiše.','The train whistled, but quieter.'],miss:['Sledeća stanica: vaš ponos.','Next stop: your dignity.']},
- sat:{n:['Ponoć','Midnight'],mv:[
+ sat:{n:['Ponoć','Midnight'],trick:'back',tr:['Ukradeni minuti: kazaljka iznenada krene unazad.','Stolen minutes: the needle suddenly turns back.'],mv:[
   [0,'Zupčanici se okreću unazad. Zadrži ih!','The gears are turning backwards. Hold them!'],[0,'Kazaljka pada kao giljotina.','The hour hand is coming down like a guillotine.'],
   [1,'Ukrala je minut. Uhvati ga dok ne pobegne.','She has stolen a minute. Catch it before it gets away.'],[1,'Stepenice nestaju jedna po jedna.','The stairs are vanishing one by one.'],
   [2,'Pita ko će je pamtiti kad svane.','She asks who will remember her when day comes.'],[2,'Gradu peva uspavanku. Pevaj glasnije.','She is singing the town to sleep. Sing louder.'],
   [3,'Traži svoje pravo ime. Piše u starim knjigama.','She wants her true name. It is written in the old books.']],
   hit:['Ponoć je zastala. Sat je otkucao pravilno.','Midnight paused. The clock struck true.'],miss:['Ostali ste bez deset minuta. Niko ne zna kojih.','You are missing ten minutes. Nobody knows which ones.']},
- obrad:{n:['Trinaesti sat','The Thirteenth Hour'],mv:[
+ obrad:{n:['Trinaesti sat','The Thirteenth Hour'],trick:'fake',tr:['Dve linije: jedno polje je lažno i brzo izbledi.','Two lines: one zone is false and soon fades.'],mv:[
   [0,'Kablovi se stežu oko vrata. Drži ih otvorena.','Cables are tightening round the door. Hold it open.'],[0,'Slušalica vuče na onu stranu.','The receiver is pulling toward the other side.'],
   [1,'Zvoni sto telefona. Stigni do pravog.','A hundred phones are ringing. Reach the right one.'],[1,'Linija puca. Prespoji je pre tišine.','The line is breaking. Patch it before the silence.'],
   [2,'„Molim, sačekajte“, kaže Obrad. Ne čekaj, pričaj.','“Please hold,” says Obrad. Don’t hold. Talk.'],[2,'Obrad nudi tebi svoju stolicu. Odbij, lepo.','Obrad is offering you his chair. Decline, kindly.'],
   [3,'Broj ima trinaest cifara. Poslednja nije broj.','The number has thirteen digits. The last one is not a number.']],
   hit:['Jedan telefon je utihnuo. Ostalo ih je manje.','One phone went quiet. There are fewer left.'],miss:['Vaš poziv je veoma važan. Vraćeni ste na početak.','Your call is very important. You are back at the start.']},
- kvar:{n:['Mašina Dr Kvar','Dr Breakdown’s Machine'],mv:[
+ kvar:{n:['Mašina Dr Kvar','Dr Breakdown’s Machine'],trick:'dark',tr:['Kratak spoj: zeleno polje se gasi i pali.','Short circuit: the green zone flickers out and back.'],mv:[
   [0,'Čelična ruka zatvara vrata. Podupri ih.','A steel arm is closing the door. Prop it open.'],[0,'Mašina gazi ka trafo-stanici.','The machine is stomping toward the substation.'],
   [1,'Osigurači iskaču redom. Vraćaj ih brže nego što iskaču.','Fuses are popping in order. Reset them faster than they pop.'],
   [2,'Ispisuje: NIKO NIJE PITAO ZA MENE. Pitaj.','It spells: NOBODY ASKED ABOUT ME. Ask.'],[2,'Dr Kvar viče kroz zvučnik. Slušaj, pa odgovori.','Dr Breakdown is shouting through the speaker. Listen, then answer.'],

@@ -24,8 +24,14 @@ const { problems, images } = run(() => {
   for (const k of Object.keys(CALL).filter(k => BOSS.test(k))) { const F = FOE[foeOf(k)]; ok(F, 'no showdown: ' + k); if (!F) continue; pair(F.n, k); pair(F.hit, k); pair(F.miss, k);
     for (let s = 0; s < 4; s++) ok(F.mv.some(m => m[0] == s), `showdown ${k}: no move for stat ${s}`); F.mv.forEach(m => pair(m.slice(1), k + ' move'));
     for (const q of [0, 1, 2]) { S = fresh(); newGame(0, 9); G.queue = []; G.calls = [{ id: 1, k, s: 'duel', t: 20, T: 20, go: 3, team: G.team.slice(0, CALL[k].n) }]; const c = G.calls[0]; V = newDuel(c);
-      for (let r = 0; r < 3; r++) { aim(c.team[r % c.team.length]); ok(V.w > .1 && V.c - V.w / 2 >= 0 && V.c + V.w / 2 <= 1, 'bad zone: ' + k); V.x = q == 2 ? V.c : q ? V.c + V.w * .4 : V.c > .5 ? 0 : 1; strike(); ok(c.bonus == [-2, 5, 8][q] * (r + 1), `showdown bonus: ${k}`); duelNext(); }
+      for (let r = 0; r < 3; r++) { aim(c.team[r % c.team.length]); ok(V.w > .1 && V.c - V.w / 2 >= 0 && V.c + V.w / 2 <= 1, 'bad zone: ' + k); V.x = q == 2 ? V.c : q ? V.c + V.w * .4 : V.c > .5 ? 0 : 1; strike(); ok(c.bonus == [-5, 5, 8][q] * (r + 1), `showdown bonus: ${k}`); duelNext(); }
       ok(V.t == (CALL[k].ch ? 'ask' : 'res'), 'showdown does not end: ' + k); ok(S.duels == 1 && S.ace == (q == 2 ? 1 : 0), 'showdown is not counted'); } }
+  // every foe has its own trick, and the zone stays on the bar while it works
+  ok(new Set(Object.values(FOE).map(f => f.trick)).size == 6, 'foes share a trick');
+  for (const k of Object.keys(CALL).filter(k => BOSS.test(k))) { pair(FOE[foeOf(k)].tr, 'trick ' + k); for (let n = 0; n < 30; n++) { S = fresh(); newGame(0, 9); G.queue = []; const c = { id: 1, k, s: 'duel', t: 20, T: 20, go: 3, team: G.team.slice(0, CALL[k].n) }; G.calls = [c]; V = newDuel(c); aim(c.team[0]);
+      if (V.f != null) ok(Math.abs(V.f - V.c) >= V.w, 'false zone overlaps: ' + k); for (let s = 0; s < 400 && V.st == 'aim'; s++) { duelTick(.02); if (V.st == 'aim') ok(V.x >= 0 && V.x <= 1 && V.w > .05 && V.c - V.w / 2 > -.001 && V.c + V.w / 2 < 1.001, 'zone off the bar: ' + k); } ok(V.st == 'after', 'aim never ends: ' + k); }
+    // the best possible team: strong, but never a sure thing without a showdown
+    for (const i of IDS) S.h[i].st = [9, 9, 9, 9]; const c = { id: 2, k, s: 'done', team: G.team.filter(i => i != 'ajvar').slice(0, CALL[k].n) }; ok(chance(c, c.team) <= 94, 'foe too easy: ' + k); if (CALL[k].ch) for (const j of [1, 2]) ok(optP(c, j) <= 94, 'sure win against ' + k); }
   // scenes: texts, known people and places, and every answer plays through to the next shift
   ok(new Set(SCN.map(s => s.id)).size == SCN.length, 'scene ids repeat');
   for (const s of SCN) { const m = 'scene ' + s.id, line = (l, w) => { ok(l[0] == 'radoje' || HERO[l[0]], m + ': unknown speaker'); pair(l.slice(1, 3), m + w); }; pair(s.n, m); ok(s.loc == 'hq' || LOC[s.loc], m + ': unknown place'); ok(!s.s[0].w && !s.s[0][3], m + ': must open with a plain line');
@@ -89,7 +95,8 @@ const result = run(() => {
       if (n % 15) continue;
       for (const c of [...G.calls]) {
         if (c.s == 'jam') { seen++; const h = G.team.filter(can).sort((a, b) => jamHelp(c, b) - jamHelp(c, a))[0], x = Math.random() < skill ? jamRisk(c) > 65 ? 'risk' : h ? 'help' : chance(c, c.team) < 45 ? 'back' : 'risk' : pickR(['risk', 'back', 'none']); jamDo(c, x, h); }
-        else if (/done|ask|mini|hack|duel/.test(c.s)) resolve(c);
+        else if (c.s == 'duel') { c.bonus = 0; for (let r = 0; r < 3; r++) c.bonus += PTS[Math.random() < skill * .4 ? 2 : Math.random() < .25 + skill * .6 ? 1 : 0]; odds.push(chance(c, c.team)); resolve(c); }
+        else if (/done|ask|mini|hack/.test(c.s)) resolve(c);
         else if (c.s == 'wait') {
           const free = G.team.filter(can); if (!free.length) continue;
           if (Math.random() < skill) { const b = best(c); if (b[1] && (b[0] > 50 || c.t < 8)) dispatch(c, b[1]); }
@@ -99,11 +106,12 @@ const result = run(() => {
     }
     const trust = G.trust; G = null; clearMap(); return trust;
   };
-  const out = []; let seen = 0;
+  const out = [], odds = []; let seen = 0;
   for (const skill of [1, .6, .2]) {
+    odds.length = 0;
     const rows = LEVEL.map(() => ({ tries: 0, trust: 0 }));
     for (let n = 0; n < 5; n++) { S = fresh(); for (let l = 0; l < LEVEL.length; l++) { let t = 0, r; do { r = run(l, skill); t++; spend(); learn(); } while (r <= 0 && t < 12); rows[l].tries += t / 5; rows[l].trust += r / 5; } }
-    out.push({ skill, shifts: rows.map(r => `${r.tries.toFixed(1)} tries / trust ${r.trust.toFixed(1)}`) });
+    out.push({ skill, foes: Math.round(odds.reduce((a, b) => a + b, 0) / odds.length), shifts: rows.map(r => `${r.tries.toFixed(1)} tries / trust ${r.trust.toFixed(1)}`) });
   }
   if (!seen) out.push({ skill: 'ERROR: no trouble in the field', shifts: [] });
   
@@ -112,7 +120,7 @@ const result = run(() => {
   out.push({ skill: '0.6, three people gone', shifts: rows.map(t => t.toFixed(1) + ' tries') });
   out.trouble = (seen / 300).toFixed(1); return out;
 });
-for (const r of result) { console.log(`\nBot skill ${r.skill}`); r.shifts.forEach((s, i) => console.log(`  shift ${i + 1}: ${s}`)); }
+for (const r of result) { console.log(`\nBot skill ${r.skill}${r.foes ? `, odds against major foes ${r.foes}%` : ''}`); r.shifts.forEach((s, i) => console.log(`  shift ${i + 1}: ${s}`)); }
 console.log(`\nCalls from the field per shift: ${result.trouble}`);
 console.log('\nProblems:', problems.length ? problems : 'none');
 process.exit(problems.length ? 1 : 0);
