@@ -501,3 +501,6 @@ body.cbl .paper .rad g.n{fill:#a85400}body.cbl .paper .rad polygon.r{stroke:#a85
 .sheet:has(.ngr){padding-bottom:0}@media(max-height:500px){.sheet:has(.ngr) .acts{position:static}}
 .tw .soft{color:#ff9a80}@media(max-height:500px){.su .cll{aspect-ratio:auto;height:92px}}
 .ngr .sw>b{flex:none}.ngr .sw>span{min-width:0}
+/* ---------- potvrda trajnog izbora ---------- */
+.pkb{grid-column:1/-1;flex-basis:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:9px;align-items:center;padding:10px 12px;border-radius:7px;background:#16254a;color:#f3ead2;box-shadow:inset 0 0 0 2px #ffc766,0 8px 20px #0007;text-align:left;animation:in .22s var(--out)}.pkb small{display:block;color:#ffc766;font-weight:700}.pkb>span>span{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;font-weight:700}.pkb .btn{min-height:50px;padding:8px 16px}.pkb .pkx{min-width:52px;padding:0;font-size:22px}.plus.pk,.tal button.pk{box-shadow:inset 0 0 0 3px #ffc766;background:#d9a4414d}
+.c .pkb{grid-template-columns:auto minmax(0,1fr);width:100%;padding:9px}.c .pkb>span{grid-column:1/-1}.c .pkb .btn{padding:6px 8px;min-width:46px}
