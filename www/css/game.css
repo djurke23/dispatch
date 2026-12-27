@@ -141,6 +141,15 @@ img{display:block}
 /* ---------- telefon i mali ekrani ---------- */
 @media(max-width:1099px){#game{grid-template-columns:190px minmax(0,1fr) 0}#log{display:none}}
 
+/* ---------- scene ---------- */
+[data-s=scene] #game{opacity:0;visibility:hidden}
+#ov.scn{background:linear-gradient(#060a1500 45%,#060a15e0)}
+.vnp.stay{animation:none}.where{color:var(--brass);font-weight:700;margin-top:-6px}
+.vna.opts{gap:7px}.vna.opts .btn{font-weight:700;font-size:17px;animation:in .35s var(--out) backwards}.vna.opts .btn:nth-of-type(2){animation-delay:.06s}.vna.opts .btn:nth-of-type(3){animation-delay:.12s}
+.think{height:6px;background:var(--track);overflow:hidden}.think i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--lamp))}.hush{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{padding:4px 10px;border-radius:3px;font-weight:700;font-size:14px;animation:in .4s var(--out)}.up1{background:#2f7a45;color:#fff}.dn1{background:#8f2a1c;color:#fff}
+.bond{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
 /* ---------- obračun ---------- */
 #ov.fight{background:linear-gradient(#060a15b0,#0000 24%,#0000 52%,#060a15d9 82%);place-items:stretch;animation:none}
 body[data-v=duel] :is(#bar,#calls,#log){opacity:0}body[data-v=duel] #roster{translate:0 115%}

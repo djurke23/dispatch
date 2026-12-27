@@ -273,11 +273,166 @@ const FOE={
   hit:['Mašina je zatreptala na korektan način.','The machine blinked in a cooperative manner.'],miss:['Struja vas je pozdravila. Lično.','The current said hello. In person.']}};
 const foeOf=k=>BOSS.test(k)?k.slice(0,-1):null;
 
+/* Scene između smena / scenes between shifts.
+   at: posle koje smene (indeks), loc: mesto u gradu ('hq' je centrala), wx: vreme, if: uslov
+   korak: [ko, sr, en, uslov?] ili izbor {w:[ko, sr, en], o:[[[sr, en], {ko: poverenje}, [ko, sr, en]]...], s:[{...}, [...]]}, gde je s ćutanje */
+const said=(id,n)=>(S.scn[id]||[])[n];
+const SCN=[
+ {id:'krov',at:0,loc:'hq',n:['Krov centrale','The office roof'],s:[
+  ['roga','Sedi, dete. Ovde pijemo čaj kad grad utihne. To je do sada bilo dvaput.','Sit down, child. We have tea up here when the town goes quiet. That has happened twice.'],
+  ['todorac','Ja stojim. Stolica i ja smo imali nesporazum.','I’ll stand. The chair and I had a disagreement.'],
+  {w:['todorac','Kad sam noćas ušao u kombi, čulo se „konjska snaga“. Svi su se smejali. I ti?','When I got into the van tonight, someone said “horsepower”. Everyone laughed. You too?'],o:[
+   [['Jesam. Izvini, neće se ponoviti.','I did. Sorry, it won’t happen again.'],{todorac:10},['todorac','Hm. Prvi dežurni koji je priznao. Onaj pre tebe se uvek pravio da kašlje.','Hm. The first dispatcher to admit it. The last one always pretended to cough.']],
+   [['Nisam, ali je dobra šala.','No, but it is a good joke.'],{todorac:-8,roga:2},['todorac','Dobra je. Bila je dobra i prvih četiri stotine puta.','It is good. It was good the first four hundred times too.']],
+   [['Reci ko je, ide sutra da čisti kombi.','Tell me who, and they clean the van tomorrow.'],{todorac:6},['todorac','Kombi. Kombi je to rekao, onaj radio u njemu. Ali neka, nek se čisti sam.','The van. It was the radio in the van. But fine, let it clean itself.']]],
+   s:[{todorac:-3},['todorac','Ćutiš. I ćutanje ume da se smeje, znaš.','You say nothing. Silence can laugh too, you know.']]},
+  ['roga','Pusti ga, mora malo da duva. A tebe ja nešto da pitam.','Let him be, he has to huff a bit. I have a question for you, though.'],
+  {w:['roga','Trista godina sam plašila decu. Sad pletem. Misliš li da čovek sme tek tako da promeni posao?','I scared children for three hundred years. Now I knit. Do you think one may simply change jobs like that?'],o:[
+   [['Sme. Zato smo svi ovde.','Yes. That’s why we’re all here.'],{roga:10,todorac:3},['roga','Lepo rečeno, dete. Dobićeš čarape. Ne pitaj od čije vune.','Nicely put, child. You’ll get socks. Don’t ask whose wool.']],
+   [['Zavisi. Fali li ti stari posao?','Depends. Do you miss the old one?'],{roga:7},['roga','Ponekad, četvrtkom. Onda se setim da su me deca crtala, i to ružno.','Sometimes, on Thursdays. Then I remember the children used to draw me. Badly.']],
+   [['Mene i dalje malo plašiš.','You still scare me a little.'],{roga:-5},['roga','Zdravo je to. Samo što više ne uživam.','That’s healthy. I just don’t enjoy it any more.']]],
+   s:[{roga:-2},['roga','Ne mora sve da se kaže. Popij čaj.','Not everything needs saying. Drink your tea.']]},
+  ['roga','Hajde kući. Sutra je petak, a petkom ovaj grad zaboravi da spava.','Off you go. Tomorrow is Friday, and on Fridays this town forgets to sleep.']]},
+ {id:'kafana',at:1,loc:'kafana',n:['Kafana „Kod Tri Praga“','Three Thresholds Tavern'],s:[
+  ['ajvar','Mon cher, dozvolite da častim. Imam račun ovde od 1893. Niko se ne usuđuje da ga sabere.','My dear, allow me to pay. I have had a tab here since 1893. Nobody dares add it up.'],
+  ['drekavka','(šapatom) Ja bih samo vodu. U plastičnoj čaši.','(whispering) Just water for me. In a plastic cup.'],
+  {w:['drekavka','(šapatom) Noćas sam htela da se javim na telefon, umesto tebe. Radoje kaže da ne smem. Zbog slušalica.','(whispering) I wanted to answer the phone tonight, instead of you. Radoje says I can’t. Because of the receivers.'],o:[
+   [['Sutra zajedno. Ti šapući, ja ću prevoditi.','Tomorrow, together. You whisper, I’ll translate.'],{drekavka:11},['drekavka','(šapatom) Stvarno? Vežbaću celu noć. Tiho.','(whispering) Really? I’ll practise all night. Quietly.']],
+   [['Radoje je u pravu, skupe su slušalice.','Radoje is right, receivers are expensive.'],{drekavka:-7},['drekavka','(šapatom) Znam koliko koštaju. Odbijaju mi od plate.','(whispering) I know what they cost. It comes out of my pay.']],
+   [['Šta bi rekla prvom pozivaocu?','What would you say to your first caller?'],{drekavka:7},['drekavka','(šapatom) Da sačeka. Da ga čujem. To niko ne kaže.','(whispering) To hold on. That I hear them. Nobody ever says that.']]],
+   s:[{drekavka:-3},['drekavka','(šapatom) Nema veze. Navikla sam da bude tiho.','(whispering) Never mind. I’m used to it being quiet.']]},
+  ['ajvar','Dirljivo. A sada nešto mnogo važnije: ja.','Touching. And now for something far more important: me.'],
+  {w:['ajvar','Napisao sam pesmu za noćnu smenu. Četrdeset strofa. Hoćete li da je čujete, iskreno?','I have written a poem for the night shift. Forty verses. Would you care to hear it, honestly?'],o:[
+   [['Prvu i poslednju strofu, molim.','The first verse and the last, please.'],{ajvar:9},['ajvar','Urednik! Najzad urednik! Čekam vas više od jednog veka.','An editor! At last, an editor! I have waited over a century for you.']],
+   [['Svih četrdeset. Ispeci kafu.','All forty. Put the coffee on.'],{ajvar:7,drekavka:-2},['drekavka','(šapatom) Prošle godine sam kod dvadesete viknula. Od sreće što je pola.','(whispering) Last year I shouted at verse twenty. From joy, because it was half.']],
+   [['Iskreno? Ne.','Honestly? No.'],{ajvar:-6,drekavka:3},['ajvar','Iskrenost. Kako moderno. Kako bolno.','Honesty. How modern. How painful.']]],
+   s:[{ajvar:2},['ajvar','Zanemeli ste. To mi je i cilj.','You are speechless. That is what I aim for.']]},
+  ['ajvar','Svanjiva. Izvinite me, ne volim da me vide bez rukavica.','Dawn is coming. Excuse me, I dislike being seen without gloves.']]},
+ {id:'reka',at:2,loc:'reka',n:['Pristanište na Tmuravi','The Tmurava landing'],s:[
+  ['moruna','Drži štap ovako. Ne pecamo ribu. Pecamo ono što je grad bacio.','Hold the rod like this. We’re not fishing for fish. We’re fishing for what the town threw in.'],
+  ['promaja','Ja sam uhvatio kišobran! Možda i moj, iz osamdeset i neke.','I caught an umbrella! Might even be mine, from eighty-something.'],
+  {w:['moruna','Tvoj šef kaže da sam teška za saradnju. Šta kažeš ti?','Your chief says I’m hard to work with. What do you say?'],o:[
+   [['Teška si. I noćas si nas izvukla.','You are. And tonight you got us through.'],{moruna:10},['moruna','To je tačno, u oba dela. Dobro. Možeš da ostaneš.','True, on both counts. Good. You may stay.']],
+   [['Ma ne, divna si!','Oh no, you’re lovely!'],{moruna:-7},['moruna','Reka laže lepše od tebe.','The river lies better than you do.']],
+   [['Radoje to kaže za svakoga.','Radoje says that about everyone.'],{moruna:4,promaja:3},['promaja','Za mene kaže da sam lak za saradnju. Jednom me je sačekao sa tegovima.','About me he says I’m light to work with. Once he met me with weights.']]],
+   s:[{moruna:3},['moruna','Ne odgovaraš odmah. To mi se dopada. Niko danas ne ume da ćuti kraj vode.','You don’t answer at once. I like that. Nobody knows how to be quiet by the water any more.']]},
+  {w:['promaja','Kad smo već kod izvlačenja: ako jednog dana kinem i oduvam nešto važno, hoćeš li me otpustiti?','Speaking of getting through: if I sneeze one day and blow away something important, will you fire me?'],o:[
+   [['Ne. Kupićemo teže stvari.','No. We’ll buy heavier things.'],{promaja:11},['promaja','Teže stvari! Moruna, čuješ li? Imam posao i kad duva!','Heavier things! Moruna, did you hear? I’m employed even when it’s windy!']],
+   [['Zavisi šta oduvaš.','Depends what you blow away.'],{promaja:-3},['promaja','Pošteno. Neću ti reći šta sam oduvao prošle nedelje.','Fair. Then I won’t tell you what I blew away last week.']],
+   [['Jesi li probao kapi za nos?','Have you tried nose drops?'],{promaja:4,moruna:4},['moruna','Trideset godina mu to govorim.','I’ve been telling him that for thirty years.']]],
+   s:[{promaja:-6},['promaja','Aha. Dobro. Držaću maramicu pri ruci.','Right. Well. I’ll keep a hankie handy.']]},
+  ['moruna','Štap mi je zatreperio. Reka kaže da dolazi magla. Obuci se.','The line is trembling. The river says fog is coming. Dress warm.']]},
+ {id:'krevet',at:3,loc:'groblje',wx:'magla',n:['Kapija starog groblja','The graveyard gate'],s:[
+  ['mrak','Ovde pijem jutarnju kafu. Mirno je, a niko ne traži da se rukuje sa mojom senkom.','I have my morning coffee here. It’s quiet, and nobody asks to shake my shadow’s hand.'],
+  ['roga','Mali Mraku! Porastao si. Nekad si imao krevet na točkiće.','Little Murk! You’ve grown. You used to have a bed on wheels.'],
+  {w:['mrak','Ona je živela ispod mog kreveta. Sedam godina. Sad treba da delimo kombi. Reci joj nešto.','She lived under my bed. For seven years. Now we’re supposed to share a van. Say something to her.'],o:[
+   [['Baba Rogo, duguješ mu izvinjenje.','Baba Roga, you owe him an apology.'],{mrak:10,roga:2},['roga','Dugujem. Izvini, mali. Imao si hladne noge i lepe snove.','I do. I’m sorry, little one. You had cold feet and lovely dreams.']],
+   [['Mrače, to je bio samo posao.','Murk, it was only her job.'],{mrak:-8,roga:6},['mrak','Posao. Ja sam zbog njenog posla do dvadesete spavao u kadi.','Her job. Because of her job I slept in the bathtub until I was twenty.']],
+   [['Delićete kombi. O krevetu drugi put.','You’ll share the van. The bed can wait.'],{mrak:2,roga:-2},['mrak','Razumem. Sedim napred. I svetlo ostaje upaljeno.','Understood. I sit in front. And the light stays on.']]],
+   s:[{mrak:-3,roga:-1},['mrak','Vidim, stvar je delikatna i za tebe.','I see it’s a delicate matter for you as well.']]},
+  {w:['mrak','Još nešto. Senka mi se sinoć vratila kasno. Da je pitam gde je bila, ili da joj verujem?','One more thing. My shadow came back late last night. Do I ask where it was, or do I trust it?'],o:[
+   [['Veruj joj. Vratila se.','Trust it. It came back.'],{mrak:8},['mrak','Čudna logika. Ali senka je klimnula. Prvi put da se nekome klimne.','Odd logic. But the shadow just nodded. It never nods at anyone.']],
+   [['Prati je. Ti si inspektor.','Follow it. You’re the inspector.'],{mrak:4},['mrak','Pratim ja nju, prati ona mene. Do zore smo obišli grad u krug.','I follow it, it follows me. By dawn we’d be round the town in a circle.']],
+   [['Pitaj je pred svima.','Ask it in front of everyone.'],{mrak:-6,roga:2},['roga','Ih, dete. Ni ja nisam plašila pred svima.','Oh, child. Even I never scared anyone in front of company.']]],
+   s:[{mrak:1},['mrak','Ćutanje. I ona mi je tako odgovorila.','Silence. That’s what it answered too.']]}]},
+ {id:'novine',at:4,loc:'pijaca',wx:'sneg',n:['Kiosk na pijaci','The market newsstand'],s:[
+  ['promaja','Izašli smo u novinama! Naslovna strana! Doduše, ispod reklame za gume.','We’re in the paper! Front page! Well, under the tyre advert.'],
+  ['todorac','Piše „noću nas čuvaju bića“. Bića. Mogli su i gore.','It says “creatures guard us at night”. Creatures. They could have done worse.',()=>S.decs[4]=='istina'],
+  ['todorac','Piše „centrala ćuti“. A moja kopita se lepo vide na slici.','It says “dispatch office stays silent”. My hooves are clearly in the photo.',()=>S.decs[4]!='istina'],
+  {w:['todorac','Moja majka čita ove novine. Misli da radim u banci. Šta da joj kažem?','My mother reads this paper. She thinks I work at a bank. What do I tell her?'],o:[
+   [['Istinu. Imaš čime da se pohvališ.','The truth. You have plenty to be proud of.'],{todorac:10},['todorac','Zvaću je. Ako zaplače, dajem telefon tebi.','I’ll call her. If she cries, you’re taking the phone.']],
+   [['Da čuvaš ljude. To nije laž.','That you look after people. That’s no lie.'],{todorac:8},['todorac','Čuvam ljude. Dobro zvuči. I u banci neko čuva.','I look after people. Sounds good. Somebody does that at a bank as well.']],
+   [['Da si konj od poverenja.','That you’re a horse she can bank on.'],{todorac:-9,promaja:4},['promaja','Ha! Mislim, strašno. Baš strašno, brate.','Ha! I mean, terrible. Really terrible, brother.']]],
+   s:[{todorac:-2},['todorac','Ni ja ne znam. Rekao sam joj da mi je veza loša.','I don’t know either. I told her the line was bad.']]},
+  {w:['promaja','A vidi ovo: pismo čitaoca. „Vetar iz 1987. još mi duguje šešir.“ Da odgovorim?','And look at this: a reader’s letter. “The wind of 1987 still owes me a hat.” Should I write back?'],o:[
+   [['Kupi šešir i odnesi ga lično.','Buy a hat and take it to him yourself.'],{promaja:10,todorac:2},['promaja','Lično. Sa šeširom. Uh. Idem pre nego što se predomislim.','Myself. With a hat. Phew. I’ll go before I change my mind.']],
+   [['Pusti. Prošlo je trideset i kusur godina.','Let it go. It’s been thirty-odd years.'],{promaja:-5},['promaja','Njemu jeste. Meni je uvek juče.','For him it has. For me it’s always yesterday.']],
+   [['Potpiši ga sa „Povetarac“.','Sign it “A Light Breeze”.'],{promaja:5},['promaja','Povetarac! Skroman, a tajanstven. Uzimam.','A Light Breeze! Modest, yet mysterious. I’ll take it.']]],
+   s:[{promaja:-2},['promaja','Dobro, dobro. Prespavaću.','All right, all right. I’ll sleep on it.']]}]},
+ {id:'garaza',at:5,loc:'hq',n:['Garaža iza centrale','The garage behind the office'],s:[
+  ['kvar','Popravila sam kombi. Sad ide brže, troši manje i ne svira sam od sebe. Nemojte da mi zahvaljujete.','I fixed the van. It’s faster, burns less and no longer honks on its own. Don’t thank me.'],
+  ['promaja','Ja u to ne ulazim. Ima ventilator.','I’m not getting in. It has a fan.'],
+  {w:['promaja','Šest meseci, dežurni! Šest meseci u krug! A ona ni „izvini“.','Six months, dispatcher! Six months of going round! And not so much as a “sorry” from her.'],o:[
+   [['Doktorka, vreme je za to „izvini“.','Doctor, it’s time for that “sorry”.'],{promaja:9,kvar:3},['kvar','Dobro. Izvini. Imao si, doduše, izuzetan protok vazduha.','Fine. Sorry. Your airflow was exceptional, though.']],
+   [['Dosta oboje. Sad ste isti tim.','Enough, both of you. You’re one team now.'],{promaja:-4,kvar:-2},['promaja','Tim. Sedeću pozadi. Uz prozor. Otvoren.','A team. I’ll sit in the back. By the window. Open.']],
+   [['Prestrašno. Ali kombi je sad odličan.','Dreadful. The van is great now, though.'],{promaja:-7,kvar:8},['kvar','Najzad neko ko vidi rezultate.','At last, someone who looks at results.']]],
+   s:[{promaja:-3},['promaja','Ćutiš. I ventilator je ćutao kad ga ugase.','Nothing. The fan went quiet too, once it was off.']]},
+  {w:['kvar','Vi stalno proveravate šta radim. Pitajte slobodno: planiram li nešto?','You keep checking on me. Go on, ask: am I planning something?'],o:[
+   [['Ne pitam. Verujem ti.','I’m not asking. I trust you.'],{kvar:10},['kvar','To je nerazumno. Zapisaću datum.','That is unreasonable. I shall write down the date.']],
+   [['Dobro: planiraš li nešto?','All right: are you planning something?'],{kvar:5},['kvar','Bolji aparat za kafu. Hvala što ste pitali, a ne pretresli mi fioku.','A better coffee machine. Thank you for asking instead of searching my drawer.']],
+   [['Uvek neko drži oko na tebi.','Someone always has an eye on you.'],{kvar:-10,promaja:3},['kvar','Znam. Brojim ih. Trenutno četiri oka i jedna kamera koju sam vam ja prodala.','I know. I count them. Currently four eyes, and one camera that I sold you.']]],
+   s:[{kvar:-4},['kvar','Pauza od devet sekundi. Izmerila sam. To je takođe podatak.','A pause of nine seconds. I timed it. That is data too.']]}]},
+ {id:'nasip',at:6,loc:'most',n:['Kameni most, posle poplave','The stone bridge, after the flood'],s:[
+  ['moruna','Voda je stigla do trećeg kamena. Moja majka bi rekla: pristojno.','The water got to the third stone. My mother would call that polite.'],
+  ['ajvar','Ljudi su dobili ćebad i jutros su nam doneli pitu. Ne jedem je, ali je mirišem.','People got their blankets, and this morning they brought us a pie. I don’t eat it, but I do smell it.',()=>S.decs[6]=='narod'],
+  ['ajvar','Prošao sam pored praznih kuća. Nisam skinuo šešir. Bilo me je sramota, a to mi je novo.','I walked past the empty houses. I did not raise my hat. I felt ashamed, which is new to me.',()=>S.decs[6]!='narod'],
+  {w:['moruna','Ovaj nasip je potopio selo moje majke. Danas je spasao grad. Da li da ga mrzim ili ne?','This levee drowned my mother’s village. Today it saved the town. Should I hate it or not?'],o:[
+   [['Možeš oba. Ne mora da se bira.','You can do both. You don’t have to choose.'],{moruna:11},['moruna','Niko mi to nije rekao. Svi hoće da izaberem obalu.','Nobody ever told me that. They all want me to pick a bank.']],
+   [['Prošlo je. Gledaj napred.','It’s in the past. Look ahead.'],{moruna:-9},['moruna','Prošlo je tebi. Pod vodom se ništa ne pomera.','Past for you. Nothing moves under the water.']],
+   [['Pričaj mi o selu.','Tell me about the village.'],{moruna:9,ajvar:2},['moruna','Imalo je zvono. I jedan kafić koji nije radio nikad. Fali mi i on.','It had a bell. And one café that was never open. I miss that as well.']]],
+   s:[{moruna:4},['moruna','Dobro je. Slušamo je zajedno.','It’s fine. We’ll listen to it together.']]},
+  {w:['ajvar','Ja sam ovom gradu dužan jednu pesmu i nekoliko izvinjenja. Od čega se počinje, mon cher?','I owe this town one poem and several apologies. Where does one begin, my dear?'],o:[
+   [['Od najmanjeg izvinjenja.','With the smallest apology.'],{ajvar:10},['ajvar','Najmanje je za baštovana. Gazio sam mu ruže. Sto dvanaest godina.','The smallest is to the gardener. I trod on his roses. For a hundred and twelve years.']],
+   [['Od pesme. Izvinjenja se rimuju.','With the poem. Apologies rhyme.'],{ajvar:7},['ajvar','Izvinjenje, poštenje, zakašnjenje. Bože, piše se samo.','Sorry, worry, hurry. Good heavens, it writes itself.']],
+   [['Niko se više toga ne seća.','Nobody remembers any of it.'],{ajvar:-7},['ajvar','Ja se sećam. To je mana dugog života.','I do. That is the flaw in a long life.']]],
+   s:[{ajvar:-1},['ajvar','Da. I ja obično tu stanem.','Yes. That is where I usually stop, too.']]}]},
+ {id:'straza',at:7,loc:'tvrdjava',n:['Zid Stare tvrđave','The Old Fortress wall'],s:[
+  ['bezimeni','Ovde sam stajao. Ovaj kamen je malo udubljen. To sam ja.','I stood here. This stone is a little hollow. That was me.'],
+  ['kvar','Ključ sam vratila na mesto, da znate. Podmazan. I napravila sam rezervni, koji sam takođe vratila.','I put the key back, for your information. Oiled. I also made a spare, which I also gave back.',()=>S.decs[7]=='kljuc'],
+  ['kvar','Ormarić sa ključem ste zaključali. Otvara se ukosnicom. Nisam ga otvorila, samo kažem.','You locked the key cabinet. It opens with a hairpin. I didn’t open it, I’m just saying.',()=>S.decs[7]!='kljuc'],
+  {w:['bezimeni','Dete mi je nacrtalo osmeh na pločici. Pada kiša, razmazaće se. Šta da radim?','A child drew a smile on my name tag. Rain will smudge it. What do I do?'],o:[
+   [['Prekrićemo ga staklom. Trajno.','We’ll cover it with glass. For good.'],{bezimeni:11,kvar:3},['bezimeni','Trajno. To je reč koju razumem.','For good. That is a phrase I understand.']],
+   [['Naći ćemo ti pravo ime.','We’ll find you your real name.'],{bezimeni:8},['bezimeni','Hvala. Ali dok ga nema, osmeh se lakše izgovara.','Thank you. Until then, a smile is easier to pronounce.']],
+   [['To je samo flomaster.','It’s only marker pen.'],{bezimeni:-9},['bezimeni','I ja sam samo oklop.','And I am only armour.']]],
+   s:[{bezimeni:2},['bezimeni','Razumem. I ja sam dugo mislio o tome.','I understand. I thought about it for a long time too.']]},
+  {w:['kvar','Hipotetički: ako neko ceo život pravi mašine koje gase svetlo, može li da nauči da ga čuva?','Hypothetically: if someone spends her life building machines that put lights out, can she learn to keep them on?'],o:[
+   [['Noćas si ga čuvala. Bila je to ti.','You kept them on tonight. That was you.'],{kvar:12,bezimeni:3},['kvar','Hipotetički, imam nešto u oku. Verovatno rđa. Od njega.','Hypothetically, there is something in my eye. Rust, probably. From him.']],
+   [['Hipotetički, moralo bi da se vežba.','Hypothetically, it would take practice.'],{kvar:6},['kvar','Vežba. To umem. Napraviću tabelu.','Practice. I can do practice. I’ll make a chart.']],
+   [['Ko jednom gasi, uvek gasi.','Once a villain, always a villain.'],{kvar:-14,bezimeni:-5},['bezimeni','Ja sam jednom napustio zid. Zbog vas. Pazite šta govorite.','I left my wall once. Because of you people. Be careful what you say.']]],
+   s:[{kvar:-5},['kvar','Naravno. Hipotetički nisam ni pitala.','Of course. Hypothetically, I never asked.']]}]},
+ {id:'peron',at:8,loc:'stanica',wx:'sneg',n:['Peron bez pruge','A platform without rails'],s:[
+  ['drekavka','(šapatom) Ostala je para. Miriše na ugalj i na nečiji sendvič.','(whispering) There’s still steam. It smells of coal and somebody’s sandwich.'],
+  ['drekavka','(šapatom) Sećaš se telefona? Juče sam se javila. Šapnula sam „čujem vas“. Gospođa je rekla da joj je to dovoljno.','(whispering) Remember the phone? I answered it yesterday. I whispered “I hear you”. The lady said that was enough.',()=>said('kafana',0)===0],
+  {w:['drekavka','(šapatom) Mašinovođa mi je mahnuo. Rekao je da imam glas za velike stanice. Šta ako jednom viknem, a svima bude lepo?','(whispering) The driver waved at me. He said I have a voice for big stations. What if I shout one day, and everyone likes it?'],o:[
+   [['Onda ćemo svi doći da slušamo.','Then we’ll all come and listen.'],{drekavka:11,mrak:3},['drekavka','(malo glasnije) Svi? Dobro. Dobro!','(a little louder) All of you? Good. Good!']],
+   [['Prvo da proverimo prozore.','Let’s check the windows first.'],{drekavka:4},['drekavka','(šapatom) Ima ih četrdeset i dva. Uvek ih prebrojim.','(whispering) There are forty-two. I always count.']],
+   [['Radije nemoj.','I’d rather you didn’t.'],{drekavka:-10},['drekavka','(šapatom) Dobro.','(whispering) All right.']]],
+   s:[{drekavka:-3},['drekavka','(šapatom) I ti misliš na prozore.','(whispering) You’re thinking of the windows too.']]},
+  ['mrak','Predsednik opštine je dobio svoj koverat nazad. Senka tvrdi da je pobeleo.','The mayor got his envelope back. My shadow claims he went pale.',()=>S.decs[8]=='posten'],
+  ['mrak','Znam za koverat. Neću pitati. Ali senka te od jutros gleda drugačije.','I know about the envelope. I won’t ask. But since this morning my shadow looks at you differently.',()=>S.decs[8]!='posten'],
+  {w:['mrak','Imam pravilo: ne vezujem se za kolege. Poslednji partner mi je otišao bez pozdrava. Šta ti misliš o pravilima?','I have a rule: I don’t get attached to colleagues. My last partner left without a goodbye. What do you think of rules?'],o:[
+   [['Obećavam pozdrav. Svaki put.','I promise a goodbye. Every time.'],{mrak:11},['mrak','Hm. To je izvodljivo. Laku noć, onda. Za svaki slučaj.','Hm. That is feasible. Good night, then. Just in case.']],
+   [['Dobro pravilo. Drži ga se.','A good rule. Stick to it.'],{mrak:-6},['mrak','Tako je. Hvala. Hladno je ovde, zar ne?','Quite. Thank you. Cold here, isn’t it?']],
+   [['Kasno je, senka se već vezala.','Too late, your shadow already did.'],{mrak:8,drekavka:2},['mrak','Primetio sam. Nosi tvoju kapu.','I noticed. It’s wearing your hat.']]],
+   s:[{mrak:3},['mrak','Bez komentara. Poštujem to više nego što misliš.','No comment. I respect that more than you think.']]}]},
+ {id:'zora',at:9,loc:'hq',n:['Krov centrale, prva zora','The office roof, first dawn'],s:[
+  ['radoje','Eto je. Zora. Dvadeset godina je gledam kroz prljav prozor. Lepša je odavde.','There it is. Dawn. Twenty years I’ve watched it through a dirty window. It’s nicer from here.'],
+  ['roga','Isplela sam ti čarape. Tople su i malo gunđaju.','I knitted you those socks. They’re warm, and they grumble a little.',()=>bond('roga')>=60],
+  ['todorac','Zvao sam majku. Plakala je, pa tražila tebe na telefon. Kaže da jedeš više.','I called my mother. She cried, then asked for you. She says you should eat more.',()=>said('novine',0)===0],
+  ['kvar','Ja sam samo došla da proverim antenu. Ostaću dok se ne ohladi kafa. Iz tehničkih razloga.','I only came to check the aerial. I’ll stay until the coffee gets cold. For technical reasons.',()=>S.loy>=60],
+  {w:['radoje','Stolica je tvoja. Ali reci mi pošteno: zašto si i dalje ovde?','The chair is yours. But tell me honestly: why are you still here?'],o:[
+   [['Zbog njih.','Because of them.'],{todorac:4,promaja:4,roga:4,ajvar:4,drekavka:4,moruna:4,mrak:4,kvar:4,bezimeni:4},['radoje','Samo im to nemoj reći. Tražiće povišicu.','Just don’t tell them that. They’ll want a raise.']],
+   [['Neko mora da se javi na telefon.','Somebody has to answer the phone.'],{drekavka:6,mrak:6,bezimeni:6},['radoje','Isto je rekao i onaj pre tebe. Baš istim rečima. Nema veze, pij kafu.','That’s what the one before you said. In those very words. Never mind, drink your coffee.']],
+   [['Zbog plate.','For the pay.'],{ajvar:3,kvar:3,roga:-3},['radoje','Plata! Ha! Ko ti je rekao da imamo platu?','The pay! Ha! Who told you there’s pay?']]],
+   s:[{roga:2,bezimeni:2},['radoje','Ne moraš da odgovoriš. I ja sam dvadeset godina razmišljao.','You don’t have to answer. I’ve been thinking about it for twenty years myself.']]},
+  ['radoje','Čekaj. Čuješ li? Sat na kuli. Dvanaest... pa još jedan.','Wait. Do you hear that? The tower clock. Twelve... and one more.']]},
+ {id:'kravata',at:10,loc:'suma',if:()=>S.flags.vuk>0,n:['Ivica Vučje šume','The edge of Wolf Wood'],s:[
+  ['vule','Izvini što te vučem ovamo. Ovde mogu da skinem kravatu.','Sorry to drag you out here. This is where I can take the tie off.'],
+  ['ajvar','A ja držim kravatu. Neko mora da čuva standarde.','And I hold the tie. Someone must uphold standards.'],
+  {w:['vule','Kolege se trgnu kad uđem u kuhinju. Todorac sedi na drugom kraju stola. Da im kažem nešto?','People jump when I walk into the kitchen. Todorac sits at the far end of the table. Should I say something?'],o:[
+   [['Ja ću. Ti si deo tima.','I will. You’re part of the team.'],{vule:11,todorac:-2},['vule','Deo tima. Mogu li to da zavijem? Samo jednom?','Part of the team. May I howl that? Just once?']],
+   [['Donesi kolače. Uvek pomaže.','Bring cake. It always helps.'],{vule:8,todorac:3},['vule','Kolači. Imam recept. Tri kila mesa... dobro, promeniću recept.','Cake. I have a recipe. Three kilos of meat... fine, I’ll change the recipe.']],
+   [['Navići će se. Ili neće.','They’ll get used to it. Or not.'],{vule:-8},['vule','Tako je govorio i čopor.','That’s what the pack used to say.']]],
+   s:[{vule:-2},['vule','Mirišeš na brigu. To je lepše od straha.','You smell of worry. That’s nicer than fear.']]},
+  ['ajvar','Mesec zalazi, društvo. Kravata, molim. Ne, druga strana. Moj Bože.','The moon is setting, my friends. Tie, please. No, the other way round. Good heavens.']]}];
+const bond=i=>i=='kvar'?S.loy:S.bond[i]??50;
+
 const BASE={centrala:[['Centrala','Switchboard'],['Pozivi čekaju 10% duže','Calls wait 10% longer']],garaza:[['Garaža','Garage'],['Put traje 10% kraće','Travel is 10% shorter']],ambulanta:[['Ambulanta','Clinic'],['Povrede prolaze 25% brže','Injuries heal 25% faster']],kuhinja:[['Kuhinja','Kitchen'],['Odmor je kraći za 10%, a raspoloženje raste brže','Rest is 10% shorter and moods recover faster']]};
 const BCOST=[50,90,150];
 const ITEM={pajser:[['Dedin pajser','Grandpa’s Crowbar'],['+2 Snaga','+2 Strength'],60,0],cizme:[['Poštarske čizme','Postman’s Boots'],['+2 Brzina','+2 Speed'],60,1],megafon:[['Megafon sa utakmice','Match-day Megaphone'],['+2 Jezik','+2 Talk'],60,2],recnik:[['Rečnik zaboravljenih reči','Dictionary of Lost Words'],['+2 Znanje','+2 Lore'],60,3],potkova:[['Srećna potkovica','Lucky Horseshoe'],['+6% šanse timu','+6% chance for the team'],80],termos:[['Termos bez dna','Bottomless Thermos'],['Odmor kraći za 30%','Rest is 30% shorter'],70],kaciga:[['Rudarska kaciga','Miner’s Helmet'],['Ne može da se povredi','Cannot get hurt'],50],lampa:[['Stari fenjer','Old Lantern'],['Magla ne krije opis','Fog hides nothing'],40]};
 const BONUS=[[['Džezva kafe','Pot of Coffee'],['Svi se odmaraju 20% kraće','Everyone rests 20% less'],m=>m.rest*=.8],[['Pun rezervoar','Full Tank'],['Put traje 25% kraće','Travel is 25% shorter'],m=>m.go*=.75],[['Nova slušalica','New Handset'],['Pozivi čekaju 20% duže','Calls wait 20% longer'],m=>m.wait*=1.2],[['Četvorolisna detelina','Four-leaf Clover'],['+5% šanse na svaki poziv','+5% chance on every call'],m=>m.luck+=5],[['Vruća supa','Hot Soup'],['Povrede izlečene, svi dobre volje','Injuries healed, spirits high'],(m,g)=>{for(const i of g.team){g.h[i].hurt=0;g.h[i].mood=100;g.h[i].no=0}}],[['Dobar glas','Good Reputation'],['Vraćaš 2 poverenja','Recover 2 trust'],(m,g)=>g.trust=Math.min(5,g.trust+2)]];
 const ACH=[
+ ['poverenje',['Troje iz tima ti veruje','Three teammates trust you'],s=>IDS.filter(i=>(i=='kvar'?s.loy:s.bond[i])>=70).length>=3],
  ['obracun',['Tri savršena udarca u obračunu','Three perfect strikes in a showdown'],s=>s.ace>0],
  ['prva',['Preživeo prvu noć','Survived the first night'],s=>s.stars[0]>0],
  ['zvezde',['Tri zvezde u jednoj smeni','Three stars in one shift'],s=>s.stars.includes(3)],
