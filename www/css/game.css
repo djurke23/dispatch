@@ -268,3 +268,5 @@ body[data-v=duel] :is(#bar,#calls,#log){opacity:0}body[data-v=duel] #roster{tran
 @media(max-height:560px) and (min-width:700px){[data-v=van] .deck{grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}[data-v=van] .deck b{font-size:10.5px}[data-v=van] .deck .st span{font-size:11px}}
 /* imena mesta moraju da se čitaju i na snegu */
 #lb span{color:#fff3d6;opacity:1;text-shadow:0 0 3px #060a15,0 0 3px #060a15,0 0 6px #060a15,0 1px 8px #060a15}
+/* rak: cela lampa svetionika ostaje u kadru */
+img[src="img/rak.webp"]{object-position:50% 36%}
