@@ -18,7 +18,7 @@ const { problems, images } = run(() => {
   LEVEL.forEach((l, i) => { for (const v of [1, -1]) for (const k of typeof l.list == 'function' ? l.list({ vuk: v, vodenjak: v }) : l.list) ok(CALL[k], `shift ${i + 1}: unknown call ${k}`); });
   for (const i of IDS) { ok(CALL['p_' + i], 'no mission: ' + i); pair(PLUS[i], 'PLUS ' + i); ok(TAL[i]?.length == 2, 'no talents: ' + i); TAL[i]?.flat().forEach(p => pair(p, 'TAL ' + i)); }
   // every event: texts, a free option, and a consequence that returns a translated outcome
-  for (const k in EVT) { const e = EVT[k]; ok(e.who == 'radoje' || HERO[e.who], 'unknown speaker: ' + k); pair(e.n, k); pair(e.x, k); ok(e.o.some(o => !o[2]), 'no free option: ' + k);
+  for (const k in EVT) { const e = EVT[k]; ok(NPC[e.who] || HERO[e.who], 'unknown speaker: ' + k); pair(e.n, k); pair(e.x, k); ok(e.o.some(o => !o[2]), 'no free option: ' + k);
     e.o.forEach((o, j) => { pair(o[0], k); pair(o[1], k); for (let n = 0; n < 30; n++) { S = fresh(); S.flags.vuk = 1; S.coins = 99; newGame(0, 8); step(3); pair(doEvt(k, j), k + ' outcome'); ok(S.coins >= 0 && G.trust > 0 && G.trust < 6, 'bad state: ' + k); } }); }
   // showdowns: every foe has texts and an answer for each stat, and the bonus stays in range
   for (const k of Object.keys(CALL).filter(k => BOSS.test(k))) { const F = FOE[foeOf(k)]; ok(F, 'no showdown: ' + k); if (!F) continue; pair(F.n, k); pair(F.hit, k); pair(F.miss, k);
@@ -43,9 +43,12 @@ const { problems, images } = run(() => {
     ok(saw.join() == `pin,read,pick,${good ? 'send' : 'swap'},go,done,res,trust,team`, 'intro steps: ' + saw); ok(S.tut == 1 && G.trust >= 4 && G.queue.length == LEVEL[0].list.length - 1, 'intro end'); for (let i = 0; i < 400 && G.calls.length < 1; i++) step(.05); ok(G.calls.length, 'phone stays quiet after the intro'); }
   S = fresh(); for (const x of SCN) S.scn[x.id] = [0, 0]; S.tut = 1; start(0, 0); ok(!G.tut, 'intro repeats'); for (const k in TIP) pair(TIP[k], 'tip ' + k);
   { const o = fresh(); delete o.tut; delete o.tips; o.stars[0] = 2; const n = load(o); ok(n.tut && n.tips.ask, 'intro for an old player'); delete o.stars; ok(!load(o).tut, 'no intro for a new player'); }
+  // Obrad speaks for himself: on the last line, once, and at the end
+  pair(PLEA, 'plea'); for (const k in NPC) pair(NPC[k], k); S = fresh(); newGame(0, LAST); G.queue = []; V = { t: '' }; G.calls = [{ id: 1, k: 'obrad3', s: 'wait', t: 30, T: 30, team: [] }]; openPin(1); ok(V.t == 'plea', 'Obrad is silent'); VIEW.plea(); openPin(1); ok(V.t == 'call', 'plea does not lead to the call'); close(); openPin(1); ok(V.t == 'call', 'plea repeats'); close();
+  ok(LEVEL.every((l, i) => NPC[l.out[0]] || HERO[l.out[0]]), 'unknown closing speaker'); ok(LEVEL.slice(0, 10).every(l => !/Obrad/.test(JSON.stringify([l.intro, l.out]))), 'Obrad named too early');
   // scenes: texts, known people and places, and every answer plays through to the next shift
   ok(new Set(SCN.map(s => s.id)).size == SCN.length, 'scene ids repeat');
-  for (const s of SCN) { const m = 'scene ' + s.id, line = (l, w) => { ok(l[0] == 'radoje' || HERO[l[0]], m + ': unknown speaker'); pair(l.slice(1, 3), m + w); }; pair(s.n, m); ok(s.loc == 'hq' || LOC[s.loc], m + ': unknown place'); ok(!s.s[0].w && !s.s[0][3], m + ': must open with a plain line');
+  for (const s of SCN) { const m = 'scene ' + s.id, line = (l, w) => { ok(NPC[l[0]] || HERO[l[0]], m + ': unknown speaker'); pair(l.slice(1, 3), m + w); }; pair(s.n, m); ok(s.loc == 'hq' || LOC[s.loc], m + ': unknown place'); ok(!s.s[0].w && !s.s[0][3], m + ': must open with a plain line');
     for (const c of s.s) if (!c.w) line(c, ' line'); else { line(c.w, ' question'); ok(c.o.length == 3, m + ': three answers'); c.o.forEach(o => { pair(o[0], m + ' answer'); line(o[2], ' reply'); }); line(c.s[1], ' silence'); for (const d of [c.s[0], ...c.o.map(o => o[1])]) for (const i in d) ok(HERO[i], m + ': trust for unknown ' + i); }
     for (const j of [-1, 0, 1, 2]) { S = fresh(); S.flags.vuk = 1; S.stars.fill(1); S.lv = LAST; for (const x of SCN) if (x != s) S.scn[x.id] = [j, j]; start(0, s.at + 1); ok(V.t == 'scn' && V.id == s.id, m + ' does not start'); let n = 0; while (V.t == 'scn' && n++ < 40) { VIEW.scn(); if (stepOf().w && !V.rep) answer(j); else sceneNext(); }
       ok(G && G.lvl == s.at + 1 && V.t == 'say', m + ' does not lead to the shift'); ok(S.scn[s.id].length == s.s.filter(c => c.w).length, m + ': answers not kept'); ok(IDS.every(i => bond(i) >= 0 && bond(i) <= 100), m + ': trust out of range'); ok(!pending(s.at + 1), m + ' plays twice'); } }
@@ -83,7 +86,7 @@ const { problems, images } = run(() => {
   // an old save, from before talents and chapter two
   const old = fresh(); delete old.tal; delete old.ev; delete old.cat; delete old.echo; old.stars = Array(10).fill(3); old.lv = 9; const s = load(old);
   ok(s.lv == 10 && s.stars.length == LEVEL.length && s.tal && s.ev && s.cat === 0 && s.echo === 0, 'old save does not load');
-  return { problems, images: [...IDS.flatMap(i => [i, i + '-full']), ...new Set(Object.keys(CALL).map(PIC).filter(Boolean))] };
+  return { problems, images: ['obrad-full', 'radoje-full', ...IDS.flatMap(i => [i, i + '-full']), ...new Set(Object.keys(CALL).map(PIC).filter(Boolean))] };
 });
 for (const i of images) if (!existsSync(at(`img/${i}.webp`))) problems.push('missing image: ' + i);
 

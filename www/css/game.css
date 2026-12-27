@@ -58,7 +58,7 @@ img{display:block}
 .hero.busy>img{filter:grayscale(.85) brightness(.5)}.hero.out small{color:#9fd0ff}.hero.back small{color:var(--lamp)}.hero.rest small{color:#b7c0dd}.hero.ready.busy small,.hero.hurt small{color:#ff9d88}.hero.hurt{box-shadow:0 0 0 2px var(--red),0 10px 22px #000b}
 .deal .hero{animation:deal .6s var(--out) backwards;animation-delay:calc(var(--i)*55ms)}@keyframes deal{from{transform:translateY(190px) rotate(9deg)}}
 
-#roster,#calls,#log{transition:translate .45s var(--out),opacity .3s}body:is([data-v=call],[data-v=jam],[data-v=say],[data-v=evt],[data-v=off],[data-v=dec],[data-v=res],[data-v=end],[data-v=boss],[data-v=wave]) #roster{translate:0 115%}body:is([data-v=say],[data-v=evt],[data-v=off],[data-v=dec],[data-v=end],[data-v=boss],[data-v=wave]) :is(#calls,#log){opacity:0}
+#roster,#calls,#log{transition:translate .45s var(--out),opacity .3s}body:is([data-v=call],[data-v=jam],[data-v=say],[data-v=evt],[data-v=plea],[data-v=off],[data-v=dec],[data-v=res],[data-v=end],[data-v=boss],[data-v=wave]) #roster{translate:0 115%}body:is([data-v=say],[data-v=evt],[data-v=plea],[data-v=off],[data-v=dec],[data-v=end],[data-v=boss],[data-v=wave]) :is(#calls,#log){opacity:0}
 
 /* ---------- ekrani ---------- */
 #ov{position:fixed;inset:0;z-index:10;display:none;overflow:auto;padding:var(--st) 0 var(--sb)}
@@ -212,3 +212,6 @@ body[data-v=duel] :is(#bar,#calls,#log){opacity:0}body[data-v=duel] #roster{tran
 #ring[hidden],#tut[hidden]{display:none}#tut img{width:62px;height:76px;object-fit:cover;object-position:50% 10%;border-radius:4px}#tut p{margin:0;font-size:16px;line-height:1.35;color:var(--fg)}#tut .k{white-space:nowrap;color:var(--lamp)}#tut .k svg{width:16px;height:16px;vertical-align:-3px;margin-right:3px}
 #tut .row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:8px}#tut .btn{min-height:44px;padding:8px 16px;font-size:16px;width:auto;flex:none}#tut .lnk{min-height:44px;padding:0 4px;background:none;color:var(--soft);font-size:15px;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:859px){#tut{grid-template-columns:48px minmax(0,1fr);gap:10px;padding:9px 11px}#tut img{width:48px;height:60px}#tut p{font-size:15px;line-height:1.3}#tut .row{margin-top:4px}}
+
+/* četvoro na uskom ekranu: natpis ide ispod slika */
+@media(max-width:480px){.slots:has(.slot:nth-child(4)){flex-wrap:wrap}.slots:has(.slot:nth-child(4)) .odds{flex:1 0 100%}}
