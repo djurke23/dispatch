@@ -1,0 +1,309 @@
+// Pravila, prikaz, zvuk i čuvanje / rules, rendering, sound and saving
+const $=q=>document.querySelector(q),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),pickR=a=>a[Math.random()*a.length|0];
+
+/* ---------- čuvanje ---------- */
+const KEY='tmurovac1';
+const fresh=()=>({lang:'en',en1:1,cast:2,pm:{},loy:50,kv:0,lv:0,best:0,wave:0,echo:0,stars:Array(LEVEL.length).fill(0),known:[],duos:[],mute:false,nomusic:false,coins:0,base:{centrala:0,garaza:0,ambulanta:0,kuhinja:0},items:[],eq:{},tal:{},ev:[],cat:0,flags:{},decs:{},solved:{},ach:[],radio:0,daily:{},dailies:0,h:Object.fromEntries(IDS.map(i=>[i,{st:[...HERO[i].st],xp:0,l:1,pts:0}]))});
+/* stari tim (pre slika) predaje svoje iskustvo novom */
+const OLD={mile:['todorac',10],ceca:['promaja',10],stana:['roga',11],goca:['ajvar',11],senka:['drekavka',10],ognjen:['moruna',10],zora:['mrak',12],kosta:['kvar',12],vule:['vule',13]};
+function load(o){const f=fresh(),s=Object.assign(fresh(),o),old=o.h&&o.cast!=2;
+ if(old){for(const k in OLD){const a=o.h[k],[i,b]=OLD[k];if(a)Object.assign(f.h[i],{xp:a.xp,l:a.l,pts:a.pts+a.st.reduce((x,y)=>x+y,0)-b})}s.eq={};s.duos=[];s.daily={};s.cast=2;s.h=f.h}
+ else s.h=Object.assign(f.h,o.h||{});s.base=Object.assign(f.base,o.base||{});s.stars=f.stars.map((_,i)=>(o.stars||[])[i]||0);if(s.stars[2]&&s.lv<3)s.lv=3;/* ko je završio prvo poglavlje, otključava drugo */if(s.stars[9]&&s.lv<10)s.lv=10;if(!o.en1)s.lang='en';return s}
+let S=fresh();try{S=load(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+/* Bezimeni posle svoje misije dobija ime */
+const nameTag=()=>Object.assign(HERO.bezimeni,S.pm.bezimeni?{n:['Stojan','Stojan'],s:['Stojan','Stojan']}:{n:['Bezimeni','The Nameless'],s:['Bezimeni','Nameless']});nameTag();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const _=(sr,en)=>S.lang=='en'?en:sr,tr=a=>a[S.lang=='en'?1:0],nm=i=>tr(HERO[i].s||HERO[i].n);
+let G=null,V={t:'menu'},prev=[],speed=1,sel=[];
+const IP=['M3 7h2V4h2v3h6V4h2v3h2v4h-2v3h-2v-3H7v3H5v-3H3z','M10 1 3 11h5l-1 7 8-10h-5l2-7z','M2 3h16v10H9l-5 5v-5H2z','M2 3c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z'];
+const icon=i=>`<svg class="ic" viewBox="0 0 20 20" fill="currentColor" role="img" aria-label="${tr(STAT[i])}"><path d="${IP[i]}"/></svg>`;
+
+/* ---------- seme za dnevnu smenu ---------- */
+const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+function rng(str){let a=2166136261;for(const c of str)a=Math.imul(a^c.charCodeAt(0),16777619);return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const shuffle=(a,r=Math.random)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- pravila ---------- */
+const daily=()=>G&&G.mode==2,up=i=>!daily()&&S.pm[i],tal=(i,n)=>!daily()&&S.tal[i]===n,loyal=d=>S.loy=clamp(S.loy+d,0,100),item=i=>daily()?null:S.eq[i];
+const base=i=>daily()?HERO[i].st:S.h[i].st;
+const eff=i=>base(i).map((v,k)=>v+(item(i)&&ITEM[item(i)][3]===k?2:0)+(i=='todorac'&&k==0&&up(i)?2:0));
+const extra=()=>G.mode==1?Math.floor((G.wave-1)/2):G.mode==0?LEVEL[G.lvl].x:0;
+const helped=k=>G.mode==0&&HELP[k]&&S.flags[HELP[k][0]]>0;
+function need(c){const h=(helped(c.k)?2:0)-(c.echo?1:0);return CALL[c.k].req.map(v=>v?Math.max(1,v+extra()-h):0)}
+const late=()=>G.t/G.dur>.75,howl=i=>i=='vule'&&!up(i)&&G.t/G.dur>.42&&G.t/G.dur<.58,sour=()=>G.h.kvar&&!up('kvar')&&G.h.kvar.mood<30;
+const local=(i,loc)=>i=='moruna'?NEAR.includes(loc)?up(i)?3:2:FAR.includes(loc)&&!up(i)?-1:0:i=='ajvar'&&late()?-1:0;
+function force(team,loc){const s=[0,0,0,0];for(const i of team)eff(i).forEach((v,k)=>s[k]+=Math.max(0,v-(G.h[i].hurt?1:0)+local(i,loc)));return s}
+/* šta moći i mane trenutno rade na ovom pozivu */
+function traits(c,t){const C=CALL[c.k],r=[],add=(sr,en,v=0)=>r.push({x:[sr,en],v});
+ if(t.includes('drekavka')&&C.req[0]){const v=up('drekavka')?18:12;add(`Drekavkin krik ruši prepreke: +${v}%.`,`Drekavka’s scream clears the way: +${v}%.`,v)};
+ if(t.includes('roga')&&C.loc=='skola')up('roga')?add('Deca obožavaju Baba Rogu: +10%.','The children adore Baba Roga: +10%.',10):add('Deca beže od Baba Roge: -15%.','The children run from Baba Roga: -15%.',-15);
+ if(t.includes('kvar')&&sour())add('Dr Kvar je loše volje i sabotira: -25%.','Dr Breakdown is in a foul mood and sabotages: -25%.',-25);
+ if(t.includes('moruna')&&NEAR.includes(C.loc))add('Moruna je u svom elementu.','Moruna is in her element.');
+ if(t.includes('moruna')&&!up('moruna')&&FAR.includes(C.loc))add('Moruna se suši daleko od reke.','Moruna dries out far from the river.');
+ const T=(i,n,ok,v)=>t.includes(i)&&tal(i,n)&&ok&&add(`${TAL[i][n][0][0]}: +${v}%.`,`${TAL[i][n][0][1]}: +${v}%.`,v);
+ T('todorac',0,t.length==1,12);T('promaja',1,C.req[1],10);T('roga',1,C.req[3],10);T('ajvar',1,G.t/G.dur<.5,12);T('drekavka',0,C.req[2],12);T('drekavka',1,BOSS.test(c.k)||c.echo,15);
+ T('moruna',0,G.wx,10);T('mrak',0,S.known.includes(c.k),10);T('bezimeni',1,t.length>1,5*(t.length-1));T('vule',0,t.length>2,12);
+ if(t.includes('ajvar')&&late())add('Grof Ajvar slabi pred zoru.','Count Ajvar fades before dawn.');
+ return r}
+const duosOf=t=>DUO.filter(d=>t.includes(d[0])&&t.includes(d[1]));
+function chance(c,team){const r=need(c),f=force(team,CALL[c.k].loc),sum=r.reduce((a,b)=>a+b),fit=r.reduce((a,b,k)=>a+Math.min(b,f[k]),0)/sum;
+ return Math.round(clamp(100*fit**1.6+duosOf(team).reduce((a,d)=>a+d[2],0)+G.mods.luck+(c.bonus||0)+traits(c,team).reduce((a,x)=>a+x.v,0)+(team.some(i=>item(i)=='potkova')?6:0),4,98))}
+const can=i=>G.h[i].s=='ready'&&!G.h[i].no&&!howl(i);
+function squad(mode,lvl){if(mode==2)return IDS.slice(0,6);const a=IDS.slice(0,mode?6+(S.lv>=3)+(S.lv>=5)+(S.lv>=7):LEVEL[lvl].team);if(S.flags.vuk>0&&(mode||lvl>2))a.push('vule');return S.kv&&(mode||lvl==9)?a.filter(i=>i!='kvar'):a}
+function newGame(mode,lvl){if(!mode&&lvl==9){S.kv=S.pm.kvar||S.loy>=60?0:S.loy>=30?1:2;S.flags.kvarok=S.kv?-1:1}
+ const b=mode==2?{centrala:0,garaza:0,ambulanta:0,kuhinja:0}:S.base,L=LEVEL[lvl];
+ G={v:3,mode,lvl,wave:1,t:0,trust:5,score:0,coins:0,ok:0,bad:0,n:1,calls:[],queue:[],team:squad(mode,lvl),h:{},wx:'',mods:{rest:1-.1*b.kuhinja,go:1-.1*b.garaza,wait:1+.1*b.centrala+(!mode&&S.flags.istina?.1:0),luck:0,heal:1+.33*b.ambulanta,mood:1+.3*b.kuhinja}};
+ for(const i of G.team)G.h[i]={s:'ready',t:0,T:1,hurt:0,mood:85,no:0};
+ if(mode==1)waveQ();
+ else if(mode==2){G.day=today();const r=rng(G.day);G.queue=shuffle(pool(true),r).slice(0,14).map((k,i)=>({at:2+i*7,k,mini:!CALL[k].ch&&r()<.3,roll:r()*100}));G.wx=['','magla','sneg','struja'][r()*4|0];G.dur=2+14*7+14}
+ else{const l=typeof L.list=='function'?L.list(S.flags):L.list;G.queue=l.map((k,i)=>({at:2+i*L.gap,k}));G.dur=2+l.length*L.gap+14;G.wx=L.w||'';
+  if(lvl>2)G.off=G.dur*(.3+Math.random()*.3);applyDec();if(lvl==9&&S.kv==2)G.queue.push({at:G.dur*.35,k:'kvar1'})}
+ if(mode!=2&&S.cat==2)G.mods.mood*=1.15;
+ if(!mode&&lvl>0)G.evt=G.dur*(.22+Math.random()*.5);
+ if(mode!=2&&(mode||lvl>0))mission();
+ clearMap();sig=''}
+/* jedna lična misija po smeni ili talasu, za lika od drugog nivoa */
+function mission(){const f=G.team.filter(i=>S.h[i].l>1&&!S.pm[i]&&(S.lv>=3||!NEWLOC.includes(CALL['p_'+i].loc)));if(f.length)G.queue.push({at:G.dur*.45,k:'p_'+pickR(f)})}
+function applyDec(){if(G.mode||G.lvl<8||G.lvl>9)return;G.shield=S.flags.posten?1:0;G.trust=S.flags.mito?4:5}
+const pool=all=>Object.keys(CALL).filter(k=>!BOSS.test(k)&&!own(k)&&k!='vukbes'&&k!='porez'&&(all||S.lv>=10||!CH2.includes(k))&&(all||S.lv>=3||!NEWLOC.includes(CALL[k].loc)));
+function waveQ(){const w=G.wave,gap=Math.max(4.5,10.5-w*.8),n=Math.min(16,6+w);let bag=[];const p=pool().filter(k=>CALL[k].n<=(w<2?2:3));G.queue=[];
+ for(let i=0;i<n;i++){if(!bag.length)bag=shuffle(p);G.queue.push({at:2+i*gap,k:bag.pop()})}
+ if(w%3==0)G.queue.push({at:4+n*gap,k:(S.stars[LAST]?['zmaj1','ala1','voz1','obrad1']:['zmaj1','ala1','voz1'])[(w/3-1)%(S.stars[LAST]?4:3)]});
+ G.t=0;G.dur=n*gap+14;G.evt=w>1?G.dur*(.2+Math.random()*.5):0;if(w>1)mission();G.wx=w>1&&Math.random()<.6?pickR(S.lv>=10?['magla','sneg','struja','eho']:['magla','sneg','struja']):'';G.off=w>2?G.dur*(.3+Math.random()*.3):0}
+function spawn(q){const k=q.k,C=CALL[k];if(G.calls.some(c=>CALL[c.k].loc==C.loc))return false;
+ const w=(own(k)?60:C.n>2?34:28)*G.mods.wait*(G.mode==1?Math.max(.6,1-G.wave*.04):1);
+ G.calls.push({id:G.n++,k,echo:q.echo,s:'wait',t:w,T:w,team:[],roll:q.roll,mini:q.mini??(!C.ch&&(G.mode||G.lvl>0)&&Math.random()<.3)});if(V.t==''&&(PIC(k)&&k.endsWith('1')||k=='kvar1'))show({t:'boss',id:G.n-1});ring();return true}
+function hero(i,s,T){Object.assign(G.h[i],{s,t:T,T})}
+function mood(i,d){const h=G.h[i];h.mood=clamp(h.mood+(i=='todorac'&&d<0&&!up(i)?d*1.5:d),0,100);if(h.mood<18)h.no=1;else if(h.mood>42)h.no=0}
+const restT=(i,x=1)=>11*x*G.mods.rest*(G.h[i].daze?1.5:1)*(G.h[i].tea?.7:1)*(item(i)=='termos'?.7:1);
+function dispatch(c,team){const L=LOC[CALL[c.k].loc],d=Math.hypot(L[0]-HQ[0],L[1]-HQ[1]),go=(2.5+d/95)*G.mods.go*(team.includes('promaja')?up('promaja')?.4:.5:1)*(team.includes('bezimeni')?up('bezimeni')?1.1:1.4:1)*(team.includes('vule')&&tal('vule',1)?.7:1)*(G.wx=='sneg'?1.4:1),soft=team.includes('todorac')&&tal('todorac',1)?.5:1;
+ Object.assign(c,{s:'go',t:go,T:go,team,go});for(const i of team){hero(i,'out',99);mood(i,-17*soft)}beep(440,.08);
+ if(team.includes('mrak')){const w=G.calls.filter(x=>x.s=='wait').sort((a,b)=>a.t-b.t).slice(0,tal('mrak',1)?2:1);if(!up('mrak')&&Math.random()<.2)toast(_('Mrakova senka je otišla svojim poslom','Murk’s shadow wandered off'));else if(w.length){for(const x of w){x.t+=up('mrak')?20:12;x.T=Math.max(x.T,x.t)}toast(_('Senka smiruje poziv: ','The shadow is calming: ')+w.map(x=>tr(CALL[x.k].x[0])).join(', '))}}}
+/* posledice noćnih događaja */
+const all=d=>G.team.forEach(i=>mood(i,d)),trustUp=()=>G.trust=Math.min(5,G.trust+1);
+const hold=(s,n=99)=>G.calls.filter(c=>c.s=='wait').sort((a,b)=>a.t-b.t).slice(0,n).forEach(c=>{c.t=Math.max(4,c.t+s);c.T=Math.max(c.T,c.t)});
+const wake=()=>G.team.forEach(i=>{if(G.h[i].s=='rest')hero(i,'ready',0)});
+/* prvo događaji koje igrač nije video; govornik mora da bude u centrali */
+function pickEvt(){const f=Object.keys(EVT).filter(k=>{const e=EVT[k];return(!e.if||e.if())&&(e.who=='radoje'||G.h[e.who]&&/ready|rest/.test(G.h[e.who].s))}),n=f.filter(k=>!S.ev.includes(k)),g=f.filter(k=>k!=S.lastEv);const k=pickR(n.length?n:g.length?g:f);if(k){S.lastEv=k;if(!S.ev.includes(k))S.ev.push(k)}return k}
+function doEvt(k,j){const o=EVT[k].o[j];if(S.coins<o[2])return null;S.coins-=o[2];const r=o[3]();save();return r}
+function hitTrust(){if(G.shield){G.shield=0;toast(_('Grad ti prašta ovu grešku','The town forgives this one'));return}G.trust=Math.max(0,G.trust-1)}
+function step(dt){if(!G||G.over)return;G.t+=dt;
+ for(const q of[...G.queue])if(q.at<=G.t&&spawn(q))G.queue.splice(G.queue.indexOf(q),1);
+ if(!G.calls.length&&G.queue.length&&G.queue[0].at>G.t+4&&G.t>3&&G.mode!=2)G.queue.forEach(q=>q.at-=dt*2);
+ for(const c of[...G.calls]){c.t-=dt;if(c.t>0)continue;const C=CALL[c.k];
+  if(c.s=='wait'){drop(c);jot(0,c.k);toast(_('Niko nije stigao: ','Nobody came: ')+tr(C.x[0]));if(!own(c.k)){G.bad++;hitTrust();echo(c)}if(!G.mode&&TRACK.includes(c.k))remember(c.k,-1);chain(c.k);beep(170,.3);if(V.t=='call'&&V.id==c.id)close()}
+  else if(c.s=='go'){c.s='work';c.t=c.T=5}
+  else if(c.s=='work'){if((C.ch||c.mini)&&!c.asked){c.asked=1;c.s=C.ch?'ask':'mini';c.t=c.T=14;beep(740,.1);beep(740,.1,.15)}else ready(c)}
+  else if(c.s=='ask'||c.s=='mini'){if(V.t==c.s&&V.id==c.id)close();ready(c)}
+  else c.t=0}
+ for(const i of G.team){const h=G.h[i];if(h.s=='back'||h.s=='rest'){h.t-=dt;if(h.t<=0)h.s=='back'?(hero(i,'rest',restT(i,h.hurt?1.8:1)),h.daze=h.tea=0):hero(i,'ready',0)}
+  if(h.s!='out')mood(i,dt*G.mods.mood*(h.s=='back'?0:.75));
+  if(h.hurt&&h.s!='out')h.hurt=Math.max(0,h.hurt-dt*G.mods.heal)}
+ if(G.trust<=0)return finish(false);
+ if(G.off&&G.t>G.off&&V.t==''){const f=G.team.filter(can).sort((a,b)=>G.h[a].mood-G.h[b].mood)[0];if(f){G.off=0;show({t:'off',id:f})}}
+ if(G.evt&&G.t>G.evt&&V.t==''){G.evt=0;const k=pickEvt();if(k){save();beep(520,.1);show({t:'evt',k})}}
+ if(!G.queue.length&&!G.calls.length)G.mode==1?wave():finish(true)}
+/* u izgubljenom satu promašen poziv zvoni još jednom, teži za 1, i može da vrati poverenje */
+function echo(c){if(G.wx!='eho'||c.echo||BOSS.test(c.k)||G.trust<=0)return false;G.queue.push({at:G.t+9,k:c.k,echo:1,mini:false});return true}
+function ready(c){c.s='done';c.t=1e9;c.T=1e9;beep(990,.12)}
+function drop(c){G.calls.splice(G.calls.indexOf(c),1)}
+function chain(k){if(NEXT[k])G.queue.unshift({at:G.t+3,k:NEXT[k]})}
+function remember(k,v){if(k=='vukbes'){if(v>0)S.flags.vuk=1}else S.flags[k]=v}
+function resolve(c){const ch=c.sure??chance(c,c.team);let r=c.roll??Math.random()*100;const planB=r>=ch&&c.team.includes('kvar')&&tal('kvar',1)&&Math.random()<.25;if(planB)r=Math.random()*ch;const win=r<ch,R={t:'res',k:c.k,win,ch,a:1440+r*3.6,need:need(c),f:force(c.team,CALL[c.k].loc),notes:traits(c,c.team).map(x=>x.x)},N=(a,b)=>R.notes.push([a,b]);
+ if(planB)N('Plan B Dr Kvar je upalio.','Dr Breakdown’s Plan B worked.');
+ for(const d of duosOf(c.team)){R.notes.push(d[3]);const n=d[0]+d[1];if(!S.duos.includes(n))S.duos.push(n)}
+ jot(win,c.k);if(helped(c.k))R.notes.push(HELP[c.k][1]);
+ if(!S.known.includes(c.k))S.known.push(c.k);
+ if(!G.mode&&TRACK.includes(c.k))remember(c.k,win?1:-1);
+ if(!daily()&&c.team.includes('kvar'))loyal(win?4:-5);
+ if(win&&own(c.k)){S.pm[own(c.k)]=1;nameTag();if(c.k=='p_kvar')loyal(100);R.up=own(c.k)}
+ if(win&&c.echo){G.bad=Math.max(0,G.bad-1);G.trust=Math.min(5,G.trust+1);if(!daily())S.echo++;N('Eho je ispravljen: poverenje se vraća.','The echo is set right: trust returns.')}
+ if(win){G.ok++;G.score+=100*CALL[c.k].n+(G.mode==1?G.wave*20:0)+Math.round((c.bonus||0)*2);G.coins+=6*CALL[c.k].n*(c.team.includes('ajvar')&&tal('ajvar',0)?2:1);if(c.team.includes('moruna')&&tal('moruna',1))c.team.forEach(i=>G.h[i].hurt=0);S.solved[c.k]=(S.solved[c.k]||0)+1;
+  for(const i of c.team){mood(i,8);if(daily())continue;const h=S.h[i];h.xp+=1+CALL[c.k].n;if(h.xp>=h.l*5){h.xp-=h.l*5;h.l++;h.pts++;N(`${HERO[i].n[0]} prelazi na nivo ${h.l}.`,`${HERO[i].n[1]} reached level ${h.l}.`)}}}
+ else{c.team.forEach(i=>mood(i,-9));if(own(c.k))N('Lična misija će se ponovo javiti.','The personal mission will come up again.');else if(G.bad++,c.team.includes('ajvar')&&Math.random()<(up('ajvar')?.75:.5))N('Grof Ajvar se naklonio i izvinio. Niko se ne ljuti.','Count Ajvar bowed and apologised. Nobody is angry.');else if(c.team.includes('bezimeni')&&tal('bezimeni',0)&&!G.guard){G.guard=1;N('Štit grada: poverenje ostaje netaknuto.','Shield of the Town: no trust was lost.')}else{hitTrust();N('Grad gubi malo poverenja.','The town loses a little trust.')}
+  if(!own(c.k)&&echo(c))N('Ovaj poziv će se vratiti kao eho.','This call will come back as an echo.');
+  const v=c.team.filter(i=>item(i)!='kaciga');if(!c.team.includes('bezimeni')&&v.length&&Math.random()<.6){const i=pickR(v);G.h[i].hurt=45;N(`${HERO[i].n[0]} ima povredu: slabiji učinak neko vreme.`,`${HERO[i].n[1]} is hurt and will be weaker for a while.`)}}
+ if(c.team.length>1){const o=k=>c.team.filter(i=>i!=k);
+  if(c.team.includes('drekavka')&&!up('drekavka')){o('drekavka').forEach(i=>G.h[i].daze=1);N('Tim je ošamućen od krika i odmaraće se duže.','The team is dazed by the scream and will rest longer.')}
+  if(c.team.includes('promaja')&&!up('promaja')&&!c.team.includes('bezimeni')&&Math.random()<.25){const i=pickR(o('promaja'));if(!G.h[i].hurt&&item(i)!='kaciga'){G.h[i].hurt=25;N(`${HERO[i].n[0]} kija: prehlada od promaje.`,`${HERO[i].n[1]} is sneezing: caught a cold from the draft.`)}}}
+ if(c.team.includes('roga')&&tal('roga',0))c.team.forEach(i=>G.h[i].tea=1);
+ c.team.forEach(i=>hero(i,'back',c.go*(c.team.includes('promaja')&&tal('promaja',0)?.5:1)));drop(c);chain(c.k);save();return R}
+function finish(win){G.over=1;const p=G.ok/Math.max(1,G.ok+G.bad);let st=0;
+ if(G.mode==1){G.rec=G.score>S.best;S.best=Math.max(S.best,G.score);S.wave=Math.max(S.wave,G.wave)}
+ else if(G.mode==2){if(win)G.score+=G.trust*50;G.rec=!(S.daily.d==G.day)||G.score>S.daily.s;if(G.rec)S.daily={d:G.day,s:G.score,ok:G.ok,bad:G.bad};S.dailies++}
+ else if(win){st=p>=.85&&G.trust>=4?3:p>=.6?2:1;G.coins+=20*Math.max(0,st-S.stars[G.lvl]);S.stars[G.lvl]=Math.max(S.stars[G.lvl],st);S.lv=Math.max(S.lv,Math.min(LAST,G.lvl+1));if(G.lvl==9&&S.kv){S.kv=0;S.loy=60}}
+ S.coins+=G.coins;show({t:'end',win,st,ach:achieve()});save();win?[523,659,784].forEach((f,i)=>beep(f,.2,i*.13)):beep(150,.6)}
+function achieve(){const n=ACH.filter(a=>!S.ach.includes(a[0])&&a[2](S)).map(a=>a[0]);S.ach.push(...n);return n}
+function wave(){G.score+=150*G.wave;S.wave=Math.max(S.wave,G.wave);show({t:'wave',b:shuffle(BONUS.map((_,i)=>i)).slice(0,3)})}
+
+/* ---------- zvuk i muzika ---------- */
+let AC;function note(f,d,t,vol,type){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}
+/* zvono starog telefona */
+const ring=()=>{for(let i=0;i<10;i++)beep(i%2?920:1150,.05,i*.045+(i>4?.16:0))};
+function beep(f,d,w=0){if(S.mute||!AC)return;try{note(f,d,AC.currentTime+w,.09,'triangle')}catch(e){}}
+addEventListener('pointerdown',()=>{try{AC=AC||new AudioContext();if(AC.state!='running')AC.resume()}catch(e){}});
+/* originalna tema: takt 7/8, melodija se sklapa u hodu i ubrzava kad ima više poziva */
+const SC=[0,1,4,5,7,8,10,12],BA=[0,0,5,1];let mu={at:0,n:0,mel:[],p:3};
+setInterval(()=>{if(!AC||AC.state!='running'||S.nomusic||document.hidden)return;const busy=G&&!G.over?G.calls.filter(c=>c.s=='wait').length:0,e=G?clamp(.235-busy*.022,.16,.235):.27;
+ if(mu.at<AC.currentTime)mu.at=AC.currentTime+.05;
+ while(mu.at<AC.currentTime+.25){const s=mu.n%7,bar=(mu.n/7|0)%4;
+  if(mu.n%56==0){mu.mel=Array.from({length:14},(_,i)=>{mu.p=clamp(mu.p+pickR([-2,-1,-1,1,1,2]),0,7);return i%7==0||Math.random()<.62?mu.p:-1})}
+  const root=BA[bar];if(s==0||s==2||s==4)note(73.4*2**(root/12),s?.22:.38,mu.at,s?.045:.075,'triangle');if(s==2||s==4||s==6)note(293.7*2**((root+7)/12),.07,mu.at,.014,'square');
+  const m=mu.mel[mu.n%14];if(m>=0)note(293.7*2**(SC[m]/12),.34,mu.at,.034,'triangle');
+  if(!S.mute&&Math.random()<.02)for(let j=0;j<4;j++)note(4300,.03,mu.at+j*.06,.006,'sine');
+  mu.at+=e;mu.n++}},80);
+
+/* ---------- grad i HUD / town and HUD ---------- */
+const ov=$('#ov'),map=$('#map'),W3=window.World||null,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* bez WebGL-a ostaje nacrtana mapa */
+if(!W3||!W3.init($('#gl'),S.low)){map.insertAdjacentHTML('afterbegin',town('m'));document.body.classList.add('flat')}
+let pins={},toks={},sig='',tm,csig='',rect={x:0,y:0,w:1,h:1},seen={},lastTrust=5;
+const photo=(i,c='')=>`<img src="img/${i}-full.webp" alt="" ${c}>`;
+$('#lb').innerHTML=Object.keys(LOC).map(()=>'<span></span>').join('');
+const jot=(w,k)=>{(G.log||=[]).unshift([w,k]);G.log.length=Math.min(G.log.length,9)};
+function clearMap(){for(const o of[pins,toks])for(const k in o){o[k].remove();delete o[k]}seen={};lastTrust=5}
+function toast(s){const e=$('#toast');e.textContent=s;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),2600)}
+/* mesto na mapi u pikselima ekrana */
+const spot=(x,y,up=0)=>{if(W3?.ok)return W3.screen(x,y,up);const k=Math.min(rect.w/1000,rect.h/640);return[rect.x+rect.w/2+(x-500)*k,rect.y+rect.h/2+(y-320)*k-up*4]};
+const way=(l,q)=>W3?.ok?W3.route(l,q):{x:HQ[0]+(LOC[l][0]-HQ[0])*q,y:HQ[1]+(LOC[l][1]-HQ[1])*q};
+const put=(e,p)=>e.style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`;
+function tok(id,p){let e=toks[id];if(!e){e=toks[id]=document.createElement('div');e.className='tok';e.innerHTML=face(id);map.append(e)}e.hidden=false;put(e,p);e.used=1}
+const smile=m=>`<svg class="md" viewBox="0 0 20 20" role="img" aria-label="${_('Raspoloženje','Mood')} ${Math.round(m/20)*20}%"><circle cx="10" cy="10" r="9" fill="${m>55?'#69b37c':m>30?'#f0dca8':'#dc452f'}"/><circle cx="7" cy="8" r="1.4"/><circle cx="13" cy="8" r="1.4"/><path d="${m>55?'M6 12q4 4 8 0':m>30?'M6 13h8':'M6 14q4-4 8 0'}" fill="none" stroke="#1c1408" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+const urgent=c=>c.s=='ask'||c.s=='mini'||(c.s=='wait'&&c.t/c.T<.35&&!(G.wx=='struja'&&!G.team.includes('kvar')));
+/* jedan kadar 3D grada: šta zove, ko je gde na putu, gde gleda kamera */
+function scene(dt){const wide=innerWidth>859,m=$('#mapwrap').getBoundingClientRect(),c=G&&/^(call|ask|mini|boss)$/.test(V.t)&&G.calls.find(c=>c.id==V.id),loc=c?CALL[c.k].loc:G&&V.t=='res'?CALL[V.k].loc:null;
+ rect=loc?wide?{x:0,y:60,w:innerWidth*({call:.52,res:.36,ask:.3,mini:.3}[V.t]||1),h:innerHeight-90}:{x:0,y:40,w:innerWidth,h:innerHeight*(V.t=='call'?.2:.9)}:{x:m.x+4,y:m.y+30,w:Math.max(60,m.width-8),h:Math.max(60,m.height-34)};
+ if(!W3?.ok){const g=map.querySelector('svg');if(g){const k=Math.min(rect.w/1000,rect.h/640);g.style.cssText=`left:${rect.x+rect.w/2-500*k}px;top:${rect.y+rect.h/2-320*k}px;width:${1000*k}px;height:${640*k}px`}return}
+ const calls=[],vans=[],home={};
+ if(G){for(const c of G.calls){const l=CALL[c.k].loc,h=urgent(c);calls.push({loc:l,hot:h,c:c.s=='done'?[.35,1,.5]:h?[1,.2,.08]:own(c.k)?[1,.75,.2]:c.echo?[.6,.4,1]:c.s=='wait'?[1,.62,.22]:[.3,.6,1]});if(c.team.length)vans.push({loc:l,q:c.s=='go'?1-c.t/c.T:.985,park:c.s!='go'})}
+  for(const i of G.team){const h=G.h[i];if(h.s=='back'&&h.loc)home[h.loc+h.T]={loc:h.loc,q:h.t/h.T,back:1}}vans.push(...Object.values(home))}
+ W3.frame(dt,{menu:!G,rect,focus:loc,calm,calls,vans,wx:G?G.wx:'',min:G?Math.min(480,480*G.t/G.dur)+1320:Date.now()/60000%720,tod:!G?.05:V.t=='end'?V.win?1.25:.6:G.mode==1?.4:Math.min(1,G.t/G.dur)})}
+function draw(){if(!G)return;
+ const m=Math.min(480,480*G.t/G.dur|0),hh=(22+(m/60|0))%24;$('#clock').textContent=G.mode==1?_('Talas ','Wave ')+G.wave:`${String(hh).padStart(2,'0')}:${String(m%60/10|0)}0`;
+ $('#prog i').style.width=Math.min(100,100*G.t/G.dur)+'%';const sc=$('#score'),v=+sc.textContent||0;if(v!=G.score)sc.textContent=v<G.score?Math.min(G.score,v+Math.max(1,Math.ceil((G.score-v)/9))):G.score;
+ const live={},dark=G.wx=='struja'&&!G.team.includes('kvar'),wide=innerWidth>859;for(const k in toks)toks[k].used=0;
+ for(const c of G.calls){live[c.id]=1;const l=CALL[c.k].loc,[x,y,n]=LOC[l];let e=pins[c.id];
+  if(!e){e=pins[c.id]=document.createElement('button');e.className='pin';e.innerHTML='<span></span><em></em>';e.dataset.pin=c.id;map.append(e)}
+  put(e,spot(x,y,(W3?.ok?W3.top(l):0)+1.6));
+  const lab={wait:own(c.k)?'★':c.echo?'↺':'!',go:'…',work:'…',ask:'?',mini:'~',done:'✓'}[c.s];if(e.lab!=lab+S.lang){e.lab=lab+S.lang;e.firstChild.textContent=lab;e.lastChild.textContent=tr(n);e.setAttribute('aria-label',`${tr(CALL[c.k].x[0])}, ${tr(n)}`)}
+  const hot=urgent(c),act=c.s=='ask'||c.s=='mini',p=c.s=='done'||(dark&&c.s=='wait')?100:c.s=='go'||c.s=='work'?100-100*c.t/c.T:100*c.t/c.T;
+  e.classList.toggle('hot',hot);e.classList.toggle('ok',c.s=='done');e.style.setProperty('--p',p);e.style.setProperty('--c',hot?'#ff5a3c':c.s=='wait'||act?'#ffc766':c.s=='done'?'#7fd694':'#7fb2ff');
+  if(c.team.length){const r=way(l,c.s=='go'?1-c.t/c.T:.985),pin=spot(x,y,(W3?.ok?W3.top(l):0)+1.6),s=c.s=='go'?spot(r.x,r.y,2.8):[pin[0],pin[1]+(wide?66:42)];c.team.forEach((i,j)=>{tok(i,[s[0]+(j-(c.team.length-1)/2)*(wide?34:26),s[1]]);G.h[i].loc=l})}}
+ for(const k in pins)if(!live[k]){pins[k].remove();delete pins[k]}
+ const g={};for(const i of G.team){const h=G.h[i];if(h.s=='back'&&h.loc)(g[h.loc+h.T]||=[]).push(i)}
+ for(const a of Object.values(g)){const h=G.h[a[0]],r=way(h.loc,h.t/h.T),s=spot(r.x,r.y,2.8);a.forEach((i,j)=>tok(i,[s[0]+(j-(a.length-1)/2)*(wide?34:26),s[1]]))}
+ for(const k in toks)if(!toks[k].used)toks[k].hidden=true;
+ const busy=new Set(G.calls.map(c=>CALL[c.k].loc));Object.keys(LOC).forEach((k,i)=>{const e=$('#lb').children[i],s=spot(LOC[k][0],LOC[k][1]+22);e.style.transform=`translate(${s[0].toFixed(1)}px,${s[1].toFixed(1)}px) translate(-50%,0)`;e.style.display=busy.has(k)||V.t||(!G.mode&&G.lvl<3&&NEWLOC.includes(k))?'none':''});
+ map.style.visibility=V.t&&V.t!='pause'?'hidden':'';
+ if(G.trust!=lastTrust){const lost=G.trust<lastTrust;lastTrust=G.trust;if(lost){const f=$('#flash');f.classList.remove('on');f.offsetWidth;f.classList.add('on');W3?.shake(.7)}}
+ const cs=S.lang+G.n+G.calls.map(c=>c.id+c.s+urgent(c)).join()+(G.log||[]).length+G.ok+'/'+G.bad+G.lvl+G.mode;
+ if(cs!=csig){csig=cs;const st={wait:_('čeka','waiting'),go:_('tim je na putu','team on the way'),work:_('tim radi','team at work'),ask:_('traži odluku','needs a decision'),mini:_('veza puca','signal breaking up'),done:_('pročitaj ishod','read the outcome')};
+  $('#calls').innerHTML=G.calls.map(c=>{const n=!seen[c.id];seen[c.id]=1;return`<button class="tick ${n?'new':urgent(c)?'hot':''} ${c.s=='done'?'ok':''} ${own(c.k)?'star':''}" data-pin="${c.id}">${tr(CALL[c.k].x[0])}<small>${st[c.s]}</small><i data-bar="${c.id}"></i></button>`}).join('')||`<p>${_('Telefon ćuti. Za sada.','The phone is quiet. For now.')}</p>`;
+  $('#log').innerHTML=(G.log||[]).map(l=>`<p class="${l[0]?'w':'l'}">${tr(CALL[l[1]].x[0])}: ${l[0]?_('rešeno','solved'):_('propalo','failed')}</p>`).join('')}
+ document.querySelectorAll('[data-bar]').forEach(e=>{const c=G.calls.find(c=>c.id==e.dataset.bar);if(c)e.style.width=(c.s=='done'||(dark&&c.s=='wait')?100:100*c.t/c.T)+'%'});
+ const lvl=m=>m>55?2:m>30?1:0,s=S.lang+G.wx+G.mode+G.lvl+G.team.map(i=>G.h[i].s+(G.h[i].hurt>0)+G.h[i].no+can(i)+lvl(G.h[i].mood)).join()+G.trust;
+ if(s!=sig){const deal=!sig;sig=s;$('#wl').textContent=!G.wx?'':G.wx=='struja'&&!dark?_('Nema struje, ali Dr Kvar drži satove','Blackout, but Dr Breakdown keeps the timers on'):G.wx=='magla'&&G.team.includes('vule')?_('Magla, ali Vule sve nanjuši','Fog, but Vule can smell it all'):tr(WX[G.wx]);
+  $('#trust').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<G.trust?'':'off'}"></i>`).join('');const R=$('#roster');R.className=(G.team.length>6?'many':'')+(deal?' deal':'');
+  R.innerHTML=G.team.map((i,j)=>{const h=G.h[i];return`<button class="hero ${h.s} ${can(i)?h.hurt?'':'idle':'busy'} ${h.hurt?'hurt':''}" style="--i:${j}" data-hero="${i}">${photo(i)}${smile(h.mood)}<b>${nm(i)}</b><small>${h.s=='ready'?h.no?_('Odbija','Refuses'):howl(i)?_('Zavija','Howling'):h.hurt?_('Povreda','Hurt'):_('Slobodno','Free'):{out:_('Na terenu','Out'),back:_('Vraća se','Returning'),rest:_('Odmor','Resting')}[h.s]}</small><div class="ln"><i></i></div></button>`}).join('')}
+ document.querySelectorAll('#roster .ln i').forEach((e,j)=>{const h=G.h[G.team[j]];if(h)e.style.width=(h.s=='ready'?100:h.s=='rest'?100-100*h.t/h.T:0)+'%'})}
+
+/* ---------- prozori ---------- */
+const stats=(st,x=0)=>`<div class="st">${st.map((v,i)=>`<span>${icon(i)}${Math.max(0,v-x)}</span>`).join('')}</div>`;
+const barsN=(r,f)=>`<div class="need">${r.map((v,k)=>v?`<div><span class="row" style="gap:5px;flex-wrap:nowrap">${icon(k)}${tr(STAT[k])}</span><u><i style="width:${Math.min(100,100*f[k]/v)}%"></i></u><span>${f[k]} / ${v}</span></div>`:'').join('')}</div>`;
+const B=(a,sr,en,c='ghost',d='')=>`<button class="btn ${c}" data-a="${a}" ${d}>${_(sr,en)}</button>`;
+const mine=()=>squad(1);
+/* biranje talenta: dva dugmeta za svakog ko je stigao do trećeg nivoa */
+const talBtns=i=>`<div class="tal">${TAL[i].map((t,n)=>`<button data-tal="${i},${n}"><b>${tr(t[0])}</b><small>${tr(t[1])}</small></button>`).join('')}</div>`;
+function talents(){const ids=(G?G.team:mine()).filter(i=>S.h[i].l>=TLVL&&S.tal[i]==null);return ids.length?`<h3>${_('Izaberi talenat','Choose a talent')}</h3>${ids.map(i=>`<div class="talrow"><div class="t">${face(i)}<b>${nm(i)}</b></div>${talBtns(i)}</div>`).join('')}`:''}
+function points(){if(daily())return'';const ids=(G?G.team:mine()).filter(i=>S.h[i].pts);return talents()+(ids.length?`<h3>${_('Novi poeni za tim','New points for the team')}</h3><div class="pick">${ids.map(i=>`<div class="c"><div class="t">${face(i)}${nm(i)}</div>${S.h[i].st.map((v,k)=>`<button class="plus" data-up="${i},${k}" aria-label="${tr(STAT[k])} +1" ${v>8?'disabled':''}>${icon(k)}${v} +</button>`).join('')}</div>`).join('')}</div>`:'')}
+const star=(on,i,w=70)=>`<svg class="${on?'on':''}" style="--i:${i}" width="${w}" height="${w}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l3.300 7 7.700.900-5.700 5.200 1.500 7.600L12 18l-6.800 3.700 1.500-7.600L1 8.900 8.700 8z"/></svg>`;
+const coin=()=>`<span class="tag">${S.coins} ${_('novčića','coins')}</span>`;
+const foggy=c=>G.wx=='magla'&&!G.team.includes('vule')&&!G.team.some(i=>item(i)=='lampa')&&!S.known.includes(c.k);
+const wavePath=(v,a=34)=>{let p='';for(let x=0;x<=400;x+=4)p+=(x?'L':'M')+x+' '+(60+a*Math.sin(x/400*Math.PI*2*(2+v*.07))).toFixed(1);return p};
+const shareText=()=>_(`Tmurovac, dnevna smena ${S.daily.d}: ${S.daily.s} poena, rešeno ${S.daily.ok}, propalo ${S.daily.bad}.`,`Tmurovac daily shift ${S.daily.d}: ${S.daily.s} points, ${S.daily.ok} solved, ${S.daily.bad} failed.`);
+const pic=k=>k=='kvar1'||k=='kvar2'?`<img class="ban" src="img/kvar-full.webp" alt="" style="object-position:50% 22%">`:PIC(k)?`<img class="ban" src="img/${PIC(k)}.webp" alt="">`:'';
+/* razgovor: veliki portret i tekst koji se ispisuje */
+const vn=(id,text,btns,head='',row='')=>`<div class="vn"><div class="vnp">${photo(id)}</div><div class="vnb"><b>${id=='radoje'?_('Šef Radoje','Chief Radoje'):tr(HERO[id].n)}</b>${head}<p data-ty>${text}</p><div class="vna ${row}">${btns}</div></div></div>`;
+const VIEW={
+ boss:()=>{const c=G.calls.find(c=>c.id==V.id),x=CALL[c.k].x;return`<div class="sheet paper"><img class="ban tall" src="img/${PIC(c.k)||'kvar-full'}.webp" alt=""><div><small>${_('Veliki događaj','Major event')}: ${tr(LOC[CALL[c.k].loc][2])}</small><h2>${tr(x[0])}</h2></div><p>${tr(x[1])}</p>${B('close','Prvo ostali pozivi','Other calls first')}<button class="btn go" data-pin="${c.id}">${_('Biraj tim','Choose the team')}</button></div>`},
+ menu:()=>{const l=S.lv,done=S.stars[LAST],it=(d,a,b,x='',c='')=>[d,a,b,x,c];return`<div class="title"><button class="lang" data-a="lang">${_('English','Srpski')}</button><div class="logo"><h1>Tmurovac</h1><p>${_('Noćna smena je tvoja. Grad zove, a ti biraš koga šalješ.','The night shift is yours. The town calls, you choose who to send.')}</p></div>
+ <nav class="mm">${[it(`data-lv="${l}"`,done?'Igraj ponovo':S.stars[0]?'Nastavi priču':'Počni prvu noć',done?'Play again':S.stars[0]?'Continue the story':'Start the first night',`${l+1}. ${tr(LEVEL[l].n)}`,'main'),it('data-a="shifts"','Sve smene','All shifts'),it('data-a="endless"','Beskrajna noć','Endless Night',S.best?_('rekord ','best ')+S.best:''),it('data-a="daily"','Dnevna smena','Daily Shift',S.daily.d==today()?_('danas ','today ')+S.daily.s:''),it('data-a="team"','Tim','Team'),it('data-a="base"','Baza','Base',S.coins+_(' novčića',' coins')),it('data-a="album"','Album','Album'),it('data-a="help"','Kako se igra','How to play'),it('data-a="set"','Podešavanja','Settings')].map(([d,a,b,x,c],i)=>`<button ${d} class="${c}" style="--i:${i}">${_(a,b)}${x?`<small>${x}</small>`:''}</button>`).join('')}</nav></div>`},
+ shifts:()=>{const l=S.lv,g=(a,b)=>`<div class="nights">${LEVEL.slice(a,b).map((x,j)=>{const i=a+j;return`<button data-lv="${i}" class="${i==l?'now':''}" ${i>l?'disabled':''} aria-label="${i+1}. ${i>l?_('zaključano','locked'):tr(x.n)}, ${S.stars[i]}/3"><b>${i+1}</b><span>${i>l?'???':tr(x.n)}</span><span class="pips">${[1,2,3].map(k=>`<i class="${k<=S.stars[i]?'on':''}"></i>`).join('')}</span></button>`}).join('')}</div>`;return`<div class="sheet wide"><h2>${_('Sve smene','All shifts')}</h2><h3>${_('Prvo poglavlje: Noć','Chapter one: The Night')}</h3>${g(0,10)}${l>9?`<h3>${_('Drugo poglavlje: Trinaesti sat','Chapter two: The Thirteenth Hour')}</h3>${g(10,15)}`:''}${B('back','Zatvori','Close','go')}</div>`},
+ say:()=>{const l=V.l[V.i];return vn(l[0],_(l[1],l[2]),B('skip','Preskoči','Skip')+(V.i<V.l.length-1?B('next','Dalje','Next','go'):B('next','Počni smenu','Start shift','go')),'','row')},
+ dec:()=>{const d=LEVEL[G.lvl].dec;return`<div class="sheet paper"><div><small>${_('Ova odluka se pamti','This decision will be remembered')}</small><h2>${tr(d.q)}</h2></div>${d.o.map((o,j)=>`<button class="btn" data-dec="${j}" style="text-align:left">${tr(o[0])}<br><small style="color:var(--soft)">${tr(o[1])}</small></button>`).join('')}</div>`},
+ off:()=>vn(V.id,_('Šefe, mogu li malo da odmorim? Kod kuće me čekaju.','Boss, could I take a breather? They’re waiting for me at home.'),`<button class="btn" data-a="offyes">${_('Idi, zaslužio je odmor ceo tim','Go, the team has earned some rest')}<br><small>${_('Nema ga oko pola minuta, a svima raste raspoloženje','Away for about half a minute, but everyone cheers up')}</small></button><button class="btn" data-a="offno">${_('Ne večeras','Not tonight')}<br><small>${_('Ostaje, ali loše volje','Stays, in a bad mood')}</small></button>`),
+ evt:()=>{const e=EVT[V.k];return vn(e.who,tr(V.out||e.x),V.out?B('close','Nazad na posao','Back to work','go'):e.o.map((o,j)=>`<button class="btn" data-evt="${j}" ${S.coins<o[2]?'disabled':''}>${tr(o[0])}${o[2]?` (${o[2]} ${_('novčića','coins')})`:''}<br><small>${tr(o[1])}</small></button>`).join(''),`<h2>${tr(e.n)}</h2>`,V.out?'row':'')},
+ call:()=>{const c=G.calls.find(c=>c.id==V.id),d=CALL[c.k],kn=S.known.includes(c.k),r=need(c),ch=sel.length?chance(c,sel):0,rel=duosOf(sel).filter(x=>S.duos.includes(x[0]+x[1]));let tx=tr(d.x[1]);if(foggy(c))tx=tx.split(/(?<=[.!?]) /)[0]+' '+_('Ostatak guta magla...','The fog swallows the rest...');
+  const n=!sel.length?0:ch>84?4:ch>62?3:ch>38?2:1,w=[_(`Izaberi do ${d.n} ${d.n==1?'osobu':'osobe'}`,`Pick up to ${d.n}`),_('Klimavo','Shaky'),_('Može na obe strane','Could go either way'),_('Izgleda dobro','Looks good'),_('Skoro sigurno','Almost certain')][n],ex=n&&(sel.includes('roga')||kn),miss=own(c.k)&&!sel.includes(own(c.k));
+  return`<div class="sheet paper file"><span class="loc">${own(c.k)?_('Lična misija','Personal mission')+': '+nm(own(c.k))+', ':''}${c.echo?_('Eho, druga prilika','Echo, a second chance')+': ':''}${tr(LOC[d.loc][2])}</span>${pic(c.k)}<h2>${tr(d.x[0])}</h2><p class="tx">${tx}</p>${helped(c.k)?`<small>${tr(HELP[c.k][1])}</small>`:''}${kn?barsN(r,force(sel,d.loc)):''}
+  <div class="slots">${Array.from({length:d.n},(_x,j)=>`<div class="slot ${sel[j]?'on':''}">${sel[j]?photo(sel[j]):'?'}</div>`).join('')}<div class="odds" aria-live="polite"><b class="${ex&&!miss?'pc':''}">${miss?_('Čeka se ','Waiting for ')+nm(own(c.k)):ex?ch+'%':w}</b><div class="meter" data-n="${miss?0:n}"><i></i><i></i><i></i><i></i></div><small>${sel.length?traits(c,sel).map(x=>tr(x.x)).concat(rel.map(x=>tr(x[3]))).join(' '):_('Vreme teče, ali sporije.','Time still runs, but slower.')}</small></div></div>
+  <div class="deck">${G.team.map(i=>{const h=G.h[i];return`<button data-pick="${i}" class="${sel.includes(i)?'on':''}" aria-pressed="${sel.includes(i)}" ${can(i)?'':'disabled'}>${photo(i)}<b>${nm(i)}</b>${stats(eff(i),h.hurt?1:0)}</button>`}).join('')}</div>
+  <div class="row acts">${B('close','Nazad','Back')}<button class="btn go" data-a="send" ${sel.length&&!miss?'':'disabled'}>${_('Pošalji','Send')} ${sel.length} / ${d.n}</button></div></div>`},
+ ask:()=>{const c=G.calls.find(c=>c.id==V.id),d=CALL[c.k].ch,f=force(c.team,CALL[c.k].loc),x=extra();return`<div class="sheet paper"><div><small>${tr(CALL[c.k].x[0])}</small><h2>${tr(d[0])}</h2></div>${[1,2].map(j=>{const[t,k,n]=d[j],ok=f[k]>=n+x;return`<button class="btn" data-opt="${j}" style="text-align:left"><span class="row" style="flex-wrap:nowrap">${icon(k)}<span>${tr(t)}<br><small style="color:var(--soft)">${tr(STAT[k])} ${f[k]} / ${n+x}: ${ok?_('sigurno prolazi','sure thing'):_('rizično, ','risky, ')+risk(c)+'%'}</small></span></span></button>`}).join('')}<button class="btn ghost" data-opt="0">${_('Neka tim odluči','Let the team decide')}: ${chance(c,c.team)}%</button></div>`},
+ mini:()=>`<div class="sheet paper"><div><small>${_('Veza sa terenom puca','The field radio is breaking up')}</small><h2>${_('Uhvati frekvenciju','Find the frequency')}</h2></div><p>${_('Pomeraj klizač dok se žuti talas ne poklopi sa crvenim. Što bliže, to veća šansa za tim.','Move the slider until the yellow wave matches the red one. The closer, the better the team’s chances.')}</p><svg class="wave" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="${wavePath(V.goal)}" fill="none" stroke="#c4452f" stroke-width="9"/><path id="mw" d="${wavePath(V.f)}" fill="none" stroke="#ffd24d" stroke-width="4"/></svg><input type="range" id="freq" min="0" max="100" step="1" value="${V.f}" aria-label="${_('Frekvencija','Frequency')}"><div class="tl"><i id="mt" style="width:100%"></i></div>${B('tune','To je to','That’s it','go')}</div>`,
+ res:()=>`<div class="sheet paper res"><div><small>${_('Šansa','Chance')} ${V.ch}%</small><h2>${tr(CALL[V.k].x[0])}</h2></div><div class="dial" style="--w:${V.ch};--a:0deg" role="img" aria-label="${_('Kazaljka sreće','Dial of luck')}"><i></i></div><div id="out"><div class="stamp ${V.win?'ok':'no'}">${V.win?_('Rešeno!','Solved!'):_('Nije uspelo','It didn’t work')}</div>${V.win?pic(V.k):''}<p style="font-size:18px">${tr(CALL[V.k].x[V.win?2:3])}</p>${V.up?`<div class="up"><b>${_('Jača moć','Stronger power')}: ${nm(V.up)}</b><br>${tr(PLUS[V.up])}</div>`:''}${barsN(V.need,V.f)}${V.notes.length?`<div>${V.notes.map(n=>`<small style="display:block">${tr(n)}</small>`).join('')}</div>`:''}</div>${B('close','Dalje','Continue','go')}</div>`,
+ pause:()=>`<div class="sheet"><h2>${_('Pauza','Paused')}</h2>${B('close','Nastavi','Resume','go')}${B('help','Kako se igra','How to play')}${B('set','Podešavanja','Settings')}${B('again','Ponovi od početka','Restart')}${B('menu','Izađi u meni','Quit to menu')}</div>`,
+ hero:()=>{const i=V.id,h=S.h[i];return`<div class="sheet"><div class="who"><img src="img/${i}-full.webp" alt="" width="640" height="800"><div><h2>${tr(HERO[i].n)}</h2><small>${daily()?_('Dnevna smena: osnovne osobine','Daily shift: base stats'):_(`Nivo ${h.l}, iskustvo ${h.xp} od ${h.l*5}`,`Level ${h.l}, ${h.xp} of ${h.l*5} experience`)}</small><p><b>${_('Moć','Power')}:</b> ${tr(HERO[i].perk)}</p><p><b>${_('Mana','Flaw')}:</b> ${tr(HERO[i].flaw)}</p></div></div>${daily()?'':`<div class="up"><b>${_('Lična misija','Personal mission')}:</b> ${S.pm[i]?tr(PLUS[i]):h.l>1?_('čeka te u nekoj od sledećih smena.','waiting in one of your next shifts.'):_('otključava se na nivou 2.','unlocks at level 2.')}</div>`}${daily()?'':S.tal[i]!=null?`<div class="up"><b>${_('Talenat','Talent')}: ${tr(TAL[i][S.tal[i]][0])}</b><br>${tr(TAL[i][S.tal[i]][1])}</div>`:h.l>=TLVL?`<b>${_('Izaberi talenat','Choose a talent')}</b>${talBtns(i)}`:`<small>${_(`Talenat se bira na nivou ${TLVL}.`,`A talent is chosen at level ${TLVL}.`)}</small>`}${i=='kvar'&&!daily()?`<div class="need"><div><span>${_('Lojalnost','Loyalty')}</span><u><i style="width:${S.loy}%"></i></u><span>${S.loy}%</span></div></div>`:''}${item(i)?`<small>${tr(ITEM[item(i)][0])}: ${tr(ITEM[item(i)][1])}</small>`:''}${barsN([9,9,9,9],eff(i))}${DUO.filter(d=>d.includes(i)&&S.duos.includes(d[0]+d[1])).map(d=>`<small>${tr(d[3])}</small>`).join('')}${B('close','Zatvori','Close','go')}</div>`},
+ team:()=>`<div class="sheet wide"><div class="row" style="justify-content:space-between"><h2>${_('Tim','Team')}</h2>${coin()}</div>${points()}<div class="pick">${mine().map(i=>`<div class="c"><div class="t">${face(i)}<span>${nm(i)}</span></div>${stats(eff(i))}<small style="line-height:1.25">${tr(HERO[i].perk)}</small><small style="line-height:1.25"><b>${_('Mana','Flaw')}:</b> ${tr(HERO[i].flaw)}</small>${S.tal[i]!=null?`<small style="line-height:1.25"><b>${tr(TAL[i][S.tal[i]][0])}:</b> ${tr(TAL[i][S.tal[i]][1])}</small>${G&&!G.over?'':`<button class="eq" data-swap="${i}" ${S.coins<TCOST?'disabled':''}>${_('Zameni talenat','Swap talent')}: ${TCOST}</button>`}`:''}${S.items.length?`<button class="eq" data-eq="${i}">${_('Oprema','Gear')}: ${S.eq[i]?tr(ITEM[S.eq[i]][0]):_('ništa','none')}</button>`:''}</div>`).join('')}</div>${S.items.length?`<small>${_('Pritisni opremu da je promeniš. Svaki komad nosi jedna osoba.','Tap the gear to change it. Each piece is worn by one person.')}</small>`:''}<div class="row">${B('base','Baza','Base')}${B('back','Zatvori','Close','go')}</div></div>`,
+ base:()=>`<div class="sheet wide"><div class="row" style="justify-content:space-between"><h2>${_('Baza','Base')}</h2>${coin()}</div><div class="shop">${Object.entries(BASE).map(([k,b])=>{const l=S.base[k];return`<div><b>${tr(b[0])}</b><small>${tr(b[1])}</small><span class="pips">${[1,2,3].map(j=>`<i class="${j<=l?'on':''}"></i>`).join('')}</span><button class="btn go" data-buy="${k}" ${l>2||S.coins<BCOST[l]?'disabled':''}>${l>2?_('Sređeno do kraja','Fully upgraded'):_('Nadogradi za ','Upgrade for ')+BCOST[l]}</button></div>`}).join('')}</div><h3>${_('Oprema','Gear')}</h3><div class="shop">${Object.entries(ITEM).map(([k,b])=>{const h=S.items.includes(k);return`<div><b>${tr(b[0])}</b><small>${tr(b[1])}</small><button class="btn ${h?'ghost':'go'}" data-buy="${k}" ${h||S.coins<b[2]?'disabled':''}>${h?_('Imaš','Owned'):_('Kupi za ','Buy for ')+b[2]}</button></div>`}).join('')}</div><div class="row">${B('team','Raspodeli opremu','Hand out gear')}${B('back','Zatvori','Close','go')}</div></div>`,
+ album:()=>{const ks=Object.keys(CALL);return`<div class="sheet wide"><h2>Album</h2><h3>${_('Dostignuća','Achievements')} ${S.ach.length} / ${ACH.length}</h3><div class="cases">${ACH.map(a=>S.ach.includes(a[0])?`<b>${tr(a[1])}</b>`:`<span class="no">${tr(a[1])}</span>`).join('')}</div><h3>${_('Rešeni slučajevi','Solved cases')} ${Object.keys(S.solved).length} / ${ks.length}</h3><div class="cases">${ks.map(k=>S.solved[k]?`<b>${tr(CALL[k].x[0])}</b>`:`<span class="no">${tr(LOC[CALL[k].loc][2])}: ???</span>`).join('')}</div><h3>${_('Parovi','Pairs')} ${S.duos.length} / ${DUO.length}</h3>${DUO.map(d=>S.duos.includes(d[0]+d[1])?`<div><b>${nm(d[0])} + ${nm(d[1])} (${d[2]>0?'+':''}${d[2]}%)</b><br><small>${tr(d[3])}</small></div>`:'').join('')||`<small>${_('Pošalji ih zajedno i saznaćeš ko se s kim slaže.','Send them out together to learn who gets along.')}</small>`}${B('back','Zatvori','Close','go')}</div>`},
+ set:()=>`<div class="sheet"><h2>${_('Podešavanja','Settings')}</h2><button class="btn ghost" data-a="lang">${_('Jezik: srpski','Language: English')}</button><button class="btn ghost" data-a="music">${_('Muzika','Music')}: ${S.nomusic?_('isključena','off'):_('uključena','on')}</button><button class="btn ghost" data-a="mute">${_('Zvuk','Sound')}: ${S.mute?_('isključen','off'):_('uključen','on')}</button><button class="btn ghost" data-a="gfx">${_('Grafika','Graphics')}: ${S.low?_('štedljiva','battery saver'):_('puna','full')}</button>${document.fullscreenEnabled?`<button class="btn ghost" data-a="full">${_('Ceo ekran','Full screen')}</button>`:''}${G?'':V.sure?B('wipe','Sigurno? Briše ceo napredak','Sure? This erases all progress',''):B('ask0','Obriši napredak','Erase progress')}${B('back','Zatvori','Close','go')}</div>`,
+ help:()=>`<div class="sheet"><h2>${_('Kako se igra','How to play')}</h2><p>${_('Pritisni krug na mapi i pročitaj poziv. Opis nagoveštava koje osobine trebaju, a tačne brojeve vidiš tek kad si taj slučaj već imao.','Tap a circle on the map and read the call. The description hints at what is needed. You only see exact numbers for cases you have handled before.')}</p><div class="st">${STAT.map((s,i)=>`<span>${icon(i)}${tr(s)}</span>`).join('')}</div><p>${_('Što tim bolje pokriva potrebe, veći je zeleni deo brojčanika. Na „?“ donosiš odluku, na „~“ hvataš radio-vezu, a na „✓“ čitaš ishod.','The better the team covers the needs, the larger the green part of the dial. “?” asks for a decision, “~” is a radio puzzle and “✓” shows the outcome.')}</p><p>${_('Propušten ili neuspeo poziv ruši poverenje. Ko stalno ide na teren, gubi volju i na kraju odbija poziv, pa menjaj ljude.','A missed or failed call costs trust. Anyone sent out all the time loses heart and starts refusing, so rotate your people.')}</p><p>${_('Ishodi iz priče se pamte: kome pomogneš, možda ti se vrati.','The story remembers: help someone and they may return the favour.')}</p><p>${_('U drugom poglavlju neke noći imaju eho: promašen poziv zazvoni još jednom, malo teži. Rešiš li ga, poverenje se vraća.','In chapter two some nights have an echo: a failed or missed call rings once more, slightly harder. Solve it and the trust comes back.')}</p><p>${_('Na nivou 3 svako bira jedan od dva talenta. U prozoru Tim možeš da ga zameniš za novčiće.','At level 3 everyone picks one of two talents. You can swap it for coins on the Team screen.')}</p><p>${_('Ponekad neko uđe u centralu sa molbom ili nevoljom. Vreme tada stoji, a tvoj izbor menja ostatak smene.','Now and then someone walks up to the desk with a request or a problem. Time stops, and your choice changes the rest of the shift.')}</p><small>${_('Tastatura: 1 do 9 bira tim, Enter šalje, Esc zatvara, razmak je pauza.','Keyboard: 1 to 9 picks the team, Enter sends, Esc closes, Space pauses.')}</small>${B('back','Jasno','Got it','go')}</div>`,
+ wave:()=>`<div class="sheet"><div><small>${_(`Talas ${G.wave} je prošao, ${G.score} poena`,`Wave ${G.wave} is over, ${G.score} points`)}</small><h2>${_('Predah. Šta uzimaš?','Breather. What will you take?')}</h2></div>${points()}${V.b.map(i=>`<button class="btn" data-bonus="${i}" style="text-align:left">${tr(BONUS[i][0])}<br><small style="color:var(--soft)">${tr(BONUS[i][1])}</small></button>`).join('')}</div>`,
+ end:()=>`<div class="sheet paper"><div><small>${G.mode==1?_('Stigao si do talasa ','You reached wave ')+G.wave:G.mode==2?_('Dnevna smena ','Daily shift ')+G.day:tr(LEVEL[G.lvl].n)}</small><h2>${G.mode?(G.rec?_('Novi rekord!','New best!'):_('Noć je gotova','The night is over')):V.win?_('Smena je preživljena','You survived the shift'):_('Grad je izgubio strpljenje','The town lost patience')}</h2></div>${G.mode?`<div class="big">${G.score}</div>`:V.win?`<div class="stars" role="img" aria-label="${V.st}/3">${[1,2,3].map(i=>star(i<=V.st,i)).join('')}</div>${pic({2:'zmaj3',5:'ala3',8:'voz3',9:'sat3',14:'obrad3'}[G.lvl]||'')}<div class="say">${photo(LEVEL[G.lvl].out[0])}<p>${_(LEVEL[G.lvl].out[1],LEVEL[G.lvl].out[2])}</p></div>`:`<p>${_('Poverenje je palo na nulu. Iskustvo tima i novac ti ostaju, pa je sledeći pokušaj lakši.','Trust fell to zero. You keep the experience and the money, so the next try is easier.')}</p>`}<p>${_(`Rešeno ${G.ok}, neuspelo ili propušteno ${G.bad}. Zarada: ${G.coins} novčića.`,`${G.ok} solved, ${G.bad} failed or missed. Earned: ${G.coins} coins.`)}</p>${G.mode==2?`<div class="est" style="user-select:text">${shareText()}</div>${B('share',V.copied?'Kopirano':'Kopiraj rezultat',V.copied?'Copied':'Copy result')}`:''}${(V.ach||[]).map(a=>`<div><span class="tag">${_('Dostignuće','Achievement')}: ${tr(ACH.find(x=>x[0]==a)[1])}</span></div>`).join('')}${points()}<div class="row">${B('menu','Meni','Menu')}${B('base','Baza','Base')}${B('again','Ponovo','Again')}${!G.mode&&V.win&&G.lvl<LAST?B('nextlv','Sledeća smena','Next shift','go'):''}</div></div>`};
+const risk=c=>c.team.includes('kvar')?65:35;
+/* tekst se ispisuje slovo po slovo, klik ga završava */
+let typing=null;const typeEnd=()=>{if(!typing)return;clearInterval(typing.i);typing.e.textContent=typing.s;typing=null};
+function typeOn(e){if(typing){clearInterval(typing.i);typing=null}if(!e||calm||V.said==e.textContent)return;const s=V.said=e.textContent;let n=0;e.innerHTML='<span></span><span class="hid"></span>';const[a,b]=e.children,t=()=>{n+=2;a.textContent=s.slice(0,n);b.textContent=s.slice(n);if(n%6==0)beep(300+Math.random()*60,.03);if(n>=s.length)typeEnd()};typing={e,s,i:setInterval(t,28)};t()}
+function show(v){if(v)V=v;const top=ov.firstElementChild?.scrollTop||0,same=ov.dataset.v==V.t;ov.dataset.v=V.t;document.body.dataset.s=G?'play':'menu';document.body.dataset.v=V.t;ov.className=V.t?'on '+({menu:'menu',say:'talk',off:'talk',evt:'talk',call:'file'}[V.t]||''):'';ov.innerHTML=V.t?VIEW[V.t]():'';document.documentElement.lang=S.lang=='en'?'en':'sr-Latn';for(const[q,a,b]of[['#trust','Poverenje grada','Town trust'],['#spd','Brzina igre','Game speed'],['#pause','Pauza','Pause'],['#roster','Tim','Team']])$(q).setAttribute('aria-label',_(a,b));
+ if(same&&ov.firstElementChild){ov.firstElementChild.style.animation='none';ov.firstElementChild.scrollTop=top}else if(V.t)ov.focus();
+ typeOn(ov.querySelector('[data-ty]'));
+ if(V.t=='mini')$('#freq').focus();
+ if(V.t=='res'){const v=V,d=ov.querySelector('.dial'),still=v.seen||matchMedia('(prefers-reduced-motion:reduce)').matches,end=()=>{const o=$('#out');if(V==v&&o){o.classList.add('go');if(!v.seen){beep(95,.22);W3?.burst(CALL[v.k].loc,v.win);v.win?(beep(660,.12,.1),beep(990,.2,.2)):beep(150,.4,.1)}v.seen=1}};
+  if(still){d.style.setProperty('--a',v.a+'deg');end()}else{d.offsetWidth;d.style.setProperty('--a',v.a+'deg');setTimeout(end,1750)}}}
+function close(){prev=[];show({t:''})}
+const sub=t=>{if(V.t!=t){prev=prev.filter(p=>p.t!=t);prev.push(V);show({t})}};
+function start(mode,lvl){prev=[];newGame(mode,lvl);if(mode)return close();let l=LEVEL[lvl].intro;
+ if(lvl==9&&S.kv)l=[...l.filter(x=>x[0]!='kvar'),S.kv==1?['radoje','Dr Kvar je noćas spakovala kofer i otišla. Na stolu je ostavila osigurač i cedulju: „Snaći ćete se.“','Dr Breakdown packed her case tonight and left. On the desk she left a fuse and a note: “You’ll manage.”']:['radoje','Dr Kvar je otišla, i to besna. Mislim da ćemo je noćas čuti. Verovatno preko cele rasvete.','Dr Breakdown walked out, furious. I think we’ll hear from her tonight. Probably through every light in town.']];
+ show({t:'say',i:0,l})}
+function begin(){if(LEVEL[G.lvl].dec&&!S.decs[G.lvl])show({t:'dec'});else close()}
+function endMini(){const c=G.calls.find(c=>c.id==V.id);if(c){const d=Math.abs(V.f-V.goal);c.bonus=Math.max(c.team.includes('kvar')&&tal('kvar',0)?12:0,Math.round(20-d*1.2));if(d<=2)S.radio++;toast(c.bonus?_('Veza je tu: +','Signal found: +')+c.bonus+'%':_('Samo šum...','Only static...'));beep(c.bonus>9?880:220,.2);ready(c);save()}close()}
+const ACT={endless:()=>start(1,0),daily:()=>start(2,0),next:()=>typing?typeEnd():V.i<V.l.length-1?show({...V,i:V.i+1}):begin(),skip:begin,close,
+ send(){const c=G.calls.find(c=>c.id==V.id);if(c&&sel.length)dispatch(c,sel);close()},
+ menu(){G=null;clearMap();prev=[];show({t:'menu'})},again:()=>start(G.mode,G.lvl),nextlv:()=>start(0,G.lvl+1),
+ gfx(){S.low=!S.low;save();W3?.init($('#gl'),S.low);show()},full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()?.catch?.(()=>{})},shifts:()=>sub('shifts'),
+ mute(){S.mute=!S.mute;save();show()},music(){S.nomusic=!S.nomusic;save();show()},lang(){S.lang=S.lang=='en'?'sr':'en';save();sig='';show()},
+ help:()=>sub('help'),team:()=>sub('team'),base:()=>sub('base'),album:()=>sub('album'),set:()=>sub('set'),back:()=>show(prev.pop()||{t:G?'pause':'menu'}),
+ ask0:()=>show({t:'set',sure:1}),wipe(){const o=S;S=fresh();for(const k of['mute','nomusic','lang'])S[k]=o[k];nameTag();save();ACT.menu()},
+ tune:endMini,offyes(){if(V.id=='kvar')loyal(10);hero(V.id,'rest',32);G.h[V.id].mood=100;G.team.forEach(i=>mood(i,12));close()},offno(){if(V.id=='kvar')loyal(-12);mood(V.id,-35);close()},
+ async share(){try{await navigator.clipboard.writeText(shareText());V.copied=1;show()}catch(e){toast(_('Označi tekst i kopiraj ga','Select the text to copy it'))}}};
+function openPin(id){const c=G.calls.find(c=>c.id==id);if(!c)return;
+ if(c.s=='wait'){const o=own(c.k);sel=o&&can(o)?[o]:[];show({t:'call',id})}else if(c.s=='ask')show({t:'ask',id});
+ else if(c.s=='mini'){const goal=10+Math.random()*80|0;show({t:'mini',id,goal,f:goal>50?goal-45:goal+45,left:9})}
+ else if(c.s=='done')show(resolve(c));else toast(_('Tim je na zadatku','The team is on it'))}
+function pick(i){const c=G.calls.find(c=>c.id==V.id);if(!c||!G.h[i]||!can(i))return;const o=own(c.k),n=CALL[c.k].n;if(i==o){sel=[o,...sel.filter(x=>x!=o)].slice(0,n);return show()}const r=sel.filter(x=>x!=o);sel=[...sel.filter(x=>x==o),...(r.includes(i)?r.filter(x=>x!=i):[...r,i].slice(-(o?n-1:n)))];show()}
+function buy(k){if(BASE[k]){const l=S.base[k];if(l<3&&S.coins>=BCOST[l]){S.coins-=BCOST[l];S.base[k]++}}else if(!S.items.includes(k)&&S.coins>=ITEM[k][2]){S.coins-=ITEM[k][2];S.items.push(k)}achieve();save();beep(780,.12)}
+function cycle(i){const free=S.items.filter(k=>S.eq[i]==k||!Object.values(S.eq).includes(k)),n=free.indexOf(S.eq[i])+1;if(n<free.length)S.eq[i]=free[n];else delete S.eq[i];save()}
+function decide(j){const o=LEVEL[G.lvl].dec.o[j];S.decs[G.lvl]=o[2];S.flags[o[2]]=1;S.coins+=o[3];if(o[4])loyal(o[4]);applyDec();if(o[2]=='istina')G.mods.wait+=.1;save()}
+document.addEventListener('click',e=>{if(typing&&!e.target.closest('button'))return typeEnd();if(e.target==ov&&/^(call|hero)$/.test(V.t))return close();const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.a)ACT[d.a]();else if(d.lv)start(0,+d.lv);else if(d.pin)openPin(+d.pin);else if(d.pick)pick(d.pick);
+ else if(d.hero)show({t:'hero',id:d.hero});else if(d.buy){buy(d.buy);show()}else if(d.eq){cycle(d.eq);show()}else if(d.dec){decide(+d.dec);close()}
+ else if(d.up){const[i,k]=d.up.split(',');if(S.h[i].pts&&S.h[i].st[k]<9){S.h[i].pts--;S.h[i].st[k]++;save();show()}}
+ else if(d.tal){const[i,n]=d.tal.split(',');if(S.h[i].l>=TLVL&&S.tal[i]==null){S.tal[i]=+n;achieve();save();beep(780,.12);beep(1040,.15,.1);show()}}
+ else if(d.swap){const i=d.swap;if(S.coins>=TCOST&&S.tal[i]!=null){S.coins-=TCOST;S.tal[i]=1-S.tal[i];save();beep(780,.12);show()}}
+ else if(d.evt){const r=!V.out&&doEvt(V.k,+d.evt);if(r){beep(660,.1);show({...V,out:r})}}
+ else if(d.opt){const c=G.calls.find(c=>c.id==V.id);if(!c)return close();const j=+d.opt;if(j){const[,k,n]=CALL[c.k].ch[j];c.sure=force(c.team,CALL[c.k].loc)[k]>=n+extra()?100:risk(c)}show(resolve(c))}
+ else if(d.bonus){BONUS[d.bonus][2](G.mods,G);G.wave++;G.guard=0;waveQ();sig='';close()}
+ else if(b.id=='pause')show({t:'pause'});else if(b.id=='spd'){speed=speed==1?2:1;b.textContent=speed+'×';beep(speed==2?780:520,.06)}});
+document.addEventListener('input',e=>{if(e.target.id=='freq'&&V.t=='mini'){V.f=+e.target.value;$('#mw').setAttribute('d',wavePath(V.f))}});
+document.addEventListener('keydown',e=>{if(!G)return;const k=e.key;
+ if(k=='Escape'&&/^(call|hero|pause|boss)$/.test(V.t)||k=='Escape'&&V.t=='evt'&&V.out)close();else if(V.t=='call'&&G.team[k-1])pick(G.team[k-1]);
+ else if(k=='Enter'&&V.t=='mini'&&e.target.id=='freq')endMini();
+ else if(k=='Enter'&&V.t=='call'&&sel.length&&!$('[data-a=send]').disabled&&!e.target.closest('[data-a]')){e.preventDefault();ACT.send()}
+ else if(k==' '&&!V.t){e.preventDefault();show({t:'pause'})}else if(k==' '&&V.t=='pause'&&e.target==ov){e.preventDefault();close()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&!V.t)show({t:'pause'})});
+let last=0;function loop(n){const dt=Math.min(.1,(n-last)/1000);last=n;
+ if(G&&!G.over){const f=V.t==''?speed:V.t=='call'||V.t=='ask'?.25:0;if(f)step(dt*f);if(V.t=='mini'){V.left-=dt;const e=$('#mt');if(e)e.style.width=Math.max(0,V.left/9*100)+'%';if(V.left<=0)endMini()}}
+ scene(dt);draw();requestAnimationFrame(loop)}
+function boot(){show();requestAnimationFrame(loop)}
+boot();

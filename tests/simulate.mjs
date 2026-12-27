@@ -1,0 +1,69 @@
+// Checks the content, then plays the whole campaign with a good, an average and a careless bot.
+// Runs the real game scripts in Node with a stand-in page, so no browser is needed. Run: npm test
+import vm from 'node:vm';
+import { readFileSync, existsSync } from 'node:fs';
+const at = p => new URL('../www/' + p, import.meta.url);
+// a stand-in element: every property and call returns another stand-in
+const fake = () => { const own = {}; const p = new Proxy(function () {}, {
+  get: (_, k) => k in own ? own[k] : k === Symbol.toPrimitive ? () => '' : k === Symbol.iterator ? function* () {} : k === 'forEach' ? () => {} : p,
+  set: (_, k, v) => (own[k] = v, true), apply: () => p }); return p; };
+const ctx = vm.createContext({ console, document: fake(), window: {}, localStorage: { getItem: () => null, setItem() {} },
+  addEventListener() {}, setInterval() {}, setTimeout() {}, clearTimeout() {}, requestAnimationFrame() {}, matchMedia: () => ({ matches: true }) });
+for (const f of ['art', 'data', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+const run = fn => vm.runInContext(`(${fn})()`, ctx);
+
+const { problems, images } = run(() => {
+  const problems = [], ok = (v, m) => v || problems.push(m), pair = (p, m) => ok(p?.length == 2 && p[0] && p[1], 'missing translation: ' + m);
+  for (const k in CALL) { ok(LOC[CALL[k].loc], 'unknown place: ' + k); ok(CALL[k].x.length == 4, 'call texts: ' + k); CALL[k].x.forEach(p => pair(p, k)); }
+  LEVEL.forEach((l, i) => { for (const v of [1, -1]) for (const k of typeof l.list == 'function' ? l.list({ vuk: v, vodenjak: v }) : l.list) ok(CALL[k], `shift ${i + 1}: unknown call ${k}`); });
+  for (const i of IDS) { ok(CALL['p_' + i], 'no mission: ' + i); pair(PLUS[i], 'PLUS ' + i); ok(TAL[i]?.length == 2, 'no talents: ' + i); TAL[i]?.flat().forEach(p => pair(p, 'TAL ' + i)); }
+  // every event: texts, a free option, and a consequence that returns a translated outcome
+  for (const k in EVT) { const e = EVT[k]; ok(e.who == 'radoje' || HERO[e.who], 'unknown speaker: ' + k); pair(e.n, k); pair(e.x, k); ok(e.o.some(o => !o[2]), 'no free option: ' + k);
+    e.o.forEach((o, j) => { pair(o[0], k); pair(o[1], k); for (let n = 0; n < 30; n++) { S = fresh(); S.flags.vuk = 1; S.coins = 99; newGame(0, 8); step(3); pair(doEvt(k, j), k + ' outcome'); ok(S.coins >= 0 && G.trust > 0 && G.trust < 6, 'bad state: ' + k); } }); }
+  S = fresh(); G = null;
+  // an old save, from before talents and chapter two
+  const old = fresh(); delete old.tal; delete old.ev; delete old.cat; delete old.echo; old.stars = Array(10).fill(3); old.lv = 9; const s = load(old);
+  ok(s.lv == 10 && s.stars.length == LEVEL.length && s.tal && s.ev && s.cat === 0 && s.echo === 0, 'old save does not load');
+  return { problems, images: [...IDS.flatMap(i => [i, i + '-full']), ...new Set(Object.keys(CALL).map(PIC).filter(Boolean))] };
+});
+for (const i of images) if (!existsSync(at(`img/${i}.webp`))) problems.push('missing image: ' + i);
+
+const result = run(() => {
+  const best = c => {
+    const free = G.team.filter(can), max = CALL[c.k].n, o = own(c.k); let b = [0, null];
+    const rec = (s, k) => {
+      if (s.length && (!o || s.includes(o))) { const v = chance(c, s) - s.length * 4; if (v > b[0]) b = [v, [...s]]; }
+      if (s.length < max) for (let i = k; i < free.length; i++) rec([...s, free[i]], i + 1);
+    };
+    rec([], 0); return b;
+  };
+  const spend = () => { for (const i of IDS) while (S.h[i].pts) { S.h[i].pts--; const st = S.h[i].st, order = HERO[i].st.map((v, k) => [v, k]).sort((a, b) => b[0] - a[0]); const k = order.find(x => st[x[1]] < 9)[1]; st[k]++; } };
+  const learn = () => { for (const i of IDS) if (S.h[i].l >= TLVL && S.tal[i] == null) S.tal[i] = Math.random() * 2 | 0; };
+  const run = (lvl, skill) => {
+    newGame(0, lvl); if (LEVEL[lvl].dec && !S.decs[lvl]) decide(0); V = { t: 'bot' }; let n = 0;
+    while (!G.over && n++ < 60000) {
+      step(.1);
+      if (G.evt && G.t > G.evt) { G.evt = 0; const k = pickEvt(); if (k && !doEvt(k, Math.random() * 2 | 0)) doEvt(k, 1) || doEvt(k, 0); }
+      if (n % 15) continue;
+      for (const c of [...G.calls]) {
+        if (/done|ask|mini/.test(c.s)) resolve(c);
+        else if (c.s == 'wait') {
+          const free = G.team.filter(can); if (!free.length) continue;
+          if (Math.random() < skill) { const b = best(c); if (b[1] && (b[0] > 50 || c.t < 8)) dispatch(c, b[1]); }
+          else dispatch(c, shuffle(free).slice(0, CALL[c.k].n));
+        }
+      }
+    }
+    const trust = G.trust; G = null; clearMap(); return trust;
+  };
+  const out = [];
+  for (const skill of [1, .6, .2]) {
+    const rows = LEVEL.map(() => ({ tries: 0, trust: 0 }));
+    for (let n = 0; n < 5; n++) { S = fresh(); for (let l = 0; l < LEVEL.length; l++) { let t = 0, r; do { r = run(l, skill); t++; spend(); learn(); } while (r <= 0 && t < 12); rows[l].tries += t / 5; rows[l].trust += r / 5; } }
+    out.push({ skill, shifts: rows.map(r => `${r.tries.toFixed(1)} tries / trust ${r.trust.toFixed(1)}`) });
+  }
+  return out;
+});
+for (const r of result) { console.log(`\nBot skill ${r.skill}`); r.shifts.forEach((s, i) => console.log(`  shift ${i + 1}: ${s}`)); }
+console.log('\nProblems:', problems.length ? problems : 'none');
+process.exit(problems.length ? 1 : 0);
