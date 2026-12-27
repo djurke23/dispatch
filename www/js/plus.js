@@ -12,8 +12,8 @@ const RULE={
  goli:[['Bez trikova','No Tricks'],['Moći na dugme ne rade.','Powers on a button don’t work.'],20],
  tama:[['Po osećaju','By Feel'],['Šansa se ne vidi dok biraš tim.','You can’t see the odds while you pick the team.'],15]};
 /* šta se kad otvara: broj je smena posle koje se stvar pojavi u meniju. Po jedna-dve nove stvari na svaku noć. */
-const OPENS={shifts:0,team:0,base:0,album:0,shop:0,daily:1,endless:2,out:2,inv:3,cri:4};
-const OPENN={team:['Tim','Team'],base:['Baza','Base'],album:['Album','Album'],shop:['Svrakina trafika','The Magpie’s Kiosk'],daily:['Dnevna smena','Daily Shift'],endless:['Beskrajna noć','Endless Night'],out:['Izlasci sa timom','Outings with the team'],inv:['Istraga','Investigation'],cri:['Krizna noć','Crisis Night']};
+const OPENS={shifts:0,team:0,base:0,album:0,shop:0,daily:1,endless:2,out:2,inv:3,cri:4,week:5,own:6};
+const OPENN={team:['Tim','Team'],base:['Baza','Base'],album:['Album','Album'],shop:['Svrakina trafika','The Magpie’s Kiosk'],daily:['Dnevna smena','Daily Shift'],endless:['Beskrajna noć','Endless Night'],out:['Izlasci sa timom','Outings with the team'],inv:['Istraga','Investigation'],cri:['Krizna noć','Crisis Night'],week:['Nedeljni izazov','Weekly Challenge'],own:['Napravi svoju noć','Build Your Own Night']};
 /* na kraju smene, samo prvi put */
 const openedHTML=()=>{const l=G&&!G.mode&&!S.ng.n&&V.win&&G.first?Object.keys(OPENN).filter(k=>OPENS[k]==G.lvl):[];return l.length?`<div class="up opn"><b>${_('Novo u igri','New in the game')}</b><br>${l.map(k=>tr(OPENN[k])).join(', ')}</div>`:''};
 /* posle izgubljene smene Radoje malo pomogne: grad prašta grešku, a šansa raste. Ne na teškoj igri i ne u novim krugovima. */
