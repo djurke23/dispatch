@@ -98,6 +98,8 @@ function makeFate(v){const has=v.need.map((n,k)=>n?clamp(v.f[k]/n,.18,1):0),av=h
 const fateAt=(F,t)=>{let i=1;while(i<F.at.length-1&&F.at[i]<t)i++;const a=F.path[i-1],b=F.path[i],u=clamp((t-F.at[i-1])/(F.at[i]-F.at[i-1]),0,1),e=i==F.at.length-1?1-(1-u)**2:u;return[a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e,i]};
 const px2=(p,R=88)=>[110+p[0]*R,104+p[1]*R].map(v=>v.toFixed(1)).join();
 const fateSVG=(v,still)=>{const F=v.fate,b=fateAt(F,still?1:F.t),P=q=>[0,1,2,3,4].map(k=>px2(PV(k).map(x=>x*q[k]))).join(' ');return`<svg class="fate" viewBox="0 0 220 200" role="img" aria-label="${_('Petougao sreće, šansa','Pentagon of luck, chance')} ${v.ch}%"><polygon class="o" points="${P([1,1,1,1,1])}"/><polygon class="g" points="${P(F.q)}"/>${[0,1,2,3,4].map(k=>`<path class="l" d="M110 104L${px2(PV(k))}"/>`).join('')}<circle id="ball" r="8.500" cx="${110+b[0]*88}" cy="${104+b[1]*88}"/></svg>`};
+/* pečat nikad ne stiže pre kuglice, ni na sporom telefonu */
+function fateEnd(v){const F=v.fate,e=$('#ball');if(!F)return;F.t=1;const b=fateAt(F,1);if(e){e.setAttribute('cx',110+b[0]*88);e.setAttribute('cy',104+b[1]*88)}}
 function fateTick(dt){const F=V.fate;if(!F||V.seen||V.show||F.t>=1)return;F.t=Math.min(1,F.t+dt/1.65);const b=fateAt(F,F.t),e=$('#ball');if(e){e.setAttribute('cx',110+b[0]*88);e.setAttribute('cy',104+b[1]*88)}if(b[2]!=F.i){if(F.i){beep(420+F.i*70,.035);buzz('tap')}F.i=b[2]}}
 
 /* ---------- krizna noć ----------
@@ -140,7 +142,7 @@ const trainable=i=>armed()&&!daily()&&!!G.h[i]&&(S.tr[i]||0)<TRMAX&&can(i)&&(G.t
 function trainAim(){const n=S.tr[V.id]||0;V.left=6;aimAt(V.id,[.34,.28,.22][V.r]-(n*.02),['','wind','hop'][Math.min(2,Math.max(V.r-1,0)+(n>1?1:0))],Math.min(3,n+1));V.left=6}
 function trainStart(i){if(!trainable(i))return;G.trn=(G.trn||0)+1;show({t:'train',id:i,r:0,res:[],st:'aim',f:null});trainAim();show()}
 function trainHit(){if(V.st!='aim')return;const q=grade(V.x,V.c,V.w);V.res.push(q);buzz(['miss','hit','perfect'][q]);q?beep(q>1?990:700,.14):beep(130,.3);V.st='after';V.left=.9;show()}
-function trainTick(dt){if(V.st=='aim'){V.tt+=dt*(calm?.6:1+V.r*.18)*trickTick(dt);V.x=1-Math.abs((V.tt%2+2)%2-1);V.left-=dt;const e=$('#ndl');if(e)e.style.left=V.x*100+'%';if(V.left<=0)trainHit()}
+function trainTick(dt){if(V.st=='aim'){if(S.slow)V.left=9;V.tt+=dt*(calm?.6:1+V.r*.18)*trickTick(dt);V.x=1-Math.abs((V.tt%2+2)%2-1);V.left-=dt;const e=$('#ndl');if(e)e.style.left=V.x*100+'%';if(V.left<=0)trainHit()}
  else if(V.st=='after'){V.left-=dt;if(V.left<=0){if(V.r<2){V.r++;V.st='aim';trainAim();show()}else trainEnd()}}}
 function trainEnd(){const i=V.id,ok=V.res.filter(q=>q).length>1;V.st='end';V.ok=ok;if(ok){S.tr[i]=(S.tr[i]||0)+1;S.h[i].xp+=2;if(S.tr[i]==TRMAX&&G.ch?.[i]!=null)G.ch[i]++;buzz('win');[523,659,784].forEach((f,n)=>beep(f,.16,n*.09))}else beep(160,.3);
  hero(i,'rest',restT(i));mood(i,-4);achieve();save();show()}

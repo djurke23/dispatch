@@ -27,8 +27,8 @@ function noiseOf(C){if(vNoise?.sampleRate==C.sampleRate)return vNoise;const b=C.
 /* prostor u kome glas zvuči: limena kanta, slušalica, voda, pećina */
 function busOf(C,fx){const k=fx||'dry';let m=vBus.get(C);if(!m)vBus.set(C,m={});if(m[k])return m[k];
  const i=C.createGain(),o=C.createGain(),F=(t,f,Q=.7)=>{const x=C.createBiquadFilter();x.type=t;x.frequency.value=f;x.Q.value=Q;return x},echo=(s,fb,w)=>{const d=C.createDelay(.5),g=C.createGain(),q=C.createGain();d.delayTime.value=s;g.gain.value=fb;q.gain.value=w;i.connect(d);d.connect(g).connect(d);d.connect(q).connect(o)};
- o.connect(C.destination);
- if(fx=='tin'){const p=F('peaking',1150,3);p.gain.value=9;o.disconnect();o.connect(p).connect(C.destination);i.connect(o);echo(.0072,.8,.75);echo(.0113,.72,.6)}
+ o.connect(out('v'));
+ if(fx=='tin'){const p=F('peaking',1150,3);p.gain.value=9;o.disconnect();o.connect(p).connect(out('v'));i.connect(o);echo(.0072,.8,.75);echo(.0113,.72,.6)}
  else if(fx=='tel'){const h=F('highpass',520),l=F('lowpass',2500);i.connect(h).connect(l).connect(o);o.gain.value=1.7}
  else if(fx=='water'){const l=F('lowpass',1500,5),w=C.createOscillator(),g=C.createGain();w.frequency.value=6;g.gain.value=700;w.connect(g).connect(l.frequency);w.start();i.connect(l).connect(o);echo(.05,.25,.25)}
  else if(fx=='cave'){i.connect(o);echo(.13,.36,.3)}else i.connect(o);
@@ -43,7 +43,7 @@ function syl(C,id,ch,t,up=0,loud=1,long=1){const a=VOICE[id],[f1,f2]=VOW[ch]||VO
  if(a.n<.9){osc(f,(1-a.n)*(a.two?.6:1));if(a.two)osc(f*2**(a.two/12),(1-a.n)*.6)}
  if(a.n){const s=C.createBufferSource(),k=C.createGain();s.buffer=noiseOf(C);s.loop=true;k.gain.value=a.n*2.2;s.connect(k);for(const b of band)k.connect(b);on.push(s)}
  for(const o of on){o.start(t);o.stop(t+d+.02)}return d}
-const canTalk=id=>VOICE[id]&&!S.mute&&AC?.state=='running';
+const canTalk=id=>VOICE[id]&&S.vv>0&&AC?.state=='running';
 /* dok se tekst ispisuje: svaki samoglasnik je mogući slog, a pitanje i uzvik dižu ton na kraju */
 function babble(id,s,from,to){if(!canTalk(id))return;const a=VOICE[id],now=AC.currentTime;for(let i=from;i<to;i++){const c=s[i]?.toLowerCase();if(!VOW[c]||c=='r'&&/[aeiou]/i.test((s[i-1]||'')+(s[i+1]||'')))continue;if(now<vAt)return;
   const e=/[.!?]/.exec(s.slice(i)),m=e?.index<9?e[0]:'';try{syl(AC,id,c,now+.01,m=='?'?5-e.index*.4:m=='!'?2:m?-1.5:0,m=='!'?1.3:1)}catch(x){}vAt=now+a.gap*(.85+Math.random()*.3);return}}
@@ -56,5 +56,5 @@ function shout(id){if(!canTalk(id))return;if(id!='drekavka')return hey(id,3,1.5)
   for(const h of[1,1.007,1.5]){const o=C.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(620*h,t);o.frequency.exponentialRampToValueAtTime(1050*h,t+.22);o.frequency.exponentialRampToValueAtTime(700*h,t+1.05);o.connect(b);o.start(t);o.stop(t+1.1)}
   s.buffer=noiseOf(C);s.loop=true;k.gain.value=.6;s.connect(k).connect(b);s.start(t);s.stop(t+1.1)}catch(e){}}
 /* mačka prede: duboko brujanje koje se diže i spušta sa disanjem */
-function purr(){if(S.mute||AC?.state!='running')return;try{const C=AC,t=C.currentTime+.02,g=C.createGain(),f=C.createBiquadFilter(),o=C.createOscillator(),m=C.createOscillator(),k=C.createGain(),a=C.createGain();f.type='lowpass';f.frequency.value=420;o.type='sawtooth';o.frequency.value=52;m.type='square';m.frequency.value=25;k.gain.value=.5;a.gain.value=.5;m.connect(k).connect(a.gain);o.connect(f).connect(a).connect(g).connect(C.destination);
+function purr(){if(!S.vv||AC?.state!='running')return;try{const C=AC,t=C.currentTime+.02,g=C.createGain(),f=C.createBiquadFilter(),o=C.createOscillator(),m=C.createOscillator(),k=C.createGain(),a=C.createGain();f.type='lowpass';f.frequency.value=420;o.type='sawtooth';o.frequency.value=52;m.type='square';m.frequency.value=25;k.gain.value=.5;a.gain.value=.5;m.connect(k).connect(a.gain);o.connect(f).connect(a).connect(g).connect(out('v'));
  g.gain.setValueAtTime(0,t);for(let i=0;i<3;i++){g.gain.linearRampToValueAtTime(.32,t+.35+i*.8);g.gain.linearRampToValueAtTime(.1,t+.75+i*.8)}g.gain.linearRampToValueAtTime(0,t+2.7);for(const x of[o,m]){x.start(t);x.stop(t+2.8)}}catch(e){}}
