@@ -33,6 +33,13 @@ const { problems, images } = run(() => {
     for (const j of [-1, 0, 1, 2]) { S = fresh(); S.flags.vuk = 1; S.stars.fill(1); S.lv = LAST; for (const x of SCN) if (x != s) S.scn[x.id] = [j, j]; start(0, s.at + 1); ok(V.t == 'scn' && V.id == s.id, m + ' does not start'); let n = 0; while (V.t == 'scn' && n++ < 40) { VIEW.scn(); if (stepOf().w && !V.rep) answer(j); else sceneNext(); }
       ok(G && G.lvl == s.at + 1 && V.t == 'say', m + ' does not lead to the shift'); ok(S.scn[s.id].length == s.s.filter(c => c.w).length, m + ': answers not kept'); ok(IDS.every(i => bond(i) >= 0 && bond(i) <= 100), m + ': trust out of range'); ok(!pending(s.at + 1), m + ' plays twice'); } }
   { const o = fresh(); delete o.scn; delete o.bond; const n = load(o); ok(n.scn && n.bond.todorac == 50, 'old save has no trust'); }
+  // rewiring: every board can be solved, never starts solved or with an alarm on, and all outcomes let the team go on
+  for (const k in HACK) { ok(CALL[k] && !CALL[k].ch, 'HACK call ' + k); pair(HACK[k], 'HACK ' + k);
+    for (const [lvl, team] of [[6, ['roga']], [6, ['kvar', 'mrak']], [12, ['ajvar', 'todorac']], [12, ['kvar', 'ajvar']]]) for (let n = 0; n < 40; n++) { S = fresh(); newGame(0, lvl); G.queue = []; const c = { id: 1, k, s: 'work', t: 0, T: 5, go: 3, team }; G.calls = [c]; step(.01); ok(c.s == 'hack', k + ' has no wiring'); openPin(1); VIEW.hack(); const m = k + ' board';
+      ok(!V.ok && !V.b.some(p => p.a && p.on), m + ' bad start'); ok(V.b.filter(p => p.lock).length == (team.includes('kvar') ? 2 : 0), m + ' help'); ok(!team.includes('mrak') || !V.b.some(p => p.a), m + ' alarms'); ok(V.b.every(p => !(p.path && p.a)), m + ' alarm on the path'); ok(V.b.length == HW * (lvl < 7 ? 3 : 4), m + ' size');
+      if (n % 4 == 0) { hackTick(99); ok(c.s == 'done' && !c.bonus && V.t == '', m + ' timeout'); } else { V.b.forEach((p, i) => { while (p.path && !p.lock && p.r % 4 && !V.end) hackTurn(i); }); ok(V.ok && V.end, m + ' cannot be solved'); hackTick(2); ok(c.s == 'done' && c.bonus >= 14 && c.bonus <= 22 && S.hacks == 1, m + ' reward'); }
+      resolve(c); } }
+  { S = fresh(); newGame(0, 4); G.queue = []; const c = { id: 1, k: 'trafo', s: 'work', t: 0, T: 5, go: 3, team: ['roga'] }; G.calls = [c]; for (let n = 0; n < 400 && c.s != 'done'; n++) step(.1); ok(c.s == 'done', 'wiring left alone gets stuck'); }
   // trouble in the field: texts, and what every choice does
   for (const i of IDS) { ok(JAM[i]?.length == 2, 'JAM ' + i); pair(BACK[i], 'BACK ' + i); JAM[i].forEach((m, j) => { for (const k of 'xrwl') pair(m[k], `JAM ${i} ${j} ${k}`); ok(m.k >= 0 && m.k < 4 && m.n > 0, 'JAM stat ' + i);
     for (const x of ['help', 'risk', 'back', 'none']) { S = fresh(); S.flags.vuk = 1; newGame(0, 11); G.queue = []; const h = G.team.find(k => k != i), c = { id: 1, k: 'koza', s: 'jam', t: 9, T: 12, go: 3, team: [i], jam: { i, j } }; G.calls = [c]; hero(i, 'out', 99); V = { t: 'jam', id: 1, loc: 'pijaca' }; VIEW.jam();
@@ -82,7 +89,7 @@ const result = run(() => {
       if (n % 15) continue;
       for (const c of [...G.calls]) {
         if (c.s == 'jam') { seen++; const h = G.team.filter(can).sort((a, b) => jamHelp(c, b) - jamHelp(c, a))[0], x = Math.random() < skill ? jamRisk(c) > 65 ? 'risk' : h ? 'help' : chance(c, c.team) < 45 ? 'back' : 'risk' : pickR(['risk', 'back', 'none']); jamDo(c, x, h); }
-        else if (/done|ask|mini|duel/.test(c.s)) resolve(c);
+        else if (/done|ask|mini|hack|duel/.test(c.s)) resolve(c);
         else if (c.s == 'wait') {
           const free = G.team.filter(can); if (!free.length) continue;
           if (Math.random() < skill) { const b = best(c); if (b[1] && (b[0] > 50 || c.t < 8)) dispatch(c, b[1]); }
