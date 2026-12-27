@@ -178,6 +178,17 @@ const { problems, images } = run(() => {
   S = fresh(); G = null; V = { t: 'menu' };
   return { problems, images: ['svraka-full', 'obrad-full', 'radoje-full', 'nona-full', ...ALL.flatMap(i => [i, i + '-full']), ...Object.keys(POSE).flatMap(p => POSE[p].map(i => i + '-' + p)), ...new Set(Object.keys(CALL).map(PIC).filter(Boolean))] };
 });
+// what every call looks like in 3D: a row of known actions, things and people, and no broken numbers in the shapes
+for (const f of ['room', 'deeds']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+const shapes = run(() => {
+  const bad = [], no = () => {}, m = () => new Float32Array(16), P = (...a) => { if (a.flat(3).some(v => typeof v == 'number' && !Number.isFinite(v))) throw Error('NaN'); return [0, 0, 0]; };
+  const K = { hex: h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), mul: m, model: m, M: m, look: () => ({ m: m() }), eyeOf: no, own: f => (f(), new Float32Array(10)), mesh: no, set: no, box: P, cone: P, blob: P, quad: P, disc: P, pan: P, Pt: P, px: P, ring: P, ft: no, shade: no, light: no, ground: () => 0, face: () => 0, site: j => (j.van = [3, 3], [0, 0, 0]), WARM: [[1, 1, 1], [1, 1, 1], [1, 1, 1]], WOOD: [1, 1, 1], STONE: [1, 1, 1], INK: [0, 0, 0] };
+  K.room = window.RoomOf(K); const X = window.DeedsOf(K);
+  for (const id of ALL) if (!K.room.MOVE[K.room.TRADE[id]]) bad.push('no work in the field: ' + id);
+  for (const k in CALL) { if (!X.D[k]) { if (!foeOf(k)) bad.push('no 3D scene: ' + k); continue; }
+    for (const st of ['wait', 'work', 'done', 'win', 'lose']) try { for (let t = 0; t < 3; t++) if (!X.frame([{ id: k, k, loc: CALL[k].loc, foe: false, st, team: st == 'wait' ? [] : ['roga', 'kvar', 'osma'] }], t, .4, false).length) bad.push('empty 3D scene: ' + k); } catch (e) { bad.push(`3D scene ${k} ${st}: ${e.message}`); } }
+  return bad;
+});
 // saves: the permanent copy is never written before it is read, and the newer copy wins
 const saves = await vm.runInContext(`(async () => { const bad = [], K = KEY, mk = (sv, coins) => { const o = fresh(); o.sv = sv; o.coins = coins; return o; };
   for (const [name, local, kept0, want] of [['cleared storage', mk(0, 0), mk(5, 77), 77], ['newer permanent copy', mk(3, 1), mk(5, 77), 77], ['newer local copy', mk(9, 33), mk(5, 77), 33], ['first run', mk(4, 12), null, 12], ['broken copy', mk(4, 12), '{oops', 12]]) {
@@ -185,6 +196,7 @@ const saves = await vm.runInContext(`(async () => { const bad = [], K = KEY, mk 
     kept = false; G = null; S = local; V = { t: 'x' }; if (name == 'cleared storage') { save(); if (log.length) bad.push('writes before reading'); S.sv = 0; } await restore(); if (S.coins != want) bad.push(name + ': wrong save'); S.coins = 5; save(); await 0; if (JSON.parse(store).coins != 5) bad.push(name + ': not kept'); }
   kept = false; const before = S; window.Capacitor.nativePromise = async () => { throw Error('x') }; await restore(); if (S != before || kept) bad.push('failed read changes the save'); delete window.Capacitor; kept = false; S = fresh(); V = { t: 'menu' }; return bad; })()`, ctx);
 problems.push(...saves.map(x => 'saves: ' + x));
+problems.push(...shapes);
 for (const i of images) if (!existsSync(at(`img/${i}.webp`))) problems.push('missing image: ' + i);
 
 const result = run(() => {

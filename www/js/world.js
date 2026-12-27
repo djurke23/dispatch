@@ -77,10 +77,10 @@ function build(){
  at(500,328);const c=hex('#cfae7a');box(0,-.4,0,3.6,3.2,2.4,c);box(0,2.8,0,3.9,.25,2.7,INK);box(-.7,3,0,1.9,1.1,1.7,c);roof(-.7,4.1,0,2.3,.8,2.2,hex('#a5402f'),c);for(const x of[-1.3,-.45,.45,1.3])pan(x,1.5,1.2,.5,.7,0,WARM[0],2);pan(0,0,1.2,.7,1.15,0,WOOD);pan(-.7,3.3,.85,1.2,.5,0,WARM[2],2);box(0,1.18,1.32,2,.24,.16,hex('#b5382b'));for(let k=0;k<6;k++){const w=.5-k*.07;box(1.2,3+k*.85,0,w,.07,w,STONE);for(const a of[-1,1])box(1.2+a*w/2,3+k*.85,0,.05,.85,.05,STONE)}lamp(1.2,8.1,0,[1,.1,.05],1.6);lamp(-1,1.4,1.7);lamp(1,1.4,1.7);
  for(const k in LMK)if(!LOC[k][3]){const[x,y]=LOC[k];seed=99+x;at(x,y,0);LMK[k]()}
  /* kuće duž ulica / houses along the streets */
- seed=21;const hs=[],lp=Object.values(LOC).filter(l=>!l[3]);for(const p of ways)for(let s=2;s<p.length;s+=2)for(const side of[-1,1]){const a=p[s-1],b=p[s],l=hypot(b[0]-a[0],b[1]-a[1]),o=rr(21,27),x=b[0]-(b[1]-a[1])/l*o*side,y=b[1]+(b[0]-a[0])/l*o*side;if(x<165||x>955||y<225||road(x,y)<18||rd(x,y)<RW+24||hypot(x-500,y-335)<46||hypot(x-470,y-420)<46||lp.some(q=>hypot(x-q[0],(y-q[1])*1.15)<43)||hs.some(q=>hypot(x-q[0],y-q[1])<27)||hs.length>95)continue;hs.push([x,y]);house(x,y,-Math.atan2(b[1]-a[1],b[0]-a[0])+(side>0?Math.PI:0))}
- for(let i=0;i<900&&hs.length<125;i++){const x=rr(200,940),y=rr(290,625);if(road(x,y)<20||rd(x,y)<RW+24||hypot(x-500,y-335)<46||hypot(x-470,y-420)<48||lp.some(q=>hypot(x-q[0],y-q[1])<46)||hs.some(q=>hypot(x-q[0],y-q[1])<33))continue;hs.push([x,y]);house(x,y,rr(-.5,.5),rr(.85,1.05))}
+ yards();seed=21;const hs=[],lp=Object.values(LOC).filter(l=>!l[3]);for(const p of ways)for(let s=2;s<p.length;s+=2)for(const side of[-1,1]){const a=p[s-1],b=p[s],l=hypot(b[0]-a[0],b[1]-a[1]),o=rr(21,27),x=b[0]-(b[1]-a[1])/l*o*side,y=b[1]+(b[0]-a[0])/l*o*side;if(!open(x,y)||x<165||x>955||y<225||road(x,y)<18||rd(x,y)<RW+24||hypot(x-500,y-335)<46||hypot(x-470,y-420)<46||lp.some(q=>hypot(x-q[0],(y-q[1])*1.15)<43)||hs.some(q=>hypot(x-q[0],y-q[1])<27)||hs.length>95)continue;hs.push([x,y]);house(x,y,-Math.atan2(b[1]-a[1],b[0]-a[0])+(side>0?Math.PI:0))}
+ for(let i=0;i<900&&hs.length<125;i++){const x=rr(200,940),y=rr(290,625);if(!open(x,y)||road(x,y)<20||rd(x,y)<RW+24||hypot(x-500,y-335)<46||hypot(x-470,y-420)<48||lp.some(q=>hypot(x-q[0],y-q[1])<46)||hs.some(q=>hypot(x-q[0],y-q[1])<33))continue;hs.push([x,y]);house(x,y,rr(-.5,.5),rr(.85,1.05))}
  /* drveće / trees */
- const free=(x,y,r)=>road(x,y)>11&&rd(x,y)>RW+12&&hypot(x-500,y-335)>42&&!lp.some(q=>hypot(x-q[0],y-q[1])<r)&&!hs.some(q=>hypot(x-q[0],y-q[1])<17);
+ const free=(x,y,r)=>open(x,y)&&road(x,y)>11&&rd(x,y)>RW+12&&hypot(x-500,y-335)>42&&!lp.some(q=>hypot(x-q[0],y-q[1])<r)&&!hs.some(q=>hypot(x-q[0],y-q[1])<17);
  for(let i=0;i<330;i++){const x=rr(-160,225),y=rr(150,370);if(free(x,y,31))tree(x,y,rr(.75,1.3))}
  for(let i=0;i<900;i++){const x=rr(-500,1500),y=rr(-330,130);if(free(x,y,42))tree(x,y,rr(.9,1.7))}
  for(let i=0;i<170;i++){const x=rr(-60,1080),y=rr(180,700);if(free(x,y,40))R()<.55?bush(x,y,rr(.7,1.2)):tree(x,y,rr(.6,1))}
@@ -134,10 +134,10 @@ function buildSea(){
  /* lučka kapetanija, večerašnja centrala */
  at(500,328);const c=SW[2];box(0,-.4,0,4,2.9,2.4,c);roof(0,2.5,0,4.4,1,2.9,SR[0],c);box(-1.2,2.4,.3,1.3,2.4,1.3,c);cone(-1.2,4.8,.3,1.1,.8,4,SR[1]);for(const x of[-1.3,-.45,.45,1.3])pan(x,1.3,1.2,.5,.65,0,WARM[0],2);pan(0,0,1.2,.7,1.05,0,hex('#2f6f86'));pan(-1.2,3.5,.95,.6,.6,0,WARM[2],2);box(0,1.05,1.32,2,.2,.16,hex('#2f6f86'));for(let k=0;k<4;k++){const w=.4-k*.07;box(1.3,3+k*.8,0,w,.07,w,STONE);for(const a of[-1,1])box(1.3+a*w/2,3+k*.8,0,.05,.8,.05,STONE)}lamp(1.3,6.4,0,[1,.1,.05],1.6);lamp(-1,1.4,1.7);lamp(1,1.4,1.7);
  for(const k in LMK)if(LOC[k][3]){const[x,y]=LOC[k];seed=99+x;at(x,y,0);LMK[k]()}
- seed=43;const hs=[],lp=Object.values(LOC).filter(l=>l[3]),busy=(x,y,r)=>road(x,y)<18||hypot(x-500,y-335)<46||y>shore(x)-22||lp.some(q=>hypot(x-q[0],(y-q[1])*1.1)<r)||hs.some(q=>hypot(x-q[0],y-q[1])<25);
+ yards();seed=43;const hs=[],lp=Object.values(LOC).filter(l=>l[3]),busy=(x,y,r)=>!open(x,y)||road(x,y)<18||hypot(x-500,y-335)<46||y>shore(x)-22||lp.some(q=>hypot(x-q[0],(y-q[1])*1.1)<r)||hs.some(q=>hypot(x-q[0],y-q[1])<25);
  for(const p of ways)for(let s=2;s<p.length;s+=2)for(const side of[-1,1]){const a=p[s-1],b=p[s],l=hypot(b[0]-a[0],b[1]-a[1])||1,o=rr(21,26),x=b[0]-(b[1]-a[1])/l*o*side,y=b[1]+(b[0]-a[0])/l*o*side;if(x<190||x>900||y<225||busy(x,y,46)||hs.length>80)continue;hs.push([x,y]);house(x,y,-Math.atan2(b[1]-a[1],b[0]-a[0])+(side>0?Math.PI:0),rr(.85,1.05),SW,SR)}
  for(let i=0;i<1100&&hs.length<135;i++){const x=rr(210,890),y=rr(235,400);if(busy(x,y,48))continue;hs.push([x,y]);house(x,y,rr(-.3,.3),rr(.8,1.1),SW,SR)}
- const free=(x,y,r)=>road(x,y)>11&&hypot(x-500,y-335)>42&&!lp.some(q=>hypot(x-q[0],y-q[1])<r)&&!hs.some(q=>hypot(x-q[0],y-q[1])<17);
+ const free=(x,y,r)=>open(x,y)&&road(x,y)>11&&hypot(x-500,y-335)>42&&!lp.some(q=>hypot(x-q[0],y-q[1])<r)&&!hs.some(q=>hypot(x-q[0],y-q[1])<17);
  for(let i=0;i<620;i++){const x=rr(-500,1500),y=rr(-330,250);if(free(x,y,42)&&y<shore(x)-60)R()<.35?cypress(x,y,rr(.8,1.4)):pine(x,y,rr(.8,1.4))}
  for(let i=0;i<190;i++){const x=rr(-200,1200),y=rr(200,410);if(free(x,y,42)&&y<shore(x)-16)R()<.4?cypress(x,y,rr(.7,1.1)):bush(x,y,rr(.7,1.1))}
  /* dno: stene, alge i zvezde */
@@ -260,6 +260,8 @@ function init(c,lo){low=lo;cv=c;try{
  BM={};ptB=mesh(new Float32Array(0),[3,4,1]);fxB=mesh(new Float32Array(0),[3,4]);
  STORE=[];tn=-tn-1;go(-tn-1);
  room=window.RoomOf?.({gl,P,mesh,own,set:(x=0,y=0,z=0,r=0)=>{ox=x;oy=y;oz=z;cr=cos(r);sr=sin(r)},box,cone,blob,quad,disc,pan,Pt,hex,M,mul,model,look,eyeOf,px,ft,flush:sprites,lm:()=>lmT,low,WARM,WOOD,STONE,INK});
+ deeds=window.DeedsOf?.({mesh,own,box,cone,blob,quad,disc,pan,Pt,hex,M,mul,model,px,ring,shade,room,WOOD,STONE,INK,light:(...a)=>lit?.(...a),ground:flr,face:()=>cam.a,
+  site(j){const p=route(j.loc,.985*stopAt(j.loc));let b;if(j.foe&&bt)b=[bt.p[0],flr(bt.p[0],bt.p[2]+3.4),bt.p[2]+3.4];else{const[x,y]=siteOf(j.loc),X=(x-500)/10,Z=(y-320)/10;b=[X,flr(X,Z),Z]}j.van=[((p.x-500)/10-b[0])/.8,((p.y-320)/10-b[2])/.8];return b}});
  V=[];if(!ok)c.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});if(!ok)c.addEventListener('webglcontextrestored',()=>{lost=false;init(cv,low)});ok=true;api.ok=true;return true}catch(e){console.warn('3D off:',e);api.ok=false;return false}}
 
 /* ---------- kamera / camera ---------- */
@@ -276,6 +278,15 @@ const pt=[],fx=[],bursts=[],puffs=[];let snow=null,wx={mist:0,white:0,pow:1,snow
 const px=(p,c,a,s)=>pt.push(p[0],p[1],p[2],c[0],c[1],c[2],a,s);
 const ft=(...v)=>{for(const[p,c,a]of v)fx.push(p[0],p[1],p[2],c[0]*a,c[1]*a,c[2]*a,0)};
 function ring(X,Y,Z,r,w,c,a){for(let i=0;i<40;i++){const p=(t,q)=>[X+cos(t)*q,Y,Z+sin(t)*q],s=i/40*TAU,u=(i+1)/40*TAU;ft([p(s,r),c,a],[p(u,r),c,a],[p(u,r+w),c,0],[p(s,r),c,a],[p(u,r+w),c,0],[p(s,r+w),c,0]);ft([p(s,r),c,a],[p(u,r),c,a],[p(u,max(0,r-w)),c,0],[p(s,r),c,a],[p(u,max(0,r-w)),c,0],[p(s,max(0,r-w)),c,0])}}
+/* meka senka ispod lika */
+const shade=(p,r)=>{for(let i=0;i<10;i++){const a=i/10*TAU,b=(i+1)/10*TAU;fx.push(p[0],p[1],p[2],0,0,0,.5,p[0]+cos(a)*r,p[1],p[2]+sin(a)*r,0,0,0,0,p[0]+cos(b)*r,p[1],p[2]+sin(b)*r,0,0,0,0)}};
+/* mesto gde se poziv odigrava: ispred zgrade, pored parkiranog kombija */
+const SITE={most:[-47,-52],luka:[-44,-2]},siteOf=k=>{const[x,y]=LOC[k],p=route(k,1),o=SITE[k]||[0,0];return[x+(p.x-x)*.6+o[0],max(y+34,p.y+6)+o[1]]},flr=(X,Z)=>{const x=X*10+500,y=Z*10+320;return rd(x,y)<RW+12&&road(x,y)<13?brY([x,y]):max(hgt(x,y),tn?sea:-.8)};
+/* kombi staje malo pre mesta, da ne stoji usred gužve */
+const STOP={},stopAt=k=>STOP[k]??=(()=>{const[x,y]=siteOf(k);for(let q=1;q>.3;q-=.01){const p=route(k,q);if(hypot(p.x-x,p.y-y)>=38)return q}return .9})();
+let lit=null,deeds=null;
+/* oko mesta događaja i ka kameri ne sme da stoji ništa visoko */
+let yard=[];const yards=()=>{yard=Object.keys(LOC).filter(k=>(LOC[k][3]||0)==tn).map(k=>[...siteOf(k),k=='pijaca'?1:-1])},open=(x,y)=>yard.every(([a,b,d])=>hypot(x-a,y-b)>27&&hypot(x-a-d*9,y-b-24)>25&&hypot(x-a-d*18,y-b-46)>17);
 const beastMesh=k=>BM[k]??=Object.fromEntries(Object.entries(BE[k].parts).map(([n,f])=>{const d=own(f);return[n,{m:mesh(d,[3,3,3,1]),n:d.length/10}]}));
 /* svetlosni snop svetionika */
 function beam(p){const c=[1,.86,.5];px(p,c,0,5);px(p,c,0,2.2);for(const o of[0,Math.PI]){const a=(calm3?.6:T*.55)+o,d=[cos(a),sin(a)],q=(k,y)=>[p[0]+d[0]*26-d[1]*k,p[1]+y,p[2]+d[1]*26+d[0]*k];ft([p,c,.42],[q(-3.4,-2),c,0],[q(3.4,-2),c,0]);ft([p,c,.42],[q(0,-4.6),c,0],[q(0,1.4),c,0])}}
@@ -289,7 +300,7 @@ const goal0={x:0,z:0,d:90},view={hold(v){U0.h=v},pan(dx,dy){const s=scr(),a=cam.
 function frame(dt,s){if(!ok||lost)return;T+=dt;const calm=calm3=!!s.calm;
  const dpr=min(devicePixelRatio||1,low?1:2),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(cv.width!=(w*dpr|0)||cv.height!=(h*dpr|0)){cv.width=w*dpr|0;cv.height=h*dpr|0}W=w;HH=h;if(s.room){pt.length=fx.length=0;return room.frame(dt,s.room,w,h,cv,mx,my)}
  if(s.menu)Object.assign(goal,w>h?{x:2,y:5.5,z:0,d:66,p:.2,a:.32+(calm?0:sin(T*.05)*.22),ox:.24,oy:-.2}:{x:2,y:5,z:0,d:86,p:.22,a:.3+(calm?0:sin(T*.05)*.2),ox:0,oy:.08});
- else{const f=fit(s.rect);Object.assign(goal,f);if(s.focus){const[x,y]=LOC[s.focus]||HQP,k=TOP[s.focus]??6;Object.assign(goal,{x:(x-500)/10,y:max(hgt(x,y),tn?-3.4:-99)+k*.35,z:(y-320)/10,ox:f.ox,oy:f.oy,d:36*max(1,min(2.6,.5*HH/s.rect.h)),p:.5,a:calm?0:-.35+sin(T*.12)*.1});if(s.near){goal.d=min(goal.d,40)*.72;goal.p=.24;/* kod pijace gleda sa druge strane, da sat-kula ne zakloni kadar */goal.a=(calm?.2:.3+sin(T*.07)*.16)*(s.focus=='pijaca'?2.6:1)}if(s.view){const[a,p,d]=s.view;goal.a=a+(calm?0:sin(T*.1)*.07);goal.p=p;goal.d=d*max(1,min(2.6,.5*HH/s.rect.h))}if(s.beast&&s.beast.loc==s.focus){const b=BE[s.beast.k];const o=b.at(s.focus);goal.x+=o[0];goal.y=gy(x,y)+o[1]+b.cy;goal.z+=o[2]*.6;goal.d*=b.d||1.12;goal.p=.3}if(s.tower){goal.y+=5;goal.d*=1.45;goal.p=.2}}else{if(!calm)goal.a=mx*-.09,goal.p=f.p+my*.05;goal0.x=f.x;goal0.z=f.z;goal0.d=f.d;const q=1-min(1,max(0,(U0.k-.24)/.76));goal.x+=U0.x;goal.z+=U0.z;goal.d*=U0.k;goal.p=mix(goal.p,.62,q);goal.y=mix(goal.y,max(0,hgt(goal.x*10+500,goal.z*10+320))*.8+1,q)}}
+ else{const f=fit(s.rect);Object.assign(goal,f);if(s.focus){const[x,y]=LOC[s.focus]||HQP,k=TOP[s.focus]??6;Object.assign(goal,{x:(x-500)/10,y:max(hgt(x,y),tn?-3.4:-99)+k*.35,z:(y-320)/10,ox:f.ox,oy:f.oy,d:36*max(1,min(2.6,.5*HH/s.rect.h)),p:.5,a:calm?0:-.35+sin(T*.12)*.1});if(s.near){goal.d=min(goal.d,40)*.72;goal.p=.24;/* kod pijace gleda sa druge strane, da sat-kula ne zakloni kadar */goal.a=(calm?.2:.3+sin(T*.07)*.16)*(s.focus=='pijaca'?2.6:1)}if(s.view){const[a,p,d]=s.view;goal.a=a+(calm?0:sin(T*.1)*.07);goal.p=p;goal.d=d*max(1,min(2.6,.5*HH/s.rect.h))}if(s.beast&&s.beast.loc==s.focus){const b=BE[s.beast.k];const o=b.at(s.focus);goal.x+=o[0];goal.y=gy(x,y)+o[1]+b.cy;goal.z+=o[2]*.6;goal.d*=b.d||1.12;goal.p=.3}const jb=!s.near&&!s.view&&(s.jobs||[]).find(j=>j.loc==s.focus&&!j.foe);if(jb){const[u,v]=siteOf(s.focus),X=(u-500)/10,Z=(v-320)/10;goal.x=mix(goal.x,X,.85);goal.z=mix(goal.z,Z,.85);goal.y=flr(X,Z)+1.6;{/* cela scena mora da stane u slobodan deo ekrana */const n=/win|lose/.test(jb.st),q=HH/.575;goal.d=max(n?14:17,(n?4:4.6)*q/s.rect.h,6.4*q/s.rect.w)}goal.p=.5;if(s.focus=='pijaca')goal.a=.5+(calm?0:sin(T*.12)*.1)}if(s.tower){goal.y+=5;goal.d*=1.45;goal.p=.2}}else{if(!calm)goal.a=mx*-.09,goal.p=f.p+my*.05;goal0.x=f.x;goal0.z=f.z;goal0.d=f.d;const q=1-min(1,max(0,(U0.k-.24)/.76));goal.x+=U0.x;goal.z+=U0.z;goal.d*=U0.k;goal.p=mix(goal.p,.62,q);goal.y=mix(goal.y,max(0,hgt(goal.x*10+500,goal.z*10+320))*.8+1,q)}}
  const k=first||calm?1:1-exp(-dt*(s.menu?1.5:U0.h&&!s.focus?22:2.6));for(const i in goal)cam[i]=mix(cam[i],goal[i],k);first=false;shk=max(0,shk-dt*2.2);
  const j=calm?0:shk*shk*.9,c={...cam,x:cam.x+sin(T*61)*j,y:cam.y+cos(T*53)*j},eye=eyeOf(c),L=look(eye,[c.x,c.y,c.z]),t=Math.tan(FOV/2),as=w/h,n=.8,f=420,pj=new Float32Array([1/(t*as),0,0,0,0,1/t,0,0,-c.ox,-c.oy,-(f+n)/(f-n),-1,0,0,-2*f*n/(f-n),0]);VP=mul(pj,L.m);
  /* doba noći i vreme */sea=tn?tide(first?s.tod:tod):-99;
@@ -309,18 +320,19 @@ function frame(dt,s){if(!ok||lost)return;T+=dt;const calm=calm3=!!s.calm;
  for(const a of calls){const[x,y]=LOC[a.loc],X=(x-500)/10,Z=(y-320)/10,Y=max(hgt(x,y),tn?max(sea,-4.2):-.8)+.2,h=TOP[a.loc]+1.2,pl=.7+.3*sin(T*(a.hot?9:3.2));light([X,Y+2.2,Z+2.4],a.c,2.6*pl,.09);
   for(const[b,o]of[[1.05,.14],[.4,.32]]){const r=L.r,p=(k,y,t)=>[[X+r[0]*b*k,Y+y,Z+r[2]*b*k],a.c,t*pl*o];ft(p(-1,0,0),p(0,0,1),p(0,h,.55),p(-1,0,0),p(0,h,.55),p(-1,h,0),p(1,0,0),p(0,0,1),p(0,h,.55),p(1,0,0),p(0,h,.55),p(1,h,0))}
   const g=(T*(a.hot?1.1:.5))%1;ring(X,Y+.1,Z+.6,1.2+g*4.2,.5,a.c,(1-g)*.55)}
- for(const v of vans){const r=PATH[v.loc],p=route(v.loc,v.q),X=(p.x-500)/10,Z=(p.y-320)/10,Y=vanY(p.x,p.y),a=p.a+(v.back?Math.PI:0);v.m=model([X,Y,Z],-a,.92);const F=[cos(a),sin(a)];
+ for(const v of vans){const r=PATH[v.loc],p=route(v.loc,v.q*stopAt(v.loc)),X=(p.x-500)/10,Z=(p.y-320)/10,Y=vanY(p.x,p.y),a=p.a+(v.back?Math.PI:0);v.m=model([X,Y,Z],-a,.92);const F=[cos(a),sin(a)];
   if(!v.park){light([X+F[0]*2.6,Y+1.1,Z+F[1]*2.6],[1,.8,.45],1.7,.22);const S=[-F[1],F[0]];for(const o of[-.3,.3]){const b=[X+F[0]*1.05+S[0]*o,Y+.5,Z+F[1]*1.05+S[1]*o],q=(d,k,al)=>[[X+F[0]*d+S[0]*k,Y+.12,Z+F[1]*d+S[1]*k],[1,.85,.5],al];ft([b,[1,.85,.5],.3],q(5,o-.95,0),q(5,o+.95,0));px(b,[1,.85,.55],0,.9)}}
   px([X,Y+1.5,Z],[1,.25,.12],0,1.2+.8*sin(T*14+X));
   /* putanja svetli do cilja */
   if(!v.back&&!v.park)for(let i=0;i<r.L/7;i++){const u=((i*7+(calm?0:T*14)%7)/r.L);if(u<v.q||u>1)continue;const w=route(v.loc,u);px([(w.x-500)/10,vanY(w.x,w.y)+.25,(w.y-320)/10],[.9,.3,.14],0,.62)}}
  /* eho: krugovi se šire od sat-kule preko grada */
  if(!tn&&wx.eho>.05){const[a,b]=LOC.sat;for(let i=0;i<4;i++){const g=((calm?0:T*.09)+i/4)%1;ring((a-500)/10,1.2,(b-320)/10,2+g*58,1.1,[.62,.42,1],wx.eho*.42*(1-g))}}
+ lit=light;const crew=deeds?deeds.frame(s.jobs||[],T,dt,calm):[];
  light([0,4,4],[1,.62,.25],1.1,.05);
  /* glavni prolaz */
  gl.enable(gl.DEPTH_TEST);gl.useProgram(P.m.p);const U=P.m.u;gl.uniformMatrix4fv(U('uVP'),false,VP);gl.uniformMatrix4fv(U('uL'),false,uL);gl.uniform3fv(U('uEye'),eye);gl.uniform3fv(U('uMoon'),nrm([-38,62,-30]));for(const[a,b]of[['uMC',mc],['uSky',sky],['uGnd',gnd]])gl.uniform3fv(U(a),b.map(v=>v*dk));gl.uniform3fv(U('uFog'),fog);gl.uniform1f(U('uT'),calm?0:T);gl.uniform1f(U('uPow'),wx.pow*(1-dawn*.6));gl.uniform1f(U('uF0'),c.p>.4?c.d*.95:12);gl.uniform1f(U('uFD'),c.p>.4?.013:.0066+wx.mist*.003);gl.uniform1f(U('uMist'),wx.mist*.8);gl.uniform1f(U('uWhite'),wx.white);gl.uniform1f(U('uSh'),1);gl.uniform1f(U('uSea'),sea);gl.uniform4fv(U('uD'),D);gl.uniform3fv(U('uDC'),C);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shT);gl.uniform1i(U('uS'),0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,lmT);gl.uniform1i(U('uLM'),1);
- const put=(m,n,M)=>{gl.uniformMatrix4fv(U('uM'),false,M);gl.bindVertexArray(m.a);gl.drawArrays(gl.TRIANGLES,0,n)};put(st,nSt,I);for(const v of vans)put(van,nVan,v.m);
+ const put=(m,n,M)=>{gl.uniformMatrix4fv(U('uM'),false,M);gl.bindVertexArray(m.a);gl.drawArrays(gl.TRIANGLES,0,n)};put(st,nSt,I);for(const v of vans)put(van,nVan,v.m);for(const[q,m]of crew)put(q.m,q.n,m);
   if(tn){put(wat,nWat,model([0,sea,0],0));BOAT.forEach(([x,y,a,l],i)=>{const g=hgt(x,y),f=sea-.2>g,u=f&&!calm?sin(T*1.1+i*2)*.07:0;put(boat,nBoat,M([(x-500)/10,f?sea-.2+u*.6:g+.1,(y-320)/10],a,f?u:0,f?u:l*.3,.95))});
    if(s.tower){const m=beastMesh('rak').tower,[x,y]=LOC.lanterna,p=[(x-500)/10,hgt(x,y)+.6,(y-320)/10];put(m.m,m.n,M(p,0,0,.05,1));beam([p[0],p[1]+6.5,p[2]])}}
   if(bt){gl.uniform1f(U('uSh'),0);const ms=beastMesh(bt.k);for(const[n,m]of bt.m){put(ms[n].m,ms[n].n,m);if(n=='tower')beam([12,13,14].map((o,i)=>m[o]+m[4+i]*6.4))}gl.uniform1f(U('uSh'),1)}
