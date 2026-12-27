@@ -506,3 +506,7 @@ body.cbl .paper .rad g.n{fill:#a85400}body.cbl .paper .rad polygon.r{stroke:#a85
 .c .pkb{grid-template-columns:auto minmax(0,1fr);width:100%;padding:9px}.c .pkb>span{grid-column:1/-1}.c .pkb .btn{padding:6px 8px;min-width:46px}
 /* poeni: jedna osoba, jedan red */
 .pick:has(.plus){grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}.pick .c:has(.plus){grid-template-columns:repeat(5,minmax(0,1fr))}.pick .c:has(.plus) .t{grid-column:1/-1}.pick .c .plus{justify-content:center;padding:4px 2px;gap:4px;min-height:50px}.c .pkb{grid-template-columns:minmax(0,1fr) auto auto}.c .pkb>span{grid-column:auto}.opn b{color:inherit}
+/* poruka na stolu u bazi */
+.nti{display:inline-flex;align-items:center;justify-content:center;gap:9px}.bs>.nti{position:absolute;z-index:2;left:50%;translate:-50% 0;top:calc(70px + var(--st));animation:nti 2.4s ease-in-out infinite}@keyframes nti{50%{transform:translateY(-5px)}}body.calm .nti{animation:none}
+.nte{width:min(440px,calc(100% - 26px));justify-items:start;rotate:-.8deg}.nte p{font-family:var(--serif,Georgia),serif;font-size:calc(21px*var(--z,1));line-height:1.45}.nte>b{justify-self:end}.nte .ntp img{width:84px;height:84px;object-fit:cover;object-position:50% 12%;border:5px solid #fffaf0;box-shadow:0 4px 12px #0005;rotate:-3deg}.nte .btn{justify-self:stretch}
+@media(max-width:480px){.bs>footer .row{gap:7px}.bs>footer .row .btn{padding-inline:3px;font-size:calc(15px*var(--z,1));letter-spacing:0}}

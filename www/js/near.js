@@ -2,7 +2,7 @@
    Closeness: after a shift you can go out with one teammate, once a night. After the third outing one person can become the closest.
 
    S.near = {l: {lik: koliko izlazaka 0..3}, n: broj novina posle kog je bio poslednji izlazak, who: najbliža osoba, k: 'f' prijateljstvo ili 'l' nešto više} */
-const newNear=()=>({l:{},n:-1,who:'',k:''});
+const newNear=()=>({l:{},n:-1,who:'',k:'',q:{},r:{},m:''});
 const NEARB=[40,55,68];/* koliko poverenja traži svaki izlazak */
 /* izlazak: [mesto, doba 0..1, vreme, pokret, rečenica, [odgovor, poverenje, reakcija] x2] */
 const OUT={
@@ -96,7 +96,7 @@ const HEART={
   ef:['U punom mesecu grad čuje dva zavijanja: jedno savršeno i jedno malo ispod tona. Komšije su se navikle, a neki i zapljeskaju.','At full moon the town hears two howls: one perfect, one slightly flat. The neighbours are used to it, and some applaud.'],el:['U tvom hodniku stoje četiri cipele i jedna činija za posebne prilike. Kravate su sada pod ključem, zbog njega i na njegov zahtev.','In your hallway there are four shoes and one bowl for special occasions. The ties are locked away now, because of him and at his own request.']}};
 
 /* ---------- pravila ---------- */
-const nearL=i=>S.near.l[i]||0,nearOn=()=>past(OPENS.out),nearFree=()=>nearOn()&&!(G&&!G.over)&&S.near.n!=S.issue,nearOf=()=>crew().filter(i=>OUT[i]);
+const nearL=i=>S.near.l[i]||0,nearOn=()=>past(OPENS.out),nearFree=()=>nearOn()&&!(G&&!G.over)&&S.near.n!=S.issue,nearOf=()=>[...crew(),...SEAIDS.slice(0,S.sea)].filter(i=>OUT[i]);
 const nearOk=i=>nearFree()&&nearL(i)<3&&bond(i)>=NEARB[nearL(i)],nearAny=()=>nearFree()&&nearOf().some(nearOk);
 /* ta osoba je u ovom timu: +5% */
 const dear=t=>!daily()&&S.near.who&&t.includes(S.near.who)&&!S.gone[S.near.who];
@@ -121,7 +121,7 @@ function dateDo(x){if(V.t!='date')return;const i=V.id;
 function dateEnd(){typeEnd();show(prev.pop()||{t:'menu'})}
 /* dvoje na klupi: lik u 3D gradu, kamera se jedva pomera */
 let dateT=0;
-function dateScene(dt){dateT+=dt;const o=OUT[V.id][V.n],tall=innerHeight>innerWidth,t=calm?1:dateT;W3.go(0);const at=W3.film('@'+o[0]);
+function dateScene(dt){dateT+=dt;const o=OUT[V.id][V.n],tall=innerHeight>innerWidth,t=calm?1:dateT;W3.go(LOC[o[0]][3]||0);const at=W3.film('@'+o[0]);
  W3.frame(dt,{mem:null,film:{cam:{x:at[0]+(tall?-.22:-1.1),y:at[1]+(tall?.1:innerHeight<500?-.15:.7),z:at[2]+.6,a:-.3+Math.sin(t*.09)*.22,p:.13,r:tall?2.6:2.2},figs:[[V.id,V.md||'stand',at[0]+.1,at[2]+.6,.1]],flash:0,cut:V.shot!=1,clear:1},rect:{x:0,y:0,w:innerWidth,h:innerHeight},calm,calls:[],jobs:[],vans:[],wx:o[2],tod:o[1],min:o[1]>.9?330:1420});V.shot=1}
 /* poslednja strana priče */
 const nearEnd=()=>S.near.who&&!S.gone[S.near.who]?S.near.who:'';
