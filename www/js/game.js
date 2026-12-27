@@ -459,9 +459,9 @@ document.addEventListener('keydown',e=>{if(V.t=='scn'){const c=stepOf();if(c.w&&
  else if(k=='Enter'&&V.t=='call'&&sel.length&&!$('[data-a=send]').disabled&&!e.target.closest('[data-a]')){e.preventDefault();ACT.send()}
  else if(k==' '&&!V.t){e.preventDefault();show({t:'pause'})}else if(k==' '&&V.t=='pause'&&e.target==ov){e.preventDefault();close()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&!V.t)show({t:'pause'})});
-let last=0;function loop(n){const dt=Math.min(.1,(n-last)/1000);last=n;
+let last=0,logo=$('#boot');function loop(n){const dt=Math.min(.1,(n-last)/1000);last=n;
  if(G&&!G.over){const f=V.t==''?speed:V.t=='call'||V.t=='ask'?.25:V.t=='jam'&&!V.out&&!S.slow?.5:0;if(f)step(dt*f);if(V.t=='duel')duelTick(dt);if(V.t=='hack')hackTick(dt);if(V.t=='jam'&&!V.out){const c=G.calls.find(c=>c.id==V.id),e=$('#think');if(c&&e)e.style.width=100*c.t/c.T+'%'}if(V.t=='mini'){V.left-=dt;const e=$('#mt');if(e)e.style.width=Math.max(0,V.left/9*100)+'%';if(V.left<=0)endMini()}}
  if(V.t=='scn'&&!document.hidden)sceneTick(dt);
- scene(dt);draw();requestAnimationFrame(loop)}
+ scene(dt);draw();if(logo){const l=logo;logo=null;l.classList.add('off');setTimeout(()=>l.remove(),600)}requestAnimationFrame(loop)}
 function boot(){show();requestAnimationFrame(loop)}
 boot();

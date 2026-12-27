@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="css/game.css">
 </head><body data-s="menu">
+<div id="boot" aria-hidden="true"><img src="img/logo.png" alt="" width="400" height="400"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="shade" aria-hidden="true"></div>
 <main id="game">
@@ -19,8 +20,10 @@
 </main>
 <div id="flash" aria-hidden="true"></div>
 <div id="ov" role="dialog" aria-modal="true" tabindex="-1"></div>
-<script src="js/art.js"></script>
-<script src="js/data.js"></script>
-<script src="js/world.js"></script>
-<script src="js/game.js"></script>
+<script>
+/* Show the logo first, then load the game: building the town keeps the page busy for a moment. */
+(()=>{let on=0;const go=()=>{if(on++)return;for(const f of ['art','data','world','game']){const s=document.createElement('script');s.src='js/'+f+'.js';s.async=false;document.body.append(s)}},
+ im=document.querySelector('#boot img'),soon=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(go)));
+if(im.complete)soon();else im.onload=im.onerror=soon;setTimeout(go,1000)})();
+</script>
 </body></html>

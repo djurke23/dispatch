@@ -8,10 +8,28 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = scene as? UIWindowScene else { return }
 
         window = UIWindow(windowScene: windowScene)
-        window?.rootViewController = CAPBridgeViewController()
+        let bridge = CAPBridgeViewController()
+        window?.rootViewController = bridge
         window?.makeKeyAndVisible()
+        coverWhileLoading(bridge)
 
         SceneDelegateProxy.shared.scene(scene, willConnectTo: session, options: connectionOptions)
+    }
+
+    /// Keeps the launch screen up until the page has loaded, so the logo never blinks out.
+    private func coverWhileLoading(_ bridge: CAPBridgeViewController) {
+        guard let window, let cover = UIStoryboard(name: "LaunchScreen", bundle: nil).instantiateInitialViewController()?.view else { return }
+        cover.frame = window.bounds
+        cover.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        window.addSubview(cover)
+        let start = Date()
+        Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { timer in
+            let web = bridge.webView
+            let ready = web?.url != nil && web?.isLoading == false
+            guard ready || Date().timeIntervalSince(start) > 8 else { return }
+            timer.invalidate()
+            UIView.animate(withDuration: 0.3, animations: { cover.alpha = 0 }, completion: { _ in cover.removeFromSuperview() })
+        }
     }
 
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {

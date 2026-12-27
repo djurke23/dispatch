@@ -1,6 +1,6 @@
 {
   "name": "tmurovac",
-  "version": "0.15.1",
+  "version": "0.15.2",
   "private": true,
   "description": "Tmurovac Night Shift: an original night dispatch management game",
   "scripts": {
@@ -9,6 +9,7 @@
     "test": "node tests/simulate.mjs",
     "sync": "cap sync",
     "ios": "cap sync ios && cap open ios",
+    "iphone": "sh scripts/iphone.sh",
     "android": "cap sync android && cap open android"
   },
   "dependencies": {

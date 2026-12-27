@@ -201,3 +201,6 @@ body[data-v=duel] :is(#bar,#calls,#log){opacity:0}body[data-v=duel] #roster{tran
  .title{padding:18px 30px;gap:8px}.mm{grid-template-columns:repeat(3,auto);justify-content:start;gap:0 22px}.mm .main{grid-column:1/-1}.logo{padding:0}}
 @media(max-height:560px){.logo h1{font-size:56px}.logo p{display:none}.mm button{font-size:19px;padding-block:3px;min-height:36px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- logo dok se igra učitava ---------- */
+#boot{position:fixed;inset:0;z-index:99;background:var(--night);transition:opacity .5s}#boot img{position:absolute;left:50%;top:50%;width:400px;height:400px;margin:-200px 0 0 -200px;max-width:none}#boot.off{opacity:0;pointer-events:none}
