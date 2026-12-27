@@ -6,6 +6,8 @@ Radiš u noćnoj centrali izmišljenog balkanskog gradića. Telefon zvoni: koza 
 
 *You run the night desk of a made-up Balkan town and send creatures, fallen heroes and a former villain out on calls. The game is fully playable in English and Serbian.*
 
+**[Igraj u pregledaču](https://djurke23.github.io/dispatch/www/)**, na telefonu ili računaru, bez instalacije.
+
 **Verzija 0.43.0 (probna).** Šta je novo piše u [CHANGELOG.md](CHANGELOG.md).
 
 ## Kako se igra
