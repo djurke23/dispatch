@@ -1,0 +1,71 @@
+# Šta je novo
+
+Najnovija verzija je na vrhu. Igra je još u izradi.
+
+## 0.43.0: Posebne noći
+- **Nedeljni izazov:** osam neobičnih pravila se smenjuje svake nedelje, na primer samo tri lika ili cela noć u magli. Isto je za sve igrače.
+- Prva pobeda sa svakim pravilom daje pečat. Tri pečata i svih osam donose posebne nagrade.
+- **Napravi svoju noć:** izaberi pozive, vreme, tempo, protivnika i tim. Drugar nalepi tvoj kod, igra istu smenu i pokušava da obori tvoj rezultat.
+
+## 0.42.0: Bliskost u smeni
+- Likovi koje dobro poznaješ zovu te u mirnim trenucima i brinu kad je neko povređen.
+- Ponekad te u bazi čeka poruka na stolu.
+- Na izlazak možeš i sa ekipom sa mora.
+
+## 0.41.0 i 0.41.1: Lakši početak
+- Novine se otvaraju jedna po jedna, a prva smena je kraća.
+- Posle izgubljene smene dobijaš malu pomoć.
+- Poen, talenat i veština se potvrđuju, pa slučajan dodir više ne kvari lika.
+- 3D grad se crta samo koliko treba, da manje troši bateriju.
+
+## 0.40.0: Nova igra plus
+- Posle kraja priče sat se vraća na prvu noć, a tim ostaje. Šest težih pravila za veće nagrade.
+
+## 0.37.0 do 0.39.0: Grad i ljudi
+- Izlasci posle smene, najbliža osoba i lična poslednja strana priče.
+- Istraga kroz više noći: tabla od plute, šest osumnjičenih i tragovi iz poziva.
+- Grad pamti: bronzani spomenici, šteta i popravke.
+
+## 0.35.0 i 0.36.0: Film i telefon
+- Filmske scene u 3D gradu za početak, svakog velikog protivnika i krajeve.
+- Razgovor sa onim ko zove: dva pitanja, a ti proceniš da li preteruje ili se šali.
+
+## 0.33.0 i 0.34.0: Više taktike
+- Moći na dugme, redosled u timu, nizovi uspeha i parovi koji rastu.
+- Krizna noć, lavirint i trening.
+- Smena se čuva i kad izađeš iz igre. Dodati su podešavanja, priručnik sa pretragom, vežbaonica i pregled noći.
+- Pozivi koji se sudaraju: javiš se na jedan, drugi gubiš.
+
+## 0.30.0 do 0.32.0: Prava 3D igra
+- Grad pomeraš i uvećavaš prstima, a lika prevučeš na poziv.
+- Svaki poziv ima svoju 3D scenu i vidiš tim kako radi.
+- Glavni meni je radni sto, a kroz smene ideš putem.
+
+## 0.26.0 do 0.29.0: Baza, glasovi i novine
+- Baza kao 3D soba sa ekipom, unapređenjima i razgovorima.
+- Svaki lik ima svoj glas.
+- Jutarnje novine posle svake smene.
+- Karakondžula i 23 nova poziva.
+
+## 0.23.0 do 0.25.1: Treće poglavlje i nove slike
+- Gradić na moru sa plimom i osekom, tri nova lika i novi protivnik.
+- Posebni portreti za peti nivo, poze i efekat kad se upali majstorska moć.
+
+## 0.20.0 do 0.22.0: Napredovanje
+- Peta osobina (Živci), nivoi, majstorske moći i tvoj lični nivo.
+- Trafika sa ponudom koja se menja svake noći.
+- Dostignuća sa medaljama i nagradama.
+
+## 0.15.0 do 0.19.0: iPhone, muzika i uvod
+- Igra radi na iPhone-u, sa ikonom, početnim ekranom i vibracijom.
+- Vođena prva smena i objašnjenja znakova na mapi.
+- Muzika za velike protivnike, sa posebnom temom za svakog.
+
+## 0.10.0 do 0.14.0: Osnova priče
+- Obračuni sa velikim protivnicima u 3D-u.
+- Scene između smena, poverenje, odlasci i četiri kraja.
+- Nevolje na terenu: pošalji pomoć, rizikuj ili povuci tim.
+- Prevezivanje struje kao mala igra.
+
+## 0.9.0: Prva verzija
+- Noćna centrala, 3D grad, pozivi, tim i smene.

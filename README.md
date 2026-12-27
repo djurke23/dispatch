@@ -1,5 +1,63 @@
 # Tmurovac Night Shift
 
+Noćna smena u gradu gde se žale i zmajevi.
+
+Radiš u noćnoj centrali izmišljenog balkanskog gradića. Telefon zvoni: koza je na krovu pijace, lift ide na sprat koji ne postoji, u kabinetu istorije sedi duh. Ti biraš koga šalješ. U timu su bića iz naših priča, propali junaci i jedan bivši negativac.
+
+*You run the night desk of a made-up Balkan town and send creatures, fallen heroes and a former villain out on calls. The game is fully playable in English and Serbian.*
+
+**Verzija 0.43.0 (probna).** Šta je novo piše u [CHANGELOG.md](CHANGELOG.md).
+
+## Kako se igra
+1. Zazvoni poziv na mapi. Pročitaj opis, jer on otkriva koje su osobine potrebne.
+2. Izaberi koga šalješ. Svako ima pet osobina: Snagu, Brzinu, Jezik, Znanje i Živce, i još jednu prednost i jednu manu.
+3. Gledaj kako tim radi u 3D gradu. Ponekad traže pomoć, moraš da odlučiš umesto njih ili da popraviš vezu.
+4. Neuspesi i propušteni pozivi troše strpljenje grada. Kad ga nestane, smena je izgubljena.
+5. Između smena jačaš tim, sređuješ bazu, kupuješ na trafici i pričaš sa ekipom.
+
+Prva smena te vodi korak po korak, a ostalo se otvara postepeno. Igra počinje na engleskom, a jezik menjaš dugmetom na početnom ekranu.
+
+## Šta sve ima
+**Priča**
+- 20 smena u tri poglavlja, od Tmurovca do gradića iz kog je otišlo more
+- četiri različita kraja glavne priče i dva kraja na moru, zavisno od tvojih odluka
+- filmske scene, razgovori između smena i jutarnje novine koje pišu o tvojoj noći
+
+**Tim**
+- 13 likova, svako sa svojim glasom, moćima, talentima i ličnom misijom
+- poverenje: ko ti ne veruje, može i da ode
+- izlasci posle smene i jedna osoba koja ti postane najbliža
+- 3D baza koju unapređuješ i u kojoj ekipa živi
+
+**Smena**
+- preko 100 poziva, svaki sa svojom 3D scenom
+- veliki protivnici sa svojim trikovima i svojom muzikom
+- razgovor sa onim ko zove: neko preteruje, a neko se samo šali
+- istraga kroz više noći: šest osumnjičenih, tragovi i moguća laž
+- grad pamti: spomenici posle uspeha, šteta posle neuspeha
+- magla, sneg, nestanak struje i noćni događaji
+
+**Posebne noći**
+- **Dnevna smena:** ista za sve igrače tog dana
+- **Beskrajna noć:** talas za talasom, dok grad ne izgubi strpljenje
+- **Krizna noć:** zove ceo grad odjednom, u tri stepena
+- **Nedeljni izazov:** svake nedelje novo neobično pravilo i pečat za nagradu
+- **Napravi svoju noć:** složiš pozive, vreme, protivnika i tim, pa drugaru pošalješ kod
+
+**I još**
+- 48 dostignuća, trafika sa opremom i nova igra plus sa težim pravilima
+- tri težine, veličina slova, paleta za daltoniste, manje pokreta i igra bez vremenskog pritiska
+- radi bez interneta, bez naloga i bez reklama
+- napredak se čuva sam, pa i usred smene
+
+## Ako probaš igru
+Najviše pomaže da javiš:
+- gde ti nije bilo jasno šta treba da uradiš
+- koja smena ti je bila preteška ili dosadna
+- šta je kočilo, izgledalo čudno ili puklo, i na kom telefonu
+
+---
+
 ## Pokretanje na računaru
 Potreban je Node.js 22 ili noviji.
 
@@ -8,33 +66,28 @@ npm install
 npm start
 ```
 
-Otvara se u browseru na adresi http://localhost:5173.
+Otvara se u pregledaču na adresi http://localhost:5173. Potreban je pregledač sa podrškom za WebGL2, što imaju svi noviji.
 
 ## iPhone
-Potrebni su Mac i Xcode.
+Potrebni su Mac, Xcode i Apple nalog prijavljen u Xcode-u. Telefon mora da bude uparen sa Mac-om, kablom ili preko istog Wi-Fi-ja.
 
 ```
-npx cap add ios
-npm run ios
+npm install
+npm run iphone
 ```
-
-U Xcode-u izaberi svoj Apple nalog pod Signing & Capabilities, poveži telefon i pritisni Run.
 
 ## Android
-Potreban je Android Studio.
+Potreban je Android Studio. Verzija za Android još nije isprobana na telefonu.
 
 ```
 npx cap add android
 npm run android
 ```
 
-Prvu komandu (`cap add`) pokrećeš samo jednom. Posle svake izmene igre dovoljno je `npm run ios` ili `npm run android`.
+Prvu komandu pokrećeš samo jednom.
 
-## Mac, Windows i Linux
-Još nisu podešeni kao posebne aplikacije. Predlog je Tauri ili Electron, sa istim folderom `www`.
-
-## Test
-`npm test` pušta tri automatska igrača kroz svih petnaest smena. Browser nije potreban.
+## Provera
+`npm run check` i `npm test`. Test proverava sadržaj i pušta automatske igrače kroz sve smene. Pregledač nije potreban.
 
 ## Fontovi
 Zilla Slab, Figtree i Courier Prime, pod licencama koje su u folderu `www/fonts`.
