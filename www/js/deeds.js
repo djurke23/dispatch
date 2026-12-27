@@ -68,8 +68,21 @@ const THING={
  bina(){box(0,0,0,2.6,.35,1.4,WOOD);for(const s of[-1,1])tap(s*1.15,.35,-.4,.5,2,.2,.3,.16,RED,s*.1);box(0,2.3,-.4,2.8,.24,.3,BR);for(let i=0;i<5;i++)blob(-1+i*.5,.4,.66,.07,.14,6,LIT,1.6)},
  torta(){box(0,0,0,1.4,.8,.9,W);box(0,.8,0,1.5,.06,1,PA);cyl(0,.86,0,.36,.28,10,hex('#f0b8c0'));cyl(0,1.14,0,.22,.22,10,W);for(let i=0;i<4;i++)box(-.5+i*.34,.86,.3,.08,.24,.08,i%2?RED:TE)},
  knjiga(){tap(0,0,0,.9,.14,.7,.9,.7,hex('#7a3a2c'));box(-.21,.14,0,.4,.06,.6,W);box(.21,.14,0,.4,.06,.6,W);for(let i=0;i<4;i++)box(.21,.2,-.2+i*.13,.28,.012,.03,INK)},
+ /* tragovi u gradu: postolje, zastavice i štete */
+ postolje(){box(0,0,0,1.3,.18,1.3,STONE);tap(0,.18,0,1,.62,1,.86,.86,hex('#b9ad99'));box(0,.8,0,1.02,.1,1.02,STONE);box(0,.36,.5,.5,.24,.06,BR)},
+ leja(){tap(0,0,0,1.5,.2,.7,1.4,.6,WOOD);for(let i=0;i<9;i++){const x=-.56+i*.14,z=i%2?.14:-.12;box(x,.18,z,.04,.2,.04,GR);blob(x,.44,z,.09,.16,6,[RED,BR,W,[.75,.45,.9]][i%4])}},
+ zastavice(){for(const x of[-1.5,1.5])cyl(x,0,0,.06,2.3,6,WOOD);for(let i=0;i<11;i++){const u=i/10,x=-1.5+u*3,y=2.25-Math.sin(u*PI)*.55;if(i%2)blob(x,y-.06,0,.09,.18,6,LIT,2);else tap(x,y-.3,0,.02,.3,.03,.26,.03,[RED,W,TE][i/2%3])}},
+ gar(){box(0,0,0,2,.04,1.5,hex('#17141a'));for(const[x,z,h,d]of[[-.8,-.5,1.3,.2],[.8,-.5,.8,-.1],[-.8,.5,.6,.3],[.8,.5,1,-.3]])tap(x,0,z,.14,h,.14,.08,.08,hex('#231c1c'),d);tap(-.1,.05,0,1.5,.16,.3,1.3,.2,hex('#2c2220'),.2);tap(.2,.12,.3,.3,.14,1.1,.2,1,hex('#1d1819'));for(const x of[-.4,.1,.5])blob(x,.1,.2,.1,.16,6,[1,.35,.1],1.2)},
+ daske(){for(const x of[-.9,.9])for(const s of[-1,1])tap(x,0,s*.2,.12,1.1,.12,.12,.12,WOOD,0,-s*.2);for(let i=0;i<3;i++)box(0,.42+i*.28,.12,2.2,.18,.07,i%2?W:RED);tap(-.5,0,.8,.24,.1,1,.2,.9,WOOD,.2);tap(.5,0,.7,1,.1,.24,.9,.2,WOOD,0,.1)},
+ rupa(){cyl(0,0,0,.95,.05,11,[.012,.01,.014]);for(let i=0;i<11;i++){const a=i/11*TAU;tap(cos(a)*1,0,sin(a)*.95,.34,.16+(i%3)*.09,.3,.18,.16,i%2?STONE:hex('#6e6458'))}for(const x of[-1.3,1.3]){box(x,0,.9,.1,.9,.1,W);blob(x,.92,.9,.12,.22,7,[1,.55,.1],2)}box(0,.6,.9,2.6,.14,.05,RED)},
+ bara(){cyl(0,0,0,1.25,.04,14,hex('#2f6f8f'),.15);tap(-.5,0,-.4,.3,.9,.3,.3,.3,ST);tap(-.5,.9,-.4,.3,.26,.3,.2,.2,ST,.3);for(const[x,z]of[[.5,.3],[-.2,.6],[.7,-.4]]){cone(x,0,z,.17,.34,8,TE,.24)}},
  val(){const q=hex('#3f8fb0');for(let i=0;i<4;i++)tap(0,i*.36,-i*.1,1.7-i*.3,.4,.8-i*.12,1.4-i*.3,.6-i*.1,q,0,.16);for(let i=0;i<4;i++)blob(-.5+i*.34,1.5,.5,.2,.3,6,W);for(const x of[-.25,.25])box(x,.9,.52,.13,.17,.06,INK)}};
 const wheel=(x,y,z,r)=>{const o=Pt(x,y,z);for(let i=0;i<9;i++){const a=i/9*TAU,b=(i+1)/9*TAU,p=(t,k)=>Pt(x+k,y+cos(t)*r,z+sin(t)*r);quad(p(a,-.06),p(b,-.06),p(b,.06),p(a,.06),DK,0,o);for(const k of[-.07,.07])quad(p(a,k),p(b,k),Pt(x+k,y,z),Pt(x+k,y,z),i%3?DK:BR,0,o)}};
+/* bronzani kip od bilo kog predmeta */
+const BZ={},bronze=k=>BZ[k]??=(()=>{const d=own(THING[k]);for(let i=0;i<d.length;i+=10){const v=.45+Math.min(1,(d[i+6]+d[i+7]+d[i+8])/2.4)*.75;d[i+6]=.5*v;d[i+7]=.27*v;d[i+8]=.085*v;d[i+9]=0}return{m:mesh(d,[3,3,3,1]),n:d.length/10,h:sizeOf(d)}})(),sizeOf=d=>{let r=.1,y0=1e9,y1=-1e9;for(let i=0;i<d.length;i+=10){r=max(r,abs(d[i]),abs(d[i+2]));y0=min(y0,d[i+1]);y1=max(y1,d[i+1])}return{k:min(2.6,.62/r,1.35/(y1-y0)),y:-y0}};
+/* šta stoji na spomeniku kad u pozivu nema predmeta */
+const HERO3={zmaj:'kazan',ala:'oblak',voz:'kocija',sat:'zvono',obrad:'telefon',kara:'macka',kvar:'ormaric',rak:'fenjer'},NOTHING={mlin:'testo',postar:'knjiga',novine:'knjiga',hor:'orkestar',vuk:'brkovi',vukbes:'brkovi',rudar:'fenjer',snesko:'kip',dvojnik:'kip',kostimi:'kip',straza:'kapija',gusari:'bure',klapa:'orkestar',ronilac:'sidro',p_vule:'drvo',signal:'fenjer',pitanja:'knjiga',mlada:'ptica',nevesta:'barka'};
+const statue=k=>HERO3[k.replace(/\d$/,'')]||NOTHING[k]||D[k]?.find(x=>typeof x[1]=='string'&&THING[x[1]])?.[1]||'kip';
 const MS={},thing=k=>MS[k]??=(()=>{const d=own(THING[k]);return{m:mesh(d,[3,3,3,1]),n:d.length/10}})();
 
 /* ---------- ponašanja / what the trouble does ----------
@@ -140,4 +153,12 @@ function frame(jobs,t,dt,calm){list=[];const on={};
   if(win&&!calm)for(let i=0;i<14;i++){const u=(tt*.55+i*.071)%1;px(P(sin(i*7.3+tt)*2.1,3.6-u*3.4,cos(i*4.1)*1.6),[[1,.75,.25],[.5,1,.6],[1,.4,.35],[.5,.7,1]][i%4].map(v=>v*sin(u*PI)*.8),0,.26)}
   if(j.st!='wait'||n)light([b[0],b[1]+3.4,b[2]+2.4],[1,.86,.66],1.1,.07)}
  for(const k in live)if(!on[k])delete live[k];return list}
-return{frame,D,THING,ACTS}};
+/* tragovi: spomenici oko mesta, cveće i zastavice kad te vole, šteta kad si zakazao, i ljudi koji mašu kombiju */
+const SPOTS=[[-3.1,-.5],[3.1,-.4],[-3.3,1.7]],SCARAT=[3.2,1.8],OWN={reka:[[-3.1,-.5],[-3.3,1.7],[-4.9,.7],[-2,3.9]]},FANS=['f0','f1','f2','f3','f4'];
+function keep(mem,jobs,vans,t,calm,out,places){places.forEach((l,n)=>{const m=mem[l];if(!m)return;const b=K.site({loc:l}),S=.72,P=(x,z,y=0)=>{const X=b[0]+x*SC,Z=b[2]+z*SC;return[X,ground(X,Z)+y,Z]},put=(w,x,z,r=0,k=1,y=0)=>out.push([w,model(P(x,z,y),r,S*k)]);
+  m.g.forEach((k,i)=>{const[x,z]=(OWN[l]||SPOTS)[i],w=bronze(statue(k)),q=w.h;put(thing('postolje'),x,z);out.push([w,model(P(x,z,(.9+q.y*q.k)*S),-x*.12,S*q.k)])});
+  if(m.n>=3){put(thing('leja'),-1.5,-2.5);put(thing('leja'),1.5,-2.5)}if(m.n>=8)put(thing('zastavice'),0,-2.9,0,1.25);
+  if(m.s){const w=OWN[l]?.[3]||SCARAT;const kind=K.scar(l);put(thing(kind),w[0],w[1],.2,1.05);if(kind=='gar'&&!calm)for(let i=0;i<5;i++){const u=(t*.22+i/5)%1,p=P(w[0]+sin(i*3+t*.6)*.2,w[1],.4+u*3);px(p,[.09*(1-u),.08*(1-u),.09*(1-u)],.5*(1-u),.5+u*.9)}}
+  /* pozdrav: tim je na putu ili na licu mesta */
+  if(m.n>=3&&!m.s&&vans.some(v=>v.loc==l)){for(let i=0;i<(m.n>=8?3:2);i++){const p=P([-2.3,2.4,-3][i],[2.7,2.6,2.9][i]);shade([p[0],p[1]+.06,p[2]],.42);room.figure(FANS[(n+i*2)%5],(calm?1.2:t)+i*1.7+n,'wave',model(p,K.face(),SC),out)}}})}
+return{frame,keep,statue,D,THING,ACTS}};

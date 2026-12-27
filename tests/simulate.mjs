@@ -9,7 +9,7 @@ const fake = () => { const own = {}; const p = new Proxy(function () {}, {
   set: (_, k, v) => (own[k] = v, true), apply: () => p }); return p; };
 const ctx = vm.createContext({ console, document: fake(), window: {}, localStorage: { getItem: () => null, setItem() {} },
   addEventListener() {}, setInterval() {}, setTimeout() {}, clearTimeout() {}, requestAnimationFrame() {}, matchMedia: () => ({ matches: true }) });
-for (const f of ['art', 'data', 'sea', 'chat', 'news', 'voice', 'tactics', 'film', 'caller', 'hints', 'manual', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+for (const f of ['art', 'data', 'sea', 'chat', 'news', 'voice', 'tactics', 'film', 'caller', 'mem', 'hints', 'manual', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
 const run = fn => vm.runInContext(`(${fn})()`, ctx);
 
 const { problems, images } = run(() => {
@@ -69,6 +69,12 @@ const { problems, images } = run(() => {
     c = T(2); telOpen(); telAsk('see'); ok(!c.seen, 'a prank shows numbers'); const u = G.trust, m = G.coins; telHang(); ok(!G.calls.length && G.trust == u && G.coins > m && S.tels == 1, 'prank spotted');
     c = T(2); dispatch(c, ['todorac']); const w = G.trust; V = { t: '' }; for (let i = 0; i < 400 && G.calls.length; i++) step(.1); ok(!G.calls.length && G.trust == w && G.h.todorac.s != 'ready', 'a prank does not send the team back');
     c = T(2); V = { t: '' }; c.t = .05; step(.1); ok(!G.calls.includes(c) && G.trust == w, 'an ignored prank costs trust'); newGame(2, 0); ok(!telFor('koza', {}), 'callers in the daily shift'); G = null; }
+  // the town remembers: damage, repair, monuments, how well they know you, and old saves get their monuments
+  { MEMN.forEach(x => pair(x, 'MEMN')); for (const l in LOC) pair(scarOf(l)[1], 'scar ' + l); S = fresh(); S.lv = 9; newGame(0, 5); G.queue = [{ at: 1e9, k: 'koza' }];
+    const l = CALL.koza.loc, w0 = memWait(l); pair(memo('koza', 0), 'memo'); ok(S.mem[l].s == 'koza' && memWait(l) < w0 && !memo('lopov', 0), 'no damage'); pair(memo('koza', 1), 'memo'); ok(!S.mem[l].s && S.mem[l].g[0] == 'koza' && memWait(l) == w0, 'no repair');
+    for (const k of ['lopov', 'novine', 'jaje', 'koza']) memo(k, 1); ok(S.mem[l].g.length == 3 && S.mem[l].g[0] == 'koza' && memL(l) == 1 && memWait(l) > 1, 'monuments'); const c = { id: 1, k: 'jaje', s: 'wait', t: 9, T: 9, go: 3, team: [] }, e = traits(c, ['roga']).length; for (let i = 0; i < 6; i++) memo('sajam', 1); ok(memL(l) == 2 && traits(c, ['roga']).length == e + 1, 'trust of the town');
+    for (const g of ['sr', 'en']) { S.lang = g; V = { t: 'album', tab: 'town' }; S.mem.most = { g: [], n: 0, s: 'most2' }; ok(!/undefined|NaN/.test(VIEW.album() + memRow(c) + memRow({ k: 'most2' })), 'town text'); }
+    newGame(2, 0); ok(memWait('most') == 1 && memo('koza', 0) == null, 'the daily shift changes the town'); G = null; const o = load({ solved: { koza: 2, riba: 1 }, h: fresh().h, cast: 2 }); ok(o.mem.pijaca.n == 2 && o.mem.reka.g[0] == 'riba', 'old save without monuments'); }
   // settings: old saves keep their on and off, difficulty changes the shift but never the daily one
   { const o = fresh(); for (const k in PREF) delete o[k]; o.mute = true; const n = load(JSON.parse(JSON.stringify(o))); ok(n.vs === 0 && n.vv === 0 && n.vm == 10 && n.diff == 1 && n.hint === true, 'old sound settings'); ok(load({}).vs == 10, 'new player is muted');
     const M = (d, mode) => { S = fresh(); S.diff = d; newGame(mode, 3); return G.mods; }; ok(M(0, 0).wait > M(1, 0).wait && M(1, 0).wait > M(2, 0).wait && M(0, 0).luck > M(1, 0).luck && M(1, 0).luck > M(2, 0).luck, 'difficulty does nothing'); ok(M(0, 2).wait == M(2, 2).wait && M(0, 2).luck == M(2, 2).luck, 'difficulty in the daily shift');
