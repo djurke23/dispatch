@@ -59,3 +59,26 @@ const GOOD={
  zavoj:'<ellipse cx="22" cy="24" rx="15" ry="17" fill="#f3ead6"/><ellipse cx="22" cy="24" rx="6" ry="7" fill="#c9b99a"/><path d="M22 41h20v-7H31z" fill="#f3ead6"/><path d="M30 14h4v4h4v4h-4v4h-4v-4h-4v-4h4z" fill="#c4452f"/>',
  surp:'<path d="M7 17l17-6 17 6v21l-17 6-17-6z" fill="#e6dcc4"/><path d="M24 23v21l17-6V17z" fill="#cfc3a5"/><path d="M11 24l9 3M11 29l9 3M11 34l6 2M28 29l9-3M28 34l9-3" stroke="#8d8268" stroke-width="1.5"/><path d="M15 14l17 6v21M33 14 16 20v21" fill="none" stroke="#c4452f" stroke-width="2.5"/><path d="M24 14q-9-10-10-4t10 5q9 2 10-4t-10 3z" fill="#c4452f"/>'};
 const good=k=>`<svg class="gd" viewBox="0 0 48 48" aria-hidden="true">${GOOD[k]}</svg>`;
+
+/* medalje: znak na bronzi, srebru ili zlatu / medals: a glyph on bronze, silver or gold */
+const GLYPH=(()=>{const f=d=>`<path fill-rule="evenodd" d="${d}"/>`,l=(d,x='')=>`<path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>${x}`,c=(r,w=2.4,x='')=>`<circle cx="12" cy="12" r="${r}" fill="none" stroke="currentColor" stroke-width="${w}" ${x}/>`,st='M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6l-6.2 3.5 1.4-7L2 9.3l7-.8z';return{
+ prva:f('M15 2.5a9.5 9.5 0 1 0 6.5 13A8.5 8.5 0 0 1 15 2.5z'),zvezde:f(st),
+ zvezde10:`<g transform="translate(6.5 0) scale(.46)">${f(st)}</g><g transform="translate(0 11) scale(.46)">${f(st)}</g><g transform="translate(13 11) scale(.46)">${f(st)}</g>`,
+ album:f('M2 5c4-1.5 8-1 10 1 2-2 6-2.5 10-1v14c-4-1.5-8-1-10 1-2-2-6-2.5-10-1zM11 8v9h2V8z'),album60:l('M15.5 15.5 21 21M7 10h6',`<circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/>`),
+ licna:f('M2 5h20l-10 8zM2 8l10 8 10-8v11H2z'),svih10:f('M2 7l5.5 5L12 3l4.5 9L22 7l-2 13H4z'),
+ poverenje:f('M12 21 3.5 12.5C-1 7 6 1 12 7c6-6 13 0 8.5 5.5z'),parovi:f('M8 4a3.2 3.2 0 1 1 0 6.4A3.2 3.2 0 0 1 8 4zM16 4a3.2 3.2 0 1 1 0 6.4A3.2 3.2 0 0 1 16 4zM1.5 20q0-8 6.5-8 3 0 4 2 1-2 4-2 6.5 0 6.5 8z'),
+ talenti:f('M10 2l2.3 6.7L19 11l-6.7 2.3L10 20l-2.3-6.7L1 11l6.7-2.3zM19 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'),majstor:l('M5 10l7-6 7 6M5 15.5l7-6 7 6M5 21l7-6 7 6'),
+ dispecer:l('M4 14v-2a8 8 0 0 1 16 0v2M19 18q-1 3-6 3',f('M2 13h5v7H4q-2 0-2-2zM17 13h5v5q0 2-2 2h-3z')),obracun:c(9)+c(4.5)+'<circle cx="12" cy="12" r="1.5"/>',
+ radio:l('M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M4.5 5a10 10 0 0 0 0 14M19.5 5a10 10 0 0 1 0 14M12 13v8','<circle cx="12" cy="12" r="2.2"/>'),zice:f('M13.5 1.5 3.5 14H11l-1.5 8.5L20.5 9.5H13z'),
+ teren:f('M12 2.5 22.5 21h-21zM10.8 9v6h2.4V9zM10.8 16.5v2.3h2.4v-2.3z'),nocas:f('M7 3h10l4 9H3zM11 12h2v6h-2zM6 18h12v3H6z'),
+ macka:f('M4 2.5 9 7h6l5-4.5V14a8 8 0 0 1-16 0zM8 11v2.5h2V11zM14 11v2.5h2V11zM10.5 16h3L12 18z'),baza:f('M12 2.5 1.5 12H5v9h5v-6h4v6h5v-9h3.5z'),
+ oprema:f('M8 7V5.5a4 4 0 0 1 8 0V7h3.5v14h-15V7zM10 7h4V5.5a2 2 0 0 0-4 0zM8 12v3.5h8V12z'),zbirka:f('M6 4h12l4.5 6L12 21.5 1.5 10zM8.5 10 12 17l3.5-7z'),
+ kljuc:l('M10.5 13.5 20 4M16 8l3 3M19 5l2 2','<circle cx="7.5" cy="16.5" r="4" fill="none" stroke="currentColor" stroke-width="2.6"/>'),dnevna:f('M3 5h4V2.5h2.5V5h5V2.5H17V5h4v16H3zM5.5 10v8.5h13V10zM8 12h4v4H8z'),
+ talas5:l('M2 9q2.5-5 5 0t5 0 5 0 5 0M2 16q2.5-5 5 0t5 0 5 0 5 0'),talas10:l('M7 8a4 4 0 1 0 0 8c4 0 6-8 10-8a4 4 0 1 1 0 8c-4 0-6-8-10-8z'),
+ zmaj:f('M12.5 1.5c.5 5 7 7 7 13a7.5 7.5 0 0 1-15 0c0-3 1.5-5 3-6.5 0 2 .7 3.5 2 3.8 1.5-3-.5-6.5 3-10.3zM12 14c-2 2-2.5 3-2.5 4a2.5 2.5 0 0 0 5 0c0-1-.5-2-2.5-4z'),
+ vule:f('M3 2l6 4.5h6L21 2l-1 11-4 4.5-4 5-4-5L4 13zM7.5 10.5l3.5 3H8zM16.5 10.5l-3.5 3h3z'),ala:l('M3 4h18M5 8.5h15M7 13h10M9 17.5h6M11.5 21.5h1'),
+ voz:f('M6 2.5h12q2 0 2 2V17H4V4.5q0-2 2-2zM7 6v5h10V6zM7 13v2h2.5v-2zM14.5 13v2H17v-2zM6 18.5h4l-2 3H4zM14 18.5h4l2 3h-4z'),kvarok:c(5.5,4)+c(9.5,3.4,'stroke-dasharray="3.7 3.760"'),
+ zora:f('M5.5 16a6.5 6.5 0 0 1 13 0zM1.5 18h21v2.5h-21zM11 2.5h2.2V7H11zM2.5 7.5 5.5 11l1.7-1.5L4.2 6zM21.5 7.5l-3 3.5-1.7-1.5 3-3.5z'),
+ eho:f('M12 2.5q6.5 1 6.5 9.5l2.5 5H3l2.5-5q0-8.5 6.5-9.5zM9.5 18.5h5q0 3.5-2.5 3.5t-2.5-3.5z'),nazad:l('M9 4 4 9l5 5M4 9h10a5.5 5.5 0 0 1 0 11h-5'),obrad:c(9.3)+l('M12 6.5V12l4 3'),
+ kraj:f('M4.5 2h15v20h-3V5h-9v17h-3zM9 7.5l5.5-1.5v16L9 20.5z'),krajevi:f('M12 1.5l3 7.5 7.5 3-7.5 3-3 7.5L9 15l-7.5-3L9 9zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z')}})();
+const medal=(k,t,c='')=>`<svg class="md m${t} ${c}" viewBox="0 0 64 64" aria-hidden="true"><path class="rb" d="M18 40 12 62l9-4 5 6 5-16zM46 40l6 22-9-4-5 6-5-16z"/><circle class="o" cx="32" cy="27" r="25"/><circle class="i" cx="32" cy="27" r="20"/><g transform="translate(18 13) scale(1.167)">${GLYPH[k]}</g></svg>`;
