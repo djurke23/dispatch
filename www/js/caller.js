@@ -34,7 +34,7 @@ const ASK={
    [['Čekamo! Ali brzo! Dobro, ne mora baš brzo.','We’ll wait! But hurry! Well, no need to hurry that much.'],['Izdržaćemo! Nekako! Verovatno sasvim lako!','We’ll hold on! Somehow! Probably quite easily!']],
    [['Važi, važi! A dolaze li sa rotacijom?','Okay, okay! Will they have the flashing light on?'],['Čekamo! Mi smo, ovaj, iza ćoška. Uvek iza ćoška.','We’re waiting! We’re, um, round the corner. Always round the corner.']]]]};
 /* ko se javlja: tek od treće smene, samo za obične pozive, nikad u dnevnoj. Najviše jedna šala u smeni ili talasu. */
-function telFor(k,q){if(daily()||!plain(k)||q.vs||q.echo||q.jam||!G.mode&&G.lvl<2||Math.random()>.42)return null;const r=Math.random(),can2=(G.mode||G.lvl>2)&&G.prank!=G.wave;let lie=r<.48?0:r<.78||!can2?1:2;if(lie==2)G.prank=G.wave;return{p:Math.random()*CALLER.length|0,lie,q:[],out:0}}
+function telFor(k,q){if(daily()||!plain(k)||q.vs||q.echo||q.jam||!G.mode&&G.lvl<3||Math.random()>.42)return null;const r=Math.random(),can2=(G.mode||G.lvl>3)&&G.prank!=G.wave;let lie=r<.48?0:r<.78||!can2?1:2;if(lie==2)G.prank=G.wave;return{p:Math.random()*CALLER.length|0,lie,q:[],out:0}}
 const topStats=c=>CALL[c.k].req.map((v,i)=>[v,i]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,2).map(x=>x[1]);
 function telOpen(){const c=callOf();if(!c?.tel||c.s!='wait')return;prev=[];show({t:'tel',id:c.id,w:0,sh:0,x:callerOf(c).x});if(AC)beep(520,.08)}
 function telAsk(k){const c=callOf(),t=c?.tel;if(!t||t.q.includes(k)||t.q.length>=ASKS||t.out)return;typeEnd();t.q.push(k);const l=t.lie,o=topStats(c),h=o.map(i=>HELPS[i]),x=pickR(ASK[k][2][l]).map((s,n)=>s.replace('#',h.map(p=>p[n]).join(n?' and ':' i ')));

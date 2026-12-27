@@ -105,7 +105,7 @@ function fateTick(dt){const F=V.fate;if(!F||V.seen||V.show||F.t>=1)return;F.t=Ma
 /* ---------- krizna noć ----------
    Ceo grad zove odjednom. Umesto sijalica imaš stabilnost grada: opada dok pozivi čekaju, a raste kad ih rešiš. */
 const CRISIS=[{n:['Prvi stepen: puca po šavovima','Level one: coming apart'],c:14,g:5.4},{n:['Drugi stepen: nijedna linija slobodna','Level two: every line is busy'],c:18,g:4.8},{n:['Treći stepen: zove ceo grad','Level three: the whole town is calling'],c:21,g:4.6}];
-const crisisOn=n=>n?S.cri[n-1]>0:past(4);
+const crisisOn=n=>n?S.cri[n-1]>0:past(OPENS.cri);
 const cityBy=d=>{G.city=clamp(G.city+d,0,100);G.trust=Math.ceil(G.city/20)};
 function crisisQ(l){const C=CRISIS[l];let bag=[];const p=pool().filter(k=>CALL[k].n<=(l<2?2:3));G.queue=[];for(let i=0;i<C.c;i++){if(!bag.length)bag=shuffle(p);G.queue.push({at:i<3?1+i*.7:2+(i-1)*C.g,k:bag.pop()})}G.dur=2+C.c*C.g+12;G.city=100;G.trust=5;G.wx=l==2?'struja':''}
 
