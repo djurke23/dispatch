@@ -280,3 +280,15 @@ img[src="img/rak.webp"]{object-position:50% 36%}
 .still .was,.still .fl,.still .evo u{display:none}.still .now,.still .evo .rays{animation:none}
 #roster .hero.mst{outline:2px solid #ffd98a;outline-offset:-2px}
 @media(prefers-reduced-motion:reduce){.evo .was,.evo .fl,.evo u{display:none}}
+
+/* ---------- kadar za moć ---------- */
+#cut{position:fixed;inset:44% 0 auto;height:0;z-index:24;pointer-events:none;visibility:hidden}#cut.on{visibility:visible}
+.cb{--h:min(290px,42vh);position:absolute;left:0;right:0;top:calc(var(--h)/-2);height:var(--h);display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,44px);overflow:hidden;clip-path:polygon(0 12%,100% 0,100% 88%,0 100%);background:linear-gradient(100deg,#0a101e,color-mix(in srgb,var(--tint) 55%,#0a101e) 45%,#0a101e);animation:cb 1.6s both}
+.cb::before,.cb::after{content:"";position:absolute;left:0;right:0;height:14%;background:var(--lamp)}.cb::before{top:0;clip-path:polygon(0 86%,100% 0,100% 22%,0 100%)}.cb::after{bottom:0;clip-path:polygon(0 78%,100% 0,100% 14%,0 100%)}
+.cb img{height:100%;aspect-ratio:1;width:auto;max-width:48%;object-fit:cover;object-position:50% 14%;-webkit-mask:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000);mask:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000);animation:cbi 1.6s both var(--out)}
+.cb div{position:relative;max-width:440px;text-shadow:0 2px 12px #000;animation:cbt 1.6s both var(--out)}.cb small{display:block;font-size:18px;font-weight:700;color:#fff}.cb b{display:block;font:700 clamp(25px,5.4vw,50px)/1.02 var(--slab);color:var(--lamp)}
+.cb i{position:absolute;inset:0;background:repeating-linear-gradient(97deg,#fff0 0 46px,#ffffff12 48px 50px,#fff0 52px 90px);animation:cbs 1.6s linear}
+#cut.duel .cb{--h:min(170px,30vh)}
+@keyframes cb{0%{scale:1 0;opacity:0}12%,86%{scale:1;opacity:1}100%{scale:1 0;opacity:0}}@keyframes cbi{0%{transform:translateX(-60vw)}22%{transform:none}100%{transform:translateX(16px) scale(1.05)}}@keyframes cbt{0%,8%{transform:translateX(60vw)}30%{transform:none}100%{transform:translateX(-12px)}}@keyframes cbs{to{translate:180px 0}}
+.hero small{top:auto;bottom:36px}.hero.rest>img{filter:grayscale(.45) brightness(.72)}
+@media(max-width:859px){.hero small{bottom:29px}}@media(max-height:560px) and (min-width:560px){.hero small{top:auto;bottom:27px}}

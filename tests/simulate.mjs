@@ -153,12 +153,15 @@ const { problems, images } = run(() => {
   const old = fresh(); delete old.tal; delete old.ev; delete old.cat; delete old.echo; old.stars = Array(10).fill(3); old.lv = 9; const s = load(old);
   ok(s.lv == 10 && s.stars.length == LEVEL.length && s.tal && s.ev && s.cat === 0 && s.echo === 0, 'old save does not load');
   // master portraits: only from level 5, only where the picture exists, never in the daily shift
-  { const keep = ART5.splice(0); ART5.push('roga'); S = fresh(); G = null; const l = n => { S.h.roga.l = n; return look('roga'); };
-    ok(l(MLVL - 1) == 'roga' && l(MLVL) == 'roga5' && l(MLVL + 2) == 'roga5' && look('nona') == 'nona', 'master portrait at the wrong level');
-    V = { t: 'lvl', q: ['roga'] }; S.h.roga.l = MLVL; ok(/was.*roga-full.*roga5-full/.test(VIEW.lvl()), 'master portrait not revealed');
-    newGame(2, 0); ok(look('roga') == 'roga', 'master portrait in the daily shift'); ART5.splice(0, 9, ...keep); ok(ART5.every(i => ALL.includes(i)), 'master portrait for nobody'); }
+  /* poze: bez slike ostaje osnovna, umor se vidi samo dok traje, moć se javlja jednom u smeni */
+  ok(Object.values(POSE).flat().every(i => ALL.includes(i)), 'pose for nobody');
+  { const keep = POSE.low; POSE.low = ['roga']; S = fresh(); newGame(0, 0); const p = i => pose(i, worn(i));
+    ok(p('roga') == 'roga-full', 'tired pose on a fresh hero'); hero('roga', 'rest', 9); ok(p('roga') == 'roga-low', 'no tired pose at rest');
+    hero('roga', 'ready', 0); G.h.roga.hurt = 5; ok(p('roga') == 'roga-low', 'no tired pose when hurt'); POSE.low = keep; ok(pose('nona', 'talk') == 'nona-full', 'missing pose has no fallback');
+    const l = v => { S.h.todorac.l = v; newGame(0, 0); power('todorac'); power('todorac'); return cutQ.length; };
+    ok(l(MLVL - 1) == 0 && l(MLVL) == 1, 'power shown at the wrong level or twice'); newGame(2, 0); power('todorac'); ok(!cutQ.length, 'power shown in the daily shift'); }
   S = fresh(); G = null; V = { t: 'menu' };
-  return { problems, images: ['svraka-full', 'obrad-full', 'radoje-full', 'nona-full', ...ALL.flatMap(i => [i, i + '-full']), ...ART5.flatMap(i => [i + 5, i + '5-full']), ...new Set(Object.keys(CALL).map(PIC).filter(Boolean))] };
+  return { problems, images: ['svraka-full', 'obrad-full', 'radoje-full', 'nona-full', ...ALL.flatMap(i => [i, i + '-full']), ...Object.keys(POSE).flatMap(p => POSE[p].map(i => i + '-' + p)), ...new Set(Object.keys(CALL).map(PIC).filter(Boolean))] };
 });
 // saves: the permanent copy is never written before it is read, and the newer copy wins
 const saves = await vm.runInContext(`(async () => { const bad = [], K = KEY, mk = (sv, coins) => { const o = fresh(); o.sv = sv; o.coins = coins; return o; };
