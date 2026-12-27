@@ -148,8 +148,8 @@ const SKILL=[
  [['Briga o timu','Looking After People'],[['Odmor je kraći za 8%.','Rest is 8% shorter.'],['Povrede i loša volja prolaze 20% brže.','Injuries and bad moods pass 20% faster.'],['Rešen poziv daje svakom jedno iskustvo više.','A solved call gives everyone one more experience.']]]];
 const MLVL=5,TLVL=3,TCOST=40;
 const own=k=>k.startsWith('p_')?k.slice(2):null;
-const PIC=k=>(/^(zmaj|ala|voz|sat|obrad)\d$/.exec(k)||[])[1];
-const NEXT={kvar1:'kvar2',zmaj1:'zmaj2',zmaj2:'zmaj3',ala1:'ala2',ala2:'ala3',voz1:'voz2',voz2:'voz3',sat1:'sat2',sat2:'sat3',obrad1:'obrad2',obrad2:'obrad3'},BOSS=/^(zmaj|ala|voz|sat|obrad|kvar)\d$/;
+const PIC=k=>(/^(zmaj|ala|voz|sat|obrad|rak)\d$/.exec(k)||[])[1];
+const NEXT={kvar1:'kvar2',zmaj1:'zmaj2',zmaj2:'zmaj3',ala1:'ala2',ala2:'ala3',voz1:'voz2',voz2:'voz3',sat1:'sat2',sat2:'sat3',obrad1:'obrad2',obrad2:'obrad3'},BOSS=/^(zmaj|ala|voz|sat|obrad|kvar|rak)\d$/;
 /* odluke i ishodi koji se pamte: ko pomaže kasnije */
 const HELP={sat1:['kvarok',['Dr Kvar je usporila kazaljke iz podruma.','Dr Breakdown slowed the hands from the cellar.']],brana:['vodenjak',['Vodenjak drži reku sa druge strane.','The river spirit is holding the river back from his side.']],ala3:['duh',['Duh oficira komanduje sa kule.','The ghost officer gives orders from the tower.']],sat3:['zmaj3',['Zmaj se vratio i greje zupčanike.','The dragon is back, warming the gears.']],sat2:['narod',['Ljudi iz poplavljenih kuća drže fenjere pod kulom.','The families you sheltered hold lanterns below the tower.']],obrad1:['vasar87',['Vašar je osvetlio svaku žicu u gradu.','The fair has lit up every wire in town.']],obrad2:['dnevnik',['Pročitao si Obradov dnevnik i znaš šta da mu kažeš.','You read Obrad’s logbook and know what to say to him.']],obrad3:['ustava',['Potopljeno selo drži vrata iznutra.','The drowned village is holding the door from inside.']]};
 const TRACK=['vuk','vukbes','vodenjak','duh','zmaj3','vasar87'];
@@ -622,7 +622,7 @@ const ACH=[
  ['album',['Debela sveska','Thick Notebook'],['Reši 25 različitih slučajeva.','Solve 25 different cases.'],25,s=>num(s.solved),2],
  ['album60',['Živa arhiva','Living Archive'],['Reši 60 različitih slučajeva.','Solve 60 different cases.'],60,s=>num(s.solved),3],
  ['licna',['Ovo je lično','This Is Personal'],['Završi jednu ličnu misiju.','Complete one personal mission.'],1,s=>num(s.pm),1],
- ['svih10',['Za svakog po nešto','Something for Everyone'],['Završi ličnu misiju svakog iz tima.','Complete the personal mission of everyone on the team.'],10,s=>num(s.pm),3],
+ ['svih10',['Za svakog po nešto','Something for Everyone'],['Završi ličnu misiju svakog iz tima.','Complete the personal mission of everyone on the team.'],10,s=>IDS.filter(i=>s.pm[i]).length,3],
  ['poverenje',['Uže poverenja','Rope of Trust'],['Neka ti troje iz tima veruje bar 70%.','Have three teammates trust you at least 70%.'],3,s=>IDS.filter(i=>(i=='kvar'?s.loy:s.bond[i])>=70).length,2],
  ['parovi',['Ko s kim','Who Goes with Whom'],['Otkrij šest parova u timu.','Discover six pairs on the team.'],6,s=>s.duos.length,2],
  ['talenti',['Skriveni darovi','Hidden Gifts'],['Izaberi pet talenata.','Choose five talents.'],5,s=>num(s.tal),2],

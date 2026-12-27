@@ -260,3 +260,11 @@ body[data-v=duel] :is(#bar,#calls,#log){opacity:0}body[data-v=duel] #roster{tran
 @media(min-width:861px) and (min-height:761px){.lvup{overflow:visible}}
 @media(min-width:560px) and (max-height:560px){.lvup{grid-template-columns:auto minmax(0,440px);gap:30px;align-items:start;padding:20px calc(24px + env(safe-area-inset-right)) 20px calc(24px + env(safe-area-inset-left))}.lvp{width:min(30vw,62vh);position:sticky;top:10px}.lvb{text-align:left}.lvb .rad{max-width:190px}}
 @media(min-width:560px) and (max-height:560px){.kiosk{grid-template-columns:170px minmax(0,1fr);padding:12px calc(16px + env(safe-area-inset-right)) 12px calc(16px + env(safe-area-inset-left));gap:0 16px}.kp{width:auto;margin:0;position:sticky;bottom:0}.kp img{aspect-ratio:4/5}.bub .row{padding-left:0}.bub p{font-size:16px;min-height:0}.goods{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* izbor putnika: tamna traka iza dugmadi */
+[data-v=van] .sheet{padding-bottom:0}@media(max-width:480px){[data-v=van] .deck b{font-size:10.5px}}[data-v=van] .acts{background:linear-gradient(#0e172c00,#0e172c 34%)}
+/* mali uspravan telefon: ceo meni bez pomeranja */
+@media(max-height:720px) and (orientation:portrait){.logo p{display:none}.logo{padding-top:30px}.logo h1{font-size:58px}.title{gap:14px;padding-block:18px}.mm button{font-size:20px;padding-block:3px;min-height:44px}}
+/* položen telefon: svih deset putnika u jednom redu */
+@media(max-height:560px) and (min-width:700px){[data-v=van] .deck{grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}[data-v=van] .deck b{font-size:10.5px}[data-v=van] .deck .st span{font-size:11px}}
+/* imena mesta moraju da se čitaju i na snegu */
+#lb span{color:#fff3d6;opacity:1;text-shadow:0 0 3px #060a15,0 0 3px #060a15,0 0 6px #060a15,0 1px 8px #060a15}
