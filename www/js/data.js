@@ -148,7 +148,7 @@ const SKILL=[
  [['Briga o timu','Looking After People'],[['Odmor je kraći za 8%.','Rest is 8% shorter.'],['Povrede i loša volja prolaze 20% brže.','Injuries and bad moods pass 20% faster.'],['Rešen poziv daje svakom jedno iskustvo više.','A solved call gives everyone one more experience.']]]];
 const MLVL=5,TLVL=3,TCOST=40;
 /* ko ima svečani portret za majstorski nivo: img/<id>5.webp i img/<id>5-full.webp / who has a master portrait */
-const ART5=[];
+const ART5=['todorac','promaja','roga','ajvar','drekavka','moruna','mrak','kvar','bezimeni','vule','osma','soljana'];
 const own=k=>k.startsWith('p_')?k.slice(2):null;
 const PIC=k=>(/^(zmaj|ala|voz|sat|obrad|rak)\d$/.exec(k)||[])[1];
 const NEXT={kvar1:'kvar2',zmaj1:'zmaj2',zmaj2:'zmaj3',ala1:'ala2',ala2:'ala3',voz1:'voz2',voz2:'voz3',sat1:'sat2',sat2:'sat3',obrad1:'obrad2',obrad2:'obrad3'},BOSS=/^(zmaj|ala|voz|sat|obrad|kvar|rak)\d$/;
