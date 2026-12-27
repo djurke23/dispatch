@@ -9,7 +9,7 @@ const fake = () => { const own = {}; const p = new Proxy(function () {}, {
   set: (_, k, v) => (own[k] = v, true), apply: () => p }); return p; };
 const ctx = vm.createContext({ console, document: fake(), window: {}, localStorage: { getItem: () => null, setItem() {} },
   addEventListener() {}, setInterval() {}, setTimeout() {}, clearTimeout() {}, requestAnimationFrame() {}, matchMedia: () => ({ matches: true }) });
-for (const f of ['art', 'data', 'sea', 'chat', 'news', 'voice', 'tactics', 'hints', 'manual', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+for (const f of ['art', 'data', 'sea', 'chat', 'news', 'voice', 'tactics', 'film', 'hints', 'manual', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
 const run = fn => vm.runInContext(`(${fn})()`, ctx);
 
 const { problems, images } = run(() => {
@@ -54,6 +54,12 @@ const { problems, images } = run(() => {
     h.forEach((l, n) => l.forEach(x => { ok(CALL[k].x[1][n].includes(x.slice(1)), `hint not in the text: ${k} ${x}`); ok(CALL[k].req[x[0]], `hint for a stat not needed: ${k} ${x}`); })); const m = Math.max(...CALL[k].req); ok(h[0].some(x => CALL[k].req[x[0]] == m), 'main stat not hinted: ' + k); }
   for (const k in HINT) ok(CALL[k], 'hint for unknown call ' + k);
   { S = fresh(); ok(mark('koza', CALL.koza.x[1][1]).split('<mark>').length == 3, 'nothing highlighted'); S.diff = 2; ok(!/mark/.test(mark('koza', CALL.koza.x[1][1])), 'highlighted on hard'); S.diff = 0; ok(/svg/.test(mark('koza', CALL.koza.x[1][1])), 'no stat on easy'); }
+  // films: both languages, real places in the right town, a way in for every one, quick presses with both outcomes
+  { const used = [...Object.keys(FOE), ...Object.keys(FOE).map(k => k + 2), ...Object.values(FILMAT), 'vuk', 'odlazi', 'besna', ...[...Object.keys(ENDS), ...Object.keys(DAWN)].map(k => 'k_' + k)];
+    for (const k in FILM) { const f = FILM[k]; pair(f.n, 'film ' + k); ok(used.includes(k), 'film never plays: ' + k); ok(f.s.length > 1, 'film too short: ' + k);
+      f.s.forEach((s, i) => { const m = `film ${k} ${i}`; if (typeof s.at == 'string') { const l = LOC[s.at.replace('@', '')]; ok(l ? (l[3] || 0) == (f.town || 0) : s.at == '@hq', m + ': place'); } if (s.x) pair(s.x, m); if (s.T) pair(s.T, m); if (s.q) { pair(s.q, m); pair(f.s[i + 1]?.ok, m); pair(f.s[i + 1]?.no, m); }
+        ok(s.x || s.T || s.q || s.ok, m + ': nothing to read'); ok(s.c.length == 4 && (!s.c1 || s.c1.length == 4), m + ': camera'); ok(!s.w || HERO[s.w], m + ': speaker'); ok(!s.snd || SND[s.snd], m + ': sound'); }); }
+    for (const k of Object.keys(FOE)) ok(FILM[k], 'no arrival film: ' + k); let hit = 0; S = fresh(); playFilm('uvod', () => hit++); ok(hit == 1 && !S.film.uvod, 'film without 3D blocks the game'); }
   // settings: old saves keep their on and off, difficulty changes the shift but never the daily one
   { const o = fresh(); for (const k in PREF) delete o[k]; o.mute = true; const n = load(JSON.parse(JSON.stringify(o))); ok(n.vs === 0 && n.vv === 0 && n.vm == 10 && n.diff == 1 && n.hint === true, 'old sound settings'); ok(load({}).vs == 10, 'new player is muted');
     const M = (d, mode) => { S = fresh(); S.diff = d; newGame(mode, 3); return G.mods; }; ok(M(0, 0).wait > M(1, 0).wait && M(1, 0).wait > M(2, 0).wait && M(0, 0).luck > M(1, 0).luck && M(1, 0).luck > M(2, 0).luck, 'difficulty does nothing'); ok(M(0, 2).wait == M(2, 2).wait && M(0, 2).luck == M(2, 2).luck, 'difficulty in the daily shift');
