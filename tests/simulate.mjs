@@ -22,7 +22,7 @@ const { problems, images } = run(() => {
     e.o.forEach((o, j) => { pair(o[0], k); pair(o[1], k); for (let n = 0; n < 30; n++) { S = fresh(); S.flags.vuk = 1; S.coins = 99; newGame(0, 8); step(3); pair(doEvt(k, j), k + ' outcome'); ok(S.coins >= 0 && G.trust > 0 && G.trust < 6, 'bad state: ' + k); } }); }
   // showdowns: every foe has texts and an answer for each stat, and the bonus stays in range
   for (const k of Object.keys(CALL).filter(k => BOSS.test(k))) { const F = FOE[foeOf(k)]; ok(F, 'no showdown: ' + k); if (!F) continue; pair(F.n, k); pair(F.hit, k); pair(F.miss, k);
-    for (let s = 0; s < 4; s++) ok(F.mv.some(m => m[0] == s), `showdown ${k}: no move for stat ${s}`); F.mv.forEach(m => pair(m.slice(1), k + ' move'));
+    for (let s = 0; s < STAT.length; s++) ok(F.mv.some(m => m[0] == s), `showdown ${k}: no move for stat ${s}`); F.mv.forEach(m => pair(m.slice(1), k + ' move'));
     for (const q of [0, 1, 2]) { S = fresh(); newGame(0, 9); G.queue = []; G.calls = [{ id: 1, k, s: 'duel', t: 20, T: 20, go: 3, team: G.team.slice(0, CALL[k].n) }]; const c = G.calls[0]; V = newDuel(c);
       for (let r = 0; r < 3; r++) { aim(c.team[r % c.team.length]); ok(V.w > .1 && V.c - V.w / 2 >= 0 && V.c + V.w / 2 <= 1, 'bad zone: ' + k); V.x = q == 2 ? V.c : q ? V.c + V.w * .4 : V.c > .5 ? 0 : 1; strike(); ok(c.bonus == [-5, 5, 8][q] * (r + 1), `showdown bonus: ${k}`); duelNext(); }
       ok(V.t == (CALL[k].ch ? 'ask' : 'res'), 'showdown does not end: ' + k); ok(S.duels == 1 && S.ace == (q == 2 ? 1 : 0), 'showdown is not counted'); } }
@@ -31,7 +31,24 @@ const { problems, images } = run(() => {
   for (const k of Object.keys(CALL).filter(k => BOSS.test(k))) { pair(FOE[foeOf(k)].tr, 'trick ' + k); for (let n = 0; n < 30; n++) { S = fresh(); newGame(0, 9); G.queue = []; const c = { id: 1, k, s: 'duel', t: 20, T: 20, go: 3, team: G.team.slice(0, CALL[k].n) }; G.calls = [c]; V = newDuel(c); aim(c.team[0]);
       if (V.f != null) ok(Math.abs(V.f - V.c) >= V.w, 'false zone overlaps: ' + k); for (let s = 0; s < 400 && V.st == 'aim'; s++) { duelTick(.02); if (V.st == 'aim') ok(V.x >= 0 && V.x <= 1 && V.w > .05 && V.c - V.w / 2 > -.001 && V.c + V.w / 2 < 1.001, 'zone off the bar: ' + k); } ok(V.st == 'after', 'aim never ends: ' + k); }
     // the best possible team: strong, but never a sure thing without a showdown
-    for (const i of IDS) S.h[i].st = [9, 9, 9, 9]; const c = { id: 2, k, s: 'done', team: G.team.filter(i => i != 'ajvar').slice(0, CALL[k].n) }; ok(chance(c, c.team) <= 94, 'foe too easy: ' + k); if (CALL[k].ch) for (const j of [1, 2]) ok(optP(c, j) <= 94, 'sure win against ' + k); }
+    for (const i of IDS) S.h[i].st = [9, 9, 9, 9, 9]; const c = { id: 2, k, s: 'done', team: G.team.filter(i => i != 'ajvar').slice(0, CALL[k].n) }; ok(chance(c, c.team) <= 94, 'foe too easy: ' + k); if (CALL[k].ch) for (const j of [1, 2]) ok(optP(c, j) <= 94, 'sure win against ' + k); }
+  // the fifth stat: every hero and call has it, and old saves gain it without losing anything
+  ok(STAT.length == 5 && IP.length == 5 && IDS.every(i => HERO[i].st.length == 5) && Object.values(CALL).every(c => c.req.length == 5), 'five stats'); for (const k in NERVE) ok(CALL[k], 'NERVE for unknown call ' + k); ok(!CALL[LEVEL[0].list[0]].req[4], 'nerve in the guided first call');
+  { const o = fresh(); delete o.me; delete o.sv; for (const i of IDS) o.h[i].st = [7, 3, 2, 1]; o.solved = { koza: 12, duh: 3 }; const n = load(o); ok(IDS.every(i => n.h[i].st.join() == [7, 3, 2, 1, HERO[i].st[4]].join()), 'old stats changed'); ok(n.me.l == 2 && n.me.xp == 5 && n.sv === 0, 'old player gets no level of their own'); }
+  // levels: experience also from failure, a screen for each new level, talents at 3, a master power at 5
+  for (const i of IDS) { ok(MASTER[i]?.length == 2, 'no master power: ' + i); MASTER[i]?.forEach(p => pair(p, 'MASTER ' + i)); } SKILL.forEach(s => { pair(s[0], 'SKILL'); ok(s[1].length == 3, 'SKILL ranks'); s[1].forEach(p => pair(p, 'SKILL')); });
+  const call = (k, team, x = {}) => { const c = { id: 1, k, s: 'done', t: 9, T: 9, go: 3, team, ...x }; G.queue = []; G.calls = [c]; return c; };
+  for (const lang of ['sr', 'en']) for (const [l, win] of [[1, 1], [2, 0], [4, 1], [5, 1]]) { S = fresh(); S.lang = lang; newGame(0, 3); S.h.roga.l = l; S.h.roga.xp = l * 5 - 1; V = resolve(call('duh', ['roga'], { sure: win ? 100 : 0 })); ok(V.win == !!win && V.lv[0] == 'roga' && S.h.roga.l == l + 1 && S.h.roga.pts == 1, 'no new level at ' + l); VIEW.res(); close(); ok(V.t == 'lvl', 'no level screen'); const a = VIEW.lvl(); ok(!/undefined|NaN/.test(a) && a.includes(tr(MASTER.roga[0])) == (l == 4) && /data-tal/.test(a) == (l > 1), 'level screen ' + l); ACT.lvnext(); ok(V.t == '', 'level screen does not close'); }
+  { const M = (i, on = 1) => { S = fresh(); S.flags.vuk = 1; S.lv = 9; S.h[i].l = on ? 5 : 4; newGame(0, 8); G.queue = []; }, both = (i, f, m) => { const v = [0, 1].map(on => (M(i, on), f())); ok(m(v[0], v[1]), `master power does nothing: ${i} ${v}`); };
+    both('todorac', () => (resolve(call('ormar', ['todorac'])), G.h.todorac.s), (a, b) => a == 'back' && b == 'ready'); both('promaja', () => { const c = call('ormar', ['todorac']); dispatch(c, ['todorac']); return c.go; }, (a, b) => Math.abs(b / a - .8) < .01);
+    both('roga', () => { const c = call('ormar', [], { s: 'wait' }); sel = ['todorac']; V = { t: 'call', id: 1 }; return VIEW.call().includes('class="pc"'); }, (a, b) => !a && b); both('ajvar', () => { G.t = G.dur * .8; return chance(call('racun', ['ajvar']), ['ajvar']); }, (a, b) => b > a + 11);
+    both('drekavka', () => { const c = call('ormar', [], { s: 'wait', t: .01 }); step(.1); return G.calls.length; }, (a, b) => a == 0 && b == 1); both('moruna', () => force(['moruna'], 'suma').join(), (a, b) => a == '2,2,1,3,3' && b == '4,4,3,5,5'); both('mrak', () => jamable(call('ormar', ['mrak'])), (a, b) => a && !b);
+    both('kvar', () => risk({ team: ['kvar'] }), (a, b) => a == 65 && b == 85); both('bezimeni', () => (hitTrust(), G.trust), (a, b) => b == a + 1); both('vule', () => (G.t = G.dur * .5, can('vule')), (a, b) => !a && b);
+    M('kvar'); newGame(2, 0); ok(risk({ team: ['kvar'] }) == 65 && G.again === undefined, 'master power in the daily shift'); }
+  // your own level: skills are picked once per level and do what they say
+  { S = fresh(); meUp(10); ok(S.me.l == 2 && meFree() == 1, 'own level'); meUp(9999); ok(S.me.l == 10 && meFree() == 9, 'own level has no top'); for (const lang of ['sr', 'en']) { S.lang = lang; ok(!/undefined|NaN/.test(meBox()), 'own level text'); } S.me.sk = [3, 3, 3]; ok(meFree() == 0 && !/data-me/.test(meBox()), 'skills left over');
+    newGame(0, 3); const b = (S.me.sk = [0, 0, 0], newGame(0, 3), { ...G.mods }); S.me.sk = [3, 3, 3]; newGame(0, 3); const m = G.mods; ok(m.wait > b.wait && m.luck > b.luck && m.rest < b.rest && m.heal > b.heal && m.mood > b.mood && G.miss == 1 && G.again == 2, 'skills do nothing');
+    const c = call('ormar', [], { s: 'wait', t: .01 }); step(.1); ok(G.trust == 5 && G.bad == 1 && !G.miss, 'missed call is not forgiven'); resolve(call('ormar', ['todorac'], { roll: 99.9, sure: 0 })); ok(G.again == 1, 'no second try'); }
   // vibration: right calls to the app plugin, silent when switched off
   { const got = [], C = { isNativePlatform: () => true, isPluginAvailable: () => true, nativePromise: (...a) => (got.push(a), Promise.resolve()) }, hid = document.hidden; window.Capacitor = C; document.hidden = false; S = fresh();
     for (const x in BUZZ) { const n = got.length; buzz(x); ok(got.length == n + 1 && got[n][0] == 'Haptics', 'no vibration: ' + x); BUZZ[x][0].forEach(([t, m, k]) => ok(t < 200 && ({ impact: 'LIGHT MEDIUM HEAVY', notification: 'SUCCESS WARNING ERROR' })[m].split(' ').includes(k), 'bad vibration: ' + x)); }
@@ -90,8 +107,16 @@ const { problems, images } = run(() => {
   // an old save, from before talents and chapter two
   const old = fresh(); delete old.tal; delete old.ev; delete old.cat; delete old.echo; old.stars = Array(10).fill(3); old.lv = 9; const s = load(old);
   ok(s.lv == 10 && s.stars.length == LEVEL.length && s.tal && s.ev && s.cat === 0 && s.echo === 0, 'old save does not load');
+  S = fresh(); G = null; V = { t: 'menu' };
   return { problems, images: ['obrad-full', 'radoje-full', ...IDS.flatMap(i => [i, i + '-full']), ...new Set(Object.keys(CALL).map(PIC).filter(Boolean))] };
 });
+// saves: the permanent copy is never written before it is read, and the newer copy wins
+const saves = await vm.runInContext(`(async () => { const bad = [], K = KEY, mk = (sv, coins) => { const o = fresh(); o.sv = sv; o.coins = coins; return o; };
+  for (const [name, local, kept0, want] of [['cleared storage', mk(0, 0), mk(5, 77), 77], ['newer permanent copy', mk(3, 1), mk(5, 77), 77], ['newer local copy', mk(9, 33), mk(5, 77), 33], ['first run', mk(4, 12), null, 12], ['broken copy', mk(4, 12), '{oops', 12]]) {
+    const log = []; let store = typeof kept0 == 'string' ? kept0 : kept0 && JSON.stringify(kept0); window.Capacitor = { isNativePlatform: () => true, isPluginAvailable: () => true, nativePromise: async (p, m, a) => { log.push(m); if (m == 'get') return { value: store }; if (m == 'set') store = a.value; } };
+    kept = false; G = null; S = local; V = { t: 'x' }; if (name == 'cleared storage') { save(); if (log.length) bad.push('writes before reading'); S.sv = 0; } await restore(); if (S.coins != want) bad.push(name + ': wrong save'); S.coins = 5; save(); await 0; if (JSON.parse(store).coins != 5) bad.push(name + ': not kept'); }
+  kept = false; const before = S; window.Capacitor.nativePromise = async () => { throw Error('x') }; await restore(); if (S != before || kept) bad.push('failed read changes the save'); delete window.Capacitor; kept = false; S = fresh(); V = { t: 'menu' }; return bad; })()`, ctx);
+problems.push(...saves.map(x => 'saves: ' + x));
 for (const i of images) if (!existsSync(at(`img/${i}.webp`))) problems.push('missing image: ' + i);
 
 const result = run(() => {
@@ -104,7 +129,7 @@ const result = run(() => {
     rec([], 0); return b;
   };
   const spend = () => { for (const i of IDS) while (S.h[i].pts) { S.h[i].pts--; const st = S.h[i].st, order = HERO[i].st.map((v, k) => [v, k]).sort((a, b) => b[0] - a[0]); const k = order.find(x => st[x[1]] < 9)[1]; st[k]++; } };
-  const learn = () => { for (const i of IDS) if (S.h[i].l >= TLVL && S.tal[i] == null) S.tal[i] = Math.random() * 2 | 0; };
+  const learn = () => { while (meFree() > 0) { const k = [0, 1, 2].filter(k => S.me.sk[k] < 3); S.me.sk[k[Math.random() * k.length | 0]]++; } for (const i of IDS) if (S.h[i].l >= TLVL && S.tal[i] == null) S.tal[i] = Math.random() * 2 | 0; };
   const run = (lvl, skill) => {
     newGame(0, lvl); if (LEVEL[lvl].dec && !S.decs[lvl]) decide(0); V = { t: 'bot' }; let n = 0;
     while (!G.over && n++ < 60000) {

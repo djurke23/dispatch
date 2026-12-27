@@ -1,6 +1,6 @@
 {
   "name": "tmurovac",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "private": true,
   "description": "Tmurovac Night Shift: an original night dispatch management game",
   "scripts": {
@@ -16,7 +16,8 @@
     "@capacitor/android": "^8.7.2",
     "@capacitor/core": "^8.7.2",
     "@capacitor/haptics": "^8.0.3",
-    "@capacitor/ios": "^8.7.2"
+    "@capacitor/ios": "^8.7.2",
+    "@capacitor/preferences": "^8.0.2"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.7.2",
