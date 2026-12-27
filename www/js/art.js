@@ -34,3 +34,28 @@ ${hs}
 <path d="M408 610h40v-92h-40z" fill="#e8d8b8"/><path d="M434 610h14v-92h-14z" fill="#c4af8c"/><path d="M402 518l26-32 26 32z" fill="#3f8f97"/><circle cx="428" cy="540" r="14" fill="#fff"/><path d="M428 540v-10M428 540l7 4" stroke="#3a2818" stroke-width="3" stroke-linecap="round"/><path d="M421 610v-18q7-8 14 0v18z" fill="#6b4f3a"/></g>
 <path d="M470 356h60v-44h-60z" fill="#fbe9e1"/><path d="M510 356h20v-44h-20z" fill="#d8c7a0"/><path d="M464 312h72v-9h-72z" fill="#c4452f"/><path d="M499 303v-34M489 275h20M492 284h14" stroke="#fbe9e1" stroke-width="3"/><circle cx="499" cy="267" r="4" fill="#ff5d52"/><path d="M478 322h12v12h-12zM498 322h12v12h-12z" fill="#fff3cf"/><path d="M492 356v-16h12v16z" fill="#3a2818"/></g></svg>`}
 
+
+/* sličice robe iz trafike / goods from the kiosk */
+const GOOD={
+ pajser:'<path d="M12 40 32 12q4-6 9-3l-3 4q-2-1-4 2L16 43z" fill="#c4452f"/><path d="M12 40l4 3-5 3-4-3z" fill="#8a2f20"/>',
+ cizme:'<path d="M8 8h12v20l8 4q3 2 2 7H8z" fill="#8a5a3c"/><path d="M23 12h11v17l7 4q3 2 2 7H27q0-7-6-10z" fill="#a96b46"/><path d="M8 39h22v3H8zM27 40h16v3H27z" fill="#3a2418"/><path d="M8 12h12v3H8zM23 16h11v3H23z" fill="#e8d5a8"/>',
+ megafon:'<path d="M8 19h8L38 8v32L16 29H8z" fill="#e9d8b1"/><path d="M38 8q6 16 0 32z" fill="#c4452f"/><path d="M14 29h7l3 11h-6z" fill="#8a6328"/>',
+ recnik:'<path d="M9 9h26q4 0 4 4v27H13q-4 0-4-4z" fill="#3f6f7a"/><path d="M13 35h26v5H13q-4 0-4-3 0-2 4-2z" fill="#f3e5c2"/><path d="M16 15h16v3H16zM16 21h11v3H16z" fill="#ffd98a"/>',
+ zeka:'<path d="M16 20Q10 4 16 3t6 15zM32 20Q38 4 32 3t-6 15z" fill="#e7c9c4"/><circle cx="24" cy="29" r="14" fill="#f3e4df"/><circle cx="19" cy="27" r="2" fill="#231a12"/><path d="M27 25l4 4m0-4-4 4" stroke="#231a12" stroke-width="2"/><path d="M22 32h4l-2 3z" fill="#c4452f"/>',
+ potkova:'<path d="M12 40V24a12 12 0 0 1 24 0v16" fill="none" stroke="#b9bfd3" stroke-width="7"/><g fill="#33436b"><circle cx="12" cy="33" r="1.5"/><circle cx="12" cy="25" r="1.5"/><circle cx="36" cy="33" r="1.5"/><circle cx="36" cy="25" r="1.5"/><circle cx="24" cy="12" r="1.5"/></g>',
+ termos:'<rect x="15" y="13" width="18" height="30" rx="3" fill="#3f7f86"/><path d="M17 4h14v9H17z" fill="#d9a441"/><path d="M15 21h18v4H15zM15 35h18v3H15z" fill="#e9d8b1"/>',
+ kaciga:'<path d="M7 32a17 17 0 0 1 34 0z" fill="#d9a441"/><path d="M4 32h40v5H4z" fill="#a87420"/><circle cx="24" cy="21" r="7" fill="#fff3cf"/><circle cx="24" cy="21" r="4" fill="#ffc766"/>',
+ lampa:'<path d="M17 12a7 7 0 0 1 14 0" fill="none" stroke="#b9bfd3" stroke-width="2.5"/><path d="M14 12h20v4H14zM13 37h22v5H13z" fill="#8a6328"/><path d="M16 16h16v21H16z" fill="#fff0c8"/><path d="M24 20q6 7 0 14-6-7 0-14z" fill="#ff9d3c"/>',
+ sat:'<path d="M24 3v7" stroke="#d9a441" stroke-width="4"/><circle cx="24" cy="27" r="17" fill="#d9a441"/><circle cx="24" cy="27" r="13" fill="#fff6da"/><path d="M24 27V17M24 27l8 5" stroke="#231a12" stroke-width="2.5" stroke-linecap="round"/>',
+ naus:'<path d="M20 12a5 5 0 1 1 6 4" fill="none" stroke="#ffd98a" stroke-width="2.5"/><path d="M24 17 34 29 24 44 14 29z" fill="#4a7fb5"/><path d="M24 17 29 29 24 44 19 29z" fill="#8fc0e8"/>',
+ nova:'<path d="M34 12q8-8 10-3t-8 9" fill="none" stroke="#e9d8b1" stroke-width="2"/><rect x="6" y="16" width="34" height="24" rx="3" fill="#8a4a32"/><path d="M6 21h34v3H6z" fill="#6b3524"/><rect x="29" y="25" width="13" height="8" rx="3" fill="#b0633f"/><circle cx="34" cy="29" r="2" fill="#ffd98a"/>',
+ kljuc:'<circle cx="24" cy="13" r="8" fill="none" stroke="#ffc766" stroke-width="5"/><path d="M22 21h5v23h-5zM27 34h7v4h-7zM27 40h5v4h-5z" fill="#d9a441"/>',
+ kafa:'<path d="M9 18h24v14q0 9-9 9h-6q-9 0-9-9z" fill="#f3e5c2"/><path d="M33 21q9 0 8 7t-9 6" fill="none" stroke="#f3e5c2" stroke-width="3.5"/><path d="M11 20h20v4H11z" fill="#5a3420"/><path d="M17 13q-3-4 0-8M25 13q-3-4 0-8" fill="none" stroke="#b9bfd3" stroke-width="2"/>',
+ mapa:'<path d="M5 11l13-4 12 4 13-4v30l-13 4-12-4-13 4z" fill="#ecd9a8"/><path d="M18 7v30l12 4V11z" fill="#d3bc84"/><path d="M10 31q7-14 14-8t13-9" fill="none" stroke="#c4452f" stroke-width="2.5" stroke-dasharray="4 3"/>',
+ zvonce:'<path d="M24 6q13 2 13 20l4 10H7l4-10Q11 8 24 6z" fill="#d9a441"/><path d="M24 6q-6 2-7 20l-2 10H7l4-10Q11 8 24 6z" fill="#ffd98a"/><circle cx="24" cy="39" r="5" fill="#8a6328"/>',
+ list:'<g fill="#5fae72"><circle cx="17" cy="16" r="8"/><circle cx="31" cy="16" r="8"/><circle cx="17" cy="29" r="8"/><circle cx="31" cy="29" r="8"/></g><path d="M24 23q2 14 9 20" fill="none" stroke="#3c8350" stroke-width="3"/>',
+ sijalica:'<circle cx="24" cy="19" r="14" fill="#ffe9a8"/><path d="M19 20l5 5 5-5" fill="none" stroke="#e58a2a" stroke-width="2.5"/><path d="M18 32h12v10H18z" fill="#8f8a80"/><path d="M18 35h12v2H18zM18 39h12v2H18z" fill="#55514a"/>',
+ bombone:'<path d="M12 18h24l4 25H8z" fill="#8a4a6a"/><path d="M13 18l4-9 7 5 7-5 4 9z" fill="#b56b8f"/><circle cx="18" cy="30" r="4" fill="#ffc766"/><circle cx="29" cy="28" r="4" fill="#69b37c"/><circle cx="25" cy="37" r="4" fill="#f3e5c2"/>',
+ zavoj:'<ellipse cx="22" cy="24" rx="15" ry="17" fill="#f3ead6"/><ellipse cx="22" cy="24" rx="6" ry="7" fill="#c9b99a"/><path d="M22 41h20v-7H31z" fill="#f3ead6"/><path d="M30 14h4v4h4v4h-4v4h-4v-4h-4v-4h4z" fill="#c4452f"/>',
+ surp:'<path d="M7 17l17-6 17 6v21l-17 6-17-6z" fill="#e6dcc4"/><path d="M24 23v21l17-6V17z" fill="#cfc3a5"/><path d="M11 24l9 3M11 29l9 3M11 34l6 2M28 29l9-3M28 34l9-3" stroke="#8d8268" stroke-width="1.5"/><path d="M15 14l17 6v21M33 14 16 20v21" fill="none" stroke="#c4452f" stroke-width="2.5"/><path d="M24 14q-9-10-10-4t10 5q9 2 10-4t-10 3z" fill="#c4452f"/>'};
+const good=k=>`<svg class="gd" viewBox="0 0 48 48" aria-hidden="true">${GOOD[k]}</svg>`;
