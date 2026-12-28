@@ -2,6 +2,17 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.51.0: Živ grad
+
+- **Prolaznici** šetaju ulicama, na kiši otvaraju kišobrane, a od protivnika beže.
+- **Automobili** voze kroz grad sa upaljenim farovima i sklanjaju se kad naiđe vaš kombi.
+- **Mačke** pretrčavaju ulicu, a ptice kruže iznad crkve i luke.
+- **Kiša**: neke smene su kišne. Put je mokar, u baricama se vide svetla i kapi. Kad nestane struje, stiže oluja sa munjama.
+- **Kombi** ima rotaciono svetlo koje boji kuće pored kojih prođe.
+- **Prozori** se ponegde ugase, pa opet upale: neko je otišao na spavanje, neko se probudio.
+
+Sve ovo je samo slika: pravila i težina smene su isti.
+
 ## 0.50.0: Življi likovi
 
 - **Laktovi i kolena**: likovi više nisu ukočeni. Čuče dok popravljaju, zapinju dok guraju, skaču kad pobede.

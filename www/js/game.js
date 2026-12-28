@@ -307,6 +307,9 @@ function roomScene(dt){const wide=innerWidth>859,f=ov.querySelector('.bs footer'
 /* razgovor u bazi: jednom za noć sa svakim, dok ima šta novo da se kaže */
 function talkTo(i){if(i=='cat'){W3.room.pet();buzz('tap');purr();return toast2(pickR(PURR))}const t=chatty(i)&&CHAT[i][S.chat.k[i]||0];show(t?{t:'chat',id:i,l:t[0],q:t.slice(1)}:{t:'chat',id:i,l:pickR(IDLE[i])})}
 function reply(j){const o=V.t=='chat'&&V.q?.[j];if(!o)return;const i=V.id;typeEnd();S.chat.who.push(i);S.chat.k[i]=(S.chat.k[i]||0)+1;bondUp(i,o[1]);achieve();save();beep(o[1]>0?620:240,.08);show({t:'chat',id:i,l:o[2],d:o[1]})}
+/* kiša 0 do 1: samo slika i zvuk, pravila ne dira. Prva smena je suva, u nestanku struje je oluja */
+const MRAIN=Math.random()<.35?.7:0;
+function raining(){if(!G)return S.stars[0]>0&&!cine()&&!/^(shop|shifts)$/.test(V.t)?MRAIN:0;if(G.wx=='struja')return 1;if(G.wx=='jugo')return .75;if(G.wx||!G.lvl&&!G.mode)return 0;const r=Math.abs(Math.sin((G.lvl+1)*12.9+G.mode*3))*437%1,u=G.t/G.dur;return r>.62?0:u>.12+r*.4&&u<.62+r*.4?.8:0}
 /* jedan kadar 3D grada: šta zove, ko je gde na putu, gde gleda kamera */
 /* grad koji se vidi: 1 je Suvi Zaton */
 const townOf=()=>V.t=='shop'?0:V.t=='shifts'?+(roadOf().ch==1):cine()?LOC[V.loc]?.[3]||0:+seaside();
@@ -325,7 +328,7 @@ function scene(dt){if(roomOn())return roomScene(dt);if(V.t=='film')return filmSc
  if(G&&V.t=='res'){const l=CALL[V.k].loc;jobs.push({id:V.jid,k:V.k,loc:l,foe:!!foeOf(V.k),st:V.show||V.seen?V.win?'win':'lose':'done',team:V.crew||[]});vans.push({loc:l,q:.985,park:1})}
  if(!G&&!cine()&&!/^(shop|shifts)$/.test(V.t))jobs.push(...DEMO);
  const dawn=V.t=='dawn'&&V.st!='fate';
- W3.frame(dt,{mem:memScene(),tower:dawn?V.k=='olupina'?1:DAWN[V.k].mid?0:lampOn():(G?seaside()&&G.lvl>SEAMID:S.stars[SEAMID]>0)?lampOn():0,beast:dawn&&V.k=='setac'?{k:'rak',loc:'lanterna'}:dawn&&V.k=='salter'?{k:'sedma',loc:'posta'}:bc?{k:foeOf(bc.k),loc:CALL[bc.k].loc}:null,menu:!G&&!cine(),near:cine()||V.t=='jam',view:V.t=='shop'?KIOSK:null,rect,focus:loc,calm,calls,vans,jobs,wx:G?G.wx:V.wx||'',min:V.t=='shop'?1420:cine()?330:G?Math.min(480,480*G.t/G.dur)+1320:Date.now()/60000%720,tod:V.t=='shop'?.35:cine()?1.12:!G?.05:V.t=='end'||V.t=='news'?V.win?1.25:.6:G.mode==1?.4:Math.min(1,G.t/G.dur),...extra});
+ W3.frame(dt,{rain:raining(),mem:memScene(),tower:dawn?V.k=='olupina'?1:DAWN[V.k].mid?0:lampOn():(G?seaside()&&G.lvl>SEAMID:S.stars[SEAMID]>0)?lampOn():0,beast:dawn&&V.k=='setac'?{k:'rak',loc:'lanterna'}:dawn&&V.k=='salter'?{k:'sedma',loc:'posta'}:bc?{k:foeOf(bc.k),loc:CALL[bc.k].loc}:null,menu:!G&&!cine(),near:cine()||V.t=='jam',view:V.t=='shop'?KIOSK:null,rect,focus:loc,calm,calls,vans,jobs,wx:G?G.wx:V.wx||'',min:V.t=='shop'?1420:cine()?330:G?Math.min(480,480*G.t/G.dur)+1320:Date.now()/60000%720,tod:V.t=='shop'?.35:cine()?1.12:!G?.05:V.t=='end'||V.t=='news'?V.win?1.25:.6:G.mode==1?.4:Math.min(1,G.t/G.dur),...extra});
  if(V.t=='menu'&&V.dk&&W3.cells)V.dk.forEach((e,i)=>{const c=W3.cells[i],q=c&&c.map(v=>v.toFixed(1)).join();if(c&&e.q!=q){e.q=q;e.style.cssText+=`;left:${(c[0]-c[2]/2).toFixed(1)}px;top:${(c[1]-c[3]/2).toFixed(1)}px;width:${c[2].toFixed(1)}px;height:${c[3].toFixed(1)}px`}});
  if(V.t=='shifts'){const rc=innerWidth>innerHeight&&ov.querySelector('.rc')?.getBoundingClientRect(),mx=(rc&&rc.left>innerWidth/2?rc.left:innerWidth)-32,ns=[...ov.querySelectorAll('.nd')].map(e=>{const[x,y]=LOC[e.dataset.k],p=spot(x,y+14,1.6);return[e,clamp(p[0],30,mx),p[1]]});
   /* brojevi se ne preklapaju */for(let r=0;r<4;r++)for(let i=0;i<ns.length;i++)for(let j=i+1;j<ns.length;j++){const a=ns[i],b=ns[j],dx=b[1]-a[1]||.1,dy=b[2]-a[2],d=Math.hypot(dx,dy);if(d<54){const m=(54-d)/2/d;a[1]=clamp(a[1]-dx*m,30,mx);b[1]=clamp(b[1]+dx*m,30,mx);a[2]-=dy*m;b[2]+=dy*m}}
