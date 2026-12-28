@@ -2,6 +2,10 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.58.3: Tri nove slike
+
+- Naslikani su Nosač, ovan pod nebom, Sedma i deda Vedran.
+
 ## 0.58.2: Zver i strelice
 
 - Dugme „Pretvori u zver“ kod Vuleta ponovo radi na telefonu. Pre ga je prekrivala ploča sa osobinama.
