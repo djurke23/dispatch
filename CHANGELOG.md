@@ -2,6 +2,12 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.59.0: Lica koja reaguju
+
+- Posle rešenog poziva tim se raduje, a posle neuspeha se vidi da im je teško. Lica stoje na kartici i u izveštaju.
+- U razgovoru se lice promeni kad ti neko posle odgovora više veruje.
+- Nove slike radosti: Todorac, Promaja, Baba Roga, Grof Ajvar i Drekavka. Ostali stižu.
+
 ## 0.58.3: Tri nove slike
 
 - Naslikani su Nosač, ovan pod nebom, Sedma i deda Vedran.

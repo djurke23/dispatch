@@ -7,7 +7,7 @@ const bigEnd=c=>!!G.tut||BOSS.test(c.k)||!!own(c.k);
 function settle(c){if(bigEnd(c)){/* veliki ishod čeka da se zatvori ono što igrač upravo radi */if(V.t=='')show(resolve(c));else if(V.t=='bot')resolve(c);else c.t=.4;return}
  const R=resolve(c);if(R.lv?.length)lvWait=[...new Set([...lvWait,...R.lv])];G.hold=2.4;cards.push(R)}
 const cardLine=R=>{const s=tr(CALL[R.k].x[R.win?2:3]),m=s.match(/^.{20,}?[.!?](?=\s|$)/);return m?m[0]:s};
-const cardHTML=R=>`<button class="bk ${R.win?'ok':'no'}" data-rep="1" aria-label="${_('Ceo izveštaj','Full report')}"><span class="bkc">${R.crew.map(i=>photo(i)).join('')}</span><span class="bkt"><b>${tr(CALL[R.k].x[0])}</b><small>${cardLine(R)}</small></span><span class="stamp ${R.win?'ok':'no'}">${R.win?_('Rešeno!','Solved!'):_('Nije uspelo','It didn’t work')}</span>${R.lv.length?`<em>${_('Novi nivo','Level up')}: ${R.lv.map(i=>nm(i)).join(', ')}</em>`:''}<i></i></button>`;
+const cardHTML=R=>`<button class="bk ${R.win?'ok':'no'}" data-rep="1" aria-label="${_('Ceo izveštaj','Full report')}"><span class="bkc">${R.crew.map(i=>photo(i,'',won(i,R.win))).join('')}</span><span class="bkt"><b>${tr(CALL[R.k].x[0])}</b><small>${cardLine(R)}</small></span><span class="stamp ${R.win?'ok':'no'}">${R.win?_('Rešeno!','Solved!'):_('Nije uspelo','It didn’t work')}</span>${R.lv.length?`<em>${_('Novi nivo','Level up')}: ${R.lv.map(i=>nm(i)).join(', ')}</em>`:''}<i></i></button>`;
 function cardTick(dt){const e=$('#back');if(!G||G.over||G.prac){if(cardOn||cards.length||lvWait.length){cards=[];cardOn=null;lvWait=[]}e.classList.remove('on');return}
  /* dok je otvoren neki prozor, kartica čeka ispod */
  if(V.t){return}
