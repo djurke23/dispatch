@@ -337,12 +337,15 @@ const { problems, images } = run(() => {
   return { problems, images: [...SHOTS, 'svraka-full', 'obrad-full', 'radoje-full', 'nona-full', ...ALL.flatMap(i => [i, i + '-full']), ...Object.keys(POSE).flatMap(p => POSE[p].map(i => i + '-' + p)), ...new Set(Object.keys(CALL).map(PIC).filter(Boolean))] };
 });
 // what every call looks like in 3D: a row of known actions, things and people, and no broken numbers in the shapes
-for (const f of ['room', 'deeds', 'desk', 'stall', 'street']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+for (const f of ['room', 'deeds', 'desk', 'stall', 'gadget', 'street']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
 const shapes = run(() => {
   const bad = [], no = () => {}, m = () => new Float32Array(16), P = (...a) => { if (a.flat(3).some(v => typeof v == 'number' && !Number.isFinite(v))) throw Error('NaN'); return [0, 0, 0]; };
   const K = { hex: h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), mul: m, model: m, M: m, look: () => ({ m: m() }), eyeOf: no, own: f => (f(), new Float32Array(10)), mesh: no, set: no, box: P, cone: P, blob: P, quad: P, disc: P, pan: P, Pt: P, px: P, ring: P, ft: no, shade: no, light: no, ground: () => 0, face: () => 0, site: j => (j.van = [3, 3], [0, 0, 0]), WARM: [[1, 1, 1], [1, 1, 1], [1, 1, 1]], WOOD: [1, 1, 1], STONE: [1, 1, 1], INK: [0, 0, 0] };
   K.room = window.RoomOf(K); const X = K.deeds = window.DeedsOf(K), Y = window.DeskOf(K);
   for (const k in Y.PARTS) try { Y.PARTS[k](); } catch (e) { bad.push('desk part ' + k + ': ' + e.message); }
+  { const st = window.StallOf(K, Y.kit), gd = window.GadgetOf(K, Y.kit); for (const [n, o] of [['stall', st], ['gadget', gd]]) for (const k in o.PARTS) try { o.PARTS[k](); } catch (e) { bad.push(n + ' part ' + k + ': ' + e.message); }
+    for (const H of [3, 4]) for (let a = 0; a < H; a++) for (const f of [gd.cab(H, a, H - 1 - a), gd.live(H, a, 0, 0), gd.live(H, a, 0, 1), gd.walls(Array(49).fill(5))]) try { f(); } catch (e) { bad.push('cabinet: ' + e.message); }
+    const tm = new Set([5, 3, 7]); for (const x of [8, 1, 4]) for (const y of [1, 4, 2]) if (x != y) tm.add(x | y); for (const x of tm) if (!gd.PARTS['p' + x] || !gd.PARTS['P' + x]) bad.push('no pipe ' + x); }
   for (const k in Y.DRAW) try { Y.DRAW[k](1, .5, q => { if (!Y.PARTS[q]) bad.push('no desk part: ' + q); }, [], m()); } catch (e) { bad.push('desk ' + k + ': ' + e.message); }
   for (const [w, h] of [[390, 844], [375, 667], [844, 390], [1200, 800]]) for (let n = 8; n < 12; n++) { const c = Y.grid(n, w, h, h * .3); if (c.length != n + 1 || c.some(q => q[1] + q[3] / 2 > h + 4 || q[0] - q[2] / 2 < -12 || q[0] + q[2] / 2 > w + 12)) bad.push(`desk does not fit: ${n} on ${w}x${h}`); }
   // every call has a kind, every sign and silhouette exists, both worlds open, new rooms work and old saves get them

@@ -2,6 +2,13 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.57.0: Mini-igre su prave naprave
+
+- Releji su sada razvodni ormar u 3D-u: dugmad se okreću u ležištu, struja svetli i teče kroz cevi, a sijalica na kraju zaista zasija.
+- Crveni alarmi sevnu preko cele table kad dobiju struju, a kazaljka na meraču pokazuje koliko je vremena ostalo.
+- Lavirint ima prave zidove. Iskra osvetljava put i ostavlja trag, osigurači lebde, a buba trči na šest nogu.
+- Frekvenciju hvataš na terenskom radiju: okreći dugme prstom ili klizačem i gledaj talase na ekranu. Lampice pokazuju koliko je signal blizu.
+
 ## 0.56.0: Svraka ima svoju trafiku
 
 - Prodavnica je sada prava 3D trafika: tenda, svetiljke, police pune nađenih stvari i Svraka koja sedi na tezgi i vrti ključ.
