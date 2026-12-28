@@ -30,9 +30,11 @@ function heroCards(i){const h=S.h[i],busy=G&&!G.over,l=[],pips=(n,m,t)=>`<span c
  return l}
 function teamHTML(){const m=mine(),i=m.includes(V.i)?V.i:m[0],h=S.h[i];V.i=i;const l=heroCards(i),n=V.hc=Math.min(V.hc||0,l.length-1);
  Promise.resolve().then(()=>{const e=ov.querySelector('.hcs'),s=ov.querySelector('.strip');if(!e?.clientWidth)return;e.scrollLeft=e.clientWidth*n;if(V.hs!=null&&s)s.scrollLeft=V.hs});
- return`<div class="tm"><div class="stage" data-spin="1"><button data-turn="-1" aria-label="${_('Prethodni lik','Previous')}">‹</button><button data-turn="1" aria-label="${_('Sledeći lik','Next')}">›</button>${i=='vule'?`<button class="btn go zbt" data-z="1">${V.z?_('Vrati odelo','Back to the suit'):_('Pretvori u zver','Turn into the beast')}</button>`:''}</div>
+ /* na uspravnom telefonu dugme stoji na ivici ploče, da ga ploča nikad ne pokrije */
+ const zb=i=='vule'?`<button class="btn go zbt" data-z="1">${V.z?_('Vrati odelo','Back to the suit'):_('Pretvori u zver','Turn into the beast')}</button>`:'';
+ return`<div class="tm"><div class="stage" data-spin="1"><button data-turn="-1" aria-label="${_('Prethodni lik','Previous')}">‹</button><button data-turn="1" aria-label="${_('Sledeći lik','Next')}">›</button>${zb}</div>
  <div class="strip">${m.map(k=>`<button data-show="${k}" class="${k==i?'on':''} ${newFor(k)?'nu':''}" aria-label="${nm(k)}" aria-pressed="${k==i}">${photo(k)}</button>`).join('')}</div>
- <div class="sheet tmc"><div class="row nmr"><h2>${nm(i)}</h2><small>${_('Nivo','Level')} ${h.l}</small>${coin()}</div>${stats(eff(i).map((v,k)=>Math.max(0,v+(V.z&&i=='vule'?BEAST[k]:0))))}
+ <div class="sheet tmc">${zb}<div class="row nmr"><h2>${nm(i)}</h2><small>${_('Nivo','Level')} ${h.l}</small>${coin()}</div>${stats(eff(i).map((v,k)=>Math.max(0,v+(V.z&&i=='vule'?BEAST[k]:0))))}
  <div class="hcs">${l.map(([t,x,w])=>`<section class="${w?'nu':''}"><h3>${t}</h3>${x}</section>`).join('')}</div><div class="hcd">${l.map((x,k)=>`<button data-hc="${k}" class="${k==n?'on':''} ${x[2]?'nu':''}" aria-label="${x[0]}"><i></i></button>`).join('')}</div>
  <div class="row acts">${B('base','Baza','Base')}${B('back','Zatvori','Close','go')}</div></div></div>`}
 function cardGo(k){const e=ov.querySelector('.hcs');V.hc=k;e?.scrollTo({left:e.clientWidth*k,behavior:calm?'auto':'smooth'});cardDots()}

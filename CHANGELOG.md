@@ -2,6 +2,11 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.58.2: Zver i strelice
+
+- Dugme „Pretvori u zver“ kod Vuleta ponovo radi na telefonu. Pre ga je prekrivala ploča sa osobinama.
+- Strelice u lavirintu stoje u krstu: gore, levo, desno i dole, i veće su, pa ih je lakše pogoditi palcem.
+
 ## 0.58.1: Planina na stolu
 
 - Kad te čeka Svet 3, na radnom stolu umesto brodića stoji mala planina.
