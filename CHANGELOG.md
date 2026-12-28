@@ -2,6 +2,11 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.54.0: Pravi snimci
+
+- Kiša, grmljavina, telefon, motor kombija i koraci sada su pravi snimci, a ne napravljeni zvuci.
+- Snimci stižu uz igru, pa sve radi i bez interneta.
+
 ## 0.53.1: Sitne popravke
 
 - Na listu poziva brojevi više nisu odsečeni kad u redu stoji pet likova.

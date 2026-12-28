@@ -32,7 +32,12 @@ const WAVES={
   level(a,.8);for(let i=0;i<9;i++)puff(a,.02+Math.random()*.32,.05+Math.random()*.12,.12+Math.random()*.3,2600,150);return level(a,.95)}],
  thud:[0,()=>{const a=buf(.4),n=a.length;let p=0;for(let i=0;i<n;i++){const t=i/WSR;p+=6.283*(48+130*Math.exp(-t*28))/WSR;a[i]=Math.sin(p)*Math.exp(-t*11)}puff(a,0,.05,.8,2600,200);return level(a,.9)}]};
 const wavs={},beds={};
-function wavOf(k){if(wavs[k])return wavs[k];const a=WAVES[k][1](),m=WSR*.03|0;if(!WAVES[k][0])for(let i=1;i<=m;i++)a[a.length-i]*=(i-1)/m;const b=AC.createBuffer(1,a.length,WSR);b.getChannelData(0).set(a);return wavs[k]=b}
+/* pravi snimci iz www/snd; dok se ne učitaju, ili ako ih nema, čuje se napravljen talas. Izvori su u README */
+const RECS={rain:1,engine:1,start:1,thunder:1,bell:1,stone:3,snow:3};let recOn=0;
+function recLoad(){if(recOn||typeof fetch!='function')return;recOn=1;for(const k in RECS)for(let i=1;i<=RECS[k];i++)fetch(`snd/${k}${RECS[k]>1?i:''}.mp3`).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>AC.decodeAudioData(b)).then(b=>{if(WAVES[k][0])b=recLoop(b);if(RECS[k]>1)(wavs[k+'s']??=[]).push(b);else wavs[k]=b;const h=beds[k];if(h){h.s.stop();h.g.disconnect();delete beds[k]}}).catch(()=>{})}
+/* snimak koji se ponavlja: bez tišine na krajevima, a kraj se preliva u početak */
+function recLoop(b){const c=b.numberOfChannels,r=b.sampleRate,q=r*.08|0,m=r*.6|0,n=b.length-2*q-m,o=AC.createBuffer(c,n,r);for(let k=0;k<c;k++){const a=b.getChannelData(k).subarray(q,b.length-q),d=o.getChannelData(k);d.set(a.subarray(0,n));for(let i=0;i<m;i++){const w=i/m;d[i]=a[i]*Math.sqrt(w)+a[n+i]*Math.sqrt(1-w)}}return o}
+function wavOf(k){if(wavs[k+'s'])return pickR(wavs[k+'s']);if(wavs[k])return wavs[k];const a=WAVES[k][1](),m=WSR*.03|0;if(!WAVES[k][0])for(let i=1;i<=m;i++)a[a.length-i]*=(i-1)/m;const b=AC.createBuffer(1,a.length,WSR);b.getChannelData(0).set(a);return wavs[k]=b}
 const canHear=()=>!S.mute&&AC?.state=='running'&&!document.hidden;
 /* jedan zvuk: v jačina, w za koliko sekundi, r brzina (visina), p levo ili desno od -1 do 1 */
 function sfx(k,v=.5,w=0,r=1,p=0){if(!canHear())return;try{const s=AC.createBufferSource(),g=AC.createGain(),q=AC.createStereoPanner?.();s.buffer=wavOf(k);s.playbackRate.value=r;g.gain.value=v;if(WAVES[k][0]){const t=AC.currentTime+w;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.8);g.gain.linearRampToValueAtTime(0,t+3.4)}s.connect(g);if(q){q.pan.value=clamp(p,-1,1);g.connect(q).connect(out('s'))}else g.connect(out('s'));s.start(AC.currentTime+w);if(WAVES[k][0])s.stop(AC.currentTime+w+3.5)}catch(e){}}
@@ -47,7 +52,7 @@ function soundMix(){const inn=/^(base|chat|team|gear|night|nights)$/.test(V.t),t
 const heard={g:null,m:{}};let sndAt=0;
 /* svaki polazak pali motor, a na mestu se čuju vrata i koraci */
 function soundEvents(){if(!G||G.over){heard.g=null;return}const m={};for(const c of G.calls)m[c.id]=c.s;if(heard.g===G){for(const c of G.calls){const a=heard.m[c.id];if(a==c.s||!a)continue;if(a=='wait'&&c.s=='go'){sfx('door',.3);sfx('start',.34,.22)}else if(a=='go'){sfx('door',.32);steps(G.wx=='sneg'?'snow':'stone',2+c.team.length,.3,.26)}}}heard.g=G;heard.m=m}
-function soundTick(dt){if((sndAt+=dt)<.1)return;sndAt=0;soundEvents();if(AC?.state!='running')return;try{const m=S.mute?{cut:9000,rate:1}:soundMix();for(const k of['rain','wind','sea','engine'])hum(k,m[k]||0,k=='engine'?Math.min(m.cut,2600):m.cut,k=='engine'?m.rate:1)}catch(e){}}
+function soundTick(dt){if((sndAt+=dt)<.1)return;sndAt=0;soundEvents();if(AC?.state!='running')return;recLoad();try{const m=S.mute?{cut:9000,rate:1}:soundMix();for(const k of['rain','wind','sea','engine'])hum(k,m[k]||0,k=='engine'?Math.min(m.cut,2600):m.cut,k=='engine'?m.rate:1)}catch(e){}}
 /* grom kasni za munjom, kao i napolju */
 const thunder=()=>{const v=soundMix();if(v.rain>.02)sfx('thunder',v.cut<1e3?.28:.62,.5+Math.random()*1.5,.85+Math.random()*.25,wrnd()*.5)};
 if(window.World)window.World.onbolt=thunder;

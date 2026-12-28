@@ -8,7 +8,7 @@ Radiš u noćnoj centrali izmišljenog balkanskog gradića. Telefon zvoni: koza 
 
 **[Igraj u pregledaču](https://djurke23.github.io/dispatch/www/)**, na telefonu ili računaru. Posle prvog otvaranja radi i bez interneta, a dugme „Instaliraj“ je dodaje na početni ekran telefona.
 
-**Verzija 0.53.1 (probna).** Šta je novo piše u [CHANGELOG.md](CHANGELOG.md).
+**Verzija 0.54.0 (probna).** Šta je novo piše u [CHANGELOG.md](CHANGELOG.md).
 
 ## Kako se igra
 1. Zazvoni poziv na mapi. Pročitaj opis, jer on otkriva koje su osobine potrebne.
@@ -93,3 +93,11 @@ Prvu komandu pokrećeš samo jednom.
 
 ## Fontovi
 Zilla Slab, Figtree i Courier Prime, pod licencama koje su u folderu `www/fonts`.
+
+## Zvuci
+Kratki isečci u `www/snd`, svi pod licencom CC0 (slobodni za korišćenje):
+- kiša: [Rain (loopable)](https://opengameart.org/content/rain-loopable), OpenGameArt
+- grmljavina: [Rain + Long Thunder](https://opengameart.org/content/rain-long-thunder), OpenGameArt
+- telefon, motor i koraci: BigSoundBank, snimci [0142](https://bigsoundbank.com/socotel-phone-s0142.html), [1145](https://bigsoundbank.com/truck-engine-s1145.html), [0514](https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html) i [3363](https://bigsoundbank.com/steps-in-the-snow-3-s3363.html)
+
+Ostale zvukove, muziku i glasove pravi sama igra.
