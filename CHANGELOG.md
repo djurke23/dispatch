@@ -2,6 +2,14 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.46.0: Igra sa linka
+- Igru sa linka možeš da dodaš na početni ekran telefona. Dobija svoju ikonicu i otvara se preko celog ekrana. Dugme „Instaliraj“ je gore desno.
+- Posle prvog otvaranja radi i bez interneta.
+- Kad izađe nova verzija, na početnom ekranu se pojavi dugme „Nova verzija“. Preuzima se samo ono što se promenilo, a napredak ostaje.
+- Novo dugme „Utisak“: tri kratka pitanja i poruka, pa biraš kome šalješ. Ništa se ne šalje samo.
+- Kad pošalješ link, u poruci se vidi slika igre.
+- U podešavanjima piše koja je verzija.
+
 ## 0.45.1: Svi su dobili glas i lice
 - Svih 13 likova sada ima posebnu sliku dok priča.
 - Pretvoreni Vule je mnogo strašniji.

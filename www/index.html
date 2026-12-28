@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Tmurovac night shift</title>
+<title>Tmurovac Night Shift</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Tmurovac">
 <link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
-<meta name="description" content="A night dispatch management game set in Tmurovac, a made-up Balkan town. Calls light up a 3D night town, and the player picks a team with the right skills and sends it out. It has twenty story shifts in three chapters and two towns, an endless mode, a daily shift, a base, talents and gear. Playable in English and Serbian, on phone and computer.">
+<meta name="description" content="A night dispatch management game set in Tmurovac, a made-up Balkan town. Calls light up a 3D night town, and the player picks a team with the right skills and sends it out. It has twenty story shifts in two worlds, an endless mode, a daily shift, a base, talents and gear. Playable in English and Serbian, on phone and computer.">
+<meta property="og:type" content="website"><meta property="og:title" content="Tmurovac Night Shift"><meta property="og:description" content="Noćna smena u gradu gde se žale i zmajevi. / The night shift in a town where even the dragons complain."><meta property="og:url" content="https://djurke23.github.io/dispatch/www/"><meta property="og:image" content="https://djurke23.github.io/dispatch/www/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a101e">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -27,7 +30,7 @@
 <div id="ov" role="dialog" aria-modal="true" tabindex="-1"></div>
 <script>
 /* Show the logo first, then load the game: building the town keeps the page busy for a moment. */
-(()=>{let on=0;const go=()=>{if(on++)return;for(const f of ['art','data','sea','signs','chat','news','voice','room','deeds','desk','world','touch','tactics','film','caller','mem','inv','near','night','plus','own','hints','manual','game']){const s=document.createElement('script');s.src='js/'+f+'.js';s.async=false;document.body.append(s)}},
+(()=>{let on=0;const go=()=>{if(on++)return;for(const f of ['art','data','sea','signs','chat','news','voice','room','deeds','desk','world','touch','tactics','film','caller','mem','inv','near','night','plus','own','app','hints','manual','game']){const s=document.createElement('script');s.src='js/'+f+'.js';s.async=false;document.body.append(s)}},
  im=document.querySelector('#boot img'),soon=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(go)));
 if(im.complete)soon();else im.onload=im.onerror=soon;setTimeout(go,1000)})();
 </script>

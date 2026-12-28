@@ -536,3 +536,10 @@ body.cbl .paper .rad g.n{fill:#a85400}body.cbl .paper .rad polygon.r{stroke:#a85
 img.cll{background:#141a33;object-position:50% 20%}.who2 img.cll,.su img.cll{filter:brightness(1.35) saturate(1.1)}.ban[src*="kara"]{object-position:50% 6%}
 /* zver na maloj karti: svetlija i bliže licu */
 :is(.hero,.deck,.slots) img[src*="vule-wolf"]{object-position:60% 42%;filter:brightness(1.4) contrast(1.05)}
+/* gore desno na početnom ekranu: jezik, instalacija ili nova verzija, utisak */
+.mtop{position:absolute;right:clamp(14px,4vw,48px);top:clamp(14px,4vh,40px);display:flex;flex-direction:row-reverse;gap:10px;z-index:2}.mtop .lang{position:static!important}.mtop .nu{background:var(--lamp);color:#1b1206}
+@media(orientation:portrait) and (max-width:859px){.mtop{flex-direction:column;align-items:stretch;gap:9px}.title:has(.dk) .mtop{top:calc(var(--st) + 14px)}}
+.ins{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:n}.ins li{counter-increment:n;display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center}.ins li::before{content:counter(n);display:grid;place-items:center;height:36px;border-radius:50%;background:var(--lamp);color:#1b1206;font:700 20px var(--slab)}
+#fbt{width:100%;padding:14px;border:0;border-radius:6px;background:#0a1122;color:var(--fg);font:600 calc(17px*var(--z,1))/1.4 Figtree,sans-serif;box-shadow:inset 0 0 0 1.5px #ffffff30;resize:none;user-select:text;-webkit-user-select:text}.fbk h3{margin-bottom:-6px}
+/* igra otvorena sa ikonice na iPhone-u: Safari računa visinu bez gornje trake, pa bi dole ostao prazan pojas */
+@media(display-mode:standalone){:root{--st:calc(env(safe-area-inset-top) + 8px)}html{min-height:calc(100% + env(safe-area-inset-top))}}

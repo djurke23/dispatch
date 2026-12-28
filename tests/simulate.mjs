@@ -2,6 +2,7 @@
 // Runs the real game scripts in Node with a stand-in page, so no browser is needed. Run: npm test
 import vm from 'node:vm';
 import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 const at = p => new URL('../www/' + p, import.meta.url);
 // a stand-in element: every property and call returns another stand-in
 const fake = () => { const own = {}; const p = new Proxy(function () {}, {
@@ -9,7 +10,7 @@ const fake = () => { const own = {}; const p = new Proxy(function () {}, {
   set: (_, k, v) => (own[k] = v, true), apply: () => p }); return p; };
 const ctx = vm.createContext({ console, performance, document: fake(), window: {}, localStorage: { getItem: () => null, setItem() {} },
   addEventListener() {}, setInterval() {}, setTimeout() {}, clearTimeout() {}, requestAnimationFrame() {}, matchMedia: () => ({ matches: true }) });
-for (const f of ['art', 'data', 'sea', 'signs', 'chat', 'news', 'voice', 'tactics', 'film', 'caller', 'mem', 'inv', 'near', 'night', 'plus', 'own', 'hints', 'manual', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+for (const f of ['art', 'data', 'sea', 'signs', 'chat', 'news', 'voice', 'tactics', 'film', 'caller', 'mem', 'inv', 'near', 'night', 'plus', 'own', 'app', 'hints', 'manual', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
 const run = fn => vm.runInContext(`(${fn})()`, ctx);
 
 const { problems, images } = run(() => {
@@ -296,6 +297,10 @@ const { problems, images } = run(() => {
     ok(l(MLVL - 1) == 0 && l(MLVL) == 1, 'power shown at the wrong level or twice'); newGame(2, 0); power('todorac'); ok(!cutQ.length, 'power shown in the daily shift'); }
   // voices: everyone who speaks has one, and no two sound the same
   for (const i of [...ALL, ...Object.keys(NPC)]) ok(VOICE[i], 'no voice: ' + i); ok(new Set(Object.values(VOICE).map(v => [v.f, v.o, v.fx, v.n].join())).size == Object.keys(VOICE).length, 'two people share a voice');
+  // the web build: feedback says what was picked and nothing else, both languages are there, and an old save can send it too
+  { FBQ.forEach(q => { pair(q[0], 'FBQ'); q[1].forEach(p => pair(p, 'FBQ')); }); S = load({ stars: [3, 2] }); ok(S.fb === '', 'old save without feedback');
+    for (const l of ['sr', 'en']) { S.lang = l; V = fbNew(); fbTap('01'); fbTap('12'); fbTap('20'); fbTap('20'); V.tx = ' <b>"x"</b> '; const t = fbText(V), h = VIEW.fb() + VIEW.inst() + appSet() + menuTop(); ok(t.includes(tr(FBQ[0][1][1])) && t.includes(tr(FBQ[1][1][2])) && !t.includes(tr(FBQ[2][0])) && t.includes('<b>"x"</b>') && t.includes(VER), 'feedback text: ' + t); ok(!/undefined|NaN/.test(t + h) && !h.includes('<b>"x"'), 'feedback page ' + l); }
+    newGame(0, 0); V = { t: 'end', win: true, st: 3 }; ok(!fbAsk(), 'asks after the first shift'); V.win = false; ok(fbAsk(), 'does not ask after a loss'); G.lvl = 1; V.win = true; ok(fbAsk(), 'does not ask'); S.fb = VER; ok(!fbAsk(), 'asks twice'); G = null; S = fresh(); V = { t: 'menu' }; }
   // the base: everyone has two chats and something to say after, once a night each, and trust moves
   { const pair = p => ok(Array.isArray(p) && p.length == 2 && p.every(x => typeof x == 'string' && x), 'chat text');
     for (const i of ALL) { ok(CHAT[i]?.length == 2, 'chats: ' + i); for (const t of CHAT[i] || []) { ok(t.length == 3, 'chat shape ' + i); pair(t[0]); for (const o of t.slice(1)) { pair(o[0]); pair(o[2]); ok(Math.abs(o[1]) <= 6 && o[1], 'chat trust ' + i); } ok(t[1][1] > 0 || t[2][1] > 0, 'no kind answer ' + i); } }
@@ -343,6 +348,12 @@ const saves = await vm.runInContext(`(async () => { const bad = [], K = KEY, mk 
   kept = false; const before = S; window.Capacitor.nativePromise = async () => { throw Error('x') }; await restore(); if (S != before || kept) bad.push('failed read changes the save'); delete window.Capacitor; kept = false; S = fresh(); V = { t: 'menu' }; return bad; })()`, ctx);
 problems.push(...saves.map(x => 'saves: ' + x));
 problems.push(...shapes);
+// the offline copy: every file is on the list with the right stamp, and everything the page and the manifest ask for is there
+{ const sw = readFileSync(at('sw.js'), 'utf8'), list = JSON.parse(/const FILES=(\{[^}]*\})/.exec(sw)[1]), html = readFileSync(at('index.html'), 'utf8'), man = JSON.parse(readFileSync(at('manifest.webmanifest'), 'utf8'));
+  for (const p in list) if (!existsSync(at(p)) || createHash('sha256').update(readFileSync(at(p))).digest('hex').slice(0, 12) != list[p]) problems.push('offline copy is out of date: ' + p);
+  const js = /for\(const f of \[([^\]]*)\]/.exec(html)[1].match(/[a-z]+/g).map(f => `js/${f}.js`), refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(m => m[1]);
+  for (const p of ['index.html', ...js, ...refs, ...man.icons.map(i => i.src), ...images.map(i => `img/${i}.webp`)]) if (!list[p]) problems.push('missing offline: ' + p);
+  if (!existsSync(at('img/share.jpg'))) problems.push('no picture for the shared link'); }
 for (const i of images) if (!existsSync(at(`img/${i}.webp`))) problems.push('missing image: ' + i);
 
 const result = run(() => {
