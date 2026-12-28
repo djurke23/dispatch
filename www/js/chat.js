@@ -93,6 +93,13 @@ soljana:[
  [['Svi me mole za prstohvat, za supu. Niko ne pita da li me to boli.','Everyone asks me for a pinch, for the soup. Nobody asks whether it hurts.'],
   [['Da li boli?','Does it hurt?'],6,['Ne. Ali sada, kad je neko pitao, supa će biti bolja.','No. But now that somebody has asked, the soup will be better.']],
   [['Reći ću im da kupe so.','I’ll tell them to buy salt.'],4,['Kaži im i da je vrate gde su je našli. Šalim se. Malo.','Tell them to put it back where they found it, too. I’m joking. A little.']]]],
+strmka:[
+ [['Sela sam na trosed i pala sa njega. Ravan je! Ko pravi ravan trosed? Podmetnula sam knjigu, sad je u redu.','I sat on the sofa and fell off. It’s level! Who makes a level sofa? I put a book under one side, it’s fine now.'],
+  [['Koju knjigu?','Which book?'],3,['Pravilnik. Prvi put služi nečemu. Nemoj reći Osmoj.','The rule book. First time it’s been any use. Don’t tell Osma.']],
+  [['Podmetnućemo i sto.','We’ll prop up the table, too.'],5,['Stvarno? Ti si prva centrala koja me razume. Čekaj, imam priču o stolu.','Really? You’re the first dispatch that gets me. Wait, I have a story about a table.']]],
+ [['Znaš zašto nosim pištaljku? Zato što se u lavini ne može pričati. Dva minuta sam bila dole. Najduža dva minuta u životu, i nijedna reč.','You know why I carry the whistle? Because you can’t talk in an avalanche. I was under for two minutes. The longest two of my life, and not a single word.'],
+  [['Zato sada pričaš?','Is that why you talk now?'],6,['... Možda. Niko mi to nije ovako rekao. Dobro. Evo, sad ću malo i da ćutim. Pored tebe može.','... Maybe. Nobody’s ever put it like that. All right. I’m going to be quiet for a bit. I can do that next to you.']],
+  [['Čućemo te i bez pištaljke.','We’d hear you without the whistle.'],4,['Ha! Čuje me i susedna planina. Ali hvala. Nosiću je, za svaki slučaj.','Ha! The next mountain can hear me. But thanks. I’ll keep it, just in case.']]]],
 hush:[
  [['Psst. Zatvorio sam sva vrata u bazi, da ne lupaju. Sada niko ne može napolje. Izvini.','Psst. I closed every door in the base so they wouldn’t bang. Now nobody can get out. Sorry.'],
   [['Hvala, baš je lepo tiho.','Thank you, it’s lovely and quiet.'],5,['Je l’ da? Čuje se kako mačka misli.','Isn’t it? You can hear the cat thinking.']],
@@ -114,6 +121,7 @@ vule:[['Mesec je večeras pun sebe.','The moon is full of itself tonight.'],['Kr
 osma:[['Linija dva te traži, a linija tri kaže da ne ideš.','Line two wants you, and line three says don’t go.'],['Sačekaj, dušo, imam punu ruku posla. Šestu.','One moment, dear, I have my hands full. The sixth.']],
 dubina:[['Barometar kaže lepo. Barometar laže.','The barometer says fair. The barometer lies.'],['Mirna noć, kapetane telefona.','A calm night, captain of telephones.']],
 soljana:[['Tiho je kao na dnu, samo suvo.','Quiet as the seabed, only dry.'],['Čuvam ti mesto pored peći.','I’m saving you a place by the stove.']],
+strmka:[['Jesam li ti pričala o ... Jesam. Dobro. Ispričaću ti ponovo, bolja je drugi put.','Have I told you about ... I have. Fine. I’ll tell you again, it’s better the second time.'],['Vežem čvor. Ovaj se zove „strpljenje“. Nikad ga nisam završila.','I’m tying a knot. This one’s called “patience”. I’ve never finished it.']],
 hush:[['Psst. Sve je u redu. Samo sam hteo da šapnem.','Psst. Everything’s fine. I just felt like whispering.'],['Zvono mi je puno vune. Da ne smeta.','My bell is stuffed with wool. So it won’t bother anyone.']],
 radoje:[['Ja se samo javljam na telefon. Ti si taj deo sa mozgom.','I only answer the phone. You’re the part with the brain.'],['Kafa je na šporetu, izveštaji su ispod kafe. Zato su braon.','Coffee’s on the stove, reports are under the coffee. That’s why they’re brown.'],['Kad sam ja počinjao, imali smo jedan telefon i nijednog zmaja. Bilo je dosadno.','When I started we had one phone and no dragons. It was dull.'],['Uloži u bazu, kažem ti. Zadovoljan tim ređe zaboravlja kombi.','Put money into the base, I tell you. A happy team forgets the van less often.']]};
 const PURR=[['Mačka dozvoljava. Ovog puta.','The cat allows it. This time.'],['Prede u ritmu linije tri.','It purrs in time with line three.'],['Pogledala te je kao mlađeg referenta.','It looked at you as if you were a junior clerk.']];

@@ -2,6 +2,13 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.74.0: Strmka i kartica dolazaka
+- Novi član tima: **Strmka**, koza-devojka sa skakaonice. Stiže u drugoj smeni na planini. Dok je ona u smeni, krivo nebo nikome ne smeta, ali se sapliće čim je ravno.
+- Njena moć je **Uže**: tim na terenu dobija drugi pokušaj ako prvi ne uspe. Ima svoju misiju, razgovore, izlaske, garderobu i 3D lik.
+- **Kartica dolazaka**: svaki dan novčići, za sedmi dolazak i nova kapa iz trafike, za tri dana u nedelji i deset dana u mesecu odeća koja se ne prodaje. Propušten dan ne briše ništa.
+- Deset novih stvari za garderobu: torta sa svećicama, mali svetionik, lični oblak, gnezdo, noćna kapa, kapa sa propelerom, perjana boa, medalja i dve boje.
+- Novine posle smene sada uvek stanu na ekran i ne pomeraju se levo-desno.
+
 ## 0.73.0: Svi izvajani
 
 - Svi likovi imaju novi, izvajan izgled kao Ajvar i Vuletova zver: ceo tim, Hush, Radoje i Svraka. Vidi se u Timu, bazi, trafici, na mapi, u izlascima i u filmovima.

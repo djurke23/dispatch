@@ -20,6 +20,7 @@ const VOICE={
  obrad:{f:128,o:'triangle',q:.88,len:.16,gap:.15,j:1,g:-1,n:.1,two:.35,fx:'tel',v:3.1},
  svraka:{f:345,o:'square',q:1.32,len:.055,gap:.07,j:6,g:5,n:.08,v:.45},
  nona:{f:192,o:'sawtooth',q:1.02,len:.12,gap:.105,j:4,g:-2.5,n:.1,vib:[7,.5],v:.95},
+ strmka:{f:212,o:'sawtooth',q:1.12,len:.062,gap:.062,j:5,g:3,n:.12,v:.85},
  hush:{f:92,o:'triangle',q:.8,len:.17,gap:.17,j:1.2,g:-2,n:.62,v:.8},
  vedran:{f:104,o:'sawtooth',q:.86,len:.13,gap:.14,j:3,g:-1.5,n:.18,vib:[5,.6],v:1}};
 /* dva najjača odzvanjanja grla za svaki samoglasnik; r je slogotvorno u srpskom */
