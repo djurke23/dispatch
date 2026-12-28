@@ -1,7 +1,7 @@
 /* Čuva celu igru u pregledaču, pa radi i bez interneta. Uz svaki fajl stoji otisak: kad izađe nova verzija,
    preuzima se samo ono što se promenilo. Spisak upisuje scripts/pack.mjs, ne menja se rukom.
    Keeps the whole game in the browser so it works offline. Only changed files are downloaded for an update. */
-const FILES={"css/game.css":"8189d888a88e",
+const FILES={"css/game.css":"3dce81ca514e",
  "fonts/courier-prime-latin-700-normal.woff2":"bae76a3221d1",
  "fonts/courier-prime-latin-ext-700-normal.woff2":"054507426d9e",
  "fonts/figtree-latin-400-normal.woff2":"29b016c45e93",
@@ -108,7 +108,7 @@ const FILES={"css/game.css":"8189d888a88e",
  "img/vule.webp":"fdee79ec4b8b",
  "img/zmaj.webp":"3017cb929dfc",
  "index.html":"aa864dfb3d66",
- "js/app.js":"1619e8bfbf51",
+ "js/app.js":"93dfab226a6d",
  "js/art.js":"f72895c6c794",
  "js/caller.js":"42f268357645",
  "js/chat.js":"997396e4a2f5",

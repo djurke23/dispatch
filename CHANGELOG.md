@@ -2,6 +2,11 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.53.1: Sitne popravke
+
+- Na listu poziva brojevi više nisu odsečeni kad u redu stoji pet likova.
+- Kartice u prozoru Tim su više, pa ceo tekst staje bez pomeranja.
+
 ## 0.53.0: Zvuk grada
 
 - **Kiša se čuje**: dobuje dok pada nad gradom, a u bazi zvuči prigušeno, kao kroz prozor.
