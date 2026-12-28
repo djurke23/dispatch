@@ -47,10 +47,10 @@ async function snapCard(){const v=V,s=v.raw,W=1080,M=44,iw=W-M*2,ih=Math.round(c
  const k=Math.max(iw/s.width,ih/s.height),w=iw/k,h=ih/k;x.imageSmoothingQuality='high';x.drawImage(s,(s.width-w)/2,(s.height-h)/2,w,h,M,M,iw,ih);x.strokeStyle='#2a1d0c66';x.lineWidth=3;x.strokeRect(M,M,iw,ih);
  if(v.st)try{const im=new Image;im.src=`img/${v.st}.webp`;await im.decode();const q=iw*.3,z=q*1.25;x.save();x.translate(W-M-q*.56,M+ih-z*.56);x.rotate(.07);x.shadowColor='#0009';x.shadowBlur=26;x.shadowOffsetY=10;x.fillStyle='#fff8e6';x.fillRect(-q/2-12,-z/2-12,q+24,z+24);x.shadowColor='#0000';x.drawImage(im,-q/2,-z/2,q,z);x.restore()}catch(e){}
  x.fillStyle='#2a1d0c';x.textAlign='left';x.textBaseline='alphabetic';let f=50;const cap=tr(SCAP[v.cp%SCAP.length]);do x.font=`700 ${f}px "Zilla Slab",serif`;while(x.measureText(cap).width>iw&&--f>26);x.fillText(cap,M,M+ih+76);
- x.font='30px "Courier Prime",monospace';x.fillStyle='#7a5f3c';x.fillText(tr(LOC[v.p][2]),M,M+ih+130);x.textAlign='right';x.fillStyle='#a5402f';x.font='700 32px "Zilla Slab",serif';x.fillText(_('Tmurovac, noćna smena','Tmurovac Night Shift'),W-M,M+ih+130);
+ x.font='30px "Courier Prime",monospace';x.fillStyle='#7a5f3c';x.fillText(tr(LOC[v.p][2]),M,M+ih+130);x.textAlign='right';x.fillStyle='#a5402f';x.font='700 32px "Zilla Slab",serif';x.fillText(_('Odd Hours, noćna smena','Odd Hours, night shift'),W-M,M+ih+130);
  const bl=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));if(V!=v&&V.raw!=s||V.t!='snap')return;if(!bl)return toast(_('Slika nije uspela, probaj opet','The picture failed, try again'));if(v.pic)URL.revokeObjectURL(v.pic);show({...v,pic:URL.createObjectURL(bl),bl,go:0})}
 /* deljenje; netačno kad telefon to ne ume, pa slika mora da se zadrži prstom */
-async function sendPic(bl,url){const f=new File([bl],'tmurovac.jpg',{type:'image/jpeg'});if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return 1}catch(e){if(e.name=='AbortError')return 1}
+async function sendPic(bl,url){const f=new File([bl],'odd-hours.jpg',{type:'image/jpeg'});if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return 1}catch(e){if(e.name=='AbortError')return 1}
  if(!native('Preferences')&&!matchMedia('(pointer:coarse)').matches){const a=document.createElement('a');a.href=url;a.download=f.name;a.click();return 1}return 0}
 async function snapSend(){if(!await sendPic(V.bl,V.pic)&&V.pic)show({...V,tip:1})}
 const snapEnd=o=>{if(V.pic)URL.revokeObjectURL(V.pic);const{pic,bl,raw,tip,...v}=V;show({...v,cut:1,...o})};

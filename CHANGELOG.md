@@ -2,6 +2,14 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.72.0: Odd Hours
+- **Igra se sada zove Odd Hours.** Gradić na engleskom je Gloomford, a na srpskom ostaje Tmurovac. Tvoj napredak ostaje isti.
+- **Novi član tima: Tihomir (na engleskom Hush).** Ogroman i vrlo tih jeti čeka kod žičare u svetu 3. Staje ispred tima i prima povrede umesto drugih, ali korača polako i ne podnosi vrućinu. Ima svoju moć, talente, ličnu misiju, razgovore, izlaske i pozornicu.
+- **Petougao sreće preko celog ekrana.** Dok kuglica ide, vidiš samo veliki petougao i svoj tim oko njega. Kad je ishod na ivici, vreme uspori, slika priđe i čuje se srce. Dodir preskače čekanje, a izveštaj se otvara tek na kraju.
+- **Nove stvari stižu polako.** Posle smene se otključaju najviše jedna ili dve. Nova stvar padne na sto, a Radoje je objasni jednom rečenicom. Sledeća stoji pod krpom i piše posle koje smene stiže. Ko je već igrao, zadržava sve što ima.
+- **Moruna ide na more sama, vodom.** Ne zauzima mesto u kombiju, a na dnu mora je najjača.
+- Svrakina ikonica više ne stoji na mapi tokom smene. Svraka i dalje sedi pred trafikom.
+
 ## 0.71.0: Dolina ispod grada
 - **Prvi grad** više nije prazan ispod kuća: tu su njive, salaši, vodenica, drveni most, voćnjak i ovce. Reka teče do kraja ekrana.
 - **Ormarić sa žicama**: žice više ne nestaju kad dodirneš polje.

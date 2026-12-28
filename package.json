@@ -1,8 +1,8 @@
 {
-  "name": "tmurovac",
-  "version": "0.71.0",
+  "name": "odd-hours",
+  "version": "0.72.0",
   "private": true,
-  "description": "Tmurovac Night Shift: an original night dispatch management game",
+  "description": "Odd Hours: an original night dispatch management game",
   "scripts": {
     "start": "http-server www -p 5173 -c-1 -o",
     "likovi": "node scripts/ispeci.mjs",

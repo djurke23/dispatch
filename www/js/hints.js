@@ -198,4 +198,5 @@ ovan2:['0Držite mu bradu|2pričajte mu|3nađite u Vedranovim sveskama','0Hold u
 ovan3:['0Zadržite ga da ne padne|1stignite do vrha|2recite mu ono što niko nije','0Hold him so he doesn’t fall|1reach the top|2tell him what nobody ever has'],
 p_osma:['1Radila je na sedam šaltera|3pismo','1She worked seven counters|3a letter'],
 p_dubina:['0Brod je potonuo|2nije kriv','0The ship went down|2wasn’t his fault'],
+p_hush:['0Podignite balvan|2recite mu da neko čeka','0Lift the log|2tell him that someone is waiting'],
 p_soljana:['2ne ume da priđe sama|3alat i jedna fotografija','2can’t bring herself to go in alone|3tools and a photograph']};

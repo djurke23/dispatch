@@ -18,13 +18,14 @@ const POWER={
  vule:{n:['Zver','The Beast'],x:['Pretvara se u zver: Snaga +3, Brzina +2, Živci +3, i ne može da se povredi. Ali Jezik i Znanje padaju, a razgovor mu ne ide. Posle posla se vraća u odelo i spava duže.','Turns into the beast: Strength +3, Speed +2, Nerve +3, and he cannot get hurt. But Talk and Lore drop, and he is no use in a conversation. After the job he is back in his suit and sleeps longer.'],t:'self',call:1,ok:()=>1,go(){const h=G.h.vule;if(h.beast){h.beast=0;h.cd=12;return['Vule je ponovo u odelu.','Vule is back in his suit.']}h.beast=1;return['Zver je budna.','The beast is awake.']}},
  osma:{n:['Osam šoljica','Eight Cups'],x:['Svi koji se odmaraju odmah su spremni.','Everyone who is resting is ready at once.'],t:'self',ok:()=>G.team.some(i=>G.h[i].s=='rest'),go(){wake();return['Osam kafa odjednom: niko se više ne odmara.','Eight coffees at once: nobody is resting any more.']}},
  dubina:{n:['Duga priča','A Long Story'],x:['Jedan poziv čeka ispočetka, dok im on priča.','One call starts waiting from the beginning while he tells them a story.'],t:'wait',call:1,ok:()=>1,go(c){c.t=c.T;return['Slušaju ga i ne gledaju na sat.','They are listening and not watching the clock.']}},
- soljana:{n:['Beli krug','White Circle'],x:['Svima vraća raspoloženje bar na 80%, i niko više ne odbija posao.','Brings everyone’s mood up to at least 80%, and nobody refuses a job.'],t:'self',ok:()=>G.team.some(i=>G.h[i].mood<75||G.h[i].no),go(){for(const i of G.team){const h=G.h[i];h.mood=Math.max(80,h.mood);h.no=0}return['Tim je miran i spreman.','The team is calm and ready.']}}};
+ soljana:{n:['Beli krug','White Circle'],x:['Svima vraća raspoloženje bar na 80%, i niko više ne odbija posao.','Brings everyone’s mood up to at least 80%, and nobody refuses a job.'],t:'self',ok:()=>G.team.some(i=>G.h[i].mood<75||G.h[i].no),go(){for(const i of G.team){const h=G.h[i];h.mood=Math.max(80,h.mood);h.no=0}return['Tim je miran i spreman.','The team is calm and ready.']}},
+ hush:{n:['Jedan jedini povik','The One Shout'],x:['Posao na kome tim upravo radi završava se odmah, uz 12% veću šansu.','A job your team is working on right now is finished at once, with 12% better odds.'],t:'work',ok:()=>1,go(c){c.aid=(c.aid||0)+12;c.t=Math.min(c.t,.05);return['Povik je sve pogurao napred: posao je gotov.','The shout pushed everything along: the job is done.']}}};
 const BEAST=[3,2,-1,-2,3],TRMAX=3;
 /* moći se otvaraju od druge smene, da prva ostane jednostavna */
 const armed=()=>!!G&&!G.over&&(G.mode>0||G.lvl>0);
 const charges=i=>(G.ch??={})[i]??(1+(!daily()&&S.tr[i]>=TRMAX?1:0)+(item(i)=='osigurac'?1:0));
 const usable=i=>armed()&&!rule('goli')&&!!G.h[i]&&!!POWER[i]&&/ready|rest/.test(G.h[i].s)&&!G.h[i].no&&(i=='vule'?G.h.vule.s=='ready'&&G.h.vule.beast!=2&&!(G.h.vule.cd>0):charges(i)>0);
-const targets=i=>{const t=POWER[i].t;return G.calls.filter(c=>t=='wait'?c.s=='wait'&&!(i=='kvar'&&BOSS.test(c.k)):t=='field'?/^(go|work|ask|mini|hack|jam|help|duel)$/.test(c.s)&&!c.cover:c.s!='done'&&!c.shadow)};
+const targets=i=>{const t=POWER[i].t;return G.calls.filter(c=>t=='work'?c.s=='work':t=='wait'?c.s=='wait'&&!(i=='kvar'&&BOSS.test(c.k)):t=='field'?/^(go|work|ask|mini|hack|jam|help|duel)$/.test(c.s)&&!c.cover:c.s!='done'&&!c.shadow)};
 const ready4=i=>usable(i)&&(POWER[i].t=='self'?!!POWER[i].ok():targets(i).length>0);
 function usePower(i,c){const P=POWER[i];if(!ready4(i)||P.t!='self'&&!targets(i).includes(c))return false;const m=P.go(c);if(!m)return false;if(i=='mrak')c.shadow=1;if(i!='vule')G.ch[i]=charges(i)-1;S.pows++;G.pw=(G.pw||0)+1;achieve();save();
  cutQ.unshift(i=='vule'?[i,G.h.vule.beast?P.n:['Nazad u odelo','Back in the suit'],'',G.h.vule.beast?'morph':'suit']:[i,P.n,'','act']);if(i=='vule'&&G.h.vule.beast)howlNow();toast(tr(m));sig='';return true}
@@ -40,7 +41,7 @@ function powTap(i,x){const c=x>0?G.calls.find(c=>c.id==x):V.t=='call'?G.calls.fi
 
 /* ---------- mesta u timu ----------
    Ko je prvi, taj vodi i donosi svoju osobinu. Neki su najbolji odmah iza vođe. */
-const LEAD={todorac:0,promaja:1,roga:3,ajvar:2,drekavka:4,moruna:1,mrak:3,kvar:3,bezimeni:4,vule:0,osma:2,dubina:2,soljana:4},LEADN=2;
+const LEAD={todorac:0,promaja:1,roga:3,ajvar:2,drekavka:4,moruna:1,mrak:3,kvar:3,bezimeni:4,vule:0,osma:2,dubina:2,soljana:4,hush:0},LEADN=2;
 const WING={mrak:['Na drugom mestu njegova senka kopira pola najbolje osobine vođe.','In second place his shadow copies half of the leader’s best stat.'],kvar:['Na drugom mestu udvostručuje ono što vođa donosi.','In second place she doubles what the leader brings.']};
 function seats(t){const r={add:[0,0,0,0,0],notes:[]};if(t.length<2)return r;const[a,b]=t,k=LEAD[a],e=eff(a),n=LEADN*(b=='kvar'?2:1);r.add[k]+=n;r.notes.push([`${HERO[a].n[0]} vodi: +${n} ${STAT[k][0]}${b=='kvar'?', uz pojačanje Dr Kvar':''}.`,`${HERO[a].n[1]} leads: +${n} ${STAT[k][1]}${b=='kvar'?', boosted by Dr Breakdown':''}.`]);
  if(b=='mrak'){const m=e.indexOf(Math.max(...e)),v=Math.floor(e[m]/2);r.add[m]+=v;r.notes.push([`Senka oponaša vođu: +${v} ${STAT[m][0]}.`,`The shadow mimics the leader: +${v} ${STAT[m][1]}.`])}return r}
@@ -71,7 +72,8 @@ const STAR={ormar:['todorac',['Podigni ormar, zajedno sa Lazićima','Lift the wa
  macka:['vule',['Zareži samo jednom','Growl just once'],['Mačka je sela, oprala šapu i pošla kući.','The cat sat down, washed a paw and went home.']],senjak:['vule',['Pokaži šumi put nazad','Show the forest the way back'],['Šuma ga je pratila kao da je oduvek njena.','The forest followed as if he had always belonged to it.']],
  meduze:['osma',['Uzmi ih sve odjednom','Pick them all up at once'],['Osam ruku, osam meduza, nijedna modrica.','Eight arms, eight jellyfish, not one sting.']],fenjeri:['osma',['Drži zasedu na osam mesta','Stake out eight spots at once'],['Lopov nije imao kuda, pa je vratio i tuđe.','The thief had nowhere to go and gave back a few extra.']],
  pitanja:['dubina',['Pitaj je ono što te je deda pitao','Ask what your grandfather asked you'],['Jama još razmišlja. Ljudi su otišli kućama.','The pit is still thinking. Everyone went home.']],gusari:['dubina',['Zaigraj karte za dug','Play cards for the debt'],['Dobio je dug, brod i jednog papagaja.','He won the debt, a ship and a parrot.']],
- kipovi:['soljana',['Pozovi ih po imenu','Call them by name'],['Okrenuli su se još jednom i ostali da spavaju.','They turned once more and stayed asleep.']],ispovest:['soljana',['Oprosti moru','Forgive the sea'],['Bara je presušila, a na dnu je ostalo jedno zrno.','The puddle dried up and left a single grain.']]};
+ kipovi:['soljana',['Pozovi ih po imenu','Call them by name'],['Okrenuli su se još jednom i ostali da spavaju.','They turned once more and stayed asleep.']],ispovest:['soljana',['Oprosti moru','Forgive the sea'],['Bara je presušila, a na dnu je ostalo jedno zrno.','The puddle dried up and left a single grain.']],
+ lavina:['hush',['Šapni lavini da legne','Whisper the avalanche back to bed'],['Legla je i rekla laku noć. Pre njega.','It lay down and said good night. Before he did.']],mesec3:['hush',['Uzmi Mesec u naručje','Take the Moon in your arms'],['Ljuljao ga je dok nije utonuo u san, pa ga okačio nazad.','He rocked it until it nodded off, then hung it back up.']]};
 const starOf=c=>{const s=STAR[c.k];return s&&c.team.includes(s[0])?s:null};
 
 /* ---------- ko krene sam ----------
@@ -89,23 +91,36 @@ function rashDo(x){const c=G.calls.find(c=>c.id==V.call),i=V.id;if(!c||c.s!='wai
 const PV=k=>{const a=(k*72-90)*Math.PI/180;return[Math.cos(a),Math.sin(a)]};
 function inPent(x,y,q){for(let k=0;k<5;k++){const A=PV(k),B=PV((k+1)%5),d=A[0]*B[1]-A[1]*B[0],a=(x*B[1]-y*B[0])/d,b=(A[0]*y-A[1]*x)/d;if(a>=-1e-9&&b>=-1e-9)return a/q[k]+b/q[(k+1)%5]<=1}return false}
 const pentArea=q=>q.reduce((s,v,k)=>s+v*q[(k+1)%5],0)/5;
+/* koliko je zeleno daleko od sredine u pravcu a */
+function pentR(a,q){let l=0,h=1;for(let n=0;n<14;n++){const m=(l+h)/2;inPent(Math.cos(a)*m,Math.sin(a)*m,q)?l=m:h=m}return l}
 function makeFate(v){const has=v.need.map((n,k)=>n?clamp(v.f[k]/n,.18,1):0),av=has.reduce((a,b)=>a+b,0)/Math.max(1,has.filter(x=>x).length),goal=clamp(v.ch,2,100)/100;let q=has.map(x=>x||av||.5);
  for(let n=0;n<30;n++){const s=Math.sqrt(goal/pentArea(q));if(Math.abs(s-1)<.001)break;q=q.map(x=>clamp(x*s,.04,1))}
  const one=[1,1,1,1,1].map(()=>v.win?.93:.985);let p=null;for(let n=0;n<900&&!p;n++){const x=Math.random()*2-1,y=Math.random()*2-1,g=q.map(z=>v.win?Math.max(.03,z-.05):Math.min(.97,z+.03)>z?Math.min(.97,z+.03):z+.004);if(inPent(x,y,one)&&inPent(x,y,g)==!!v.win)p=[x,y]}
+ /* tesno: kad je za ishod falilo malo, kuglica staje tik uz ivicu zelenog, sa prave strane */
+ if(v.near)for(let n=0;n<900;n++){const a=Math.random()*6.2832,s=pentR(a,q)+(v.win?-.07:.055),x=Math.cos(a)*s,y=Math.sin(a)*s;if(s>.05&&inPent(x,y,one)&&inPent(x,y,q)==!!v.win){p=[x,y];break}}
  if(!p){const k=q.indexOf(Math.min(...q));p=v.win?[0,0]:PV(k).map(z=>z*(q[k]+1)/2)}
- const path=[[0,0]];let last=-1;for(let n=0;n<5;n++){let k;do k=Math.random()*5|0;while(k==last);last=k;const u=.15+Math.random()*.7,A=PV(k),B=PV((k+1)%5);path.push([0,1].map(j=>(A[j]*(1-u)+B[j]*u)*.95))}path.push(p);
+ const side=((Math.floor((Math.atan2(p[1],p[0])+Math.PI/2)/6.28319*5)%5)+5)%5,fin=v.near?v.win?side:(side+2+(Math.random()*2|0))%5:-1;
+ const path=[[0,0]];let last=-1;for(let n=0;n<5;n++){let k;do k=Math.random()*5|0;while(k==last||n==3&&k==fin);if(n==4&&fin>=0)k=fin;last=k;const u=.15+Math.random()*.7,A=PV(k),B=PV((k+1)%5);path.push([0,1].map(j=>(A[j]*(1-u)+B[j]*u)*.95))}path.push(p);
  const len=path.slice(1).map((b,i)=>Math.hypot(b[0]-path[i][0],b[1]-path[i][1])*(1+i*.42)),sum=len.reduce((a,b)=>a+b,0);let t=0;return{q,path,at:[0,...len.map(l=>t+=l/sum)],i:0,t:0}}
 const fateAt=(F,t)=>{let i=1;while(i<F.at.length-1&&F.at[i]<t)i++;const a=F.path[i-1],b=F.path[i],u=clamp((t-F.at[i-1])/(F.at[i]-F.at[i-1]),0,1),e=i==F.at.length-1?1-(1-u)**2:u;return[a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e,i]};
 const px2=(p,R=88)=>[110+p[0]*R,104+p[1]*R].map(v=>v.toFixed(1)).join();
-const fateSVG=(v,still)=>{const F=v.fate,b=fateAt(F,still?1:F.t),P=q=>[0,1,2,3,4].map(k=>px2(PV(k).map(x=>x*q[k]))).join(' ');return`<svg class="fate" viewBox="0 0 220 200" role="img" aria-label="${_('Petougao sreće, šansa','Pentagon of luck, chance')} ${v.ch}%"><polygon class="o" points="${P([1,1,1,1,1])}"/><polygon class="g" points="${P(F.q)}"/>${[0,1,2,3,4].map(k=>`<path class="l" d="M110 104L${px2(PV(k))}"/>`).join('')}<circle id="ball" r="8.500" cx="${110+b[0]*88}" cy="${104+b[1]*88}"/></svg>`};
+const fateSVG=(v,still)=>{const F=v.fate,b=fateAt(F,still?1:F.t),P=q=>[0,1,2,3,4].map(k=>px2(PV(k).map(x=>x*q[k]))).join(' ');return`<svg class="fate" viewBox="0 0 220 200" role="img" aria-label="${_('Petougao sreće, šansa','Pentagon of luck, chance')} ${v.ch}%"><polygon class="o" points="${P([1,1,1,1,1])}"/><polygon class="g" points="${P(F.q)}"/>${[0,1,2,3,4].map(k=>`<path class="l" d="M110 104L${px2(PV(k))}"/>`).join('')}${[3,2,1].map(n=>`<circle class="gh" r="${8-n*1.7}" cx="110" cy="104" opacity="${still?0:.42-n*.1}"/>`).join('')}<circle id="bhit" r="9" cx="0" cy="0" opacity="0"/><circle id="ball" r="8.500" cx="${110+b[0]*88}" cy="${104+b[1]*88}"/></svg>`};
 /* pečat nikad ne stiže pre kuglice, ni na sporom telefonu */
 function fateEnd(v){const F=v.fate,e=$('#ball');if(!F)return;F.t=1;const b=fateAt(F,1);if(e){e.setAttribute('cx',110+b[0]*88);e.setAttribute('cy',104+b[1]*88)}}
-function fateTick(dt){const F=V.fate;if(!F||V.seen||V.show||F.t>=1)return;F.t=Math.min(1,F.t+dt/1.65);const b=fateAt(F,F.t),e=$('#ball');if(e){e.setAttribute('cx',110+b[0]*88);e.setAttribute('cy',104+b[1]*88)}if(b[2]!=F.i){if(F.i){beep(420+F.i*70,.035);buzz('tap')}F.i=b[2]}}
+/* pri kraju tesnog bacanja vreme uspori, slika priđe kuglici i čuje se srce */
+const fateSlow=F=>F.at.at(-2)+(1-F.at.at(-2))*.3;
+function fateTick(dt){const v=V,F=v.fate;if(!F||v.seen||v.show||F.t>=1)return;const slow=v.near&&F.t>fateSlow(F);F.t=Math.min(1,F.t+dt/(slow?11:2));const b=fateAt(F,F.t),e=$('#ball'),X=p=>110+p[0]*88,Y=p=>104+p[1]*88;if(e){e.setAttribute('cx',X(b));e.setAttribute('cy',Y(b));document.querySelectorAll('.fate .gh').forEach((g,n)=>{const p=fateAt(F,Math.max(0,F.t-(3-n)*(slow?.006:.018)));g.setAttribute('cx',X(p));g.setAttribute('cy',Y(p))})}
+ if(b[2]!=F.i){if(F.i){beep(420+F.i*70,.035);buzz('tap');const h=$('#bhit'),p=F.path[F.i];if(h){h.setAttribute('cx',X(p));h.setAttribute('cy',Y(p));h.classList.remove('on');h.getBoundingClientRect();h.classList.add('on')}}F.i=b[2]}
+ if(slow){const B=$('.fbox');if(B&&!F.z){F.z=1;const p=F.path.at(-1);B.style.transformOrigin=`${X(p)/2.2}% ${Y(p)/2}%`;B.classList.add('zoom');ov.classList.add('tight')}F.hb=(F.hb??0)-dt;if(F.hb<=0){F.hb=.62;beep(62,.13);beep(54,.16,.17);buzz('tap')}}
+ if(F.t>=1)v.fin?.()}
+/* oko petougla: znaci osobina na temenima, tim između njih */
+const FCR={1:[90],2:[234,306],3:[234,306,90],4:[234,306,162,18],5:[234,306,162,18,90]};
+const fateBox=v=>{const at=(a,r)=>`left:${(110+Math.cos(a*Math.PI/180)*88*r)/2.2}%;top:${(104+Math.sin(a*Math.PI/180)*88*r)/2}%`,T=v.crew||[];return`<div class="fbox">${fateSVG(v,v.seen||v.show)}<div class="fx">${[0,1,2,3,4].map(k=>`<span class="${v.need[k]?'':'off'}" style="${at(k*72-90,1.16)}">${icon(k)}</span>`).join('')}${T.map((i,n)=>`<i style="${at((FCR[Math.min(5,T.length)]||[])[n]??90,1.24)};--i:${n}">${photo(i)}</i>`).join('')}<div class="stamp ${v.win?'ok':'no'} ${v.fate.path.at(-1)[1]>0?'hi':'lo'}">${v.win?_('Rešeno!','Solved!'):_('Nije uspelo','It didn’t work')}</div></div></div>`};
 
 /* ---------- krizna noć ----------
    Ceo grad zove odjednom. Umesto sijalica imaš stabilnost grada: opada dok pozivi čekaju, a raste kad ih rešiš. */
 const CRISIS=[{n:['Prvi stepen: puca po šavovima','Level one: coming apart'],c:14,g:5.4},{n:['Drugi stepen: nijedna linija slobodna','Level two: every line is busy'],c:18,g:4.8},{n:['Treći stepen: zove ceo grad','Level three: the whole town is calling'],c:21,g:4.6}];
-const crisisOn=n=>n?S.cri[n-1]>0:past(OPENS.cri);
+const crisisOn=n=>n?S.cri[n-1]>0:opened('cri');
 const cityBy=d=>{G.city=clamp(G.city+d,0,100);G.trust=Math.ceil(G.city/20)};
 function crisisQ(l){const C=CRISIS[l];let bag=[];const p=pool().filter(k=>CALL[k].n<=(l<2?2:3));G.queue=[];for(let i=0;i<C.c;i++){if(!bag.length)bag=shuffle(p);G.queue.push({at:i<3?1+i*.7:2+(i-1)*C.g,k:bag.pop()})}G.dur=2+C.c*C.g+12;G.city=100;G.trust=5;G.wx=l==2?'struja':''}
 

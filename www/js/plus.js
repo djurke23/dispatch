@@ -12,8 +12,35 @@ const RULE={
  goli:[['Bez trikova','No Tricks'],['Moći na dugme ne rade.','Powers on a button don’t work.'],20],
  tama:[['Po osećaju','By Feel'],['Šansa se ne vidi dok biraš tim.','You can’t see the odds while you pick the team.'],15]};
 /* šta se kad otvara: broj je smena posle koje se stvar pojavi u meniju. Po jedna-dve nove stvari na svaku noć. */
-const OPENS={shifts:0,team:0,base:0,album:0,shop:0,daily:1,endless:2,out:2,inv:3,cri:4,week:5,own:6,base2:4};
-const OPENN={team:['Tim','Team'],base:['Baza','Base'],album:['Album','Album'],shop:['Svrakina trafika','The Magpie’s Kiosk'],daily:['Dnevna smena','Daily Shift'],endless:['Beskrajna noć','Endless Night'],out:['Izlasci sa timom','Outings with the team'],inv:['Istraga','Investigation'],cri:['Krizna noć','Crisis Night'],week:['Nedeljni izazov','Weekly Challenge'],own:['Napravi svoju noć','Build Your Own Night'],base2:['Još četiri prostorije u bazi','Four more rooms at the base']};
+const OPENS={team:0,shop:0,base:1,shifts:1,album:2,out:2,inv:3,daily:3,endless:4,cri:5,base2:5,week:6,own:7};
+/* ko je igrao po starom rasporedu, zadržava sve što je već imao (S.ops) */
+const OPOLD={shifts:0,team:0,base:0,album:0,shop:0,daily:1,endless:2,out:2,inv:3,cri:4,week:5,own:6,base2:4};
+const opened=k=>past(OPENS[k])||S.ops.includes(k);
+function opsFrom(s){const has=i=>s.stars[i]>0||s.ng?.n>0;s.ops=Object.keys(OPOLD).filter(k=>has(OPOLD[k]));s.int=Object.keys(OPENS).filter(k=>has(OPENS[k])||s.ops.includes(k))}
+/* Radoje svaku novu stvar objasni jednom rečenicom (S.int: šta je već objasnio) */
+const INTRO={
+ team:['Ovde vidiš svakoga iz tima. Kad neko napreduje, ti biraš šta mu raste.','Here you see everyone on the team. When somebody levels up, you choose what grows.'],
+ shop:['Svraka je otvorila trafiku na pijaci. Oprema od nje ostaje timu zauvek, a sitnice važe jednu noć.','The Magpie has opened her kiosk at the market. Her gear stays with the team for good, the trinkets last one night.'],
+ base:['Ovo je naša baza. Ulaži novac u prostorije, i navrati da popričaš s ljudima.','This is our base. Put money into the rooms, and drop by to talk to people.'],
+ shifts:['Na mapi su sve smene. Vrati se na svaku na kojoj ti je izmakla zvezdica.','The map holds every shift. Go back to any where a star got away.'],
+ album:['U album ide sve što vredi pamtiti. Tamo te čekaju i nagrade za dostignuća.','Everything worth remembering goes in the album. Rewards for achievements wait there too.'],
+ out:['Posle smene sada možeš da izvedeš nekoga iz tima. Izlasci su u bazi.','After a shift you can now take someone from the team out. Outings are at the base.'],
+ inv:['Neko u gradu nešto krije. Poziv sa lupom donosi trag, a tragovi idu na ovu tablu.','Somebody in town is hiding something. A call with a magnifier brings a clue, and clues go on this board.'],
+ daily:['Dnevna smena je ista za sve igrače tog dana. Uporedi rezultat sa drugarima.','The daily shift is the same for every player that day. Compare scores with your friends.'],
+ endless:['Beskrajna noć nema zoru. Izdrži što više talasa.','Endless Night has no dawn. Last as many waves as you can.'],
+ cri:['Krizna noć: ceo grad zove odjednom. Naći ćeš je među posebnim noćima, u peščaniku.','Crisis Night: the whole town calls at once. Find it among the special nights, in the hourglass.'],
+ base2:['Otključane su još četiri prostorije u bazi. Prevuci sobu prstom da ih vidiš.','Four more rooms at the base are unlocked. Drag the room with a finger to see them.'],
+ week:['Svake nedelje stiže izazov sa novim pravilom. Čeka te u peščaniku.','Every week brings a challenge with a new rule. It waits in the hourglass.'],
+ own:['Sada možeš da sastaviš svoju noć i pošalješ je drugarima kao kod. I to je u peščaniku.','Now you can build your own night and send it to friends as a code. That is in the hourglass too.']};
+const ONDESK=['team','shop','base','shifts','album','inv','daily','endless'];
+const newIn=()=>Object.keys(OPENS).find(k=>opened(k)&&!S.int.includes(k))||'';
+/* samo prva sledeća zaključana stvar stoji na stolu, pod krpom */
+const nextIn=()=>ONDESK.find(k=>!opened(k))||'';
+const introDone=k=>{if(k&&!S.int.includes(k)){S.int.push(k);save()}};
+const introHTML=()=>{const k=newIn();return k?`<div class="nju" role="status">${photo('radoje','','talk')}<div><b>${tr(OPENN[k])}</b><p>${tr(INTRO[k])}</p></div><button class="btn go" data-a="introk">${_('Jasno','Got it')}</button></div>`:''};
+/* šta je ispod krpe */
+const covHTML=()=>vn('radoje',_(`Ispod krpe je „${tr(OPENN[V.k])}“. Skidam je čim preživiš ${OPENS[V.k]+1}. smenu.`,`Under the cloth is “${tr(OPENN[V.k])}”. It comes off once you survive shift ${OPENS[V.k]+1}.`),B('back','Dobro','All right','go'),'','row');
+const OPENN={shifts:['Sve smene','All shifts'],team:['Tim','Team'],base:['Baza','Base'],album:['Album','Album'],shop:['Svrakina trafika','The Magpie’s Kiosk'],daily:['Dnevna smena','Daily Shift'],endless:['Beskrajna noć','Endless Night'],out:['Izlasci sa timom','Outings with the team'],inv:['Istraga','Investigation'],cri:['Krizna noć','Crisis Night'],week:['Nedeljni izazov','Weekly Challenge'],own:['Napravi svoju noć','Build Your Own Night'],base2:['Još četiri prostorije u bazi','Four more rooms at the base']};
 /* na kraju smene, samo prvi put */
 const openedHTML=()=>{const l=G&&!G.mode&&!S.ng.n&&V.win&&G.first?Object.keys(OPENN).filter(k=>OPENS[k]==G.lvl):[];return l.length?`<div class="up opn"><b>${_('Novo u igri','New in the game')}</b><br>${l.map(k=>tr(OPENN[k])).join(', ')}</div>`:''};
 /* posle izgubljene smene Radoje malo pomogne: grad prašta grešku, a šansa raste. Ne na teškoj igri i ne u novim krugovima. */

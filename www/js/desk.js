@@ -10,7 +10,7 @@ const RED=hex('#c23b2c'),DR=hex('#8f2a1f'),BR=hex('#d9a441'),CR=hex('#f0e2c0'),T
 const flat=(x,y,z,w,d,col,e=0)=>quad(Pt(x-w/2,y,z+d/2),Pt(x+w/2,y,z+d/2),Pt(x+w/2,y,z-d/2),Pt(x-w/2,y,z-d/2),col,e,null,1);
 /* predmeti su oko jedinice široki, sede na y=0 i gledaju ka igraču (+z) */
 const PARTS={
- desk(){for(let j=0;j<22;j++)for(let i=0;i<9;i++){const k=.78+((i*37+j*53)%17)/17*.34,x=-18+i*4+(j%2)*1.7;box(x+2,-.3,.55+j*1.1,3.97,.3,1.07,hex('#7d4f30').map(v=>v*k))}box(0,-.5,-.1,40,.62,.3,hex('#4a2c1a'));box(0,.12,-.1,40,.05,.36,BR);box(0,-3,.1,40,2.6,.1,hex('#3a2215'))},
+ desk(){box(0,-.3,12.4,40,.2,25,hex('#4a2c1a'));for(let j=0;j<22;j++)for(let i=0;i<9;i++){const k=.78+((i*37+j*53)%17)/17*.34,x=-18+i*4+(j%2)*1.7;box(x+2,-.3,.55+j*1.1,3.97,.3,1.07,hex('#7d4f30').map(v=>v*k))}box(0,-.5,-.1,40,.62,.3,hex('#4a2c1a'));box(0,.12,-.1,40,.05,.36,BR);box(0,-3,.1,40,2.6,.1,hex('#3a2215'))},
  body(){tap(0,0,0,1.24,.12,.98,1.2,.94,DR);tap(0,.12,0,1.16,.42,.9,.74,.5,RED,0,-.06);for(const x of[-.3,.3]){box(x,.5,-.06,.13,.2,.34,RED);box(x,.62,-.06,.17,.1,.12,DR)}for(const x of[-.5,.5])for(const z of[-.36,.36])cyl(x,-.03,z,.08,.06,7,DK)},
  dial(){cyl(0,0,0,.29,.05,16,BR);cyl(0,.05,0,.1,.03,10,CR);for(let i=0;i<10;i++){const a=i/10*TAU*.86+.5;cyl(cos(a)*.2,.045,sin(a)*.2,.045,.012,7,DK)}},
  horn(){tap(0,0,0,.86,.13,.17,.78,.15,RED);for(const s of[-1,1]){cyl(s*.46,-.1,0,.17,.2,10,RED);cyl(s*.46,-.13,0,.135,.05,10,DK)}},
@@ -27,6 +27,8 @@ const PARTS={
  /* svet 3: planina u snegu, žičara i zvezda koja je zapela o vrh */
  brdo(){const N=hex('#c9d6ee'),K=hex('#565a70');for(let i=0;i<7;i++){const a=i/7*TAU;blob(cos(a)*.5,.06,sin(a)*.44,.17,.16,6,[.72,.8,.95])}cyl(0,.04,0,.56,.1,12,N);for(const[x,z,r,h]of[[-.1,-.12,.4,.95],[.24,-.05,.28,.62]]){cone(x,.1,z,r,h,7,K);cone(x,.1+h*.52,z,r*.52,h*.5,7,N)}for(const[x,z]of[[-.34,.24],[.02,.32],[.4,.2]])cone(x,.1,z,.09,.26,6,hex('#26483f'));box(.2,.12,.3,.2,.14,.16,hex('#8a5c38'));tap(.2,.26,.3,.26,.09,.22,.04,.22,N);const q=[1,.86,.4];for(let i=0;i<5;i++){const a=i/5*TAU+Math.PI/2,o=(t,r)=>Pt(-.06+cos(t)*r,1.12+sin(t)*r,.02);quad(o(a-.63,.06),o(a+.63,.06),o(a,.16),o(a,.16),q,2,null,1)}},
  ship(){cyl(0,0,0,.6,.06,14,hex('#2f6f86'));for(let i=0;i<7;i++){const a=i/7*TAU;blob(cos(a)*.48,.08,sin(a)*.44,.11,.12,6,[.75,.9,.95])}tap(0,.07,0,.5,.24,.26,.86,.38,RED);box(0,.3,0,.84,.05,.4,W);box(-.18,.34,0,.24,.18,.24,W);box(.08,.3,0,.035,.86,.035,WOOD);const o=Pt(.1,.7,-.3);quad(Pt(.12,.42,.02),Pt(.5,.42,.02),Pt(.12,1.08,.02),Pt(.12,1.08,.02),W,0,null,1);quad(Pt(.04,.42,.02),Pt(-.2,.56,.02),Pt(.04,1,.02),Pt(.04,1,.02),CR,0,null,1);box(.08,1.16,.04,.16,.09,.02,RED)},
+ /* krpa preko nečega što tek stiže */
+ cloth(){const C=hex('#6d2436'),L=hex('#93384a'),R=[[1.02,.07],[.98,.13],[.86,.17],[.76,.2],[.55,.23],[.4,.27],[0,.31]].map(([y,r])=>[y,r]),H=[[.98,0],[.95,.17],[.84,.3],[.62,.38],[.36,.45],[.12,.55],[.015,.68]],n=36,p=(j,i)=>{const a=i/n*TAU,[y,r]=H[j],w=j/6,f=1+sin(a*7+.4)*.13*w*w+sin(a*4+1.7)*.09*w;return Pt(cos(a)*r*f*1.05,y+sin(a*7+.4)*.02*w*(j<6?1:0),sin(a)*r*f*.86)};for(let j=0;j<6;j++)for(let i=0;i<n;i++){const k=.5+.5*sin((i+.5)/n*TAU*7+.4);quad(p(j+1,i),p(j+1,i+1),p(j,i+1),p(j,i),C.map((v,q)=>mix(v,L[q],k*.8)),0,Pt(0,.4,0))}/* zlatan kanap */for(let i=0;i<20;i++){const a=i/20*TAU,b=(i+1)/20*TAU,q=(a,y,r)=>Pt(cos(a)*r*1.05,y,sin(a)*r*.9);quad(q(a,.6,.41),q(b,.6,.41),q(b,.66,.39),q(a,.66,.39),BR,0,Pt(0,.6,0))}blob(.05,.62,.38,.07,.1,7,BR);for(const s of[-1,1])box(.05+s*.09,.52,.4,.05,.16,.03,BR)},
  stand(){cyl(0,0,0,.62,.07,16,WOOD);cyl(0,.07,0,.58,.02,16,GR)},
  lamp(){cyl(0,0,0,.42,.08,12,BR);tap(0,.08,0,.08,1.1,.08,.07,.07,BR,-.22);tap(-.22,1.14,0,.07,.8,.07,.06,.06,BR,.5);cone(.42,1.62,.1,.5,.42,14,hex('#3f6b4c'),.16);cyl(.42,1.6,.1,.4,.03,12,[1,.9,.62],2)},
  mug(){cyl(0,0,0,.24,.44,12,W);cyl(0,.44,0,.2,.015,12,hex('#3a2216'));box(.29,.1,0,.05,.26,.06,W);box(.25,.32,0,.1,.05,.06,W);box(.25,.08,0,.1,.05,.06,W);box(0,.2,.2,.24,.08,.09,RED)},
@@ -36,6 +38,7 @@ const cyl2=(x,y,z,r,col)=>{const o=Pt(x,y,z-.1),p=(a,k,d)=>Pt(x+cos(a)*k,y+sin(a
 const MS={},part=k=>MS[k]??=(()=>{const d=own(PARTS[k]);return{m:mesh(d,[3,3,3,1]),n:d.length/10}})();
 /* kako se šta crta: [deo, matrica u prostoru predmeta]. t vreme, h koliko je podignut (0..1) */
 const DRAW={
+ cloth(t,h,put){put('cloth',M([0,0,0],.2+sin(t*2.1)*.02*h,0,sin(t*9)*.03*h,1.05))},
  phone(t,h,put){const r=max(0,sin(t*1.35)-.1)>.3?1:0,s=r*sin(t*46);put('body',M([0,0,0],0,0,s*.012));put('dial',M([0,.42,.27],sin(t*.7)*.3+h*2,.82));put('horn',M([s*.012,.74+r*.05+abs(s)*.03+h*.34,-.06],h*.12,0,s*.05-h*.16))},
  team(t,h,put,out,B){put('stand',M([0,0,0],0,0,0,1.1));[['roga',0,-.24],['todorac',-.33,.08],['drekavka',.34,.14]].forEach(([i,x,z],j)=>room.figure(i,t+j*1.7,h>.3?'cheer':sin(t*.6+j*2)>.55?'wave':'stand',mul(B,M([x*1.1,.1,z*1.1],0,0,0,.45)),out))},
  glass(t,h,put){const u=(t*.09)%1,f=u>.9?(u-.9)*10:0;put('glass',M([0,f?sin(f*PI)*.3:0,0],sin(t*.4)*.3,-.34,0))},
@@ -55,10 +58,11 @@ function paint(list,floorN,cv,VP,eye,sh,lights,t,moon,amb){
  for(const[q,m]of list){gl.uniformMatrix4fv(U('uM'),false,m);gl.bindVertexArray(q.m.a);gl.drawArrays(gl.TRIANGLES,0,q.n)}}
 const proj=(L,as,ox,oy)=>{const n=.5,f=160;return mul(new Float32Array([1/(TN*as),0,0,0,0,1/TN,0,0,-ox,-oy,-(f+n)/(f-n),-1,0,0,-2*f*n/(f-n),0]),L.m)};
 /* s: items [vrsta...] (prvi je telefon), hot, top, calm. Vraća ćelije u pikselima. */
-function frame(dt,s,w,h,cv){T+=dt;const t=s.calm?1:T,D=20,c={x:0,y:0,z:0,d:D,p:w<h?.86:.8,a:0},eye=eyeOf(c),L=look(eye,[0,0,0]),as=w/h,upx=D*2*TN/h,VP=proj(L,as,0,0);
+let dropK='',dT0=9;const fall=x=>x<.5?3.4*(1-(x/.5)**2):x<.86?.34*(1-((x-.68)/.18)**2):x<1.06?.09*(1-((x-.96)/.1)**2):0;/* nova stvar padne na sto i odskoči */
+function frame(dt,s,w,h,cv){T+=dt;if((s.drop||'')!=dropK){dropK=s.drop||'';dT0=-.35}else dT0+=dt;if(s.calm)dT0=9;const t=s.calm?1:T,D=20,c={x:0,y:0,z:0,d:D,p:w<h?.86:.8,a:0},eye=eyeOf(c),L=look(eye,[0,0,0]),as=w/h,upx=D*2*TN/h,VP=proj(L,as,0,0);
  const ray=(X,Y)=>{const a=(X/w*2-1)*TN*as,b=(1-Y/h*2)*TN,d=[0,1,2].map(i=>L.f[i]+L.r[i]*a+L.u[i]*b),k=-eye[1]/d[1];return[eye[0]+d[0]*k,0,eye[2]+d[2]*k,k/D]};
  cells=grid(s.items.length-1,w,h,s.top);const zb=ray(w/2,s.top-h*.012)[2],list=[[part('desk'),model([0,0,zb],0)]],solo=[];
- cells.forEach(([X,Y,cw,ch],i)=>{const k=s.items[i],hot=s.hot==k?1:0;up[k]=mix(up[k]||0,hot,1-Math.exp(-dt*14));const g=up[k],side=min(cw*.98,ch*(i?.76:.8)),p=ray(X,Y+ch*(i?{glass:.1,radio:.06,album:.06,cal:.06,ship:.04}[k]||.02:.04)),S=side*upx*p[3]*({team:.68,glass:.74,map:.62,house:.68,radio:.68}[k]||.72),B=model([p[0],g*.12*S,p[2]],-p[0]*.05,S*(1+g*.06));DRAW[k](t+i*1.3,g,(q,m)=>solo.push([part(q),mul(B,m)]),solo,B);if(i==0){const r=sin(t*1.35)>.4;if(r&&!s.calm)for(let j=0;j<2;j++){const u=(t*1.6+j*.5)%1;K.ring(p[0],.03,p[2],S*(.7+u*.5),.12*S,[1,.45,.2],.35*(1-u))}}});
+ cells.forEach(([X,Y,cw,ch],i)=>{const k=s.items[i],hot=s.hot==k?1:0;up[k]=mix(up[k]||0,hot,1-Math.exp(-dt*14));const g=up[k],side=min(cw*.98,ch*(i?.76:.8)),p=ray(X,Y+ch*(i?{glass:.1,radio:.06,album:.06,cal:.06,ship:.04}[k]||.02:.04)),S=side*upx*p[3]*({team:.68,glass:.74,map:.62,house:.68,radio:.68}[k]||.72),B=model([p[0],g*.12*S,p[2]],-p[0]*.05,S*(1+g*.06));const dy=s.drop==k?fall(dT0):0;if(dy)B[13]+=dy*S;DRAW[k](t+i*1.3,g,(q,m)=>solo.push([part(q),mul(B,m)]),solo,B);if(i==0){const r=sin(t*1.35)>.4;if(r&&!s.calm)for(let j=0;j<2;j++){const u=(t*1.6+j*.5)%1;K.ring(p[0],.03,p[2],S*(.7+u*.5),.12*S,[1,.45,.2],.35*(1-u))}}});
  /* ukrasi uz ivice, samo gde ima mesta */const tall=w<h,pl=ray(tall?w*1.0:w*.985,s.top+(tall?6:h*.03)),pm=ray(tall?w*.03:w*.03,s.top+h*(tall?.016:.05)),q=(tall?.85:1.15);
  if(tall||h>560)solo.push([part('lamp'),model([pl[0]-(tall?.3:-.35),0,pl[2]+.25],PI+.35,q)]);if(!tall||h>760)solo.push([part('mug'),model([pm[0]+.35,0,pm[2]+.2],.5,q*.8)]);
  list.push(...solo);const sh=cast(list.slice(1),8.5,[-6,15,3.5]);

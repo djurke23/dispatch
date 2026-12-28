@@ -1,7 +1,7 @@
 // Jutarnje novine: tekstovi, slaganje broja iz onoga što se te noći desilo i slika za deljenje
 // The morning paper: texts, building an issue out of the night that just happened, and the picture to share
 const NEWS={
- mast:[['Tmurovački glasnik','The Tmurovac Herald'],['Zatonski svetionik','The Dry Cove Beacon'],['Planinski odjek','The Mountain Echo']],
+ mast:[['Tmurovački glasnik','The Gloomford Herald'],['Zatonski svetionik','The Dry Cove Beacon'],['Planinski odjek','The Mountain Echo']],
  sub:[['Izlazi kad se kafa skuva','Printed as soon as the coffee is ready'],['Izlazi sa plimom','Out with the tide'],['Izlazi dvaput, drugi put tiše','Printed twice, the second time quietly']],
  price:[['Cena: jedno jaje','Price: one egg'],['Cena: po dogovoru','Price: negotiable'],['Besplatno za duhove','Free for ghosts'],['Cena: dva novčića','Price: two coins'],['Cena: lepa reč','Price: a kind word']],
  /* uvodnik zavisi od poverenja grada, od 0 do 5 sijalica */
@@ -119,12 +119,12 @@ async function drawNews(P){const W=1080,H=1500,cv=document.createElement('canvas
  /* dva stupca vesti, pa oglasi */
  let Y=iy+ih+58;line(Y);Y+=20;const w2=(cw-40)/2;let bot=Y;P.items.slice(0,2).forEach((a,i)=>{const X=M+i*(w2+40);let z=text(tr(a.kick),X,Y,w2,type,30,{c:red,max:1});z=text(tr(a.head),X,z+4,w2,'700 36px "Zilla Slab",serif',37,{max:3});bot=Math.max(bot,text(tr(a.body),X,z+8,w2,'26px Georgia,serif',34,{max:4}))});
  Y=bot+20;line(Y);Y+=18;[[_('Među nama','Between Us'),[...P.talk,P.wx].map(tr)],[_('Mali oglasi','Classifieds'),P.ads.map(tr)]].forEach(([h,l],i)=>{const X=M+i*(w2+40);let z=text(h,X,Y,w2,'700 34px "Zilla Slab",serif',38,{c:red});for(const t of l){const n=(H-104-z)/32|0;if(n<2)break;z=text(t,X,z+6,w2,'25px Georgia,serif',32,{max:Math.min(4,n)})+6}});
- line(H-88);text(_(`Rešeno ${P.ok}, propalo ${P.bad}. Tmurovac, noćna smena`,`${P.ok} solved, ${P.bad} failed. Tmurovac night shift`),M,H-74,cw,type,32,{a:'center'});
+ line(H-88);text(_(`Rešeno ${P.ok}, propalo ${P.bad}. Odd Hours, noćna smena`,`${P.ok} solved, ${P.bad} failed. Odd Hours, night shift`),M,H-74,cw,type,32,{a:'center'});
  return new Promise(r=>cv.toBlob(b=>r(b),'image/jpeg',.9))}
 /* sprema sliku čim se novine otvore */
 function prepNews(P){const id=P.no+S.lang;if(shot?.id==id)return;shot={id};drawNews(P).then(b=>{if(shot?.id==id)shot.b=b}).catch(()=>{})}
 async function shareNews(){const P=G?.paper;if(!P)return;prepNews(P);for(let i=0;i<20&&!shot.b;i++)await new Promise(r=>setTimeout(r,50));if(!shot.b)return toast(_('Slika nije uspela, probaj opet','The picture failed, try again'));
- const f=new File([shot.b],`tmurovac-${P.no}.jpg`,{type:'image/jpeg'});
+ const f=new File([shot.b],`odd-hours-${P.no}.jpg`,{type:'image/jpeg'});
  if(navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name=='AbortError')return}
  /* bez deljenja: na računaru se preuzima, a u telefonu ostaje otvorena da se sačuva dodirom */
  const u=URL.createObjectURL(shot.b);if(!native('Preferences')&&!matchMedia('(pointer:coarse)').matches){const a=document.createElement('a');a.href=u;a.download=f.name;a.click();return}show({...V,pic:u})}

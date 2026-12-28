@@ -1,4 +1,4 @@
-# Tmurovac Night Shift
+# Odd Hours
 
 Noćna smena u gradu gde se žale i zmajevi.
 
@@ -8,7 +8,7 @@ Radiš u noćnoj centrali izmišljenog balkanskog gradića. Telefon zvoni: koza 
 
 **[Igraj u pregledaču](https://djurke23.github.io/dispatch/www/)**, na telefonu ili računaru. Posle prvog otvaranja radi i bez interneta, a dugme „Instaliraj“ je dodaje na početni ekran telefona.
 
-**Verzija 0.71.0 (probna).** Šta je novo piše u [CHANGELOG.md](CHANGELOG.md).
+**Verzija 0.72.0 (probna).** Šta je novo piše u [CHANGELOG.md](CHANGELOG.md).
 
 ## Kako se igra
 1. Zazvoni poziv na mapi. Pročitaj opis, jer on otkriva koje su osobine potrebne.
@@ -21,12 +21,12 @@ Prva smena te vodi korak po korak, a ostalo se otvara postepeno. Igra počinje n
 
 ## Šta sve ima
 **Priča**
-- 31 smena u tri sveta: Tmurovac, gradić iz kog je otišlo more i planina nad kojom nebo visi nakrivo
+- 31 smena u tri sveta: Tmurovac (na engleskom Gloomford), gradić iz kog je otišlo more i planina nad kojom nebo visi nakrivo
 - četiri različita kraja glavne priče, četiri na moru i dva na planini, zavisno od tvojih odluka
 - filmske scene, razgovori između smena i jutarnje novine koje pišu o tvojoj noći
 
 **Tim**
-- 13 likova, svako sa svojim glasom, moćima, talentima i ličnom misijom
+- 14 likova, svako sa svojim glasom, moćima, talentima i ličnom misijom
 - poverenje: ko ti ne veruje, može i da ode
 - izlasci posle smene i jedna osoba koja ti postane najbliža
 - 3D baza koju unapređuješ i u kojoj ekipa živi

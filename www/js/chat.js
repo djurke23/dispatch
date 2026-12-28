@@ -92,7 +92,14 @@ soljana:[
   [['Moruna pazi da ne prska.','Moruna is careful not to splash.'],3,['Pazi, znam. Obećala mi je, i držala je reč do ručka.','She is, I know. She promised, and kept it until lunch.']]],
  [['Svi me mole za prstohvat, za supu. Niko ne pita da li me to boli.','Everyone asks me for a pinch, for the soup. Nobody asks whether it hurts.'],
   [['Da li boli?','Does it hurt?'],6,['Ne. Ali sada, kad je neko pitao, supa će biti bolja.','No. But now that somebody has asked, the soup will be better.']],
-  [['Reći ću im da kupe so.','I’ll tell them to buy salt.'],4,['Kaži im i da je vrate gde su je našli. Šalim se. Malo.','Tell them to put it back where they found it, too. I’m joking. A little.']]]]};
+  [['Reći ću im da kupe so.','I’ll tell them to buy salt.'],4,['Kaži im i da je vrate gde su je našli. Šalim se. Malo.','Tell them to put it back where they found it, too. I’m joking. A little.']]]],
+hush:[
+ [['Psst. Zatvorio sam sva vrata u bazi, da ne lupaju. Sada niko ne može napolje. Izvini.','Psst. I closed every door in the base so they wouldn’t bang. Now nobody can get out. Sorry.'],
+  [['Hvala, baš je lepo tiho.','Thank you, it’s lovely and quiet.'],5,['Je l’ da? Čuje se kako mačka misli.','Isn’t it? You can hear the cat thinking.']],
+  [['Kapetan Promaja je napolju.','Captain Draft is outside.'],3,['Znam. Kuca vetrom. Otvoriću mu, ali polako.','I know. He’s knocking with the wind. I’ll let him in, but slowly.']]],
+ [['Baba Roga mi je isplela šal. Ima četiri metra. Kaže da je počela da plete rukavicu.','Baba Roga knitted me a scarf. It’s four metres long. She says it started out as a mitten.'],
+  [['Lepo ti stoji.','It suits you.'],5,['Crveno je. Da me vide na snegu. Pre nisam hteo da me vide.','It’s red. So people can see me in the snow. I never used to want that.']],
+  [['Nije ti vruće?','Aren’t you too warm?'],3,['Jeste. Ali poklon se nosi.','I am. But you wear a gift.']]]]};
 const IDLE={
 todorac:[['Ne brini za sanduk. Upoznali smo se.','Don’t worry about the crate. We’ve got to know each other.'],['Ako čuješ škripu, to je pod. Ja ne škripim.','If you hear creaking, that’s the floor. I don’t creak.']],
 promaja:[['Osećaš li? Jugozapad, blag, sa ukusom na krofne.','Feel that? South-west, gentle, with a hint of doughnut.'],['Vrata su se sama zalupila. Moje reči protiv njihovih.','The door slammed by itself. My word against the door’s.']],
@@ -107,5 +114,6 @@ vule:[['Mesec je večeras pun sebe.','The moon is full of itself tonight.'],['Kr
 osma:[['Linija dva te traži, a linija tri kaže da ne ideš.','Line two wants you, and line three says don’t go.'],['Sačekaj, dušo, imam punu ruku posla. Šestu.','One moment, dear, I have my hands full. The sixth.']],
 dubina:[['Barometar kaže lepo. Barometar laže.','The barometer says fair. The barometer lies.'],['Mirna noć, kapetane telefona.','A calm night, captain of telephones.']],
 soljana:[['Tiho je kao na dnu, samo suvo.','Quiet as the seabed, only dry.'],['Čuvam ti mesto pored peći.','I’m saving you a place by the stove.']],
+hush:[['Psst. Sve je u redu. Samo sam hteo da šapnem.','Psst. Everything’s fine. I just felt like whispering.'],['Zvono mi je puno vune. Da ne smeta.','My bell is stuffed with wool. So it won’t bother anyone.']],
 radoje:[['Ja se samo javljam na telefon. Ti si taj deo sa mozgom.','I only answer the phone. You’re the part with the brain.'],['Kafa je na šporetu, izveštaji su ispod kafe. Zato su braon.','Coffee’s on the stove, reports are under the coffee. That’s why they’re brown.'],['Kad sam ja počinjao, imali smo jedan telefon i nijednog zmaja. Bilo je dosadno.','When I started we had one phone and no dragons. It was dull.'],['Uloži u bazu, kažem ti. Zadovoljan tim ređe zaboravlja kombi.','Put money into the base, I tell you. A happy team forgets the van less often.']]};
 const PURR=[['Mačka dozvoljava. Ovog puta.','The cat allows it. This time.'],['Prede u ritmu linije tri.','It purrs in time with line three.'],['Pogledala te je kao mlađeg referenta.','It looked at you as if you were a junior clerk.']];

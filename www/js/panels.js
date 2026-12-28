@@ -40,7 +40,7 @@ if(typeof document!='undefined')document.addEventListener?.('pointerdown',e=>{if
 /* osobine kao trake: zlatna je najjača, a belega na traci je najbolji u celom timu */
 function statRows(i,z=0){const v=eff(i).map((n,k)=>Math.max(0,n+(z?BEAST[k]:0))),top=STAT.map((_s,k)=>Math.max(...mine().map(j=>eff(j)[k]))),m=Math.max(8,...v,...top),b=Math.max(...v);return`<div class="sbs">${v.map((n,k)=>`<div class="${n==b?'top':''}" role="img" aria-label="${tr(STAT[k])}: ${n}">${icon(k)}<b>${n}</b><small>${tr(STAT[k])}</small><u><i style="--w:${n/m}"></i><s style="left:${top[k]/m*100}%"></s></u></div>`).join('')}</div>`}
 /* velika slika sa izrazima */
-const PORT={full:['Običan dan','Ordinary day'],talk:['U priči','Talking'],joy:['Radost','Joy'],sad:['Tuga','Sadness'],mad:['Ljutnja','Anger'],low:['Umor','Tired'],pow:['Puna snaga','Full power'],wolf:['Zver','The beast']};
+const PORT={full:['Običan dan','Ordinary day'],talk:['U priči','Talking'],joy:['Radost','Joy'],sad:['Tuga','Sadness'],mad:['Ljutnja','Anger'],low:['Umor','Tired'],act:['Moć na delu','Using the power'],pow:['Puna snaga','Full power'],wolf:['Zver','The beast']};
 /* proba novog izgleda na dva lika: 0 sadašnji, 1 vajani, 2 pikseli */let LOOKN=1;const LOOKS=[['Sada','Now'],['Novo','New'],['Pikseli','Pixels']],lookFor=()=>V.t=='team'&&(V.i=='ajvar'||V.i=='vule'&&V.z)&&!!W3?.room?.clay(V.i=='ajvar'?'ajvar':'zver'),lookOn=()=>lookFor()?LOOKN:0,
  lookBtn=()=>V.i=='ajvar'||V.i=='vule'&&V.z?`<div class="lks" role="group" aria-label="${_('Proba izgleda','Look test')}">${LOOKS.map((l,n)=>`<button data-look3="${n}" class="${LOOKN==n?'on':''}" aria-pressed="${LOOKN==n}">${tr(l)}</button>`).join('')}</div>`:'';
 const portTo=()=>{sub('port',{i:V.i,p:V.z&&V.i=='vule'?'wolf':'full'});buzz('tap')};

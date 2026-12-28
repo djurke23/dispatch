@@ -1,7 +1,7 @@
 /* Igra sa linka: dodavanje na početni ekran, rad bez interneta, nova verzija i slanje utiska.
    The web build: adding it to the home screen, playing offline, updates and sending feedback.
    VER i spisak u sw.js upisuje scripts/pack.mjs. */
-const VER='0.71.0';
+const VER='0.72.0';
 let instEv=null,newSW=null,swT=0,lastErr='';
 try{lastErr=localStorage.getItem('tm-err')||''}catch(e){}
 const errNote=(m,f,l)=>{lastErr=`${VER}: ${m||'?'} (${String(f||'').split('/').pop()}:${l||0})`.slice(0,160);try{localStorage.setItem('tm-err',lastErr)}catch(e){}};
@@ -33,7 +33,7 @@ const FBQ=[[['Kako ti je bilo?','How was it?'],[['Super','Great'],['Onako','So-s
 const fbNew=()=>({t:'fb',a:[-1,-1,-1],tx:''}),escT=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 function phone(){const u=agent(),/* Safari u „OS 18_7“ ne govori istinu, prava verzija je iza „Version/“ */i=/Version\/(\d+\.\d+)/.exec(u),a=/Android (\d+)(?:; ([^;)]+))?/.exec(u);return a?`Android ${a[1]}${a[2]&&a[2]!='K'?' '+a[2]:''}`:isIOS()?`iPhone/iPad${i?' iOS '+i[1]:''}`:/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':u?'Linux':'?'}
 function fbText(v){const w=typeof screen=='object'?`${screen.width}x${screen.height}`:'',n=S.stars.filter(x=>x>0).length;
- return[`Tmurovac ${VER}, ${_('utisak','feedback')}`,...FBQ.map((q,i)=>v.a[i]<0?'':`${tr(q[0]).replace(/(\w)$/,'$1:')} ${tr(q[1][v.a[i]])}`),v.tx.trim(),`(${_('pređeno smena','shifts finished')}: ${n}, ${phone()}, ${w}${native()||webApp()?', '+_('instalirana','installed'):''}${S.low?', '+_('štedljiva grafika','battery saver'):''}${W3?.ok?'':', '+_('bez 3D grafike','no 3D')}${lastErr?`, ${_('greška','error')}: ${lastErr}`:''})`].filter(x=>x).join('\n')}
+ return[`Odd Hours ${VER}, ${_('utisak','feedback')}`,...FBQ.map((q,i)=>v.a[i]<0?'':`${tr(q[0]).replace(/(\w)$/,'$1:')} ${tr(q[1][v.a[i]])}`),v.tx.trim(),`(${_('pređeno smena','shifts finished')}: ${n}, ${phone()}, ${w}${native()||webApp()?', '+_('instalirana','installed'):''}${S.low?', '+_('štedljiva grafika','battery saver'):''}${W3?.ok?'':', '+_('bez 3D grafike','no 3D')}${lastErr?`, ${_('greška','error')}: ${lastErr}`:''})`].filter(x=>x).join('\n')}
 const fbHTML=()=>`<div class="sheet fbk"><div><small>${_('Probna verzija','Test version')} ${VER}</small><h2>${_('Pošalji utisak','Send feedback')}</h2></div>${FBQ.map((q,i)=>`<h3>${tr(q[0])}</h3><div class="chps">${q[1].map((o,j)=>`<button class="chp ${V.a[i]==j?'on':''}" data-fb="${i}${j}" aria-pressed="${V.a[i]==j}">${tr(o)}</button>`).join('')}</div>`).join('')}
  <textarea id="fbt" rows="4" maxlength="1200" aria-label="${_('Tvoja poruka','Your message')}" placeholder="${_('Šta je bilo nejasno, dosadno ili je puklo?','What was unclear, boring or broken?')}">${escT(V.tx)}</textarea>
  <p><small>${_('Biraš kome šalješ. U poruku ulaze i verzija, broj pređenih smena i vrsta telefona.','You choose who gets it. The message also includes the version, the number of finished shifts and the type of phone.')}</small></p>

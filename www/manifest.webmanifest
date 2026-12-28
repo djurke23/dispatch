@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Tmurovac Night Shift",
-  "short_name": "Tmurovac",
+  "name": "Odd Hours",
+  "short_name": "Odd Hours",
   "description": "A night dispatch game set in a made-up Balkan town.",
   "start_url": "./",
   "scope": "./",

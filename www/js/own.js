@@ -28,10 +28,10 @@ const weekNo=id=>Math.round((Date.UTC(+id.slice(1,5),id.slice(6,8)-1,+id.slice(9
 const weekRule=id=>WEEK[(weekNo(id)%WEEK.length+WEEK.length)%WEEK.length];
 function weekCu(id){const W=weekRule(id),r=rng(id),ok=k=>CODE.includes(k)&&(!W.p||W.p(k)),ks=shuffle(pool(true).filter(ok),r);let bag=ks.slice(0,W.c);
  return{id,k:'week',rule:W.k,n:W.n,wx:W.wx||'',gap:W.g,foe:W.foe||[],team:shuffle(IDS.slice(0,9),r).slice(0,W.t||6),calls:bag,tg:0}}
-const weekOn=()=>past(OPENS.week),weekSt=()=>S.week.id==weekId()?S.week.st:0,weekNew=()=>weekOn()&&S.week.id!=weekId();
+const weekOn=()=>opened('week'),weekSt=()=>S.week.id==weekId()?S.week.st:0,weekNew=()=>weekOn()&&S.week.id!=weekId();
 
 /* ---------- noć napravljena rukom ---------- */
-const ownOn=()=>past(OPENS.own),ownChk=s=>{let a=7;for(const c of s)a=(a*33+AB32.indexOf(c)+1)%1024;return AB32[a>>5]+AB32[a&31]};
+const ownOn=()=>opened('own'),ownChk=s=>{let a=7;for(const c of s)a=(a*33+AB32.indexOf(c)+1)%1024;return AB32[a>>5]+AB32[a&31]};
 const ownTeam=()=>[...IDS.slice(0,9),...S.flags.vuk>0?['vule']:[]];
 function ownCode(o,score=0){const e=(v,n)=>{let s='';for(;n--;v=Math.floor(v/32))s=AB32[v%32]+s;return s};
  const b=e(o.seed,2)+e(o.t,1)+e(o.w+5*o.p,1)+e(o.f,1)+e(o.team.reduce((a,i)=>a|1<<IDS.indexOf(i),0),2)+e(Math.min(32767,Math.max(0,Math.round(score/10))),3)+o.calls.map(k=>e(CODE.indexOf(k),2)).join('');return'TM1'+b+ownChk(b)}
@@ -91,7 +91,7 @@ function mkDo(d){const o=V.o,k=d[0],v=d.slice(1);let msg='';if(k=='t')o.t=(o.t+1
  else if(k=='r')o.calls=shuffle(mkPool()).slice(0,10);else if(k=='x')o.calls=[];beep(420,.04);if(msg)toast(msg);show()}
 const codeHTML=()=>`<div class="sheet"><h2>${_('Unesi kod','Enter a code')}</h2><p>${_('Nalepi kod ili celu poruku od drugara.','Paste the code, or the whole message from your friend.')}</p><textarea id="cin" rows="4" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="${_('Kod noći','Night code')}" placeholder="TM1...">${V.tx||''}</textarea>${V.err?`<p role="alert"><b>${_('Ovaj kod ne valja. Proveri da li je cela poruka tu.','This code doesn’t work. Check that you have the whole message.')}</b></p>`:''}<div class="row">${B('back','Nazad','Back')}${B('codego','Igraj','Play','go')}</div></div>`;
 function codeGo(){const t=$('#cin')?.value||'',r=ownRead(t);if(!r){beep(150,.2);return show({...V,err:1,tx:t.replace(/[<&"]/g,'')})}start(2,ownKeep(r.o,1,r.tg))}
-const ownText=(o,s)=>_(`Tmurovac, noćna smena „${TITLES[o.t][0]}“.${s?` Moj rezultat: ${s}. Obori ga!`:''} U igri: Posebne noći, Moje noći, Unesi kod. `,`Tmurovac night shift, “${TITLES[o.t][1]}”.${s?` My score: ${s}. Beat it!`:''} In the game: Special nights, My nights, Enter a code. `)+ownCode(o,s);
+const ownText=(o,s)=>_(`Odd Hours, noćna smena „${TITLES[o.t][0]}“.${s?` Moj rezultat: ${s}. Obori ga!`:''} U igri: Posebne noći, Moje noći, Unesi kod. `,`Odd Hours night shift, “${TITLES[o.t][1]}”.${s?` My score: ${s}. Beat it!`:''} In the game: Special nights, My nights, Enter a code. `)+ownCode(o,s);
 async function ownSend(id){const r=ownRead(id);if(!r)return;const t=ownText(r.o,S.nights.find(x=>x.c==id)?.b||0),q=await sendText(t);if(q==2)toast(_('Poruka sa kodom je kopirana','The message with the code is copied'));else if(q<0){prev.push(V);show({t:'own',sh:t})}}
 function owDo(d){const j=+d.slice(1),x=S.nights[j];if(!x)return;if(d[0]=='p')start(2,x.c);else if(d[0]=='s')ownSend(x.c);else if(V.del==j){S.nights.splice(j,1);save();show({t:'own'})}else show({t:'own',del:j})}
 /* ulazi u prozoru sa posebnim noćima */

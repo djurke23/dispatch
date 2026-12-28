@@ -434,7 +434,7 @@ function frame(dt,s){if(!ok||lost)return;/* na dobar udarac slika na trenutak st
  if(!tn&&wx.eho>.05){const[a,b]=LOC.sat;for(let i=0;i<4;i++){const g=((calm?0:T*.09)+i/4)%1;ring((a-500)/10,1.2,(b-320)/10,2+g*58,1.1,[.62,.42,1],wx.eho*.42*(1-g))}}
  lit=light;const crew=deeds?deeds.frame(s.jobs||[],T,dt,calm):[];if(deeds&&s.mem)deeds.keep(s.mem,s.jobs||[],s.vans||[],T,calm,crew,Object.keys(LOC).filter(k=>(LOC[k][3]||0)==tn));
  if(s.film&&room){s.film.figs.forEach(([id,md,X,Z,ry],i)=>{const Y=flr(X,Z);shade([X,Y+.06,Z],.55);room.figure(id,(calm?1.2:T)+i*1.37,md,model([X,Y,Z],ry,1),crew)});const q=s.film.figs;if(q.length)light([q[0][2]*.5+q.at(-1)[2]*.5,s.film.cam.y+2.4,q[0][3]+3],[1,.86,.66],1.5-wx.white*.9,.05)}
- /* Svraka sedi pred trafikom */if(!tn&&room&&!s.film?.figs.length&&!s.stall&&bt?.loc!='pijaca'){const[x,y]=LOC.pijaca,X=(x-500)/10+.35,Z=(y-320)/10+2.62,Y=hgt(x,y)+.52;room.figure('svraka',calm?1.4:T,s.mag||'bleji',model([X,Y,Z],.35,.86),crew)}
+ /* Svraka sedi pred trafikom */if(!tn&&room&&!s.film?.figs.length&&!s.stall&&bt?.loc!='pijaca'){const[x,y]=LOC.pijaca,X=(x-500)/10+.35,Z=(y-320)/10+2.62,Y=hgt(x,y)+.52;room.figure('svraka',calm?1.4:T,'bleji',model([X,Y,Z],.35,.86),crew)}
  if(street&&!s.film?.figs.length){const J=(s.jobs||[]).map(j=>{const[x,y]=siteOf(j.loc);return[(x-500)/10,(y-320)/10]});crew.push(...street.frame(dt,T,{tn,cam:c,vans,beast:bt?.p,wet,tod,calm,low,busy:(x,z)=>J.some(([a,b])=>hypot(x-a,z-b)<4)}));street.rain.bolt()}
  light([0,4,4],[1,.62,.25],1.1,.05);
  /* u filmu se skloni sve što stoji između kamere i likova */
