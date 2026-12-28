@@ -20,8 +20,8 @@
 <main id="game">
 <div id="map"><div id="lb" aria-hidden="true"></div></div>
 <header id="bar"><div id="watch"><b id="clock">22:00</b><div id="prog"><i></i></div><div id="wl"></div></div><div id="trust" role="img" aria-label="Town trust"></div>
-<div id="ctl"><b id="score">0</b><button id="spd" aria-label="Game speed">1×</button><button id="pause" aria-label="Pause"><svg width="16" height="18" fill="currentColor"><path d="M1 0h5v18H1zM10 0h5v18h-5z"/></svg></button></div></header>
-<aside id="calls"></aside><section id="mapwrap"><div id="toast" role="status"></div></section><aside id="log"></aside>
+<div id="ctl"><button id="goal" data-a="goals" hidden></button><b id="score">0</b><button id="spd" aria-label="Game speed">1×</button><button id="pause" aria-label="Pause"><svg width="16" height="18" fill="currentColor"><path d="M1 0h5v18H1zM10 0h5v18h-5z"/></svg></button></div></header>
+<aside id="calls"></aside><section id="mapwrap"><div id="toast" role="status"></div><div id="gcard" role="status"></div></section><aside id="log"></aside>
 <button id="home" data-a="home" hidden aria-label="Whole town"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 <section id="roster" aria-label="Team"></section>
 </main>
@@ -31,7 +31,7 @@
 <div id="ov" role="dialog" aria-modal="true" tabindex="-1"></div>
 <script>
 /* Show the logo first, then load the game: building the town keeps the page busy for a moment. */
-(()=>{let on=0;const go=()=>{if(on++)return;for(const f of ['art','ui','data','sea','deep','peak','signs','chat','news','voice','room','deeds','desk','stall','gadget','dio','wear','street','post','world','touch','motion','tactics','panels','vitrina','snap','film','kino','caller','mem','inv','near','night','plus','own','app','hints','manual','sound','back','game']){const s=document.createElement('script');s.src='js/'+f+'.js';s.async=false;document.body.append(s)}},
+(()=>{let on=0;const go=()=>{if(on++)return;for(const f of ['art','ui','data','sea','deep','peak','signs','chat','news','voice','room','deeds','desk','stall','gadget','dio','wear','street','post','world','touch','motion','tactics','panels','vitrina','snap','film','kino','caller','mem','inv','near','night','plus','own','app','hints','goals','sveska','manual','sound','back','game']){const s=document.createElement('script');s.src='js/'+f+'.js';s.async=false;document.body.append(s)}},
  im=document.querySelector('#boot img'),soon=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(go)));
 if(im.complete)soon();else im.onload=im.onerror=soon;setTimeout(go,1000)})();
 </script>

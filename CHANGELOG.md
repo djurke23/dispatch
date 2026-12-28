@@ -2,6 +2,12 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.65.0: Sveska, sat i zadaci za noć
+
+- Tri mala zadatka u svakoj smeni posle prve preživljene noći. Svaki donosi 15 novčića, a sva tri još 30. Zastavica gore otvara spisak.
+- Uputstvo je sada sveska koja se lista prstom, sa malim slikama koje se pomeraju i pokazuju kako se šta radi. Pretraga je ostala.
+- Nova igra plus je sat: upališ lampice za teža pravila, pa vratiš kazaljku unazad za pun krug. Može i na dugme.
+
 ## 0.64.0: Izlasci, bioskop i zid sa slikama
 
 - Izlasci su sada u 3D-u: svako te čeka na svom mestu, a prstom prelaziš od jednog do drugog. Ko ti još ne veruje, okrenut je leđima.
