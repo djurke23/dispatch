@@ -38,7 +38,7 @@ const TOUCH=(()=>{
   /* natpis ne izlazi sa ekrana */const em=g.querySelector('em'),hw=em.offsetWidth/2;em.style.marginLeft=(clamp(gx,hw+12,Math.max(hw+12,innerWidth-hw-12))-gx)+'px';
   drag.t=t;g.classList.toggle('lock',!!t);g.style.transform=`translate(${gx}px,${gy}px) translate(-50%,-50%) perspective(500px) rotateY(${clamp(drag.r*4,-28,28)}deg) rotateZ(${clamp(drag.r*1.4,-10,10)}deg)`}
  function drop(ok){const{g,b,t,i,on}=drag;drag=null;if(!on)return;eat();document.body.classList.remove('drag');document.querySelectorAll('.snap').forEach(e=>e.classList.remove('snap'));document.querySelectorAll('.gone').forEach(e=>e.classList.remove('gone'));
-  if(ok&&t&&!V.t&&G.calls.includes(t.c)&&t.c.s=='wait'){g.remove();buzz('hit');beep(420,.08);openPin(t.c.id);if(V.t=='call'&&!sel.includes(i))pick(i);return}
+  if(ok&&t&&!V.t&&G.calls.includes(t.c)&&t.c.s=='wait'){g.remove();buzz('hit');beep(420,.08);MOTION.mark(t.e);openPin(t.c.id);if(V.t=='call'&&!sel.includes(i))pick(i);return}
   const r=(document.querySelector(`#roster [data-hero="${i}"]`)||b).getBoundingClientRect();g.style.transition='transform .28s cubic-bezier(.2,.8,.3,1),opacity .28s';g.style.transform=`translate(${r.left+r.width/2}px,${r.top+r.height/2}px) translate(-50%,-50%) scale(.9)`;g.style.opacity=0;setTimeout(()=>g.remove(),300)}
 
  document.addEventListener('pointerdown',e=>{if(e.button)return;const w=who(e.target);
@@ -60,7 +60,7 @@ const TOUCH=(()=>{
  document.addEventListener('touchmove',e=>{if(!sh)return;const x=e.touches[0].clientX-sh.x,y=e.touches[0].clientY-sh.y;
   if(!sh.on){if(sh.top>0||y<-4||Math.abs(x)>Math.abs(y)+4||card){sh=null;return}if(y<8){if(y>0&&e.cancelable)e.preventDefault();return}sh.on=1;clearTimeout(hold);hold=0;hold0=null;sh.el.style.animation='none';sh.el.style.transition='none'}
   if(e.cancelable)e.preventDefault();sh.d=Math.max(0,y-8);sh.el.style.transform=`translateY(${sh.d}px)`;const go=sh.d>110;if(go!=sh.go){sh.go=go;if(go)buzz('tap')}},{passive:false});
- const lay=c=>{const s=sh;sh=null;if(!s?.on)return;eat();const fast=s.d>40&&s.d/(performance.now()-s.at)>.55;if(!c&&(s.go||fast)){s.el.style.transition='transform .2s ease-in';s.el.style.transform=`translateY(${innerHeight}px)`;const v=V;setTimeout(()=>{if(V==v)exit()},calm?0:170)}else{s.el.style.transition='transform .32s cubic-bezier(.2,1.2,.4,1)';s.el.style.transform=''}};
+ const lay=c=>{const s=sh;sh=null;if(!s?.on)return;eat();const fast=s.d>40&&s.d/(performance.now()-s.at)>.55;if(!c&&(s.go||fast)){MOTION.pull(s.d);exit()}else{s.el.style.transition='transform .32s cubic-bezier(.2,1.2,.4,1)';s.el.style.transform=''}};
  document.addEventListener('touchend',()=>lay(0));document.addEventListener('touchcancel',()=>lay(1));
 
  /* prevlačenje levo ili desno menja svet na putu kroz smene */

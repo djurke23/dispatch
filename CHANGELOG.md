@@ -2,6 +2,12 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.48.0: Sve teče
+- Igra radi u punih 60 sličica u sekundi i kad ništa ne diraš. Štednja baterije u podešavanjima i dalje drži 30.
+- Kad dodirneš poziv, papirić se raširi u ceo list.
+- Kad pošalješ tim, njihove slike ulete u kombi na mapi.
+- Ekrani više ne nestaju odjednom: svaki se lepo zatvori, a list koji povučeš prstom nastavi istim pokretom.
+
 ## 0.47.0: More priča u snu
 - **Svet 2 ima još pet smena,** ukupno deset. Svetlo se vratilo, more je zaspalo, a sada priča u snu i vraća gradu sve što je ikad bačeno u njega.
 - **Novi veliki protivnik: Sedma,** Osmina starija sestra i poštarka sa dna. Srećeš je tri puta, a na kraju biraš kako se priča završava.
