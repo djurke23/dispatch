@@ -2,6 +2,13 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.52.0: Čistiji ekrani
+
+- **List poziva**: umesto pet brojeva ispod svake slike sada stoje samo oni koji su važni. Označi šta misliš da treba (Snaga, Brzina, Jezik, Znanje, Živci), pa se vidi samo to, a najbolji u timu je zlatan. Kad si poziv već imao, prave osobine su označene same. Sve osobine i dalje vidiš kad zadržiš prst na slici.
+- **Baza** je preko celog ekrana, a dugmad za prostorije su nestala: dodirni samu prostoriju da je središ. Sobu pomeraš prstom.
+- **Tim**: lik stoji preko celog ekrana, a tekst je u karticama koje se listaju prstom. Crvena tačka na slici znači da nekoga čeka novi poen ili talenat.
+- Popravljen treptaj slike kad se telefon okrene dok si u bazi.
+
 ## 0.51.0: Živ grad
 
 - **Prolaznici** šetaju ulicama, na kiši otvaraju kišobrane, a od protivnika beže.

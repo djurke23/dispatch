@@ -56,7 +56,7 @@ const TOUCH=(()=>{
  /* ---- list se spušta prstom ---- */
  const DOWN=/^(call|hero|team|album|gear|set|help|shifts|boss|pause)$/;let sh=null;
  const exit=()=>V.t=='call'||V.t=='hero'||V.t=='boss'||V.t=='pause'?close():ov.querySelector('[data-a=tobase]')?ACT.tobase():ACT.back();
- document.addEventListener('touchstart',e=>{sh=null;if(e.touches.length>1||!DOWN.test(V.t)||guide()?.stop)return;const el=e.target.closest('.sheet');if(!el||e.target.closest('input'))return;sh={el,x:e.touches[0].clientX,y:e.touches[0].clientY,top:el.scrollTop,at:performance.now(),d:0,on:0}},{passive:true});
+ document.addEventListener('touchstart',e=>{sh=null;if(e.touches.length>1||!DOWN.test(V.t)||guide()?.stop)return;const el=e.target.closest('.sheet');if(!el||e.target.closest('input')||e.target.closest('.hcs section')?.scrollTop>0)return;sh={el,x:e.touches[0].clientX,y:e.touches[0].clientY,top:el.scrollTop,at:performance.now(),d:0,on:0}},{passive:true});
  document.addEventListener('touchmove',e=>{if(!sh)return;const x=e.touches[0].clientX-sh.x,y=e.touches[0].clientY-sh.y;
   if(!sh.on){if(sh.top>0||y<-4||Math.abs(x)>Math.abs(y)+4||card){sh=null;return}if(y<8){if(y>0&&e.cancelable)e.preventDefault();return}sh.on=1;clearTimeout(hold);hold=0;hold0=null;sh.el.style.animation='none';sh.el.style.transition='none'}
   if(e.cancelable)e.preventDefault();sh.d=Math.max(0,y-8);sh.el.style.transform=`translateY(${sh.d}px)`;const go=sh.d>110;if(go!=sh.go){sh.go=go;if(go)buzz('tap')}},{passive:false});

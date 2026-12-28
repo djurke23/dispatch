@@ -1,0 +1,40 @@
+/* Čisti ekrani: na listu poziva samo osobine koje su sada važne, i tim sa likom preko celog ekrana.
+   Cleaner screens: only the stats that matter on a call sheet, and a full-screen hero in the team view. */
+
+/* ---------- list poziva / the call sheet ----------
+   Šta poziv traži igra ne odaje. Zato igrač sam označi šta misli da treba, a slike onda pokazuju samo to.
+   Kad je poziv već poznat (ili je tu Baba Roga), osobine su izabrane same. */
+const callKnown=c=>S.known.includes(c.k)||!!c.seen||on('roga')||!!G.tut&&c.id==1;
+function callStats(c){const r=need(c);if(callKnown(c))return r.map((n,k)=>[n,k]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]).sort();
+ if(easy()&&S.hint&&HINT[c.k])return[...new Set(HINT[c.k][0].split('|').map(p=>+p[0]))].sort();return c.fs||[]}
+function statBar(c){if(callKnown(c)||easy()&&S.hint&&HINT[c.k])return'';const f=c.fs||[];
+ return`<div class="fsb" role="group" aria-label="${_('Šta misliš da treba','What do you think it needs')}"><small>${_('Šta treba ovde?','What does it take?')}</small>${STAT.map((s,k)=>`<button data-fs="${k}" class="${f.includes(k)?'on':''}" aria-pressed="${f.includes(k)}" aria-label="${tr(s)}">${icon(k)}</button>`).join('')}${f.length==1?`<b>${tr(STAT[f[0]])}</b>`:''}</div>`}
+function statTap(k){const c=G?.calls.find(c=>c.id==V.id);if(!c||V.t!='call')return;const f=c.fs||[];c.fs=f.includes(k)?f.filter(x=>x!=k):[...f,k].slice(-3).sort();buzz('tap');beep(f.includes(k)?300:520,.05);show()}
+/* na slici: označene osobine krupno, najbolja u timu zlatna; bez oznake dve najjače */
+function deckStats(i,c,x){const v=k=>Math.max(0,eff(i)[k]-(G.h[i].hurt?1:0)),ks=callStats(c),own=!ks.length,l=own?[0,1,2,3,4].sort((a,b)=>v(b)-v(a)).slice(0,2):ks,ok=G.team.filter(can);
+ return`<div class="st bgs ${own?'own':''}">${l.map(k=>`<span class="${!own&&can(i)&&v(k)>=Math.max(...ok.map(j=>eff(j)[k]-(G.h[j].hurt?1:0)))?'top':''}" aria-label="${tr(STAT[k])} ${v(k)}">${icon(k)}${v(k)}</span>`).join('')}</div>`}
+
+/* ---------- tim: lik preko celog ekrana, tekst u karticama ---------- */
+const newFor=i=>!daily()&&(S.h[i].pts||S.h[i].l>=TLVL&&S.tal[i]==null);
+function heroCards(i){const h=S.h[i],busy=G&&!G.over,l=[],pips=(n,m,t)=>`<span class="pips" role="img" aria-label="${t}">${Array.from({length:m},(_x,k)=>`<i class="${n>k?'on':''}"></i>`).join('')}</span>`;
+ if(!daily()&&h.pts)l.push([_('Novi poen','New point'),`<div class="pls">${plus(i)}</div>`,1]);
+ if(!daily()&&h.l>=TLVL&&S.tal[i]==null)l.push([_('Izaberi talenat','Choose a talent'),talBtns(i),1]);
+ if(!daily()&&meFree()>0)l.push([_('Tvoj nivo','Your level'),meBox(),1]);
+ l.push([_('Moć i mana','Power and flaw'),`<p>${tr(HERO[i].perk)}</p><p><b>${_('Mana','Flaw')}:</b> ${tr(HERO[i].flaw)}</p>`]);
+ l.push([tr(POWER[i].n),`<p>${tr(POWER[i].x)}</p><small class="bond">${_('Uvežbano','Trained')}${trPips(i)}</small>`]);
+ l.push([_('Poverenje','Trust'),`<small class="bond">${_('Veruje ti','Trusts you')}${pips(Math.floor((bond(i)+10)/20),5,bond(i)+'%')}</small>${OUT[i]&&nearOn()?`<small class="bond">${S.near.who==i?S.near.k=='l'?_('Nešto više od prijateljstva','Something more than friendship'):_('Tvoja najbliža osoba','The person closest to you'):_('Izlasci','Outings')}${hearts(i)}</small>`:''}${pairRow(i)}`]);
+ if(S.tal[i]!=null)l.push([tr(TAL[i][S.tal[i]][0]),`<p>${tr(TAL[i][S.tal[i]][1])}</p>${busy?'':`<button class="eq" data-swap="${i}" ${S.coins<TCOST?'disabled':''}>${_('Zameni talenat','Swap talent')}: ${TCOST}</button>${pkBox('swap',i)}`}`]);
+ if(mst(i))l.push([tr(MASTER[i][0]),`<p>${tr(MASTER[i][1])}</p>`]);
+ if(S.items.length)l.push([_('Oprema','Gear'),`${S.eq[i]?`<p>${tr(ITEM[S.eq[i]][1])}</p>`:`<p>${_('Ne nosi ništa. Svaki komad nosi jedna osoba.','Wearing nothing. Each piece is worn by one person.')}</p>`}<button class="eq" data-eq="${i}">${S.eq[i]?tr(ITEM[S.eq[i]][0]):_('Daj opremu','Hand out gear')}</button>`]);
+ if(gone().length)l.push([_('Otišli iz tima','Left the team'),`<p>${gone().map(k=>nm(k)).join(', ')}</p>`]);
+ return l}
+function teamHTML(){const m=mine(),i=m.includes(V.i)?V.i:m[0],h=S.h[i];V.i=i;const l=heroCards(i),n=V.hc=Math.min(V.hc||0,l.length-1);
+ Promise.resolve().then(()=>{const e=ov.querySelector('.hcs'),s=ov.querySelector('.strip');if(!e?.clientWidth)return;e.scrollLeft=e.clientWidth*n;if(V.hs!=null&&s)s.scrollLeft=V.hs});
+ return`<div class="tm"><div class="stage" data-spin="1"><button data-turn="-1" aria-label="${_('Prethodni lik','Previous')}">‹</button><button data-turn="1" aria-label="${_('Sledeći lik','Next')}">›</button>${i=='vule'?`<button class="btn go zbt" data-z="1">${V.z?_('Vrati odelo','Back to the suit'):_('Pretvori u zver','Turn into the beast')}</button>`:''}</div>
+ <div class="strip">${m.map(k=>`<button data-show="${k}" class="${k==i?'on':''} ${newFor(k)?'nu':''}" aria-label="${nm(k)}" aria-pressed="${k==i}">${photo(k)}</button>`).join('')}</div>
+ <div class="sheet tmc"><div class="row nmr"><h2>${nm(i)}</h2><small>${_('Nivo','Level')} ${h.l}</small>${coin()}</div>${stats(eff(i).map((v,k)=>Math.max(0,v+(V.z&&i=='vule'?BEAST[k]:0))))}
+ <div class="hcs">${l.map(([t,x,w])=>`<section class="${w?'nu':''}"><h3>${t}</h3>${x}</section>`).join('')}</div><div class="hcd">${l.map((x,k)=>`<button data-hc="${k}" class="${k==n?'on':''} ${x[2]?'nu':''}" aria-label="${x[0]}"><i></i></button>`).join('')}</div>
+ <div class="row acts">${B('base','Baza','Base')}${B('back','Zatvori','Close','go')}</div></div></div>`}
+function cardGo(k){const e=ov.querySelector('.hcs');V.hc=k;e?.scrollTo({left:e.clientWidth*k,behavior:calm?'auto':'smooth'});cardDots()}
+const cardDots=()=>ov.querySelectorAll('.hcd button').forEach((b,j)=>b.classList.toggle('on',j==V.hc));
+if(typeof document!='undefined')document.addEventListener?.('scroll',e=>{const t=e.target;if(V.t!='team'||!t.classList)return;if(t.classList.contains('strip'))V.hs=t.scrollLeft;else if(t.classList.contains('hcs')&&t.clientWidth){const k=Math.round(t.scrollLeft/t.clientWidth);if(k!=V.hc){V.hc=k;cardDots();buzz('tap')}}},true);
