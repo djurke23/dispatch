@@ -47,7 +47,7 @@ const braid=(B,p,r,c,n=11)=>{for(let i=0;i<=n;i++){const u=i/n*(p.length-1),a=mi
 /* isto spuštanje temena, ali pre dodavanja kose i rogova */
 const join=(...l)=>{const o=new Float32Array(l.reduce((n,d)=>n+d.length,0));let i=0;for(const d of l){o.set(d,i);i+=d.length}return o};
 
-return{
+return{...window.NEMANI?.({hex,INK,clay,part,flip,tufts,strand,ns,ss,mix,mx,ball,glint,eyeOut,wool,fold,flesh,HD,curl,rnd,BR}),...window.GRADJANI?.({hex,INK,clay,part,flip,strand,ns,ss,mix,mx,ball,glint,eyeOut,wool,fold,flesh,tw,HD,TR,HANDB,ARMU,ARMF,LEGU,LEGF,COLL,curl,rnd,braid,sq,BR}),
 /* ---------- Mrak: ćelav, zdepast, umorne oči, braon somotski kaput i razlabavljena kravata ---------- */
 mrak(){const SK=hex('#d3a585'),SD=hex('#b58468'),SR=hex('#b8604c'),CO=hex('#8e4128'),CD=hex('#642a1a'),SH=hex('#e4dcc6'),TI=hex('#3a2a26'),TRO=hex('#4a4038'),ST=hex('#8c7464');
  const cord=(x,y,z)=>mx(mx(CO,CD,ss(.45,.8,ns(x*6,y*4,z*6))*.6),CD,(.5+.5*sin(Math.atan2(x,z+.001)*46))*.55),flat=wool(CO,CD),fl=flesh(SK,SD,SR,.45),sk=(x,y,z)=>mx(fl(x,y,z),ST,ss(.2,.13,y)*ss(-.02,.06,z)*ss(.0,.06,y)*.6);

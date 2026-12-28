@@ -383,8 +383,10 @@ const { problems, images } = run(() => {
   S = fresh(); G = null; V = { t: 'menu' };
   return { problems, images: [...SHOTS, 'svraka-full', 'obrad-full', 'radoje-full', 'nona-full', 'vedran-full', ...ALL.flatMap(i => [i, i + '-full']), ...Object.keys(POSE).flatMap(p => POSE[p].map(i => i + '-' + p)), ...new Set(Object.keys(CALL).map(PIC).filter(Boolean))] };
 });
+// sculpted major foes: every name in FOEM has its file, and every part is one that BE knows
+{ const w = readFileSync(at('js/world.js'), 'utf8'); for (const id of /FOEM=new Set\(\[([^\]]*)/.exec(w)[1].match(/\w+/g)) { const f = at(`models/b_${id}.bin`); if (!existsSync(f)) throw new Error('no sculpted foe: ' + id); const b = gunzipSync(readFileSync(f)), h = JSON.parse(b.subarray(4, 4 + b.readUInt32LE(0))); for (const k of Object.keys(h.p)) if (!(h.p[k][1] > 0) || !new RegExp(`\\b${k.replace(/_e$/, '')}(\\(\\)|,)`).test(w)) throw new Error(`foe ${id}: strange part ${k}`); } }
 // what every call looks like in 3D: a row of known actions, things and people, and no broken numbers in the shapes
-for (const id0 of /LKS=new Set\(\[([^\]]*)/.exec(readFileSync(at('js/room.js'), 'utf8'))[1].match(/\w+/g)) for (const id of [id0, id0 + '-m']) {
+for (const id0 of /LKS=new Set\(\[([^\]]*)/.exec(readFileSync(at('js/room.js'), 'utf8'))[1].match(/\w+/g)) for (const id of /^(f\d|bride|guard|spook|doll|vedran|miner|diver|pirate|snow)$/.test(id0) ? [id0 + '-m'] : [id0, id0 + '-m']) {
   const f = at(`models/${id}.bin`); if (!existsSync(f)) throw new Error('no sculpted figure: ' + id);
   const b = gunzipSync(readFileSync(f)), n = b.readUInt32LE(0), h = JSON.parse(b.subarray(4, 4 + n)); for (const k of ['torso', 'head', 'armU', 'armF', 'armFL', 'eyes', ...(h.p.legs ? ['legs', 'sit'] : ['legU', 'legF'])]) if (!(h.p[k]?.[1] > 0)) throw new Error(`sculpted ${id} has no ${k}`);
   if (!Array.isArray(h.at) || !(h.w > 0) || !(h.hs > 0)) throw new Error('sculpted figure without its joints: ' + id);

@@ -297,7 +297,13 @@ const spin=(p,a)=>new Float32Array([cos(a),sin(a),0,0,-sin(a),cos(a),0,0,0,0,1,0
 
 /* ---------- šejderi / shaders ---------- */
 const H='#version 300 es\nprecision highp float;precision highp int;\n';
-const VS=H+`layout(location=0)in vec3 aP;layout(location=1)in vec3 aN;layout(location=2)in vec3 aC;layout(location=3)in float aE;uniform mat4 uVP,uM,uL,uL2;out vec3 w,n,c;out float e;out vec4 s,s2;void main(){vec4 p=uM*vec4(aP,1.);w=p.xyz;n=mat3(uM)*aN;c=aC;e=aE;s=uL*p;s2=uL2*p;gl_Position=uVP*p;}`;
+const VS=H+`layout(location=0)in vec3 aP;layout(location=1)in vec3 aN;layout(location=2)in vec3 aC;layout(location=3)in float aE;uniform mat4 uVP,uM,uL,uL2;uniform vec4 uMo;out vec3 w,n,c;out float e;out vec4 s,s2;
+/* izraz lica: uMo = osmeh, tuga, ljutnja, visina usta. Pomera uglove usta, obraze, obrve i kapke vajanih glava */
+vec3 mien(vec3 p){if(uMo.w<=0.||p.z<.04)return p;float a=abs(p.x),d=p.y-uMo.w,J=uMo.x,S=uMo.y,A=uMo.z,z=smoothstep(.07,.13,p.z),
+ m=exp(-d*d/.0011)*z*smoothstep(.012,.055,a)*(1.-smoothstep(.075,.13,a)),y=p.y-uMo.w+.138,ck=exp(-((a-.1)*(a-.1)+(y-.235)*(y-.235))/.0019)*z,b=smoothstep(.383,.405,y)*(1.-smoothstep(.43,.5,y))*z,i=1.-smoothstep(.03,.12,a),l=exp(-(y-.366)*(y-.366)/.0002)*z*(1.-smoothstep(.12,.15,a)),lo=exp(-(y-.302)*(y-.302)/.0003)*z*(1.-smoothstep(.12,.15,a));
+ p.y+=m*(J*.034-S*.028-A*.022)+ck*(J*.018-S*.004)+b*(J*.02+S*mix(-.014,.034,i)+A*mix(.018,-.034,i))+l*(S*mix(-.011,.002,i)-A*mix(.0,.012,i))+lo*(J*.014+A*.006);
+ p.x+=sign(p.x)*(m*(J*.013-S*.004)+ck*J*.004)-sign(p.x)*b*i*A*.006;p.z+=ck*J*.009-m*J*.005+b*i*A*.006;return p;}
+void main(){vec4 p=uM*vec4(mien(aP),1.);w=p.xyz;n=mat3(uM)*aN;c=aC;e=aE;s=uL*p;s2=uL2*p;gl_Position=uVP*p;}`;
 const FS=H+`precision highp sampler2DShadow;in vec3 w,n,c;in float e;in vec4 s,s2;out vec4 o;uniform sampler2DShadow uS,uS2;uniform float uDy;uniform vec2 uDof;uniform sampler2D uLM;uniform vec3 uEye,uMoon,uMC,uSky,uGnd,uFog;uniform float uF0,uT,uPow,uFD,uMist,uWhite;uniform vec4 uD[10];uniform vec3 uDC[10];uniform float uSh,uSea,uWin,uWet;
 float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
@@ -362,11 +368,11 @@ function init(c,lo){low=lo;cv=c;try{
  BM={};ptB=mesh(new Float32Array(0),[3,4,1]);fxB=mesh(new Float32Array(0),[3,4]);
  dySh=null;post=window.PostOf?.(gl)||{on:false,set(){},begin(){},bind(){gl.bindFramebuffer(gl.FRAMEBUFFER,null)},end(){}};post.set(!lo);
  STORE=[];tn=-tn-1;go(-tn-1);
- room=window.RoomOf?.({gl,P,bind:()=>post.bind(),mesh,own,set:(x=0,y=0,z=0,r=0)=>{ox=x;oy=y;oz=z;cr=cos(r);sr=sin(r)},box,cone,blob,quad,disc,pan,Pt,hex,M,mul,model,look,eyeOf,px,ft,flush:sprites,lm:()=>lmT,low,WARM,WOOD,STONE,INK});
+ room=window.RoomOf?.({gl,P,moodTo,bind:()=>post.bind(),mesh,own,set:(x=0,y=0,z=0,r=0)=>{ox=x;oy=y;oz=z;cr=cos(r);sr=sin(r)},box,cone,blob,quad,disc,pan,Pt,hex,M,mul,model,look,eyeOf,px,ft,flush:sprites,lm:()=>lmT,low,WARM,WOOD,STONE,INK});
  deeds=window.DeedsOf?.({mesh,own,box,cone,blob,quad,disc,pan,Pt,hex,M,mul,model,px,ring,shade,room,WOOD,STONE,INK,light:(...a)=>lit?.(...a),ground:flr,face:()=>cam.a,scar:l=>scarOf(l)[0],
   site(j){const p=route(j.loc,.985*stopAt(j.loc));let b;if(j.foe&&bt)b=[bt.p[0],flr(bt.p[0],bt.p[2]+3.4),bt.p[2]+3.4];else{const[x,y]=siteOf(j.loc),X=(x-500)/10,Z=(y-320)/10;b=[X,flr(X,Z),Z]}j.van=[((p.x-500)/10-b[0])/.8,((p.y-320)/10-b[2])/.8];return b}});
  street=window.StreetOf?.({gl,mesh,own,box,cone,blob,pan,hex,M,mul,model,px,ft,shade,route,PATH,LOC,flr,vanY,room,prog,INK});if(street)street.rain.onbolt=()=>api.onbolt?.();
- desk=window.DeskOf?.({gl,P,bind:()=>post.bind(),mesh,own,box,cone,blob,quad,disc,pan,Pt,hex,M,mul,model,look,eyeOf,px,ring,shade,flush:sprites,lm:()=>lmT,WOOD,STONE,INK,room,deeds});
+ desk=window.DeskOf?.({gl,P,moodTo,bind:()=>post.bind(),mesh,own,box,cone,blob,quad,disc,pan,Pt,hex,M,mul,model,look,eyeOf,px,ring,shade,flush:sprites,lm:()=>lmT,WOOD,STONE,INK,room,deeds});
  stall=desk&&window.StallOf?.({gl,mesh,own,low,box,cone,blob,quad,disc,pan,Pt,hex,M,mul,model,look,eyeOf,px,flush:sprites,WOOD,STONE,INK,room},desk.kit);dio=desk&&window.DioOf?.({gl,box,cone,blob,quad,disc,pan,Pt,hex,M,mul,model,look,eyeOf,px,flush:sprites,WOOD,INK},desk.kit,desk.PARTS.desk);gadget=desk&&window.GadgetOf?.({gl,own,mesh,box,cone,blob,quad,disc,pan,Pt,hex,M,mul,look,eyeOf,px,ft,flush:sprites,WOOD,INK},desk.kit);
  V=[];if(!ok)c.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});if(!ok)c.addEventListener('webglcontextrestored',()=>{lost=false;init(cv,low)});ok=true;api.ok=true;return true}catch(e){console.warn('3D off:',e);api.ok=false;return false}}
 
@@ -394,6 +400,10 @@ let lit=null,deeds=null,desk=null,street=null,stall=null,gadget=null,dio=null;
 /* oko mesta događaja i ka kameri ne sme da stoji ništa visoko */
 let yard=[],pits=[];const yards=()=>{/* pred protivnikom nema kuća, da se borba vidi */pits=[...new Set(Object.keys(CALL).filter(foeOf).map(k=>CALL[k].loc))].filter(k=>LOC[k]&&(LOC[k][3]||0)==tn).map(k=>LOC[k]);yard=Object.keys(LOC).filter(k=>(LOC[k][3]||0)==tn).map(k=>[...siteOf(k),k=='pijaca'?1:-1])},open=(x,y)=>pits.every(([a,b])=>abs(x-a)>44||y<b+6||y>b+88)&&yard.every(([a,b,d])=>hypot(x-a,y-b)>27&&hypot(x-a-d*9,y-b-24)>25&&hypot(x-a-d*18,y-b-46)>17&&/* mesta za spomenike i štetu */hypot(x-a-26,y-b+3)>17&&hypot(x-a+26,y-b+3)>17&&hypot(x-a-27,y-b-14)>17&&hypot(x-a+27,y-b-14)>17);
 const beastMesh=k=>BM[k]??=Object.fromEntries(Object.entries(BE[k].parts).map(([n,f])=>{const d=own(f);return[n,{m:mesh(d,[3,3,3,1]),n:d.length/10}]}));
+/* vajani protivnici (scripts/nemani.js) stižu iz www/models/b_<ko>.bin; dok ne stignu, i za delove kojih tamo nema, crta se oblik iz BE */
+const FOEM=new Set(['zmaj','kara','rak','sedma','ovan','sat','ala','obrad','voz','kvar']),BC={},BIG5=new Float32Array([5,0,0,0,0,5,0,0,0,0,5,0,0,0,0,1]);
+const foeParts=(k,L)=>{const b=beastMesh(k),o=BC[k];if(o===undefined&&FOEM.has(k)&&room?.foe){BC[k]=0;room.foe(k).then(o=>BC[k]=o,e=>console.warn('model',k,e))}const out=[];for(const[n,m]of L){const c=o&&o[n];if(!c){out.push([b[n].m,b[n].n,m]);continue}const q=mul(m,BIG5);out.push([c.m,c.n,q]);const e=o[n+'_e'];if(e)out.push([e.m,e.n,q])}return out};
+/* izraz lica putuje uz matricu glave (room.js, mo) */const MO0=[0,0,0,0],moodTo=(U,m)=>{if(m.mo||U.mo)gl.uniform4fv(U('uMo'),m.mo||MO0);U.mo=!!m.mo};
 /* svetlosni snop svetionika */
 function beam(p){const c=[1,.86,.5];px(p,c,0,5);px(p,c,0,2.2);for(const o of[0,Math.PI]){const a=(calm3?.6:T*.55)+o,d=[cos(a),sin(a)],q=(k,y)=>[p[0]+d[0]*26-d[1]*k,p[1]+y,p[2]+d[1]*26+d[0]*k];ft([p,c,.42],[q(-3.4,-2),c,0],[q(3.4,-2),c,0]);ft([p,c,.42],[q(0,-4.6),c,0],[q(0,1.4),c,0])}}
 let calm3=false;
@@ -440,7 +450,7 @@ function frame(dt,s){if(!ok||lost)return;/* na dobar udarac slika na trenutak st
  /* u filmu se skloni sve što stoji između kamere i likova */
  let hide=null;if(s.film&&s.film.clear!=null&&s.film.clear!==0){const X=c.x-eye[0],Z=c.z-eye[2],D=hypot(X,Z)||1,ux=X/D,uz=Z/D;hide=(x,z)=>{const p=x-eye[0],q=z-eye[2],k=p*ux+q*uz,l=abs(p*uz-q*ux);return k<D-s.film.clear&&k>-4&&l<k*t*as+3}}
  /* pokretne senke: kombiji, ljudi i protivnik, u krugu oko kamere */
- const dof=post.on&&!s.gad&&(s.film?.85:s.beast&&s.focus?.6:s.focus&&!s.view?.45:0),solid=[...vans.map(v=>[van,nVan,v.m]),...crew.filter(a=>!a[2]).map(([q,m])=>[q.m,q.n,m])];if(bt){const ms=beastMesh(bt.k);for(const[n,m]of bt.m)solid.push([ms[n].m,ms[n].n,m])}
+ const dof=post.on&&!s.gad&&(s.film?.85:s.beast&&s.focus?.6:s.focus&&!s.view?.45:0),solid=[...vans.map(v=>[van,nVan,v.m]),...crew.filter(a=>!a[2]).map(([q,m])=>[q.m,q.n,m])];const foe=bt?foeParts(bt.k,bt.m):[];solid.push(...foe)
  const dyn=!low&&solid.length&&!s.menu;let dL=I;if(dyn){dySh??=shadowMap(1024);const R=min(46,max(9,c.d*.42)),L=look([-38,62,-30].map((v,i)=>v*1.2+[c.x,0,c.z][i]),[c.x,0,c.z]);dL=mul(new Float32Array([1/R,0,0,0,0,1/R,0,0,0,0,-2/200,0,0,0,-1,1]),L.m);gl.bindFramebuffer(gl.FRAMEBUFFER,dySh.f);gl.viewport(0,0,1024,1024);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(P.s.p);for(const[a,n,m]of solid){gl.uniformMatrix4fv(P.s.u('uL'),false,mul(dL,m));gl.bindVertexArray(a.a);gl.drawArrays(gl.TRIANGLES,0,n)}}
  post.begin(cv.width,cv.height);
  post.bind();gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.DEPTH_BUFFER_BIT);gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);
@@ -449,13 +459,13 @@ function frame(dt,s){if(!ok||lost)return;/* na dobar udarac slika na trenutak st
  /* glavni prolaz */
  gl.enable(gl.DEPTH_TEST);gl.useProgram(P.m.p);const U=P.m.u;gl.uniformMatrix4fv(U('uVP'),false,VP);gl.uniformMatrix4fv(U('uL'),false,uL);gl.uniform3fv(U('uEye'),eye);gl.uniform3fv(U('uMoon'),nrm([-38,62,-30]));for(const[a,b]of[['uMC',mc],['uSky',sky],['uGnd',gnd]])gl.uniform3fv(U(a),b.map(v=>v*dk));gl.uniform3fv(U('uFog'),fog);gl.uniform1f(U('uT'),calm?0:T);gl.uniform1f(U('uPow'),wx.pow*(1-dawn*.6));gl.uniform1f(U('uF0'),s.film||c.p>.4?c.d*.95:12);gl.uniform1f(U('uFD'),c.p>.4?.013:.0066+wx.mist*.003);gl.uniform1f(U('uMist'),wx.mist*.8);gl.uniform1f(U('uWhite'),wx.white);gl.uniform1f(U('uSh'),1);gl.uniform1f(U('uWet'),wet);gl.uniform1f(U('uWin'),1);gl.uniform1f(U('uDy'),dyn?1:0);gl.uniformMatrix4fv(U('uL2'),false,dL);gl.uniform2f(U('uDof'),hypot(c.x-eye[0],c.y-eye[1],c.z-eye[2]),dof?1.5:0);gl.uniform1f(U('uSea'),sea);gl.uniform4fv(U('uD'),D);gl.uniform3fv(U('uDC'),C);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shT);gl.uniform1i(U('uS'),0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,lmT);gl.uniform1i(U('uLM'),1);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,dyn?dySh.t:null);gl.uniform1i(U('uS2'),2);
- const put=(m,n,M)=>{gl.uniformMatrix4fv(U('uM'),false,M);gl.bindVertexArray(m.a);gl.drawArrays(gl.TRIANGLES,0,n)};if(hide){gl.uniformMatrix4fv(U('uM'),false,I);gl.bindVertexArray(st.a);let a=0;SEGS.forEach(([i,x,z],n)=>{if(n&&hide(x,z)){if(i>a)gl.drawArrays(gl.TRIANGLES,a,i-a);a=SEGS[n+1]?.[0]??nSt}});if(nSt>a)gl.drawArrays(gl.TRIANGLES,a,nSt-a)}else put(st,nSt,I);gl.uniform1f(U('uWin'),0);for(const v of vans)put(van,nVan,v.m);for(const[q,m]of crew)put(q.m,q.n,m);
+ const put=(m,n,M)=>{moodTo(U,M);gl.uniformMatrix4fv(U('uM'),false,M);gl.bindVertexArray(m.a);gl.drawArrays(gl.TRIANGLES,0,n)};if(hide){gl.uniformMatrix4fv(U('uM'),false,I);gl.bindVertexArray(st.a);let a=0;SEGS.forEach(([i,x,z],n)=>{if(n&&hide(x,z)){if(i>a)gl.drawArrays(gl.TRIANGLES,a,i-a);a=SEGS[n+1]?.[0]??nSt}});if(nSt>a)gl.drawArrays(gl.TRIANGLES,a,nSt-a)}else put(st,nSt,I);gl.uniform1f(U('uWin'),0);for(const v of vans)put(van,nVan,v.m);for(const[q,m]of crew)put(q.m,q.n,m);
   if(tn>1){put(cld,nCld,model([calm?0:sin(T*.05)*5,-7.2+(calm?0:sin(T*.21)*.25),0],0));put(cld,nCld,model([calm?0:-sin(T*.037)*7,-9.2,6],Math.PI,1));gondolas(put);
-   if(s.ram){const m=beastMesh('ovan'),[x,y]=LOC.katun,X=(x-500)/10+1.6,Z=(y-320)/10+5.2,b=model([X,hgt(x+16,y+52)-1.45,Z],-.45,.62);for(const[n,w]of BE.ovan.pose(calm?0:T*.4,0,0))if(n=='body'||n=='head')put(m[n].m,m[n].n,mul(b,n=='head'?mul(model([0,-1.3,.2],0),w):w))}}
+   if(s.ram){const[x,y]=LOC.katun,X=(x-500)/10+1.6,Z=(y-320)/10+5.2,b=model([X,hgt(x+16,y+52)-1.45,Z],-.45,.62);for(const q of foeParts('ovan',BE.ovan.pose(calm?0:T*.4,0,0).filter(([n])=>n=='body'||n=='head').map(([n,w])=>[n,mul(b,n=='head'?mul(model([0,-1.3,.2],0),w):w)])))put(...q)}}
   if(tn==1){put(wat,nWat,model([0,sea,0],0));BOAT.forEach(([x,y,a,l],i)=>{const g=hgt(x,y),f=sea-.2>g,u=f&&!calm?sin(T*1.1+i*2)*.07:0;put(boat,nBoat,M([(x-500)/10,f?sea-.2+u*.6:g+.1,(y-320)/10],a,f?u:0,f?u:l*.3,.95))});
-   if(s.tower==2){const m=beastMesh('rak'),[x,y]=LOC.lanterna,b=model([(x-500)/10-3.6,hgt(x-40,y+34)+.1,(y-320)/10+3.6],.5,.8);for(const[n,w]of BE.rak.pose(calm?0:T*.35,0,0)){const q=mul(b,w);put(m[n].m,m[n].n,q);if(n=='tower')beam([12,13,14].map((o,i)=>q[o]+q[4+i]*6.4))}}
+   if(s.tower==2){const[x,y]=LOC.lanterna,b=model([(x-500)/10-3.6,hgt(x-40,y+34)+.1,(y-320)/10+3.6],.5,.8);const L=BE.rak.pose(calm?0:T*.35,0,0).map(([n,w])=>[n,mul(b,w)]);for(const q of foeParts('rak',L))put(...q);for(const[n,q]of L)if(n=='tower')beam([12,13,14].map((o,i)=>q[o]+q[4+i]*6.4))}
    else if(s.tower){const m=beastMesh('rak').tower,[x,y]=LOC.lanterna,p=[(x-500)/10,hgt(x,y)+.6,(y-320)/10];put(m.m,m.n,M(p,0,0,.05,1));beam([p[0],p[1]+6.5,p[2]])}}
-  if(bt){gl.uniform1f(U('uSh'),0);const ms=beastMesh(bt.k);for(const[n,m]of bt.m){put(ms[n].m,ms[n].n,m);if(n=='tower')beam([12,13,14].map((o,i)=>m[o]+m[4+i]*6.4))}gl.uniform1f(U('uSh'),1)}
+  if(bt){gl.uniform1f(U('uSh'),0);for(const q of foe)put(...q);for(const[n,m]of bt.m)if(n=='tower')beam([12,13,14].map((o,i)=>m[o]+m[4+i]*6.4));gl.uniform1f(U('uSh'),1)}
  if(!tn){const[x,y]=LOC.vetrenjaca,Y=hgt(x,y),off=k=>hide?.((LOC[k][0]-500)/10,(LOC[k][1]-320)/10);if(!off('vetrenjaca'))put(sail,nSail,spin([(x-500)/10,Y+4.4,(y-320)/10+1.45],calm?.4:T*(wx.snow>.5?1.4:.5)));const[a,b]=LOC.sat,m=s.min??0;if(!off('sat'))for(const g of[m/60,m/720])put(hand,nHand,spin([(a-500)/10,hgt(a,b)+5.2,(b-320)/10+1.13+(g==m/60?.03:.02)],-g*TAU))}
  gl.uniform1f(U('uDy'),0);gl.uniform1f(U('uWet'),0);gl.uniform2f(U('uDof'),0,0);street?.rain.draw(VP,c,eye,calm?0:T,wet*(calm?.6:1),low);
  /* sjaj, dim, sneg, varnice */

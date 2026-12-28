@@ -2,6 +2,14 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.75.0: Izrazi lica i veliki protivnici
+
+- Likovi u 3D-u sada imaju izraze lica: smeju se, tuguju i ljute se. Izraz prati razgovor, umor, poverenje i ono što rade.
+- Svih deset velikih protivnika je napravljeno ispočetka: Zmaj, Ala, voz, Ponoćnica, crveni telefon, Karakondžula, rak, Sedma, Nosač i mašina Dr Kvara. Sada izgledaju kao na svojim slikama.
+- Prolaznici, zvanice i gosti (mlada, gusar, ronilac, Sneško, deda Vedran i ostali) napravljeni su u istom stilu kao tim.
+- Tim ima prirodnija ramena i vrat, a kad stoji prebacuje težinu s noge na nogu.
+- Bioskop ima nove postere.
+
 ## 0.74.0: Strmka i kartica dolazaka
 - Novi član tima: **Strmka**, koza-devojka sa skakaonice. Stiže u drugoj smeni na planini. Dok je ona u smeni, krivo nebo nikome ne smeta, ali se sapliće čim je ravno.
 - Njena moć je **Uže**: tim na terenu dobija drugi pokušaj ako prvi ne uspe. Ima svoju misiju, razgovore, izlaske, garderobu i 3D lik.
