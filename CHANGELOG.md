@@ -2,6 +2,13 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.56.0: Svraka ima svoju trafiku
+
+- Prodavnica je sada prava 3D trafika: tenda, svetiljke, police pune nađenih stvari i Svraka koja sedi na tezgi i vrti ključ.
+- Dok priča maše rukama, a kad nešto kupiš pruži ti ga. Njena ptica pri tom poskoči.
+- Svraka je i na mapi: sedi ispred trafike na pijaci dok ti radiš. Dodirni je da se pozdravite, jednom u smeni ti dobaci pet novčića.
+- Na stolu u glavnom meniju trafika sada ima i vlasnicu.
+
 ## 0.55.0: Ekipa se sama vraća
 
 - Kad je posao gotov, ekipa odmah kreće nazad. Više ne moraš da pritisneš „✓“.

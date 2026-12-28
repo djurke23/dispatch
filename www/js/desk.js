@@ -37,7 +37,7 @@ const DRAW={
  phone(t,h,put){const r=max(0,sin(t*1.35)-.1)>.3?1:0,s=r*sin(t*46);put('body',M([0,0,0],0,0,s*.012));put('dial',M([0,.42,.27],sin(t*.7)*.3+h*2,.82));put('horn',M([s*.012,.74+r*.05+abs(s)*.03+h*.34,-.06],h*.12,0,s*.05-h*.16))},
  team(t,h,put,out,B){put('stand',M([0,0,0],0,0,0,1.1));[['roga',0,-.24],['todorac',-.33,.08],['drekavka',.34,.14]].forEach(([i,x,z],j)=>room.figure(i,t+j*1.7,h>.3?'cheer':sin(t*.6+j*2)>.55?'wave':'stand',mul(B,M([x*1.1,.1,z*1.1],0,0,0,.45)),out))},
  glass(t,h,put){const u=(t*.09)%1,f=u>.9?(u-.9)*10:0;put('glass',M([0,f?sin(f*PI)*.3:0,0],sin(t*.4)*.3,-.34,0))},
- kiosk(t,h,put){put('kiosk',M([0,0,0],-.25,0,0,.52))},ship(t,h,put){put('ship',M([0,0,0],-.35+sin(t*.5)*.1,sin(t*1.3)*.03,sin(t*1.1)*.06))},
+ kiosk(t,h,put,out,B){put('kiosk',M([0,0,0],-.25,0,0,.52));room.figure('svraka',t,h>.3?'prica':'bleji',mul(B,M([.34,.2,.3],-.1,0,0,.3)),out)},ship(t,h,put){put('ship',M([0,0,0],-.35+sin(t*.5)*.1,sin(t*1.3)*.03,sin(t*1.1)*.06))},
  radio(t,h,put){put('radio',M([0,abs(sin(t*4.2))*.018,0],-.16))},cork(t,h,put){put('cork',M([0,0,0],-.1,-.16))},house(t,h,put){put('house',M([0,0,0],.4))},cal(t,h,put){put('cal',M([0,0,0],-.18))},map(t,h,put){put('map',M([0,0,0],.14))},album(t,h,put){put('album',M([0,0,0],.2))},book(t,h,put){put('book',M([0,0,0],-.12))}};
 /* ---------- raspored / layout ---------- */
 function grid(n,w,h,top){const c=[],H=h-top-(w<h?(h>700?30:8):h*.045);/* n je broj predmeta bez telefona */
@@ -72,4 +72,5 @@ function stage(dt,s,w,h,cv){T+=dt;const t=s.calm?1:T,r=s.rect;if(s.id!=lastId){l
  const sh=cast(list.slice(1),4.5,[-5,12,7]);paint(list,0,cv,VP,eye,sh,[[[2.6,3.4,3.2],[1,.78,.5],4,.08],[[-3.4,2.4,1],[.45,.6,1],2.4,.08],[[.4,2.2,4.4],[1,.9,.78],2.4,.08]],t,[.85,.78,.76],[.2,.2,.29]);
  if(!s.calm)for(let i=0;i<10;i++){const u=(t*.12+i*.1)%1,a=i*2.4;px([cos(a)*1.7,u*tl*1.2,sin(a)*1.5],[1,.7,.35].map(v=>v*.35*sin(u*PI)),0,.09)}
  flush(VP,cv.height/2/TN)}
-return{frame,stage,grid,PARTS,DRAW,spin(v){spinA+=v;spinV=v*30},hold(v){held=v},act(){act0=T-1.7}}};
+const kit={tap,cyl,flat,paint,proj,cast,TN,make(f){const d=own(f);return{m:mesh(d,[3,3,3,1]),n:d.length/10}}};
+return{kit,frame,stage,grid,PARTS,DRAW,spin(v){spinA+=v;spinV=v*30},hold(v){held=v},act(){act0=T-1.7}}};

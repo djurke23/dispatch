@@ -285,6 +285,7 @@ function init(c,lo){low=lo;cv=c;try{
   site(j){const p=route(j.loc,.985*stopAt(j.loc));let b;if(j.foe&&bt)b=[bt.p[0],flr(bt.p[0],bt.p[2]+3.4),bt.p[2]+3.4];else{const[x,y]=siteOf(j.loc),X=(x-500)/10,Z=(y-320)/10;b=[X,flr(X,Z),Z]}j.van=[((p.x-500)/10-b[0])/.8,((p.y-320)/10-b[2])/.8];return b}});
  street=window.StreetOf?.({gl,mesh,own,box,cone,blob,pan,hex,M,mul,model,px,ft,shade,route,PATH,LOC,flr,vanY,room,prog,INK});if(street)street.rain.onbolt=()=>api.onbolt?.();
  desk=window.DeskOf?.({gl,P,bind:()=>post.bind(),mesh,own,box,cone,blob,quad,disc,pan,Pt,hex,M,mul,model,look,eyeOf,px,ring,shade,flush:sprites,lm:()=>lmT,WOOD,STONE,INK,room,deeds});
+ stall=desk&&window.StallOf?.({gl,box,cone,blob,quad,disc,pan,Pt,hex,M,mul,model,look,eyeOf,px,flush:sprites,WOOD,STONE,INK,room},desk.kit);
  V=[];if(!ok)c.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});if(!ok)c.addEventListener('webglcontextrestored',()=>{lost=false;init(cv,low)});ok=true;api.ok=true;return true}catch(e){console.warn('3D off:',e);api.ok=false;return false}}
 
 /* ---------- kamera / camera ---------- */
@@ -307,7 +308,7 @@ const shade=(p,r)=>{for(let i=0;i<10;i++){const a=i/10*TAU,b=(i+1)/10*TAU;fx.pus
 const SITE={most:[-47,-52],luka:[-44,-2]},siteOf=k=>{const[x,y]=LOC[k],p=route(k,1),o=SITE[k]||[0,0];return[x+(p.x-x)*.6+o[0],max(y+34,p.y+6)+o[1]]},flr=(X,Z)=>{const x=X*10+500,y=Z*10+320;return rd(x,y)<RW+12&&road(x,y)<13?brY([x,y]):max(hgt(x,y),tn?sea:-.8)};
 /* kombi staje malo pre mesta, da ne stoji usred gužve */
 const STOP={},stopAt=k=>STOP[k]??=(()=>{const[x,y]=siteOf(k);for(let q=1;q>.3;q-=.01){const p=route(k,q);if(hypot(p.x-x,p.y-y)>=38)return q}return .9})();
-let lit=null,deeds=null,desk=null,street=null;
+let lit=null,deeds=null,desk=null,street=null,stall=null;
 /* oko mesta događaja i ka kameri ne sme da stoji ništa visoko */
 let yard=[],pits=[];const yards=()=>{/* pred protivnikom nema kuća, da se borba vidi */pits=[...new Set(Object.keys(CALL).filter(foeOf).map(k=>CALL[k].loc))].filter(k=>LOC[k]&&(LOC[k][3]||0)==tn).map(k=>LOC[k]);yard=Object.keys(LOC).filter(k=>(LOC[k][3]||0)==tn).map(k=>[...siteOf(k),k=='pijaca'?1:-1])},open=(x,y)=>pits.every(([a,b])=>abs(x-a)>44||y<b+6||y>b+88)&&yard.every(([a,b,d])=>hypot(x-a,y-b)>27&&hypot(x-a-d*9,y-b-24)>25&&hypot(x-a-d*18,y-b-46)>17&&/* mesta za spomenike i štetu */hypot(x-a-26,y-b+3)>17&&hypot(x-a+26,y-b+3)>17&&hypot(x-a-27,y-b-14)>17&&hypot(x-a+27,y-b-14)>17);
 const beastMesh=k=>BM[k]??=Object.fromEntries(Object.entries(BE[k].parts).map(([n,f])=>{const d=own(f);return[n,{m:mesh(d,[3,3,3,1]),n:d.length/10}]}));
@@ -351,6 +352,7 @@ function frame(dt,s){if(!ok||lost)return;/* na dobar udarac slika na trenutak st
  if(!tn&&wx.eho>.05){const[a,b]=LOC.sat;for(let i=0;i<4;i++){const g=((calm?0:T*.09)+i/4)%1;ring((a-500)/10,1.2,(b-320)/10,2+g*58,1.1,[.62,.42,1],wx.eho*.42*(1-g))}}
  lit=light;const crew=deeds?deeds.frame(s.jobs||[],T,dt,calm):[];if(deeds&&s.mem)deeds.keep(s.mem,s.jobs||[],s.vans||[],T,calm,crew,Object.keys(LOC).filter(k=>(LOC[k][3]||0)==tn));
  if(s.film&&room){s.film.figs.forEach(([id,md,X,Z,ry],i)=>{const Y=flr(X,Z);shade([X,Y+.06,Z],.55);room.figure(id,(calm?1.2:T)+i*1.37,md,model([X,Y,Z],ry,1),crew)});const q=s.film.figs;if(q.length)light([q[0][2]*.5+q.at(-1)[2]*.5,s.film.cam.y+2.4,q[0][3]+3],[1,.86,.66],1.5-wx.white*.9,.05)}
+ /* Svraka sedi pred trafikom */if(!tn&&room&&!s.film?.figs.length&&!s.stall&&!(bt&&s.beast.loc=='pijaca')){const[x,y]=LOC.pijaca,X=(x-500)/10+.35,Z=(y-320)/10+2.62,Y=hgt(x,y)+.52;room.figure('svraka',calm?1.4:T,s.mag||'bleji',model([X,Y,Z],.35,.86),crew)}
  if(street&&!s.film?.figs.length){const J=(s.jobs||[]).map(j=>{const[x,y]=siteOf(j.loc);return[(x-500)/10,(y-320)/10]});crew.push(...street.frame(dt,T,{tn,cam:c,vans,beast:bt?.p,wet,tod,calm,low,busy:(x,z)=>J.some(([a,b])=>hypot(x-a,z-b)<4)}));street.rain.bolt()}
  light([0,4,4],[1,.62,.25],1.1,.05);
  /* u filmu se skloni sve što stoji između kamere i likova */
@@ -384,8 +386,8 @@ function frame(dt,s){if(!ok||lost)return;/* na dobar udarac slika na trenutak st
  /* put kroz sve smene: tačkice od mesta do mesta */
  if(s.road)s.road.keys.forEach((k,i,a)=>{if(!i)return;const[x0,y0]=LOC[a[i-1]],[x1,y1]=LOC[k],n=Math.round(hypot(x1-x0,y1-y0)/9),on=i<=s.road.done;for(let j=1;j<n;j++){const u=j/n,x=mix(x0,x1,u),y=mix(y0,y1,u)+14,X=(x-500)/10,Z=(y-320)/10,q=on?.65+.5*sin(T*3-j*.5-i*3):.3;px([X,max(flr(X,Z),0)+1.4+sin(u*Math.PI)*1.6,Z],on?[1.5*q,.9*q,.3*q]:[.5*q,.65*q,1.1*q],0,(on?2.1:1.7)*c.d/90)}});
  sprites(VP,cv.height/2/t);if(s.desk)gl.disable(gl.SCISSOR_TEST);
- if(s.desk||s.stage){pt.length=fx.length=0;if(s.desk)api.cells=desk.frame(dt,{...s.desk,calm},w,h,cv);else desk.stage(dt,{...s.stage,calm},w,h,cv)}
- post.end({glow:s.desk?.13:s.stage?.07:dof?.24:.36,hi:s.desk||s.stage?0:(dof?.7:.4)*(1-wx.white*.85),blur:dof,vig:s.desk?.12:s.film?.42:.3,grade:1})}
+ if(s.desk||s.stage||s.stall){pt.length=fx.length=0;if(s.stall)stall.frame(dt,{...s.stall,mx,calm},w,h,cv);else if(s.desk)api.cells=desk.frame(dt,{...s.desk,calm},w,h,cv);else desk.stage(dt,{...s.stage,calm},w,h,cv)}
+ post.end({glow:s.desk?.13:s.stage?.07:s.stall?.12:dof?.24:.36,hi:s.desk||s.stage||s.stall?0:(dof?.7:.4)*(1-wx.white*.85),blur:dof,vig:s.desk?.12:s.film?.42:.3,grade:1})}
 /* sjajni oblici i tačke, na kraju svakog kadra */
 function sprites(VP,pxl){gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.ONE,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
  if(fx.length){gl.useProgram(P.x.p);gl.uniformMatrix4fv(P.x.u('uVP'),false,VP);gl.bindVertexArray(fxB.a);gl.bindBuffer(gl.ARRAY_BUFFER,fxB.b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(fx),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,fx.length/7)}
@@ -393,4 +395,4 @@ function sprites(VP,pxl){gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.ONE,gl.ONE_
 /* tačka na mapi u pikselima ekrana */
 function screen(x,y,up=0){const p=[(x-500)/10,max(hgt(x,y),tn?max(sea,-4.4):-.9)+up,(y-320)/10],m=VP,w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];return[((m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12])/w*.5+.5)*W,(.5-(m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13])/w*.5)*HH]}
 function burst(loc,good){if(!ok)return;const[x,y]=LOC[loc],Y=gy(x,y)+TOP[loc]*.6;if(!good)shk=1;for(let i=0;i<(good?110:46);i++){const a=Math.random()*TAU,v=2+Math.random()*(good?8:4);bursts.push({p:[(x-500)/10,Y,(y-320)/10],v:[cos(a)*v,good?6+Math.random()*9:2+Math.random()*3,sin(a)*v],c:good?[[1,.72,.25],[.5,1,.6],[1,.45,.25],[1,.95,.7]][i%4]:[[.9,.16,.08],[.25,.22,.25]][i%2],t:0,l:1.1+Math.random()*1.1,g:good?9:4,s:.5+Math.random()*.6})}}
-const api={ok:false,strike:id=>room?.strike(id),get fine(){return fine},set fine(v){fine=max(0,min(RES.length-1,v))},init,frame,get room(){return room},get desk(){return desk},cells:null,go:n=>{if(ok&&!lost)go(n)},route,screen,burst,view,shake:a=>{shk=max(shk,a)},top:k=>TOP[k]+(bt&&bt.loc==k?BE[bt.k].up*bg:0),beast:beastAct,ways:PATH,film:k=>{const n=k.replace?.('@',''),[x,y]=n?k[0]=='@'?n=='hq'?[HQP[0],HQP[1]+34]:siteOf(n):LOC[n]||HQP:k,X=(x-500)/10,Z=(y-320)/10;return[X,flr(X,Z),Z]}};return api})();
+const api={ok:false,strike:id=>room?.strike(id),get fine(){return fine},set fine(v){fine=max(0,min(RES.length-1,v))},init,frame,get room(){return room},get desk(){return desk},get stall(){return stall},cells:null,go:n=>{if(ok&&!lost)go(n)},route,screen,burst,view,shake:a=>{shk=max(shk,a)},top:k=>TOP[k]+(bt&&bt.loc==k?BE[bt.k].up*bg:0),beast:beastAct,ways:PATH,film:k=>{const n=k.replace?.('@',''),[x,y]=n?k[0]=='@'?n=='hq'?[HQP[0],HQP[1]+34]:siteOf(n):LOC[n]||HQP:k,X=(x-500)/10,Z=(y-320)/10;return[X,flr(X,Z),Z]}};return api})();
