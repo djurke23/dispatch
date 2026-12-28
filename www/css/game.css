@@ -591,3 +591,21 @@ img.cll{background:#141a33;object-position:50% 20%}.who2 img.cll,.su img.cll{fil
 
 /* lica tima ispod pečata */
 .crw{display:flex;justify-content:center;gap:10px;margin:2px 0}.crw i{width:74px;height:88px;border-radius:8px;overflow:hidden;background:#1a1408;box-shadow:0 0 0 3px #fffaf0,0 4px 10px #0006;rotate:calc((var(--i) - 1)*2.4deg);animation:pop .45s calc(.12s*var(--i) + .15s) var(--out) both}.crw img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}.crw.no i{filter:saturate(.55)}
+
+/* ---------- ikonice, novčići i kesa ---------- */
+.bi{width:1.28em;height:1.28em;flex:none;display:inline-block;vertical-align:-.26em}.btn:has(>.bi){display:inline-flex;align-items:center;justify-content:center;gap:10px}.sheet>.btn:has(>.bi){display:flex}.btn>.bi{color:var(--lamp)}.btn.go>.bi,.btn.send>.bi,.paper .btn>.bi{color:inherit}
+.ci{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;filter:drop-shadow(0 1px 1px #0007)}.csh{display:inline-flex;align-items:center;gap:.24em;white-space:nowrap;vertical-align:baseline}.csh .ci{vertical-align:0}
+.tag.coin{display:inline-flex;align-items:center;gap:7px;padding:4px 13px 4px 5px;border-radius:99px;color:#ffe3a0;background:linear-gradient(#0b1224,#1a2443);box-shadow:inset 0 2px 5px #000b,0 0 0 2px #a9763f,0 1px 0 3px #ffffff1c;font-variant-numeric:tabular-nums;white-space:nowrap}.coin .ci{width:27px;height:27px}.coin b{min-width:1.5ch;text-align:right}.coin.up{animation:cup .5s .7s var(--out)}@keyframes cup{40%{scale:1.16;box-shadow:inset 0 2px 5px #000b,0 0 0 2px #ffd98a,0 0 26px #ffb84a}}.coin.dn b{animation:cdn .6s}@keyframes cdn{30%{color:#ff8a6a;translate:0 3px}}
+.flyc{position:fixed;left:-13px;top:-13px;width:26px;height:26px;z-index:60;pointer-events:none}.flyc .ci{width:26px;height:26px;display:block}
+.earn{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:7px;background:#2a211814;box-shadow:inset 0 0 0 1.5px #2a211826;font-weight:800}.earn .csh{font-size:1.15em}
+.bs>footer .row .btn:has(>.bi){flex-direction:column;gap:3px;min-height:62px;line-height:1.1}.bs>footer .row .btn>.bi{width:23px;height:23px}
+
+/* ---------- radio sa stanicama ---------- */
+.sheet.radio{grid-template-rows:auto auto auto auto}.rf{grid-template-columns:minmax(0,1fr) auto;gap:12px 14px;padding:12px}.rf .gr{grid-column:1/-1;height:20px;background:repeating-linear-gradient(90deg,#d8b880 0 4px,#4a3018 4px 9px)}
+.rf .gls{height:66px;display:grid;grid-template-columns:repeat(4,1fr);place-items:stretch;font:700 calc(15px*var(--z,1))/1 var(--type)}.rf .gls::before{content:"";position:absolute;inset:auto 8px 9px;height:9px;background:repeating-linear-gradient(90deg,#3a2008 0 1.5px,#0000 1.5px 9px);opacity:.55}.rf .gls button{padding:0 2px 20px;color:#6b3f12;letter-spacing:-.02em;z-index:1}.rf .gls .on{color:#2a1504;font-weight:800;text-shadow:0 0 12px #fff3c8}
+.rf .gls i,.rf .gls i.on{animation:none;left:calc((var(--n) + .5)*25% - 1.5px);transition:left .55s cubic-bezier(.3,1.35,.5,1);box-shadow:0 0 9px #ff5a3a}.rf .gls i::after{content:"";position:absolute;inset:-5px -34px;background:radial-gradient(closest-side,#fff6d0b0,#fff0)}
+.knob{width:66px;height:66px;border-radius:50%;touch-action:none;cursor:grab;display:grid;place-items:center;background:repeating-conic-gradient(#0000 0 24deg,#e8c27a 24deg 26deg,#0000 26deg 36deg)}.knob:active{cursor:grabbing}.rf .knob u{width:54px;height:54px;rotate:calc((var(--n) - 1.5)*42deg);transition:rotate .45s cubic-bezier(.3,1.4,.5,1)}.rf .knob u::after{left:25px;top:5px;height:17px}
+.stb{display:grid;gap:12px;align-content:start;min-height:min(47vh,392px)}.stb.in{animation:stin .32s var(--out)}@keyframes stin{from{opacity:0;translate:0 12px}}
+.wipe{display:grid;gap:7px;padding:14px;border-radius:9px;background:#3a0f0a80;box-shadow:inset 0 0 0 1.5px #c2513a80}.wipe small{color:#f0cdb8}.wipe .btn{justify-self:start}.wipe .row .btn{flex:1 1 0}
+.radio>.btn.go{position:sticky;bottom:0;z-index:2}
+@media(max-height:560px){.stb{min-height:0}.rf .gr{display:none}.rf .gls{height:52px}.rf .gls button{padding-bottom:12px}.rf .gls::before{bottom:5px}.knob{width:52px;height:52px}.rf .knob u{width:44px;height:44px}.rf .knob u::after{left:20px;height:13px}}

@@ -10,7 +10,7 @@ const fake = () => { const own = {}; const p = new Proxy(function () {}, {
   set: (_, k, v) => (own[k] = v, true), apply: () => p }); return p; };
 const ctx = vm.createContext({ console, performance, document: fake(), window: {}, localStorage: { getItem: () => null, setItem() {} },
   addEventListener() {}, setInterval() {}, setTimeout() {}, clearTimeout() {}, requestAnimationFrame() {}, matchMedia: () => ({ matches: true }) });
-for (const f of ['art', 'data', 'sea', 'deep', 'peak', 'signs', 'chat', 'news', 'voice', 'motion', 'tactics', 'panels', 'film', 'caller', 'mem', 'inv', 'near', 'night', 'plus', 'own', 'app', 'hints', 'manual', 'sound', 'back', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+for (const f of ['art', 'ui', 'data', 'sea', 'deep', 'peak', 'signs', 'chat', 'news', 'voice', 'motion', 'tactics', 'panels', 'film', 'caller', 'mem', 'inv', 'near', 'night', 'plus', 'own', 'app', 'hints', 'manual', 'sound', 'back', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
 const run = fn => vm.runInContext(`(${fn})()`, ctx);
 
 const { problems, images } = run(() => {

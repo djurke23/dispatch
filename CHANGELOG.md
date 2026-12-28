@@ -2,6 +2,14 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.60.0: Radio, novčići i ikonice
+
+- Podešavanja su sada pravi radio sa četiri stanice: Zvuk, Igra, Prikaz i Ostalo. Okreni dugme ili dodirni stanicu.
+- Brisanje napretka više nije pored dugmeta Zatvori, i uvek pita još jednom.
+- Umesto reči „novčića“ stoji pravi novčić. Zarađeni novčići dolete do kese, a broj se odbroji.
+- Dugmad u pauzi, bazi i menijima imaju ikonice.
+- Nova slika: ljuti Todorac, kad mu se tvoj odgovor ne dopadne.
+
 ## 0.59.0: Lica koja reaguju
 
 - Posle rešenog poziva tim se raduje, a posle neuspeha se vidi da im je teško. Lica stoje na kartici i u izveštaju.
