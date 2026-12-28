@@ -2,6 +2,15 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.69.0: Lepši grad
+
+- Kuće imaju crep, prozore sa kapcima i saksijama, a neke i prozorčić na krovu. Ispod maltera ponegde viri cigla.
+- Ulice i trg su popločani, a svetlo iz prozora pada na zemlju ispred kuće.
+- Kad pada kiša, svetiljke i prozori se ogledaju na mokrom putu i u barama.
+- Pored puta stoje klupe, burad, bicikli, saksije i sandučići, a preko nekih ulica vise šarene sijalice. Suvi Zaton i Krivo Nebo imaju svoje sitnice.
+- Ulične svetiljke se više ne gase same od sebe.
+- Plakati u bioskopu su ponovo slikani.
+
 ## 0.68.0: Roba je na tezgi
 
 - U Svrakinoj trafici roba stoji na tezgi. Dodirni nešto i ono se podigne i okreće, a Svraka ti kaže šta misli o tome.
