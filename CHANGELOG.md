@@ -2,6 +2,13 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.49.0: Svetlo i senke
+- Lampe, prozori, munje i moći sada stvarno sijaju.
+- Ljudi, kombi i veliki protivnici bacaju prave senke po gradu.
+- U filmovima, dvobojima i kad otvoriš poziv, daljina je blago zamućena, kao u kameri.
+- Noć ima lepše boje, a uglovi ekrana su tamniji.
+- Slika je oštrija. Ako telefon ne stiže, igra sama spusti oštrinu da ostane glatka.
+
 ## 0.48.0: Sve teče
 - Igra radi u punih 60 sličica u sekundi i kad ništa ne diraš. Štednja baterije u podešavanjima i dalje drži 30.
 - Kad dodirneš poziv, papirić se raširi u ceo list.

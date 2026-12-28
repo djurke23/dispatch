@@ -739,7 +739,12 @@ let hot=0,drawn=0,cov=0,covT=0;const stir=(ms=1600)=>{hot=Math.max(hot,performan
 function covered(n){if(n>covT){covT=n+500;const e=ov.firstElementChild;cov=0;if(V.t&&V.t!='res'&&/^on ?(news)?$/.test(ov.className)&&e?.classList.contains('sheet')){const b=e.getBoundingClientRect();cov=b.width*b.height/innerWidth/innerHeight>.85}}return cov}
 function pace(n){if(n<hot)return S.low?30:60;if(covered(n))return 2;return S.low||n>hot+25e3&&!(G&&!V.t)&&!/^(film|duel|train)$/.test(V.t)?30:60}
 for(const e of['pointerdown','pointermove','wheel','keydown'])addEventListener(e,()=>stir(900),{passive:true,capture:true});addEventListener('resize',()=>stir());
-let last=0,saveT=0,logo=$('#boot');function loop(n){/* zakazuje se prvo, da jedna greška ne zamrzne igru */requestAnimationFrame(loop);const dt=Math.min(.1,(n-last)/1000);last=n;
+/* Oštrina se sama prilagođava telefonu: kad slike kasne dve sekunde zaredom, 3D se crta u manjoj veličini. Ako ni to ne pomogne
+   (telefon sam koči na 30, npr. u štednji baterije), vraća se puna oštrina. Izmereno se pamti do gašenja igre. */
+const FPS={n:0,t:0,was:0,off:0,wait:0};function fpsTick(ms,n){if(FPS.off||S.low||!W3?.ok||W3.fine==null||document.hidden||ms>90||pace(n)<60||performance.now()<FPS.wait){FPS.n=FPS.t=0;return}
+ FPS.n++;FPS.t+=ms;if(FPS.n<110)return;const a=FPS.t/FPS.n;FPS.n=FPS.t=0;if(FPS.was&&a>FPS.was*.96){if(W3.fine>1||a>31){W3.fine=a>31&&a<35?0:W3.fine-1;FPS.off=1;return}}
+ if(a>19.5&&W3.fine<3){FPS.was=a;W3.fine++;FPS.wait=performance.now()+1500}else FPS.was=0}
+let last=0,saveT=0,logo=$('#boot');function loop(n){/* zakazuje se prvo, da jedna greška ne zamrzne igru */requestAnimationFrame(loop);fpsTick(n-last,n);const dt=Math.min(.1,(n-last)/1000);last=n;
  if(G&&!G.over){const held=guide()?.stop;if(!V.t&&(saveT+=dt)>5){saveT=0;save()}const f=V.t==''?speed:V.t=='call'||V.t=='ask'||V.t=='tel'?.25:V.t=='jam'&&!V.out&&!S.slow?.5:0;if(f&&!held)step(dt*f);if(V.t=='duel')duelTick(dt);if(V.t=='train'&&!held)trainTick(dt);if(V.t=='res')fateTick(dt);if(V.t=='hack'&&!held)hackTick(dt);if(V.t=='jam'&&!V.out){const c=G.calls.find(c=>c.id==V.id),e=$('#think');if(c&&e)e.style.width=100*c.t/c.T+'%'}if(V.t=='mini'&&!S.slow){V.left-=dt;const e=$('#mt');if(e)e.style.width=Math.max(0,V.left/9*100)+'%';if(V.left<=0)endMini()}}
  if(V.t=='scn'&&!document.hidden)sceneTick(dt);if(V.t=='film'&&!document.hidden)filmTick(dt);if(V.t=='tel')telTick(dt);
  cutTick(dt);popTick(dt);TOUCH.tick(dt);MOTION.tick(dt);if(n-drawn>=1000/pace(n)-3){const d=Math.min(.1,(n-drawn)/1000);drawn=n;scene(d);draw()}drawGuide(guide());if(logo){const l=logo;logo=null;l.classList.add('off');setTimeout(()=>l.remove(),600)}}
