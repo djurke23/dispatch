@@ -46,7 +46,7 @@ function grid(n,w,h,top){const c=[],H=h-top-(w<h?(h>700?30:8):h*.045);/* n je br
  if(w<h){const rows=n<6?3:n<9?3.6:4.15,ch=min(H/rows,w/2.5),cw=w/3;let y=top+ch*.52+max(0,(H-ch*rows)/2),k=0;const row=(m,y0)=>{for(let i=0;i<m;i++,k++)c.push([w/2+(i-(m-1)/2)*cw,y0,cw,ch])};
   const ph=[w/2,y+ch*.12,cw*1.24,ch*1.24],side=y+ch*.1;c.push(ph);k=1;c.push([cw*.44,side,cw*.86,ch],[w-cw*.44,side,cw*.86,ch]);let left=n-2;y+=ch*1.16;while(left>0){const m=left==4?2:min(3,left);row(m,y);left-=m;y+=ch}return c}
  const a=n>5?2:1,cols=Math.ceil(n/a),pad=max(14,w*.02),big=min((w-pad*2)*.24,H*1.02),cw=min((w-pad*2-big)/cols,H/a*1.2),x0=(w-big-cw*cols)/2;c.push([x0+big/2,top+H*.5,big,H*.86]);for(let i=0;i<n;i++){const r=i/cols|0,m=r==a-1?n-cols*r:cols;c.push([x0+big+(i%cols+.5+(cols-m)/2)*cw,top+H*(r+.5)/a,cw,H/a])}return c}
-const FOV=.56,TN=Math.tan(FOV/2);let T=0,up={},cells=[],spinA=.3,spinV=0,held=0,act0=-9,lastId='';
+const FOV=.56,TN=Math.tan(FOV/2);let T=0,up={},cells=[],spinA=.3,spinV=0,held=0,act0=-9,lastId='',seenT=-9,dNow=0,yNow=0,dT=-9;
 function cast(list,R,dir){const L=look(dir,[0,0,0]),lm=mul(new Float32Array([1/R,0,0,0,0,1/R,0,0,0,0,-2/60,0,0,0,-1,1]),L.m);return[room.cast(list,lm),lm,dir]}
 function paint(list,floorN,cv,VP,eye,sh,lights,t,moon,amb){
  K.bind();gl.viewport(0,0,cv.width,cv.height);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(P.m.p);const U=P.m.u,D=new Float32Array(40),E=new Float32Array(30);lights.forEach(([p,q,i,k],j)=>{D.set([...p,k],j*4);E.set(q.map(v=>v*i),j*3)});
@@ -67,12 +67,16 @@ function frame(dt,s,w,h,cv){T+=dt;const t=s.calm?1:T,D=20,c={x:0,y:0,z:0,d:D,p:w
  px([lamp[0]+.1,1.55*q*.95,lamp[2]-.6],[.7,.45,.18],0,3.4);if(!s.calm&&(!tall||h>760))for(let i=0;i<4;i++){const u=(t*.25+i/4)%1,a=.13*sin(u*PI);px([pm[0]+.35+sin(t+i*2)*.06,.5+u*.9,pm[2]+.2],[a,a,a],a*.5,.3+u*.6)}
  flush(VP,cv.height/2/TN);return cells}
 /* postolje: s.id lik, rect gde treba da stane */
-function stage(dt,s,w,h,cv){T+=dt;const t=s.calm?1:T,r=s.rect;if(s.id!=lastId){lastId=s.id;act0=T;spinV=s.calm?0:5;spinA=-1.2}
- if(!held){spinA+=spinV*dt;spinV*=Math.exp(-dt*2.6);const o=spinA-TAU*Math.round(spinA/TAU)-.12;if(abs(spinV)<.6)spinA-=o*(1-Math.exp(-dt*2.2))}
- const tl=room.F[s.id].k*(s.id=='zver'?2.35:2.05),q=h/(2*TN),d=max((tl+1.1)*q/r.h,3.1*q/r.w),c={x:0,y:tl*.46,z:0,d,p:.16,a:0},eye=eyeOf(c),L=look(eye,[0,c.y,0]),ox=(r.x+r.w/2)/w*2-1,oy=1-(r.y+r.h/2)/h*2,VP=proj(L,w/h,ox,oy);
- const list=[[part('desk'),model([0,-.24,-3.2],0)],[part('plinth'),model([0,0,0],spinA)]],md=T-act0<1.7?'wave':T-act0<5?room.TRADE[s.id]:'stand';room.figure(s.id,t,s.calm?'stand':md,model([0,0,0],spinA),list);
- const sh=cast(list.slice(1),4.5,[-5,12,7]);paint(list,0,cv,VP,eye,sh,[[[2.6,3.4,3.2],[1,.8,.56],2.1,.08],[[-3,2.6,-1.6],[.42,.6,1],3,.1],[[-1.2,1.8,4.6],[1,.9,.8],.7,.07]],t,[.62,.56,.5],[.17,.18,.27]);
- if(!s.calm)for(let i=0;i<10;i++){const u=(t*.12+i*.1)%1,a=i*2.4;px([cos(a)*1.7,u*tl*1.2,sin(a)*1.5],[1,.7,.35].map(v=>v*.35*sin(u*PI)),0,.09)}
+let from=null,slT=9,slD=1;const sets=window.SetsOf?.(K,{tap,cyl});
+function stage(dt,s,w,h,cv){T+=dt;const t=s.calm?1:T,r=s.rect;if(s.id!=lastId){/* stari lik odlazi u stranu sa svojim kulisama, novi dolazi za njim */from=lastId&&T-seenT<.4&&!s.calm&&!(s.id=='zver'||lastId=='zver')?lastId:null;slT=from?0:9;slD=s.dir||1;lastId=s.id;act0=T+(from?.3:0);spinV=s.calm||from?0:5;spinA=from?-.9*slD:-1.2}seenT=T;slT+=dt;
+ if(!held){spinA+=spinV*dt;spinV*=Math.exp(-dt*2.6);const o=spinA-TAU*Math.round(spinA/TAU)-.12;if(abs(spinV)<.6)spinA-=o*(1-Math.exp(-dt*(from&&slT<.6?1.2:2.2)))}
+ const tall=id=>room.F[id].k*(id=='zver'?2.35:2.05),tl=tall(s.id),q=h/(2*TN),dd=k=>max((k+1.1)*q/r.h,3.1*q/r.w);dNow=dNow&&T-dT<.4?mix(dNow,dd(tl),1-Math.exp(-dt*9)):dd(tl);yNow=dNow&&T-dT<.4?mix(yNow,tl*.46,1-Math.exp(-dt*9)):tl*.46;dT=T;
+ const c={x:0,y:yNow,z:0,d:dNow,p:.16,a:0},eye=eyeOf(c),L=look(eye,[0,c.y,0]),ox=(r.x+r.w/2)/w*2-1,oy=1-(r.y+r.h/2)/h*2,VP=proj(L,w/h,ox,oy);
+ const list=[[part('desk'),model([0,-.24,-3.2],0)]],W=min(9,dNow*TN*(w/h)+2.6),e=1-(1-min(1,slT/.62))**3,one=(id,x,a,md,tt)=>{const B=model([x,0,0],0);list.push([part('plinth'),B]);sets?.put(id,B,tt,list);room.figure(id,tt,md,mul(B,M([0,0,0],a)),list)};
+ if(from&&slT<.62)one(from,-slD*W*e,-slD*(.2+e),'walk',T);else from=null;
+ one(s.id,from?slD*W*(1-e):0,spinA,s.calm?'stand':from?'walk':T-act0<1.7?'wave':T-act0<5?room.TRADE[s.id]:'stand',t);
+ const lg=sets?.light(s.id)||[1,.8,.6],sh=cast(list.slice(1),4.5,[-5,12,7]);paint(list,0,cv,VP,eye,sh,[[[2.6,3.4,3.2],[1,.8,.56],2.1,.08],[[-3,2.6,-1.2],[.42,.6,1],1.6,.1],[[-1.2,1.8,4.6],[1,.9,.8],.7,.07],[[0,2.7,-.55],lg,1.5,.35],[[1.7,.7,-.4],lg,.9,.7],[[-1.7,.7,-.4],lg,.9,.7]],t,[.62,.56,.5],[.17,.18,.27]);
+ if(!s.calm)sets?.dust(s.id,from?slD*W*(1-e):0,t,tl+.6);
  flush(VP,cv.height/2/TN)}
 const kit={tap,cyl,flat,paint,proj,cast,TN,make(f){const d=own(f);return{m:mesh(d,[3,3,3,1]),n:d.length/10}}};
 return{kit,frame,stage,grid,PARTS,DRAW,spin(v){spinA+=v;spinV=v*30},hold(v){held=v},act(){act0=T-1.7}}};

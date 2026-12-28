@@ -2,6 +2,13 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.67.0: Svako ima svoju pozornicu
+
+- U Timu svaki lik stoji pred svojim kulisama: Todorac u štali, Baba Roga kraj peći, Moruna u trsci, a iza Mraka na zidu je senka koja radi šta hoće.
+- Kad promeniš lika, stari ode sa svojom pozornicom, a novi dođe za njim.
+- Osobine su sada trake sa imenom. Zlatna je najjača, a crtica na traci pokazuje ko je najbolji u celom timu.
+- Dodirni sličicu uz ime i otvara se velika slika sa svim izrazima: radost, tuga, ljutnja, umor. Puna snaga čeka peti nivo.
+
 ## 0.66.0: Lepši likovi
 
 - Svi likovi u 3D-u su novi: zaobljene glave, ruke i noge umesto kocki, prave oči sa sjajem, obrve i usta po naravi, okrugle naočare i meka ivica svetla. Vidi se svuda: u Timu, bazi, trafici, izlascima, filmovima i na mapi.

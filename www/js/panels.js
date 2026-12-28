@@ -34,13 +34,20 @@ let stT=0;function stripTo(s,i){if(!s)return;if(V.hs!=null)s.scrollLeft=V.hs;if(
  /* prozor se u međuvremenu može iscrtati ponovo, pa se red traži u svakom kadru */
  const t0=performance.now(),f=q=>{const e=ov.querySelector('.strip');if(n!=stT||!e||V.hsi!=i)return;const u=clamp((q-t0)/320,0,1);e.scrollLeft=V.hs=x0+(x-x0)*(1-(1-u)**3);if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 if(typeof document!='undefined')document.addEventListener?.('pointerdown',e=>{if(e.target.closest?.('.strip'))stT++},true);
+/* osobine kao trake: zlatna je najjača, a belega na traci je najbolji u celom timu */
+function statRows(i,z=0){const v=eff(i).map((n,k)=>Math.max(0,n+(z?BEAST[k]:0))),top=STAT.map((_s,k)=>Math.max(...mine().map(j=>eff(j)[k]))),m=Math.max(8,...v,...top),b=Math.max(...v);return`<div class="sbs">${v.map((n,k)=>`<div class="${n==b?'top':''}" role="img" aria-label="${tr(STAT[k])}: ${n}">${icon(k)}<b>${n}</b><small>${tr(STAT[k])}</small><u><i style="--w:${n/m}"></i><s style="left:${top[k]/m*100}%"></s></u></div>`).join('')}</div>`}
+/* velika slika sa izrazima */
+const PORT={full:['Običan dan','Ordinary day'],talk:['U priči','Talking'],joy:['Radost','Joy'],sad:['Tuga','Sadness'],mad:['Ljutnja','Anger'],low:['Umor','Tired'],pow:['Puna snaga','Full power'],wolf:['Zver','The beast']};
+const portTo=()=>{sub('port',{i:V.i,p:'full'});buzz('tap')};
+function portHTML(){const i=V.i,l=Object.keys(PORT).filter(k=>k=='full'||POSE[k]?.includes(i)&&!(k=='wolf')),p=l.includes(V.p)?V.p:'full',lock=k=>k=='pow'&&!mst(i);
+ return`<div class="ptb"><img class="ptg" src="img/${pose(i,lock(p)?'':p)}.webp" alt=""><div class="ptw ${lock(p)?'lk':''}" key="${p}"><img src="img/${pose(i,p)}.webp" alt="${nm(i)}"></div><div class="ptf"><h2>${nm(i)}</h2><p>${lock(p)?_(`Otključava se na nivou ${MLVL}.`,`Unlocks at level ${MLVL}.`):tr(PORT[p])}</p><div class="ptr">${l.map(k=>`<button data-po="${k}" class="${k==p?'on':''} ${lock(k)?'lk':''}" aria-pressed="${k==p}" aria-label="${tr(PORT[k])}"><img src="img/${pose(i,k)}.webp" alt=""></button>`).join('')}</div>${B('back','Nazad','Back','go')}</div></div>`}
 function teamHTML(){const m=mine(),i=m.includes(V.i)?V.i:m[0],h=S.h[i];V.i=i;const l=heroCards(i),n=V.hc=Math.min(V.hc||0,l.length-1);
  Promise.resolve().then(()=>{const e=ov.querySelector('.hcs'),s=ov.querySelector('.strip');stripTo(s,i);if(e?.clientWidth)e.scrollLeft=e.clientWidth*n});
  /* na uspravnom telefonu dugme stoji na ivici ploče, da ga ploča nikad ne pokrije */
  const zb=i=='vule'?`<button class="btn go zbt" data-z="1">${V.z?_('Vrati odelo','Back to the suit'):_('Pretvori u zver','Turn into the beast')}</button>`:'';
  return`<div class="tm"><div class="stage" data-spin="1"><button data-turn="-1" aria-label="${_('Prethodni lik','Previous')}">‹</button><button data-turn="1" aria-label="${_('Sledeći lik','Next')}">›</button>${zb}</div>
  <div class="strip">${m.map(k=>`<button data-show="${k}" class="${k==i?'on':''} ${newFor(k)?'nu':''}" aria-label="${nm(k)}" aria-pressed="${k==i}">${photo(k)}</button>`).join('')}</div>
- <div class="sheet tmc">${zb}<div class="row nmr"><h2>${nm(i)}</h2><small>${_('Nivo','Level')} ${h.l}</small>${coin()}</div>${stats(eff(i).map((v,k)=>Math.max(0,v+(V.z&&i=='vule'?BEAST[k]:0))))}
+ <div class="sheet tmc">${zb}<div class="row nmr"><button class="nmp" data-a="port" aria-label="${_('Velika slika','Large portrait')}">${photo(i)}</button><h2>${nm(i)}</h2><small>${_('Nivo','Level')} ${h.l}</small>${coin()}</div>${statRows(i,V.z&&i=='vule')}
  <div class="hcs">${l.map(([t,x,w])=>`<section class="${w?'nu':''}"><h3>${t}</h3>${x}</section>`).join('')}</div><div class="hcd">${l.map((x,k)=>`<button data-hc="${k}" class="${k==n?'on':''} ${x[2]?'nu':''}" aria-label="${x[0]}"><i></i></button>`).join('')}</div>
  <div class="row acts">${wardOn()?B('ward','Garderoba','Wardrobe'):B('base','Baza','Base')}${B('back','Zatvori','Close','go')}</div></div></div>`}
 function cardGo(k){const e=ov.querySelector('.hcs');V.hc=k;e?.scrollTo({left:e.clientWidth*k,behavior:calm?'auto':'smooth'});cardDots()}

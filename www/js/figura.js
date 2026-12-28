@@ -22,7 +22,7 @@ function smooth(d,crease=.42){const n=d.length/10,M=new Map(),K=new Array(n);for
 /* oko: beonjača, dužica, zenica, sjaj i crta trepavica; svetleće oči ostaju jedna užarena tačka */
 function eye(x,y,z,s,col,e,w=[.8,.76,.7]){if(e)return ell(x,y+s*.55,z,s*.62,s*.66,.035,col,e);const Y=y+s*.55,a=s*.86;ell(x,Y,z-.012,a,a*1.06,.036,w);ell(x*.985,Y-.002,z+.008,a*.66,a*.74,.03,col);ell(x*.985,Y-.002,z+.02,a*.34,a*.4,.024,INK);ell(x+a*.22,Y+a*.3,z+.036,a*.16,a*.17,.012,[1,.98,.92],1.6);for(let i=-2;i<3;i++)ell(x+i*a*.38,Y+a*(1.03-i*i*.09),z+.004,a*.3,.008,.03,INK)}
 /* obrva: tilt gore ka nosu je briga, dole je ljutnja */
-const brow=(y,z,g,col,w=.13,tilt=0)=>{for(const s of[-1,1])for(let i=0;i<4;i++){const u=i/3-.5;ell(s*(g+u*w*.9),y+.018-tilt*u*.1-u*u*.05,z-abs(u)*.03+.012,w*.2,.024-abs(u)*.012,.03,col)}};
+const brow=(y,z,g,col,w=.13,tilt=0)=>{for(const s of[-1,1])for(let i=0;i<6;i++){const u=i/5-.5;ell(s*(g+u*w*.86),y+.018-tilt*u*.1-u*u*.05,z-abs(u)*.03+.012,w*.22,.022-abs(u)*.012,.03,col)}};
 const lips=(y,z,w,col,c=.016)=>{for(let i=0;i<5;i++){const u=i/2-1;ell(u*w/2,y+c*u*u,z-u*u*.012,w*.17,.0125,.016,col)}};
 /* ud: kapsula od zgloba do zgloba, pa se lakat i koleno savijaju bez šava */
 const limb=(y0,r0,y1,r1,col,sz=1.08)=>{const n=low?7:12,q=low?2:3,R=[],o=Pt(0,(y0+y1)/2,0);for(let j=0;j<=q;j++){const a=PI/2*(1-j/q);R.push([y0+sin(a)*r0,cos(a)*r0])}for(let j=0;j<=q;j++){const a=-PI/2*j/q;R.push([y1+sin(a)*r1,cos(a)*r1])}const G=R.map(([y,r])=>Array.from({length:n},(v,i)=>Pt(cos(i/n*TAU)*r,y,sin(i/n*TAU)*r*sz)));for(let j=1;j<G.length;j++)for(let i=0;i<n;i++){const k=(i+1)%n;quad(G[j-1][i],G[j-1][k],G[j][k],G[j][i],col,0,o)}};
