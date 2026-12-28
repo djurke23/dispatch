@@ -2,6 +2,13 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.61.0: Garderoba, makete i vitrina
+
+- Garderoba: 10 kapa, 6 stvari oko vrata i 8 boja odela. Probaš pre kupovine, kupiš jednom, a posle mogu da nose svi. Vidi se na mapi, u bazi i u filmovima. Vunena kapa je besplatna. Ulaz je iz prozora Tim i iz trafike.
+- Posebne noći: svaka ima svoju 3D maketu na stolu. Peščani sat za nedeljni izazov, sto sa dizalicom za tvoje noći, mala planeta za Beskrajnu noć i grad sa sirenom za Kriznu noć. Prevuci prstom za sledeću.
+- Album: dostignuća su medalje u vitrini. Dodirni medalju da je izvadiš, pa još jednom da je okreneš.
+- Oprema: ormar sa policama. Vidi se šta imaš, šta fali i ko šta nosi, a opremu deliš na licu mesta.
+
 ## 0.60.0: Radio, novčići i ikonice
 
 - Podešavanja su sada pravi radio sa četiri stanice: Zvuk, Igra, Prikaz i Ostalo. Okreni dugme ili dodirni stanicu.

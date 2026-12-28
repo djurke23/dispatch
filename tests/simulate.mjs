@@ -10,7 +10,7 @@ const fake = () => { const own = {}; const p = new Proxy(function () {}, {
   set: (_, k, v) => (own[k] = v, true), apply: () => p }); return p; };
 const ctx = vm.createContext({ console, performance, document: fake(), window: {}, localStorage: { getItem: () => null, setItem() {} },
   addEventListener() {}, setInterval() {}, setTimeout() {}, clearTimeout() {}, requestAnimationFrame() {}, matchMedia: () => ({ matches: true }) });
-for (const f of ['art', 'ui', 'data', 'sea', 'deep', 'peak', 'signs', 'chat', 'news', 'voice', 'motion', 'tactics', 'panels', 'film', 'caller', 'mem', 'inv', 'near', 'night', 'plus', 'own', 'app', 'hints', 'manual', 'sound', 'back', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+for (const f of ['art', 'ui', 'data', 'sea', 'deep', 'peak', 'signs', 'chat', 'news', 'voice', 'motion', 'tactics', 'wear', 'panels', 'vitrina', 'film', 'caller', 'mem', 'inv', 'near', 'night', 'plus', 'own', 'app', 'hints', 'manual', 'sound', 'back', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
 const run = fn => vm.runInContext(`(${fn})()`, ctx);
 
 const { problems, images } = run(() => {
@@ -55,6 +55,15 @@ const { problems, images } = run(() => {
     h.forEach((l, n) => l.forEach(x => { ok(CALL[k].x[1][n].includes(x.slice(1)), `hint not in the text: ${k} ${x}`); ok(CALL[k].req[x[0]], `hint for a stat not needed: ${k} ${x}`); })); const m = Math.max(...CALL[k].req); ok(h[0].some(x => CALL[k].req[x[0]] == m), 'main stat not hinted: ' + k); }
   for (const k in HINT) ok(CALL[k], 'hint for unknown call ' + k);
   { S = fresh(); ok(mark('koza', CALL.koza.x[1][1]).split('<mark>').length == 3, 'nothing highlighted'); S.diff = 2; ok(!/mark/.test(mark('koza', CALL.koza.x[1][1])), 'highlighted on hard'); S.diff = 0; ok(/svg/.test(mark('koza', CALL.koza.x[1][1])), 'no stat on easy'); }
+  // wardrobe: every piece has names, a picture and a price; buying costs once and then anyone wears it
+  for (const k in WEAR) { const w = WEAR[k]; pair(w[2], 'WEAR ' + k); if (w[0] == 'c') ok(/^#\w{6}$/.test(w[3]), 'no colour: ' + k); else { pair(w[3], 'WEAR text ' + k); ok(WART[k], 'no picture: ' + k); ok(wearMesh({ hex: x => x })[k], 'no mesh: ' + k); } }
+  ok(ALL.every(i => HATAT[i]), 'a hero without a place for a hat'); { const o = fresh(); delete o.wear; delete o.wown; const n = load(o); ok(n.wear && n.wown.length == 0, 'old save without a wardrobe'); }
+  for (const lang of ['sr', 'en']) { S = fresh(); S.lang = lang; S.coins = 100; S.stars[0] = 3; V = { t: 'ward', i: 'roga' }; ok(!/undefined|NaN/.test(wardHTML()), 'wardrobe text'); wardTap({ wk: 'slama' }); ok(wearOf('roga').h == 'slama' && !S.wear.roga, 'trying on is not wearing');
+    wardTap({ wbuy: 'slama' }); ok(S.coins == 40 && S.wear.roga.h == 'slama', 'buying a hat'); wardTap({ wi: 'todorac' }); wardTap({ wk: 'slama' }); ok(S.coins == 40 && S.wear.todorac.h == 'slama', 'a bought hat is for everyone'); wardTap({ wk: 'plast' }); wardTap({ wbuy: 'plast' }); ok(S.coins == 40 && !S.wear.todorac.n, 'bought without money'); V.tb = 'h'; wardTap({ wk: '0' }); ok(!S.wear.todorac, 'hat does not come off');
+    // the case of medals, the cupboard and the dioramas
+    S.ach = [ACH[0][0]]; for (const a of ACH) { V = { t: 'album', m: a[0] }; ok(!/undefined|NaN/.test(achCase()), 'medal text ' + a[0]); } S.items = Object.keys(ITEM).slice(0, 3); for (const g in ITEM) { V = { t: 'gear', g }; ok(!/undefined|NaN/.test(gearCase()), 'cupboard text ' + g); }
+    V = { t: 'gear', g: S.items[1] }; gearGive('roga'); gearGive('mrak'); ok(S.eq.mrak == S.items[1] && !S.eq.roga, 'gear on two people'); gearGive('mrak'); ok(!S.eq.mrak, 'gear does not come off'); V.g = Object.keys(ITEM)[5]; gearGive('mrak'); ok(!S.eq.mrak, 'gave gear that is not owned');
+    S.stars.fill(3); S.lv = 16; for (let n = 0; n < nkList().length; n++) { V = { t: 'nights', n }; ok(!/undefined|NaN/.test(nightsHTML()), 'diorama text ' + n); } }
   // films: both languages, real places in the right town, a way in for every one, quick presses with both outcomes
   { const used = [...Object.keys(FOE), ...Object.keys(FOE).map(k => k + 2), ...Object.values(FILMAT), 'vuk', 'odlazi', 'besna', ...[...Object.keys(ENDS), ...Object.keys(DAWN)].map(k => 'k_' + k)];
     for (const k in FILM) { const f = FILM[k]; pair(f.n, 'film ' + k); ok(used.includes(k), 'film never plays: ' + k); ok(f.s.length > 1, 'film too short: ' + k);

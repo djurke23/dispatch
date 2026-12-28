@@ -36,7 +36,7 @@ function teamHTML(){const m=mine(),i=m.includes(V.i)?V.i:m[0],h=S.h[i];V.i=i;con
  <div class="strip">${m.map(k=>`<button data-show="${k}" class="${k==i?'on':''} ${newFor(k)?'nu':''}" aria-label="${nm(k)}" aria-pressed="${k==i}">${photo(k)}</button>`).join('')}</div>
  <div class="sheet tmc">${zb}<div class="row nmr"><h2>${nm(i)}</h2><small>${_('Nivo','Level')} ${h.l}</small>${coin()}</div>${stats(eff(i).map((v,k)=>Math.max(0,v+(V.z&&i=='vule'?BEAST[k]:0))))}
  <div class="hcs">${l.map(([t,x,w])=>`<section class="${w?'nu':''}"><h3>${t}</h3>${x}</section>`).join('')}</div><div class="hcd">${l.map((x,k)=>`<button data-hc="${k}" class="${k==n?'on':''} ${x[2]?'nu':''}" aria-label="${x[0]}"><i></i></button>`).join('')}</div>
- <div class="row acts">${B('base','Baza','Base')}${B('back','Zatvori','Close','go')}</div></div></div>`}
+ <div class="row acts">${wardOn()?B('ward','Garderoba','Wardrobe'):B('base','Baza','Base')}${B('back','Zatvori','Close','go')}</div></div></div>`}
 function cardGo(k){const e=ov.querySelector('.hcs');V.hc=k;e?.scrollTo({left:e.clientWidth*k,behavior:calm?'auto':'smooth'});cardDots()}
 const cardDots=()=>ov.querySelectorAll('.hcd button').forEach((b,j)=>b.classList.toggle('on',j==V.hc));
 if(typeof document!='undefined')document.addEventListener?.('scroll',e=>{const t=e.target;if(V.t!='team'||!t.classList)return;if(t.classList.contains('strip'))V.hs=t.scrollLeft;else if(t.classList.contains('hcs')&&t.clientWidth){const k=Math.round(t.scrollLeft/t.clientWidth);if(k!=V.hc){V.hc=k;cardDots();buzz('tap')}}},true);
