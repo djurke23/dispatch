@@ -177,7 +177,7 @@ const MLVL=5,TLVL=3,TCOST=40;
    poses: pow is the master power, talk a conversation, low tired or hurt. Anyone not listed keeps the base picture. */
 const POSE={pow:['todorac','promaja','roga','ajvar','drekavka','moruna','mrak','kvar','bezimeni','vule','osma','dubina','soljana'],talk:['todorac','promaja','roga','ajvar','drekavka','moruna','mrak','kvar','bezimeni','vule','osma','dubina','soljana'],low:['todorac','promaja','roga','ajvar','drekavka','moruna','mrak','kvar','bezimeni','vule','osma','dubina','soljana'],wolf:['vule'],
  /* izrazi: radost, poraz, ljutnja; ko nema sliku, ostaje na običnoj */
- joy:['todorac','promaja','roga','ajvar','drekavka'],sad:[],mad:['todorac']};
+ joy:['todorac','promaja','roga','ajvar','drekavka'],sad:['todorac','promaja','roga','drekavka'],mad:['todorac','promaja','roga','drekavka']};
 const own=k=>k.startsWith('p_')?k.slice(2):null;
 const PIC=k=>(/^(zmaj|ala|voz|sat|obrad|rak|kara|sedma|ovan)\d$/.exec(k)||[])[1];
 const NEXT={kvar1:'kvar2',zmaj1:'zmaj2',zmaj2:'zmaj3',ala1:'ala2',ala2:'ala3',voz1:'voz2',voz2:'voz3',sat1:'sat2',sat2:'sat3',obrad1:'obrad2',obrad2:'obrad3',kara1:'kara2',kara2:'kara3'},BOSS=/^(zmaj|ala|voz|sat|obrad|kvar|rak|kara|sedma|ovan)\d$/;

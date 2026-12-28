@@ -333,7 +333,7 @@ const { problems, images } = run(() => {
   ok(Object.values(POSE).flat().every(i => ALL.includes(i)), 'pose for nobody');
   { const keep = POSE.low; POSE.low = ['roga']; S = fresh(); newGame(0, 0); const p = i => pose(i, worn(i));
     ok(p('roga') == 'roga-full', 'tired pose on a fresh hero'); hero('roga', 'rest', 9); ok(p('roga') == 'roga-low', 'no tired pose at rest');
-    hero('roga', 'ready', 0); G.h.roga.hurt = 5; ok(p('roga') == 'roga-low', 'no tired pose when hurt'); POSE.low = keep; ok(pose('nona', 'talk') == 'nona-full', 'missing pose has no fallback');
+    hero('roga', 'ready', 0); G.h.roga.hurt = 5; ok(p('roga') == 'roga-low', 'no tired pose when hurt'); G.h.roga.hurt = 0; G.h.roga.mood = 20; ok(p('roga') == 'roga-sad', 'no sad pose at low heart'); { V = { t: 'part', k: 'quit', st: 'ask', id: 'roga' }; S.bond.roga = 30; const a = feel('roga'); S.bond.roga = 10; const b = feel('roga'); V.st = 'end'; ok(a == 'sad' && b == 'mad' && feel('roga') == 'joy', 'faces of a departure'); S.gone.roga = 5; ok(feel('roga') == 'sad', 'sad goodbye'); delete S.gone.roga; V = {}; } POSE.low = keep; ok(pose('nona', 'talk') == 'nona-full', 'missing pose has no fallback');
     const l = v => { S.h.todorac.l = v; newGame(0, 0); power('todorac'); power('todorac'); return cutQ.length; };
     ok(l(MLVL - 1) == 0 && l(MLVL) == 1, 'power shown at the wrong level or twice'); newGame(2, 0); power('todorac'); ok(!cutQ.length, 'power shown in the daily shift'); }
   // voices: everyone who speaks has one, and no two sound the same

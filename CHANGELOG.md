@@ -2,6 +2,14 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.63.0: Tuga i ljutnja
+
+- Sedam novih slika: tužni Todorac, Promaja, Baba Roga i Drekavka, i ljuti Promaja, Baba Roga i Drekavka.
+- Ko hoće da ode iz tima, pokazuje to na licu: tužan je, a ljut ako ti skoro uopšte ne veruje.
+- Posle izgubljene smene vide se lica ekipe koja ju je izgubila sa tobom.
+- Kad nekom padne raspoloženje, na kartici je tužan, a umoran samo kad je umoran.
+- Novi izrazi su i nalepnice u foto-režimu.
+
 ## 0.62.0: Foto-režim
 
 - Slikaj: na početnom ekranu i u pauzi. Izabereš mesto, do petoro ljudi, pozu za svakog, svetlo i vreme.
