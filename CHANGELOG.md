@@ -2,6 +2,10 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.65.1: Mrak pokazuje osećanja
+
+- Mrak ima dve nove slike: tužnu, kad smena propadne ili mu je teško, i veselu, kad posao uspe. Senka iza njega kaže više nego on.
+
 ## 0.65.0: Sveska, sat i zadaci za noć
 
 - Tri mala zadatka u svakoj smeni posle prve preživljene noći. Svaki donosi 15 novčića, a sva tri još 30. Zastavica gore otvara spisak.
