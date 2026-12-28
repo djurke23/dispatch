@@ -534,3 +534,5 @@ body.cbl .paper .rad g.n{fill:#a85400}body.cbl .paper .rad polygon.r{stroke:#a85
 @media(max-height:560px) and (min-width:560px){.bs>header{right:calc(262px + env(safe-area-inset-right))!important}.bs>footer{padding-top:12px!important}}
 /* naslikane siluete: u malim okvirima svetlije */
 img.cll{background:#141a33;object-position:50% 20%}.who2 img.cll,.su img.cll{filter:brightness(1.35) saturate(1.1)}.ban[src*="kara"]{object-position:50% 6%}
+/* zver na maloj karti: svetlija i bliže licu */
+:is(.hero,.deck,.slots) img[src*="vule-wolf"]{object-position:60% 42%;filter:brightness(1.4) contrast(1.05)}

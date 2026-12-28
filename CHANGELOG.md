@@ -2,6 +2,11 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.45.1: Svi su dobili glas i lice
+- Svih 13 likova sada ima posebnu sliku dok priča.
+- Pretvoreni Vule je mnogo strašniji.
+- Kapetan Dubina ima sliku svoje majstorske moći, a gospođa sa maramom naslikanu siluetu.
+
 ## 0.45.0: Nova lica
 - Naslikane siluete za četiri pozivaoca i svih šest osumnjičenih.
 - Sedam likova ima posebnu sliku dok razgovaraju sa tobom.
