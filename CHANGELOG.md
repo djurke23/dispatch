@@ -2,6 +2,17 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.70.0: Novo lice, tabla i puna tezga
+
+- **Dva probna lika u novom izgledu.** Grof Ajvar i Vule kao zver su izvajani iz početka, sa kosom, krznom i borama. U prozoru Tim izaberi Sada, Novo ili Pikseli i uporedi.
+- **Zver je zver i na slici.** Dok je Vule pretvoren, to se vidi na kartici, u timu, na mapi, u kartonu i na ishodu posla.
+- **Istraga je prava tabla.** Dokazi su nacrtani i zalepljeni, osumnjičeni su zakačeni kao fotografije, a kad dodirneš trag, crveni konac pokazuje kome odgovara.
+- **Karton osumnjičenog** pokazuje šta se slaže sa tragovima, a šta ne.
+- **Svrakina tezga je duplo veća.** Svake noći čeka osam stvari umesto četiri, u dva reda.
+- **Šest novih komada opreme:** Babina mast, Crvene pertle, Džepno ogledalo, Harmonika bez jednog tona, Bukvar sa žvrljotinama i Rezervni osigurač.
+- **Pet novih sitnica za jednu noć:** Crveni konac, Kasica prasica, Vruć burek, Tranzistor na baterije i Kocka sa sedam tačaka.
+- **Tri nova izraza lica:** tužan i ljut Grof Ajvar i ljut Inspektor Mrak.
+
 ## 0.69.0: Lepši grad
 
 - Kuće imaju crep, prozore sa kapcima i saksijama, a neke i prozorčić na krovu. Ispod maltera ponegde viri cigla.

@@ -38,6 +38,8 @@ const PARTS={
  bird(){blob(0,.2,0,.13,.26,8,INK);blob(0,.15,.05,.11,.18,8,W);for(const s of[-1,1])tap(s*.12,.12,-.04,.04,.2,.24,.03,.16,hex('#2c477f'));for(const x of[-.04,.04])box(x,0,.02,.015,.1,.015,DK)},
  beak(){blob(0,.06,0,.095,.17,8,INK);cone(0,.02,.1,.03,.02,4,DK);tap(0,.03,.12,.05,.05,.12,.02,.04,hex('#3a3a44'));for(const x of[-.05,.05])box(x,.08,.07,.025,.03,.02,W,1)},
  cloth(){box(0,1.04,.52,1,.018,.88,W);box(0,.74,.95,1,.31,.02,W);for(let i=0;i<8;i++)tap(-.4375+i*.125,.66,.95,.02,.09,.02,.125,.02,W)},
+ step(){box(.2,1.04,.2,2.3,.5,.42,OAK);for(let i=0;i<5;i++)box(-.75+i*.475,1.08,.415,.42,.4,.02,hex('#a5703f'));box(.2,1.54,.2,2.36,.04,.46,hex('#b57a45'))},
+ clothup(){box(0,1.04,.5,1,.012,.44,W);box(0,.86,.73,1,.19,.012,W)},
  stars(){for(let i=0;i<9;i++)disc(-.42+i*.105,.98-(i*5%4)*.07,.965,.012+i%3*.005,2,LIT,1.6)},
  drawer(){box(0,0,0,.42,.09,.34,hex('#a87420'));box(0,.05,-.01,.36,.045,.28,DK);box(0,.03,.18,.12,.03,.03,CR);for(let i=0;i<5;i++)cyl(-.13+i*.065,.075,(i%2)*.08-.04,.03,.025,9,BR)},
  coin(){cyl(0,-.012,0,.075,.024,16,BR);cyl(0,-.016,0,.05,.032,12,hex('#ffd98a'))},
@@ -45,7 +47,7 @@ const PARTS={
 const MS={},part=k=>MS[k]??=make(PARTS[k]);
 const goods=window.GoodsOf(K,{make}),RC=hex('#a8362c'),NC=hex('#22336b');
 let T=0,lx=0,zoom=0,rc=null,IT={},last=-9;const ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
-const tint=(k,c)=>MS[k+c]??=make(()=>{const o=W.slice();for(let i=0;i<3;i++)W[i]=c[i];PARTS.cloth();for(let i=0;i<3;i++)W[i]=o[i]});
+const tint=(k,c)=>MS[k+c]??=make(()=>{const o=W.slice();for(let i=0;i<3;i++)W[i]=c[i];PARTS[k=='cu'?'clothup':'cloth']();for(let i=0;i<3;i++)W[i]=o[i]});
 /* s: rect gde trafika treba da stane, md pokret (bleji, prica, daje), hop kad se nešto proda, it roba [ključ, vrsta 0 stalno 1 noć 2 iznenađenje, prodato], sel podignuta stvar, buy tek kupljena, got šta je bilo unutra
    vraća gde je koja stvar na ekranu */
 function frame(dt,s,w,h,cv){T+=dt;const t=s.calm?1.4:T,R=s.rect,fr=T-last>.4,k=s.calm||fr?1:1-Math.exp(-dt*9);last=T;if(fr){IT={};zoom=0;rc=null}
@@ -56,13 +58,13 @@ function frame(dt,s,w,h,cv){T+=dt;const t=s.calm?1.4:T,R=s.rect,fr=T-last>.4,k=s
  for(const[x,j]of[[-1.5,0],[.5,1],[1.5,2]])list.push([part('lant'),M([x,j==1?3.06:2.92,j==1?.2:1.3],0,0,sin(t*1.1+j*1.7)*.06)]);
  [[-.7,'plume'],[1.02,'charm'],[1.24,'plume'],[-1.78,'charm']].forEach(([x,k],i)=>list.push([part(k),M([x,2.98,1.3],sin(t*.7+i)*.7,0,sin(t*1.3+i*2)*.07)]));
  /* čaršavi ispod svake grupe */
- const it=s.it||[],n=max(1,it.length),X=i=>-.62+i*.545;for(const g of[0,1]){const m=it.map((e,i)=>e[1]==g?i:-1).filter(i=>i>=0);if(!m.length)continue;const a=X(m[0]),b=X(m.at(-1)),W2=b-a+.5,B=M([(a+b)/2,0,0]);B[0]*=W2;list.push([tint('cl',g?NC:RC),B]);if(g){const S=M([(a+b)/2,0,0]);S[0]*=W2;list.push([part('stars'),S])}}
+ const it=s.it||[],two=it.length>4,back=i=>two&&i<4,X=i=>-.62+i%4*.545,Yq=i=>back(i)?1.6:1.058,Zq=i=>back(i)?.2:two?.66:.52;if(two)list.push([part('step'),I]);for(const row of two?[0,1]:[1])for(const g of[0,1]){const m=it.map((e,i)=>e[1]==g&&(!two||row==(i>3))?i:-1).filter(i=>i>=0);if(!m.length)continue;const a=X(m[0]),b=X(m.at(-1)),W2=b-a+.5,up=row?0:1,B=M([(a+b)/2,up?.555:0,up?-.3:0]);B[0]*=W2;if(up)B[10]*=.98;list.push([tint(up?'cu':'cl',g?NC:RC),B]);if(g&&!up){const S=M([(a+b)/2,0,0]);S[0]*=W2;list.push([part('stars'),S])}}
  /* roba: stoji, podigne se kad je pogledaš, pa ode kupcu */
  const cells=[],hero=[.42,1.62,1.45],place=(m,p,a,sc,tl=0)=>{const B=M(p,a,tl);for(let i=0;i<12;i++)if(i%4<3)B[i]*=sc;list.push([m,B])};
- it.forEach(([k,g,sold],i)=>{const o=IT[k]??={u:0,a:0},on=s.sel==k,home=[X(i),1.058,.52],gone=s.buy==k&&hop<1.5;if(gone&&hop<dt*1.5&&!s.calm)o.u=1;o.u=gone?o.u:s.calm||fr?+on:mix(o.u,+on,1-Math.exp(-dt*7));o.a=on||gone?o.a+dt*(o.a%TAU>1&&o.a%TAU<5.3?2.2:.75):mix(o.a%TAU,0,1-Math.exp(-dt*6));
+ it.forEach(([k,g,sold],i)=>{const o=IT[k]??={u:0,a:0},on=s.sel==k,home=[X(i),Yq(i),Zq(i)],gone=s.buy==k&&hop<1.5;if(gone&&hop<dt*1.5&&!s.calm)o.u=1;o.u=gone?o.u:s.calm||fr?+on:mix(o.u,+on,1-Math.exp(-dt*7));o.a=on||gone?o.a+dt*(o.a%TAU>1&&o.a%TAU<5.3?2.2:.75):mix(o.a%TAU,0,1-Math.exp(-dt*6));
   if(sold&&!gone||gone&&s.calm){cells.push(null);return}const u=ease(o.u),f=gone?ease((hop-.35)/1):0,p=home.map((v,j)=>mix(v,hero[j],u)+[-.5,-1.5,2.6][j]*f);p[1]+=sin(u*PI)*.12+(u>.5&&!s.calm?sin(t*2)*.025:0)+(o.u<.02&&!s.calm?max(0,sin(t*1.1-i*1.3)-.96)*1.2:0);
-  if(f<1)place(goods.part(k),p,(o.a||0)+(1-u)*[.25,.1,-.1,-.25][i%4],mix(1.12,1.75,u)*(1+f*.3));
-  const P=(x,y,z)=>{const v=VP,W=v[3]*x+v[7]*y+v[11]*z+v[15];return[(1+(v[0]*x+v[4]*y+v[8]*z+v[12])/W)*w/2,(1-(v[1]*x+v[5]*y+v[9]*z+v[13])/W)*h/2]},sc=mix(1.12,1.75,u),a=P(p[0]-.25*sc,p[1]+.56*sc,p[2]),b=P(p[0]+.25*sc,p[1]-.04,p[2]);cells.push([a[0],a[1],b[0]-a[0],b[1]-a[1]])});
+  if(f<1)place(goods.part(k),p,(o.a||0)+(1-u)*[.25,.1,-.1,-.25][i%4],mix(two?1.02:1.12,1.75,u)*(1+f*.3));
+  const P=(x,y,z)=>{const v=VP,W=v[3]*x+v[7]*y+v[11]*z+v[15];return[(1+(v[0]*x+v[4]*y+v[8]*z+v[12])/W)*w/2,(1-(v[1]*x+v[5]*y+v[9]*z+v[13])/W)*h/2]},sc=mix(two?1.02:1.12,1.75,u),a=P(p[0]-.25*sc,p[1]+.56*sc,p[2]),b=P(p[0]+.25*sc,p[1]-.04,p[2]);cells.push([a[0],a[1],b[0]-a[0],b[1]-a[1]])});
  if(s.got&&(hop>.9||s.calm)){const u=s.calm?1:min(1,(hop-.9)/.5),b=1+sin(u*PI)*.25;place(goods.part(s.got),[hero[0],hero[1]+(s.calm?0:sin(t*2)*.025),hero[2]],t*1.3,1.8*ease(u)*b)}
  /* novčići u kasu, fioka se otvori i zatvori */
  const pay=s.pay&&!s.calm&&hop<2,dr=pay?ease(hop/.25)*(1-ease((hop-1.45)/.3)):0;list.push([part('drawer'),M([1.58,1.045,.46+dr*.26])]);if(pay)for(let i=0;i<6;i++){const u=(hop-.15-i*.13)/.6;if(u>0&&u<1)list.push([part('coin'),M([mix(.2+i*.08,1.58,u),mix(.7,1.12,u)+sin(u*PI)*.85,mix(3,.72,u)],t*3+i,hop*14+i)])}

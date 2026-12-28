@@ -22,7 +22,7 @@ const POWER={
 const BEAST=[3,2,-1,-2,3],TRMAX=3;
 /* moći se otvaraju od druge smene, da prva ostane jednostavna */
 const armed=()=>!!G&&!G.over&&(G.mode>0||G.lvl>0);
-const charges=i=>(G.ch??={})[i]??(1+(!daily()&&S.tr[i]>=TRMAX?1:0));
+const charges=i=>(G.ch??={})[i]??(1+(!daily()&&S.tr[i]>=TRMAX?1:0)+(item(i)=='osigurac'?1:0));
 const usable=i=>armed()&&!rule('goli')&&!!G.h[i]&&!!POWER[i]&&/ready|rest/.test(G.h[i].s)&&!G.h[i].no&&(i=='vule'?G.h.vule.s=='ready'&&G.h.vule.beast!=2&&!(G.h.vule.cd>0):charges(i)>0);
 const targets=i=>{const t=POWER[i].t;return G.calls.filter(c=>t=='wait'?c.s=='wait'&&!(i=='kvar'&&BOSS.test(c.k)):t=='field'?/^(go|work|ask|mini|hack|jam|help|duel)$/.test(c.s)&&!c.cover:c.s!='done'&&!c.shadow)};
 const ready4=i=>usable(i)&&(POWER[i].t=='self'?!!POWER[i].ok():targets(i).length>0);

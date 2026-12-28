@@ -73,10 +73,10 @@ function stage(dt,s,w,h,cv){T+=dt;const t=s.calm?1:T,r=s.rect;if(s.id!=lastId){/
  const tall=id=>room.F[id].k*(id=='zver'?2.35:2.05),tl=tall(s.id),q=h/(2*TN),dd=k=>max((k+1.1)*q/r.h,3.1*q/r.w);dNow=dNow&&T-dT<.4?mix(dNow,dd(tl),1-Math.exp(-dt*9)):dd(tl);yNow=dNow&&T-dT<.4?mix(yNow,tl*.46,1-Math.exp(-dt*9)):tl*.46;dT=T;
  const c={x:0,y:yNow,z:0,d:dNow,p:.16,a:0},eye=eyeOf(c),L=look(eye,[0,c.y,0]),ox=(r.x+r.w/2)/w*2-1,oy=1-(r.y+r.h/2)/h*2,VP=proj(L,w/h,ox,oy);
  const list=[[part('desk'),model([0,-.24,-3.2],0)]],W=min(9,dNow*TN*(w/h)+2.6),e=1-(1-min(1,slT/.62))**3,one=(id,x,a,md,tt)=>{const B=model([x,0,0],0);list.push([part('plinth'),B]);sets?.put(id,B,tt,list);room.figure(id,tt,md,mul(B,M([0,0,0],a)),list)};
- if(from&&slT<.62)one(from,-slD*W*e,-slD*(.2+e),'walk',T);else from=null;
+ room.look=s.lk?1:0;if(from&&slT<.62)one(from,-slD*W*e,-slD*(.2+e),'walk',T);else from=null;
  one(s.id,from?slD*W*(1-e):0,spinA,s.calm?'stand':from?'walk':T-act0<1.7?'wave':T-act0<5?room.TRADE[s.id]:'stand',t);
  const lg=sets?.light(s.id)||[1,.8,.6],sh=cast(list.slice(1),4.5,[-5,12,7]);paint(list,0,cv,VP,eye,sh,[[[2.6,3.4,3.2],[1,.8,.56],2.1,.08],[[-3,2.6,-1.2],[.42,.6,1],1.6,.1],[[-1.2,1.8,4.6],[1,.9,.8],.7,.07],[[0,2.7,-.55],lg,1.5,.35],[[1.7,.7,-.4],lg,.9,.7],[[-1.7,.7,-.4],lg,.9,.7]],t,[.62,.56,.5],[.17,.18,.27]);
- if(!s.calm)sets?.dust(s.id,from?slD*W*(1-e):0,t,tl+.6);
+ room.look=0;if(!s.calm)sets?.dust(s.id,from?slD*W*(1-e):0,t,tl+.6);
  flush(VP,cv.height/2/TN)}
 const kit={tap,cyl,flat,paint,proj,cast,TN,make(f){const d=own(f);return{m:mesh(d,[3,3,3,1]),n:d.length/10}}};
 return{kit,frame,stage,grid,PARTS,DRAW,spin(v){spinA+=v;spinV=v*30},hold(v){held=v},act(){act0=T-1.7}}};
