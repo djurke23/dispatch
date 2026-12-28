@@ -20,12 +20,12 @@ const SIGN={
  done:sg('<path d="m4 12.500 5.500 5.500L20 6.500"/>'),echo:sg('<path d="M4 4v6h6M4.500 10a8 8 0 1 1-.4 5"/>')};
 /* vrsta: [ime, boja oznake na listu, koji pozivi] */
 const KINDS={
- napad:[['Napad','Attack'],'#a4301d','macka vukbes sajam top riba oluja gusari bazen skampi rudar'],
- spas:[['Spasavanje','Rescue'],'#1f6f6a','ormar lift kamen most2 led podrum splav brana dimnjacar krevet lavirint ringispil stepenice senjak spomenik barke potpalublje sidro ronilac autobus selo nevesta kisasoli snesko signal'],
- kvar:[['Kvar','Breakdown'],'#8a5a12','zvono kazan trafo semafori kamere automat kvasac cevi razglas mlin projektor dizalica temelj meduze struja'],
- svadja:[['Razgovor','Talk'],'#2f4f8a','koza svadba vodenjak hor vuk predstava porez racun straza tetka aplauz konj zdravica pogled galeb macke sednica klapa pitanja ispovest utakmica igranka novine vetrokaz bova'],
- potera:[['Potera','Chase'],'#8c3f7a','paket trka lopov golub postar jaje brkovi neon fenjeri kostimi mlada frula sanduce'],
- cudo:[['Čudo','Mystery'],'#5a3f8c','duh trava mrak sufler fenjer sijalice dvojnik govornica odjek vasar87 kisa jutro kipovi zvonik publika tragovi razglednice'],
+ napad:[['Napad','Attack'],'#a4301d','macka vukbes sajam top riba oluja gusari bazen skampi rudar pipak krovovi'],
+ spas:[['Spasavanje','Rescue'],'#1f6f6a','ormar lift kamen most2 led podrum splav brana dimnjacar krevet lavirint ringispil stepenice senjak spomenik barke potpalublje sidro ronilac autobus selo nevesta kisasoli snesko signal fratar mesecari stolovi nadjeno'],
+ kvar:[['Kvar','Breakdown'],'#8a5a12','zvono kazan trafo semafori kamere automat kvasac cevi razglas mlin projektor dizalica temelj meduze struja koral crnilo crnaso hrkanje'],
+ svadja:[['Razgovor','Talk'],'#2f4f8a','koza svadba vodenjak hor vuk predstava porez racun straza tetka aplauz konj zdravica pogled galeb macke sednica klapa pitanja ispovest utakmica igranka novine vetrokaz bova prsten trube delegacija klavir kornjaca'],
+ potera:[['Potera','Chase'],'#8c3f7a','paket trka lopov golub postar jaje brkovi neon fenjeri kostimi mlada frula sanduce bicikli ves ajkula regata flase'],
+ cudo:[['Čudo','Mystery'],'#5a3f8c','duh trava mrak sufler fenjer sijalice dvojnik govornica odjek vasar87 kisa jutro kipovi zvonik publika tragovi razglednice san zvonjava pecat zvezde koferi'],
  licna:[['Lična misija','Personal mission'],'#8a5a12','']};
 const KIND={};for(const k in KINDS)for(const c of KINDS[k][2].split(' '))if(c)KIND[c]=k;
 const kindOf=k=>k.startsWith('p_')?'licna':BOSS.test(k)?'napad':KIND[k]||'cudo';

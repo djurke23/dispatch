@@ -8,7 +8,7 @@ Radiš u noćnoj centrali izmišljenog balkanskog gradića. Telefon zvoni: koza 
 
 **[Igraj u pregledaču](https://djurke23.github.io/dispatch/www/)**, na telefonu ili računaru. Posle prvog otvaranja radi i bez interneta, a dugme „Instaliraj“ je dodaje na početni ekran telefona.
 
-**Verzija 0.46.0 (probna).** Šta je novo piše u [CHANGELOG.md](CHANGELOG.md).
+**Verzija 0.47.0 (probna).** Šta je novo piše u [CHANGELOG.md](CHANGELOG.md).
 
 ## Kako se igra
 1. Zazvoni poziv na mapi. Pročitaj opis, jer on otkriva koje su osobine potrebne.
@@ -21,8 +21,8 @@ Prva smena te vodi korak po korak, a ostalo se otvara postepeno. Igra počinje n
 
 ## Šta sve ima
 **Priča**
-- 20 smena u dva sveta: Tmurovac i gradić iz kog je otišlo more
-- četiri različita kraja glavne priče i dva kraja na moru, zavisno od tvojih odluka
+- 25 smena u dva sveta: Tmurovac i gradić iz kog je otišlo more
+- četiri različita kraja glavne priče i četiri na moru, zavisno od tvojih odluka
 - filmske scene, razgovori između smena i jutarnje novine koje pišu o tvojoj noći
 
 **Tim**
@@ -37,7 +37,7 @@ Prva smena te vodi korak po korak, a ostalo se otvara postepeno. Igra počinje n
 - razgovor sa onim ko zove: neko preteruje, a neko se samo šali
 - istraga kroz više noći: šest osumnjičenih, tragovi i moguća laž
 - grad pamti: spomenici posle uspeha, šteta posle neuspeha
-- magla, sneg, nestanak struje i noćni događaji
+- magla, sneg, bura, nestanak struje i noćni događaji
 
 **Posebne noći**
 - **Dnevna smena:** ista za sve igrače tog dana
@@ -47,7 +47,7 @@ Prva smena te vodi korak po korak, a ostalo se otvara postepeno. Igra počinje n
 - **Napravi svoju noć:** složiš pozive, vreme, protivnika i tim, pa drugaru pošalješ kod
 
 **I još**
-- 48 dostignuća, trafika sa opremom i nova igra plus sa težim pravilima
+- 50 dostignuća, trafika sa opremom i nova igra plus sa težim pravilima
 - tri težine, veličina slova, paleta za daltoniste, manje pokreta i igra bez vremenskog pritiska
 - radi bez interneta, bez naloga i bez reklama
 - napredak se čuva sam, pa i usred smene

@@ -2,6 +2,16 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.47.0: More priča u snu
+- **Svet 2 ima još pet smena,** ukupno deset. Svetlo se vratilo, more je zaspalo, a sada priča u snu i vraća gradu sve što je ikad bačeno u njega.
+- **Novi veliki protivnik: Sedma,** Osmina starija sestra i poštarka sa dna. Srećeš je tri puta, a na kraju biraš kako se priča završava.
+- **28 novih poziva,** svaki sa svojom 3D scenom: klavir koji se vratio, pola ulice hoda u snu, ajkula, regata bez vode i drugi.
+- **Novo mesto na mapi:** Stara pošta.
+- **Bura:** tim na poziv stiže brže, ali se nazad vraća mnogo sporije.
+- Još dva kraja, četiri razgovora između smena, nove filmske scene, dva noćna događaja i dva dostignuća.
+- Ako si Suvi Zaton već prešao do kraja, 21. smena te čeka otključana.
+- Popravljeno: kad je telefon položen, kamera sada pokazuje mesto poziva, a ne prazan deo mape.
+
 ## 0.46.0: Igra sa linka
 - Igru sa linka možeš da dodaš na početni ekran telefona. Dobija svoju ikonicu i otvara se preko celog ekrana. Dugme „Instaliraj“ je gore desno.
 - Posle prvog otvaranja radi i bez interneta.
