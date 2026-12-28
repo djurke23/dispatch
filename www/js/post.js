@@ -6,7 +6,7 @@ const H='#version 300 es\nprecision highp float;\n',V=H+'out vec2 q;void main(){
 const prog=f=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,V],[gl.FRAGMENT_SHADER,H+'in vec2 q;out vec4 o;'+f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={};return{p,u:n=>u[n]===undefined?u[n]=gl.getUniformLocation(p,n):u[n]}};
 const P={
  /* šta svetli: tačke sa oznakom i sve što je jako svetlo */
- b:prog('uniform sampler2D a;uniform vec2 t;uniform float m,h;void main(){vec3 k=vec3(0.);for(int i=0;i<4;i++){vec4 c=texture(a,q+t*(vec2(float(i&1),float(i>>1))*2.-1.));float l=max(c.r,max(c.g,c.b)),w=smoothstep(.78,1.1,l)*h;if(m<.5)w=max(w,c.a);k+=c.rgb*c.rgb*w;}o=vec4(k*.25,1.);}'),
+ b:prog('uniform sampler2D a;uniform vec2 t;uniform float m,h;void main(){vec3 k=vec3(0.);for(int i=0;i<4;i++){vec4 c=texture(a,q+t*(vec2(float(i&1),float(i>>1))*2.-1.));float l=max(c.r,max(c.g,c.b)),w=smoothstep(.78,1.1,l)*h;if(m<.5)w=max(w,c.a);else w*=.12+.88*c.a;k+=c.rgb*c.rgb*w;}o=vec4(k*.25,1.);}'),
  /* umanjena slika za zamućenje: oštre tačke ne ulaze, da se lik ne razlije po pozadini */
  f:prog('uniform sampler2D a;uniform vec2 t;void main(){vec4 k=vec4(0.);for(int i=0;i<4;i++){vec4 c=texture(a,q+t*(vec2(float(i&1),float(i>>1))*2.-1.));float w=c.a*c.a+.004;k+=vec4(c.rgb*w,w);}o=k*.25;}'),
  d:prog('uniform sampler2D a;uniform vec2 t;void main(){o=(texture(a,q)*4.+texture(a,q+t)+texture(a,q-t)+texture(a,q+vec2(t.x,-t.y))+texture(a,q+vec2(-t.x,t.y)))/8.;}'),

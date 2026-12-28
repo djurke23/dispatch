@@ -2,6 +2,15 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.50.0: Življi likovi
+
+- **Laktovi i kolena**: likovi više nisu ukočeni. Čuče dok popravljaju, zapinju dok guraju, skaču kad pobede.
+- **Lica**: svi trepću i gledaju oko sebe, a usta im se otvaraju dok pričaju, viču ili se plaše.
+- **Svako hoda na svoj način**: Todorac gazi teško, Promaja žuri, Baba Roga se gega, Mrak se šunja.
+- **Udarac u obračunu**: lik zamahne, iskorači i udari, a slika na trenutak uspori kad pogodi.
+- Kuće više ne zaklanjaju borbu ispred protivnika.
+- Beline u krupnim kadrovima više ne blješte.
+
 ## 0.49.0: Svetlo i senke
 - Lampe, prozori, munje i moći sada stvarno sijaju.
 - Ljudi, kombi i veliki protivnici bacaju prave senke po gradu.

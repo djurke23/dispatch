@@ -467,7 +467,7 @@ function trickTick(dt){const e=V.el+=dt,p=V.pw;let v=1,dim=1;
  else if(V.trick=='hop'){V.hop-=dt;if(V.hop<=0){const lo=V.w/2,hi=1-V.w/2,far=V.c<.5?[Math.min(hi,V.c+.22),hi]:[lo,Math.max(lo,V.c-.22)];V.c=far[0]+Math.random()*(far[1]-far[0]);V.hop=(1+Math.random()*.7)/p}dim=V.hop<.24?.35:1}
  const z=$('#zn'),f=$('#fz');if(z){z.style.left=(V.c-V.w/2)*100+'%';z.style.width=V.w*100+'%';z.style.opacity=dim}if(f)f.style.opacity=clamp(1-(e-1.1*p)*2,0,1);
  return v*V.dir}
-function strike(){const c=duelCall();if(!c||V.st!='aim')return;const q=grade(V.x,V.c,V.w);V.res.push(q);c.bonus+=PTS[q];if(!q)mood(V.who,-6);if(q==2)cutQ.unshift([V.who,['Savršen udarac','Perfect strike'],'duel']);V.st='after';V.left=1.7;if(V.r>1)duelEnd(foeOf(c.k),V.res.reduce((a,x)=>a+x,0));W3?.beast(q?'hit':'atk',q==2);
+function strike(){const c=duelCall();if(!c||V.st!='aim')return;const q=grade(V.x,V.c,V.w);V.res.push(q);c.bonus+=PTS[q];if(!q)mood(V.who,-6);if(q==2)cutQ.unshift([V.who,['Savršen udarac','Perfect strike'],'duel']);V.st='after';V.left=1.7;if(V.r>1)duelEnd(foeOf(c.k),V.res.reduce((a,x)=>a+x,0));{const v=V.who,b=()=>W3?.beast(q?'hit':'atk',q==2);if(q&&!calm&&W3?.ok){W3.strike(v);setTimeout(b,230)}else b()}
  buzz(['miss','hit','perfect'][q]);if(q)beep(q==2?990:700,.15),q==2&&beep(1320,.2,.1);else beep(120,.35);show()}
 function duelNext(){const c=duelCall();if(!c)return close();V.used[V.who]=(V.used[V.who]||0)+1;if(V.r<2){V.r++;V.st='pick';V.who=null;return show()}
  S.duels++;if(V.res.every(q=>q==2)){S.ace++;c.ace=1}achieve();save();if(CALL[c.k].ch){c.s='ask';c.t=c.T=14;openPin(c.id)}else show(resolve(c))}

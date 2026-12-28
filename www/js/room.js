@@ -10,9 +10,10 @@ function tap(x,y,z,w,h,d,w2,d2,col,dx=0,dz=0,e=0){const o=Pt(x+dx/2,y+h/2,z+dz/2
 const cyl=(x,y,z,r,h,n,col,e=0)=>cone(x,y,z,r,h,n,col,r,e);
 
 /* ---------- ljudi / people ----------
-   Delovi: noge (stoje ili sede), trup od kukova, glava od vrata, ruka od ramena nadole. */
+   Delovi: butina i potkolenica, nadlaktica i podlaktica sa šakom, trup od kukova, glava od vrata, oči i usta posebno.
+   Suknja i pipci ostaju iz jednog dela i ljuljaju se. */
 const skin=C({fair:'#e0a584',tan:'#c98d62',old:'#b9805a',grey:'#aeb08e',snow:'#d9d3e6',fish:'#5f9a78',horse:'#9a5a30',wolf:'#7d6450',pink:'#dd8fa0',sea:'#4f8f92',salt:'#f1e8e4',iron:'#4a3d38'});
-const eyes=(y=.3,z=.27,g=.12,s=.065,col=INK,e=0)=>{for(const x of[-g,g])box(x,y,z,s,s*1.15,.04,col,e)};
+let EYE=null;const eyes=(y=.3,z=.27,g=.12,s=.065,col=INK,e=0)=>{(EYE??=[]).push([y,z,g,s,col,e])},eyeBox=([y,z,g,s,col,e])=>{for(const x of[-g,g])box(x,y,z,s,s*1.15,.04,col,e)};
 const brow=(y,z,g,col,w=.13)=>{for(const x of[-g,g])box(x,y,z,w,.035,.05,col)};
 const nose=(col,y=.2,z=.28)=>tap(0,y,z,.09,.13,.12,.06,.05,col);
 const skull=(s,r=.29,h=.6)=>{blob(0,.3,0,r,h,9,s);cyl(0,-.1,0,.11,.16,7,s)};
@@ -62,14 +63,28 @@ Object.assign(F,{f0:folk('#b5653a','#3d4a63','#3a2a20',skin.fair),f1:folk('#6a8f
  diver:{k:1.08,w:1.2,arm:hex('#a5764a'),hand:c.dark,leg:hex('#a5764a'),shoe:c.steel,torso(){tap(0,0,0,.66,.74,.48,.7,.46,hex('#a5764a'));cyl(0,.64,0,.4,.14,10,c.copper)},head(){blob(0,.32,0,.4,.76,10,c.copper);cyl(0,.66,0,.1,.1,7,c.brass);pan(0,.18,.37,.34,.3,0,[.45,.8,.9],2);for(const x of[-.2,.2])box(x,.18,.37,.05,.32,.06,c.brass)}},
  pirate:folk('#e9e2d0','#6a2f2a','#22191a',skin.old,()=>{tap(0,.52,0,.62,.16,.5,.4,.4,c.black);tap(0,.56,.2,.74,.26,.06,.3,.05,c.black);box(-.11,.29,.27,.15,.12,.03,INK)}),
  snow:{k:.95,w:1.05,arm:hex('#5a4030'),hand:hex('#5a4030'),leg:c.white,shoe:c.white,skirt:c.white,torso(){blob(0,.36,0,.5,.96,9,c.white);for(const y of[.2,.42])box(0,y,.46,.08,.08,.06,INK);tap(0,.66,0,.5,.14,.5,.5,.5,c.red)},head(){blob(0,.34,0,.36,.68,9,c.white);eyes(.4,.33,.12,.07);const o=Pt(0,.28,.32);cone(0,.2,.42,.08,.1,5,hex('#e07a35'));box(0,.26,.44,.07,.07,.26,hex('#e07a35'));cyl(0,.62,0,.3,.05,9,INK);cyl(0,.64,0,.2,.32,9,INK)}}});
-const HIP=.78,PART={};
+const HIP=.78,PART={},L1=.39,L2=.39,A1=.33,A2=.31,MUTE=new Set(['todorac','vule','zver','bezimeni','diver','snow','guard','doll']);
+/* dve kosti: lakat i koleno se savijaju, a šaka i stopalo ostaju otprilike gde je poza htela */
+const limbs=(p,T,B,r,out)=>{for(const[s,a]of[[-1,r.l],[1,r.r]]){const e=a[2]??(a[0]<-2.2?.45:.62),U=mul(T,M([s*p.w,.66,0],0,a[0]+e*.5,s*a[1]));out.push([p.armU,U],[p.armF,mul(U,M([0,-A1,0],0,-e))])}
+ if(!p.legU)return 0;const g=r.legs||[[0,.04],[0,.04]],dp=max(...g.map(([h,k])=>L1*cos(h)+L2*cos(h+k))),d=HIP-dp;g.forEach(([h,k],i)=>{const U=mul(B,M([(i?1:-1)*p.hx,HIP-d,0],0,h,(i?1:-1)*(r.wide||.02)));out.push([p.legU,U],[p.legF,mul(U,M([0,-L1,0],0,k))])});return d};
+/* treptaj, pogled i usta: svako u svom ritmu */
+const sqz=(y,k,x=0)=>new Float32Array([1,0,0,0,0,k,0,0,0,0,1,0,x,y*(1-k),0,1]);
+const face=(id,p,t,H,talk,out,wide=0)=>{const s=id.length*1.7+id.charCodeAt(0);if(p.eyes){const u=(t+s)%(2.7+s%1.9),b=u<.16?abs(u-.08)/.08:1,g=sin(Math.floor((t+s)*.6)*2.3)*.022;out.push([p.eyes,mul(H,sqz(p.ey,max(.1,b*(1+wide)),g))])}if(p.mouth&&talk){const m=talk>1?1.5:.25+.95*abs(sin(t*9.3+s)*sin(t*5.1));out.push([p.mouth,mul(H,sqz(p.my,m))])}};
+/* kako ko hoda: brzina, korak, koleno, zamah ruku, nagib, ljuljanje */
+const GAIT={todorac:[6,.5,.7,.5,.1,.05],promaja:[9.5,.62,1.1,.8,.16,.03],roga:[7,.4,.6,.35,.2,.09],ajvar:[6.2,.56,.5,.25,-.06,.02],drekavka:[10.5,.5,1.1,.2,.12,.05],moruna:[7,.5,.8,.6,.02,.08],mrak:[5.6,.38,.5,.3,.22,.1],kvar:[9,.5,.9,.55,.14,.04],bezimeni:[5,.42,.45,.3,0,.07],vule:[7.6,.6,.9,.6,.2,.04],zver:[7,.75,.9,.9,.45,.08],dubina:[5.4,.48,.6,.45,-.04,.12],radoje:[6,.42,.6,.4,.1,.07]},WALK=[8,.52,.85,.6,.05,.05];
+/* udarac u obračunu: zamah, pa iskorak ka protivniku, pa nazad */
+const HIT={id:'',t:-1e9},BLOW={todorac:2,mrak:1,bezimeni:2,vule:1,zver:2,dubina:2,kvar:1,ajvar:1,osma:2};
+const blow=(id,r)=>{const u=(performance.now()-HIT.t)/620;if(HIT.id!=id||u>=1||u<0)return;const w=u<.28?u/.28:0,h=u<.28?0:u<.42?(u-.28)/.14:max(0,1-(u-.42)/.58),k=BLOW[id]||0;r.z+=-.25*w+(k?1.5:.5)*h;r.lean+=-.22*w+.42*h;r.nod-=.15*h;
+ if(k==2){r.l=[-2.9*w-1.25*h,.1,.9*w+.1];r.r=[-2.9*w-1.25*h,.1,.9*w+.1]}else if(k==1){r.r=[.9*w-1.6*h,.05,1.6*w+.05];r.l=[-.9,-.1,1.4];r.turn-=.4*w}else r.l=r.r=[-.8*w-1.6*h,.3*w-.05,1.4*w+.1];r.legs=[[-.7*h-.1,.5*h+.1],[.5*h,.25*h+.1]]};
 function partsOf(id){if(PART[id])return PART[id];const f=F[id],w=.36*f.w,L=.15*Math.sqrt(f.w),mk=g=>{const d=own(g);return{m:mesh(d,[3,3,3,1]),n:d.length/10}};
  const tent=sit=>{for(let i=0;i<8;i++){const a=(i+.5)/8*TAU,r=.42;tap(cos(a)*.14,-.4,sin(a)*.14,.2,.46,.2,.24,.24,f.leg);const y=sit?-.5:-HIP;tap(cos(a)*r,y,sin(a)*r,.2,HIP-.34,.2,.17,.17,f.leg,-cos(a)*.26,-sin(a)*.26);blob(cos(a)*(r+.16),y+.08,sin(a)*(r+.16),.09,.16,6,f.leg)}};
  return PART[id]={
  legs:mk(()=>{if(f.squid)return tent();if(f.skirt){tap(0,-HIP+.12,0,.74*f.w,HIP-.1,.62,.46*f.w,.36,f.skirt);for(const x of[-.14,.14])box(x,-HIP,.1,.16,.14,.32,f.shoe);return}for(const x of[-L,L]){box(x,-HIP,0,.19*Math.sqrt(f.w),HIP,.22,f.leg);box(x,-HIP,.06,.21*Math.sqrt(f.w),.13,.36,f.shoe)}}),
  sit:mk(()=>{if(f.squid)return tent(1);if(f.skirt)tap(0,-.4,.3,.66*f.w,.52,.7,.5*f.w,.6,f.skirt,0,-.08);for(const x of[-L,L]){if(!f.skirt){box(x,-.08,.26,.2*Math.sqrt(f.w),.2,.62,f.leg);box(x,-.5,.48,.18*Math.sqrt(f.w),.5,.2,f.leg)}box(x,-.5,.56,.2*Math.sqrt(f.w),.13,.36,f.shoe)}}),
- torso:mk(f.torso),head:mk(f.head),
- arm:mk(()=>{tap(0,-.4,0,.15,.44,.17,.19,.2,f.arm);tap(0,-.64,0,.13,.26,.15,.15,.17,f.arm);blob(0,-.7,0,.09,.18,6,f.hand)}),
+ torso:mk(f.torso),...(()=>{EYE=null;const head=mk(f.head),E=EYE||[];EYE=null;const y=E[0]?.[0]??.3,z=E[0]?.[1]??.27;return{head,...(E.length?{eyes:mk(()=>E.forEach(eyeBox)),ey:y+.04}:{}),...(MUTE.has(id)?{}:{mouth:mk(()=>box(0,y-.215,z+(id=='dubina'?.075:.03),.13,.1,.05,hex('#5a1f1c'))),my:y-.12})}})(),
+ armU:mk(()=>{blob(0,-.09,0,.115,.22,7,f.arm);tap(0,-A1-.03,0,.145,A1+.06,.165,.19,.2,f.arm)}),
+ armF:mk(()=>{blob(0,-.075,0,.085,.15,6,f.arm);tap(0,-A2+.06,0,.125,A2-.05,.145,.15,.17,f.arm);tap(0,-A2+.03,0,.15,.07,.17,.15,.17,f.arm.map(v=>v*.7));blob(0,-A2-.07,.0,.09,.18,6,f.hand);box(.0,-A2-.02,.075,.05,.09,.05,f.hand)}),
+ ...(f.squid||f.skirt?{}:(()=>{const q=Math.sqrt(f.w);return{hx:L,legU:mk(()=>{blob(0,-.1,0,.12*q,.2,6,f.leg);tap(0,-L1-.02,0,.18*q,L1+.04,.2,.215*q,.25,f.leg)}),legF:mk(()=>{blob(0,-.08,.01,.1*q,.17,6,f.leg);tap(0,-L2+.04,0,.165*q,L2-.02,.18,.18*q,.2,f.leg);box(0,-L2,.06,.21*q,.13,.36,f.shoe)})}})()),
  ...(f.extra=='scarf'?{scarf:mk(()=>{for(let i=0;i<4;i++)tap(.16+i*.22,-.06+sin(i*1.4)*.05,-.02,.24,.16,.03,.24,.03,i%3==2?c.red:c.paper)})}:{}),w}}
 /* mesta u sobi: x, z, okret, visina sedišta (0 stoji), šta radi, ugao kamere u razgovoru */
 const SPOT={radoje:[-5.5,-4.35,.12,.62,'desk'],osma:[-3.35,-4.5,-.55,0,'plug'],promaja:[-1.35,-4.75,.5,0,'lean'],bezimeni:[2.05,-4.8,-.12,0,'guard',.24],drekavka:[-1.9,-.72,.2,.52,'shy'],vule:[.05,-.72,-.15,.52,'sofa'],roga:[-4.05,.75,.95,.52,'knit'],mrak:[2.05,.95,-.95,.55,'mug'],ajvar:[-6.35,2.3,-1.05,0,'cook',.4],soljana:[-3.05,4.35,-.75,.55,'calm'],dubina:[-5.55,4.75,.75,.6,'pipe'],moruna:[.35,3.95,-.35,.16,'tub'],todorac:[2.2,4.85,-.12,0,'lift'],kvar:[3.15,2.5,.95,0,'fix',.02]};
@@ -198,7 +213,7 @@ function act(id,k,t,s,B,put){const a=sin(t*1.4+id.length),r={lean:0,turn:sin(t*.
  if(s.talk==id){/* gleda u tebe */let d=(s.face||0)-SPOT[id][2];d-=TAU*Math.round(d/TAU);r.turn=max(-1,min(1,d));r.nod=.02+(s.voice?sin(t*11)*.045:0);if(id!='bezimeni'&&!/desk|knit|lift|mug|pipe/.test(k))r.r=[-1.1+sin(t*2.3)*.18,.25]}
  return r}
 function person(id,t,s,out){const f=F[id],p=partsOf(id),[x,z,rot,seat,k]=SPOT[id],hip=seat?seat/f.k:HIP,B=model([x,0,z],rot,f.k),put=(q,v,y=0,xr=0,zr=0)=>out.push([q,mul(B,M([v[0],hip+v[1],v[2]],y,xr,zr))]),r=act(id,k,s.calm?1.2:t,s,B,put),br=sin(t*1.7+x)*.012,T=mul(B,M([0,hip+br,0],0,r.lean));
- out.push([seat&&k!='tub'?p.sit:p.legs,mul(B,M([0,k=='tub'?hip-.35:hip,0]))],[p.torso,T],[p.head,mul(T,M([0,.76,.01],r.turn,r.nod,0))]);out.push([p.arm,mul(T,M([-p.w,.66,0],0,r.l[0],-r.l[1]))],[p.arm,mul(T,M([p.w,.66,0],0,r.r[0],r.r[1]))]);
+ const H=mul(T,M([0,.76,.01],r.turn,r.nod,0));out.push([p.torso,T],[p.head,H]);if(seat||!p.legU)out.push([seat&&k!='tub'?p.sit:p.legs,mul(B,M([0,k=='tub'?hip-.35:hip,0]))]);limbs(seat?{...p,legU:null}:p,T,B,r,out);face(id,p,s.calm?1:t,H,s.talk==id&&s.voice?1:0,out);
  if(p.scarf)for(const o of[0,1])out.push([p.scarf,mul(T,M([.08,.66-o*.1,.12],.7+sin(t*2.6+o)*.3,0,.1+sin(t*4+o*1.3)*.16,.9-o*.2))]);
  if(id=='mrak'){/* senka ima svoj život */const P=props(),X=3.1+sin(t*.23)*.2,w=sin(t*.31)>.15?PI-.35+sin(t*6)*.3:.12,S=model([X,0,-5.86],0,1.35);out.push([P.shade,S,1],[P.shArm,mul(S,M([.36,1.44,0],0,0,w)),1],[P.shArm,mul(S,M([-.36,1.44,0],0,0,-.12)),1])}}
 
@@ -207,31 +222,31 @@ function person(id,t,s,out){const f=F[id],p=partsOf(id),[x,z,rot,seat,k]=SPOT[id
 const TRADE={todorac:'push',promaja:'blow',roga:'talk',ajvar:'bow',drekavka:'scream',moruna:'spell',mrak:'look',kvar:'fix',bezimeni:'guard',vule:'sniff',zver:'maul',osma:'stamp',dubina:'haul',soljana:'calm'};
 const MOVE={
  stand:(t,r)=>{r.turn=sin(t*.6)*.4},
- push:(t,r)=>{const q=sin(t*3.2);r.l=r.r=[-1.45+q*.1,-.05];r.lean=.38+q*.08;r.z=max(0,q)*.12;r.nod=-.25},
- blow:(t,r)=>{const q=max(0,sin(t*1.8));r.lean=-.18+q*.5;r.nod=-.2+q*.1;r.l=r.r=[-.6-q*1.4,.45-q*.35]},
- talk:(t,r)=>{r.r=[-1.5+sin(t*4)*.35,.2];r.l=[-.7+sin(t*2.3)*.2,.25];r.nod=sin(t*4)*.07;r.lean=.06},
+ push:(t,r)=>{const q=sin(t*3.2);r.l=r.r=[-1.45+q*.1,-.05];r.lean=.38+q*.08;r.z=max(0,q)*.12;r.nod=-.25;r.legs=[[-.75,.75],[.45+q*.06,.2]]},
+ blow:(t,r)=>{const q=max(0,sin(t*1.8));r.lean=-.18+q*.5;r.nod=-.2+q*.1;r.l=r.r=[-.6-q*1.4,.45-q*.35];r.legs=[[-.35-q*.2,.4+q*.2],[.3+q*.1,.1]]},
+ talk:(t,r)=>{r.r=[-1.5+sin(t*4)*.35,.2];r.l=[-.7+sin(t*2.3)*.2,.25];r.nod=sin(t*4)*.07;r.lean=.06;r.r[2]=1.1+sin(t*4)*.4;r.l[2]=1.2},
  bow:(t,r)=>{const q=max(0,sin(t*1.3))**2;r.lean=q*.62;r.r=[-.5-q*.9,.75];r.l=[.2,.1];r.nod=q*.2},
  scream:(t,r)=>{const q=sin(t*1.5)>.1?1:0,k=q*sin(t*40)*.03;r.l=r.r=[-.4-q*2,.35+q*.35];r.nod=-.1-q*.3;r.roll=k;r.lean=-q*.12},
  spell:(t,r)=>{r.l=[-1.6+sin(t*1.7)*.4,.5+cos(t*1.7)*.3];r.r=[-1.6-sin(t*1.7)*.4,.5-cos(t*1.7)*.3];r.lean=sin(t*1.7)*.08;r.nod=-.08},
  look:(t,r)=>{r.r=[-1.7,-.15];r.l=[-.5,-.1];r.lean=.3+sin(t*.8)*.12;r.turn=sin(t*.9)*.5;r.nod=.15},
- fix:(t,r)=>{const q=sin(t*7)*(sin(t*.9)>-.4?1:0);r.r=[-1.4+q*.22,0];r.l=[-1.2,-.1];r.lean=.22;r.nod=.12},
+ fix:(t,r)=>{const q=sin(t*7)*(sin(t*.9)>-.4?1:0);r.r=[-1.4+q*.22,0];r.l=[-1.2,-.1];r.lean=.22;r.nod=.12;r.legs=[[-1.1,1.5],[-.1,1.35]]},
  guard:(t,r)=>{r.l=[-1.1,.35];r.r=[-1.1,.35];r.turn=sin(t*.7)*.3;r.lean=.05},
- sniff:(t,r)=>{r.lean=.72+sin(t*5)*.05;r.turn=sin(t*2)*.6;r.nod=-.35;r.l=r.r=[-.9,.15];r.y=-.12},
- maul:(t,r)=>{const q=sin(t*4.2),a=max(0,q),b=max(0,-q);r.lean=.42+abs(q)*.12;r.r=[-.7-a*1.7,.5-a*.6];r.l=[-.7-b*1.7,.5-b*.6];r.nod=-.35;r.turn=q*.3;r.y=abs(q)*.06},
+ sniff:(t,r)=>{r.lean=.72+sin(t*5)*.05;r.turn=sin(t*2)*.6;r.nod=-.35;r.l=r.r=[-.9,.15];r.legs=[[-.9,1.2],[-.3,1.1]]},
+ maul:(t,r)=>{const q=sin(t*4.2),a=max(0,q),b=max(0,-q);r.lean=.42+abs(q)*.12;r.r=[-.7-a*1.7,.5-a*.6];r.l=[-.7-b*1.7,.5-b*.6];r.nod=-.35;r.turn=q*.3;r.legs=[[-.6-q*.25,.7],[-.6+q*.25,.7]]},
  stamp:(t,r)=>{r.r=[-1.2-max(0,sin(t*6))*.9,.05];r.l=[-1.2-max(0,-sin(t*6))*.9,.05];r.nod=.12},
- haul:(t,r)=>{const q=sin(t*2);r.l=r.r=[-1.3+q*.3,-.2];r.lean=-.25-q*.16;r.nod=.1},
+ haul:(t,r)=>{const q=sin(t*2);r.l=r.r=[-1.3+q*.3,-.2];r.lean=-.25-q*.16;r.nod=.1;r.legs=[[-.7,.5],[-.25,.9]]},
  calm:(t,r)=>{r.l=r.r=[-1.25+sin(t*1.4)*.12,.12];r.nod=.05;r.lean=.05},
- cheer:(t,r)=>{const q=abs(sin(t*4.4));r.l=[-2.7,.25+q*.2];r.r=[-2.7,.25+(1-q)*.2];r.y=q*.34;r.nod=-.18;r.turn=sin(t*2)*.3},
+ cheer:(t,r)=>{const q=abs(sin(t*4.4));r.l=[-2.7,.25+q*.2];r.r=[-2.7,.25+(1-q)*.2];r.y=q*.34;r.nod=-.18;r.turn=sin(t*2)*.3;r.legs=[[-.5*q,1*q+.05],[-.3*q,.8*q+.05]]},
  sad:(t,r)=>{r.lean=.26;r.nod=.42;r.l=r.r=[-.32,-.02];r.turn=sin(t*.7)*.12},
- scare:(t,r)=>{r.l=[-2.5+sin(t*12)*.2,.5];r.r=[-2.5-sin(t*12)*.2,.5];r.y=abs(sin(t*9))*.12;r.turn=sin(t*7)*.4},
+ scare:(t,r)=>{r.l=[-2.5+sin(t*12)*.2,.5];r.r=[-2.5-sin(t*12)*.2,.5];r.y=abs(sin(t*9))*.12;r.turn=sin(t*7)*.4;r.legs=[[-.3,.5],[.1,.35]]},
  argue:(t,r)=>{r.r=[-1.5+sin(t*6)*.5,.15];r.l=[-.2,.35];r.nod=sin(t*6)*.12;r.lean=.12},
- dance:(t,r)=>{r.l=[-1.6,.9+sin(t*4)*.3];r.r=[-1.6,.9-sin(t*4)*.3];r.y=abs(sin(t*4))*.16;r.roll=sin(t*4)*.12;r.turn=sin(t*2)*.4},
- walk:(t,r)=>{const q=sin(t*8);r.l=[q*.6,.08];r.r=[-q*.6,.08];r.y=abs(q)*.09;r.roll=q*.06},
+ dance:(t,r)=>{r.l=[-1.6,.9+sin(t*4)*.3];r.r=[-1.6,.9-sin(t*4)*.3];r.y=abs(sin(t*4))*.1;r.roll=sin(t*4)*.12;r.turn=sin(t*2)*.4;const q=sin(t*4);r.legs=[[-.8*max(0,q),1.3*max(0,q)+.1],[-.8*max(0,-q),1.3*max(0,-q)+.1]]},
+ walk:(t,r,id)=>{const[v,st,kn,ar,le,ro]=GAIT[id]||WALK,w=t*v,q=sin(w),c=cos(w);r.l=[q*ar-.1,.08,.55+max(0,-q)*.5];r.r=[-q*ar-.1,.08,.55+max(0,q)*.5];r.lean=le;r.roll=q*ro;r.legs=[[-q*st,.12+kn*max(0,c)],[q*st,.12+kn*max(0,-c)]]},
  raise:(t,r)=>{r.r=[-2.4+sin(t*1.2)*.08,.1];r.l=[-.2,.15];r.nod=-.1},
  clap:(t,r)=>{const q=abs(sin(t*9))*.3;r.l=r.r=[-1.35,-.1-q*.4];r.nod=.05},
  wave:(t,r)=>{r.r=[-2.7,.3+sin(t*7)*.3];r.turn=sin(t)*.2}};
-function figure(id,t,k,B0,out){const f=F[id],p=partsOf(id),r={lean:0,turn:0,nod:sin(t*1.4)*.03,l:[-.05,.1],r:[-.05,.1],y:0,z:0,roll:0};(MOVE[k]||MOVE.stand)(t,r);const br=sin(t*1.7+id.length)*.012,B=mul(B0,M([0,r.y,r.z],0,0,r.roll,f.k)),T=mul(B,M([0,HIP+br,0],0,r.lean));
- out.push([p.legs,mul(B,M([0,HIP,0]))],[p.torso,T],[p.head,mul(T,M([0,.76,.01],r.turn,r.nod,0))],[p.arm,mul(T,M([-p.w,.66,0],0,r.l[0],-r.l[1]))],[p.arm,mul(T,M([p.w,.66,0],0,r.r[0],r.r[1]))]);
+function figure(id,t,k,B0,out){const f=F[id],p=partsOf(id),r={lean:0,turn:0,nod:sin(t*1.4)*.03,l:[-.05,.1],r:[-.05,.1],y:0,z:0,roll:0};(MOVE[k]||MOVE.stand)(t,r,id);blow(id,r);const br=sin(t*1.7+id.length)*.012,B=mul(B0,M([0,r.y,r.z],0,0,r.roll,f.k)),g=r.legs,dn=p.legU&&g?HIP-max(...g.map(([h,q])=>L1*cos(h)+L2*cos(h+q))):0,T=mul(B,M([0,HIP+br-dn,0],0,r.lean)),H=mul(T,M([0,.76,.01],r.turn,r.nod,0));
+ out.push([p.torso,T],[p.head,H]);if(!p.legU)out.push([p.legs,mul(B,M([0,HIP,0],0,k=='walk'?sin(t*8)*.12:0,k=='walk'?sin(t*4)*.05:0))]);limbs(p,T,B,r,out);face(id,p,t,H,/^(talk|argue|raise)$/.test(k)?1:/^(scream|scare|cheer)$/.test(k)?2:0,out,k=='scare'?.5:0);
  if(p.scarf)for(const o of[0,1])out.push([p.scarf,mul(T,M([.08,.66-o*.1,.12],.7+sin(t*2.6+o)*.3,0,.1+sin(t*4+o*1.3)*.16,.9-o*.2))])}
 
 /* ---------- kadar / the frame ---------- */
@@ -263,6 +278,6 @@ function frame(dt,s,w,h,cv,mx,my){T+=dt;W=w;H=h;const now=performance.now(),ente
 const sparks=[],to=p=>{if(!VP)return[0,0];const m=VP,w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];return[((m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12])/w*.5+.5)*W,(.5-(m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13])/w*.5)*H]};
 /* senke za druge male prizore: isti postupak, druga svetlost */
 function cast(list,lm){if(!tex)shadowTex();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,N,N);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(P.s.p);for(const[q,m]of list){gl.uniformMatrix4fv(P.s.u('uL'),false,mul(lm,m));gl.bindVertexArray(q.m.a);gl.drawArrays(gl.TRIANGLES,0,q.n)}return tex}
-return{frame,cast,figure,TRADE,F,MOVE,/* na uspravnom telefonu soba se razgleda prevlačenjem */hold(on){drag=on;if(on)glide=0},slide(px){if(ppu)off-=px/ppu},/* glava osobe, ugao ili mačka u pikselima ekrana */at:id=>{const p=SPOT[id];return id=='cat'?to([cat.x,.55,cat.z]):p?to([p[0],((p[3]?p[3]/F[id].k:HIP)+1.05)*F[id].k,p[1]]):to(TAG[id])},
+return{frame,cast,strike(id){HIT.id=id;HIT.t=performance.now()},figure,TRADE,F,MOVE,/* na uspravnom telefonu soba se razgleda prevlačenjem */hold(on){drag=on;if(on)glide=0},slide(px){if(ppu)off-=px/ppu},/* glava osobe, ugao ili mačka u pikselima ekrana */at:id=>{const p=SPOT[id];return id=='cat'?to([cat.x,.55,cat.z]):p?to([p[0],((p[3]?p[3]/F[id].k:HIP)+1.05)*F[id].k,p[1]]):to(TAG[id])},
  pet(){cat.pet=2.6;for(let i=0;i<9;i++)sparks.push({p:[cat.x,.7,cat.z],v:[(Math.random()-.5)*1.2,.8+Math.random()*1.1,(Math.random()-.5)*1.2],c:[1,.35,.45],t:0,l:1.3,s:.3,g:.4})},
  shine(k){const p=AIM[k];for(let i=0;i<70;i++){const a=Math.random()*TAU,v=1+Math.random()*3;sparks.push({p:[p[0]+(Math.random()-.5)*2.5,p[1]*.7,p[2]+(Math.random()-.5)*2],v:[cos(a)*v,2+Math.random()*3.5,sin(a)*v],c:[[1,.75,.3],[1,.95,.7],[1,.5,.25]][i%3],t:0,l:.8+Math.random()*.8,s:.35,g:5})}}}};
