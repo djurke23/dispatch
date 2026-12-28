@@ -310,7 +310,7 @@ const { problems, images } = run(() => {
       ok(!/undefined|NaN|\bnull\b|\.\.|  /.test(h), 'news text: ' + k + ' ' + (/.{30}(undefined|NaN|null|\.\.|  ).{20}/s.exec(h) || [])[0]); G.paper.lead.head.forEach(x => ok(x && x.length < 110, 'news headline: ' + k + ' ' + x)); }
     S = fresh(); newGame(1, 0); G.paper = makePaper(false); ok(!/undefined/.test(say()), 'empty paper'); newGame(0, 2); G.queue = []; jot(1, 'zmaj1', ['roga']); jot(1, 'zmaj3', ['roga', 'todorac']); jot(0, 'koza', ['promaja']); G.trust = 4; finish(true); ok(V.t == 'news' && S.issue == 1 && G.paper.img == 'zmaj' && G.paper.items.length == 1, 'paper after a shift'); ACT.toend(); ok(V.t == 'end' && V.win, 'no result after the paper'); }
   S = fresh(); G = null; V = { t: 'menu' };
-  return { problems, images: ['svraka-full', 'obrad-full', 'radoje-full', 'nona-full', ...ALL.flatMap(i => [i, i + '-full']), ...Object.keys(POSE).flatMap(p => POSE[p].map(i => i + '-' + p)), ...new Set(Object.keys(CALL).map(PIC).filter(Boolean))] };
+  return { problems, images: [...SHOTS, 'svraka-full', 'obrad-full', 'radoje-full', 'nona-full', ...ALL.flatMap(i => [i, i + '-full']), ...Object.keys(POSE).flatMap(p => POSE[p].map(i => i + '-' + p)), ...new Set(Object.keys(CALL).map(PIC).filter(Boolean))] };
 });
 // what every call looks like in 3D: a row of known actions, things and people, and no broken numbers in the shapes
 for (const f of ['room', 'deeds', 'desk']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });

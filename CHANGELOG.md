@@ -2,6 +2,11 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.45.0: Nova lica
+- Naslikane siluete za četiri pozivaoca i svih šest osumnjičenih.
+- Sedam likova ima posebnu sliku dok razgovaraju sa tobom.
+- Vukodlak i Karakondžula su sada naslikani, a i Soljana ima umornu sliku.
+
 ## 0.44.0: Dva sveta i znakovi
 - **Svaki svet ima svoju mapu.** Svet 1 je Tmurovac sa 15 smena, svet 2 je Suvi Zaton sa 5. Između njih ideš strelicama ili prevlačenjem, a drugi svet možeš da pogledaš i dok je zaključan.
 - **Znakovi na pozivima:** odmah se vidi da li je napad, spasavanje, kvar, razgovor, potera, čudo ili lična misija. Mala slušalica znači da možeš da postaviš pitanja.
