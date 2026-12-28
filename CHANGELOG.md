@@ -2,6 +2,10 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.58.1: Planina na stolu
+
+- Kad te čeka Svet 3, na radnom stolu umesto brodića stoji mala planina.
+
 ## 0.58.0: Svet 3, Krivo Nebo
 
 - Novi svet na planini: snežno selo iznad oblaka, sa žičarom koja vozi, zvezdarnicom, skakaonicom, zaleđenim jezerom i zvezdama koje su popadale po sokacima.
