@@ -2,6 +2,17 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.73.0: Svi izvajani
+
+- Svi likovi imaju novi, izvajan izgled kao Ajvar i Vuletova zver: ceo tim, Hush, Radoje i Svraka. Vidi se u Timu, bazi, trafici, na mapi, u izlascima i u filmovima.
+- Kape, šalovi i boje odela iz garderobe stoje na novim likovima, a svoja kapa ili šal se sklone kad obučeš kupljeno.
+- Izbačen je pikselni izgled i dugme za biranje izgleda.
+- U razgovoru u bazi niko više ne sedi ispred onoga s kim pričaš.
+- Natpisi soba u bazi se više ne preklapaju.
+- Sneg pod lampama više ne blješti, pa se vidi šta tim radi.
+- U uvodu oblačić više ne pokriva petougao na manjim telefonima.
+- Novi plakati u bioskopu.
+
 ## 0.72.0: Odd Hours
 - **Igra se sada zove Odd Hours.** Gradić na engleskom je Gloomford, a na srpskom ostaje Tmurovac. Tvoj napredak ostaje isti.
 - **Novi član tima: Tihomir (na engleskom Hush).** Ogroman i vrlo tih jeti čeka kod žičare u svetu 3. Staje ispred tima i prima povrede umesto drugih, ali korača polako i ne podnosi vrućinu. Ima svoju moć, talente, ličnu misiju, razgovore, izlaske i pozornicu.

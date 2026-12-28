@@ -378,9 +378,10 @@ const { problems, images } = run(() => {
   return { problems, images: [...SHOTS, 'svraka-full', 'obrad-full', 'radoje-full', 'nona-full', 'vedran-full', ...ALL.flatMap(i => [i, i + '-full']), ...Object.keys(POSE).flatMap(p => POSE[p].map(i => i + '-' + p)), ...new Set(Object.keys(CALL).map(PIC).filter(Boolean))] };
 });
 // what every call looks like in 3D: a row of known actions, things and people, and no broken numbers in the shapes
-for (const id of /LKS=new Set\(\[([^\]]*)/.exec(readFileSync(at('js/room.js'), 'utf8'))[1].match(/\w+/g)) {
+for (const id0 of /LKS=new Set\(\[([^\]]*)/.exec(readFileSync(at('js/room.js'), 'utf8'))[1].match(/\w+/g)) for (const id of [id0, id0 + '-m']) {
   const f = at(`models/${id}.bin`); if (!existsSync(f)) throw new Error('no sculpted figure: ' + id);
-  const b = gunzipSync(readFileSync(f)), n = b.readUInt32LE(0), h = JSON.parse(b.subarray(4, 4 + n)); for (const k of ['torso', 'head', 'armU', 'armF', 'armFL', 'legU', 'legF', 'eyes', 'lid']) if (!(h.p[k]?.[1] > 0)) throw new Error(`sculpted ${id} has no ${k}`);
+  const b = gunzipSync(readFileSync(f)), n = b.readUInt32LE(0), h = JSON.parse(b.subarray(4, 4 + n)); for (const k of ['torso', 'head', 'armU', 'armF', 'armFL', 'eyes', ...(h.p.legs ? ['legs', 'sit'] : ['legU', 'legF'])]) if (!(h.p[k]?.[1] > 0)) throw new Error(`sculpted ${id} has no ${k}`);
+  if (!Array.isArray(h.at) || !(h.w > 0) || !(h.hs > 0)) throw new Error('sculpted figure without its joints: ' + id);
   if (b.length != Math.ceil((4 + n) / 4) * 4 + h.nv * 16 + h.ni * 4 && b.length != 4 + n + h.nv * 16 + h.ni * 4) throw new Error('a cut-off figure: ' + id);
 }
 for (const f of ['figura', 'room', 'deeds', 'kulise', 'desk', 'roba', 'stall', 'gadget', 'street', 'kutak', 'dolina']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });

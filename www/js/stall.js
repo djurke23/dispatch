@@ -70,7 +70,7 @@ function frame(dt,s,w,h,cv){T+=dt;const t=s.calm?1.4:T,R=s.rect,fr=T-last>.4,k=s
  const pay=s.pay&&!s.calm&&hop<2,dr=pay?ease(hop/.25)*(1-ease((hop-1.45)/.3)):0;list.push([part('drawer'),M([1.58,1.045,.46+dr*.26])]);if(pay)for(let i=0;i<6;i++){const u=(hop-.15-i*.13)/.6;if(u>0&&u<1)list.push([part('coin'),M([mix(.2+i*.08,1.58,u),mix(.7,1.12,u)+sin(u*PI)*.85,mix(3,.72,u)],t*3+i,hop*14+i)])}
  /* ptica na kasi: gleda okolo, kljuca i cupne kad se nešto proda */
  const jp=max(0,1-hop/.7),pk=max(0,sin(t*.9))**24,by=1.54+abs(sin(jp*PI*2))*.25,B=mul(M([1.6,by,.33],-.5+sin(t*.31)*.3),M([0,0,0],0,pk*.7));list.push([part('bird'),B],[part('rep'),mul(B,M([0,.2,-.04],0,-.25+sin(t*2.1)*.14))],[part('beak'),mul(B,M([0,.32,.07],sin(floor(t*.8)*2.7)*.8,pk*.5))]);
- room.figure('svraka',t,s.md||'bleji',model([-1.28,.62,.58],.24),list);
+ room.look=1;room.figure('svraka',t,s.md||'bleji',model([-1.28,.62,.58],.24),list);room.look=0;
  const sh=cast(list,4.6,[3.4,11,9]);paint(list,0,cv,VP,eye,sh,[[[-1.5,2.55,1.7],[1,.7,.36],1.9-zoom*.5,.12],[[1.5,2.55,1.7],[1,.7,.36],1.7-zoom*.8,.12],[[0,2.3,-.5],[1,.72,.42],1.5,.16],[[-3,2.6,4],[.5,.62,1],1.3,.05],[[1,1.8,4.6],[1,.88,.76],1.3-zoom*.45,.06],[[.35,2.3,1.5],[1,.84,.6],.8-zoom*.35,.5]],t,[.62,.58,.62],[.2,.19,.28]);
  for(const[x,y,z]of[[-1.5,2.7,1.35],[.5,2.84,.25],[1.5,2.7,1.35]])px([x,y,z],[.5,.3,.11],0,1);if(zoom>.05)px([hero[0],hero[1]+.4,hero[2]-.5],[.42,.27,.1].map(v=>v*zoom),0,2.1);
  if(!s.calm)for(let i=0;i<12;i++){const u=(t*.07+i/12)%1;px([sin(i*2.3+t*.2)*1.9,.8+u*2.2,.9+cos(i*1.7)*.6],[1,.75,.4].map(v=>v*.3*sin(u*PI)),0,.06)}

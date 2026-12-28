@@ -727,9 +727,6 @@ img.cll{background:#141a33;object-position:50% 20%}.who2 img.cll,.su img.cll{fil
 #ov[data-v=shop]{background:linear-gradient(#060a1500 44%,#060a15d9 66%,#060a15f2)}@media(min-width:860px),(orientation:landscape){#ov[data-v=shop]{background:linear-gradient(90deg,#060a1500 38%,#060a1599)}}
 
 /* proba izgleda: sada, novo, pikseli */
-.lks{position:absolute;left:50%;bottom:10px;translate:-50% 0;display:flex;gap:2px;padding:4px;border-radius:24px;background:#0c1328e6;box-shadow:0 0 0 1.5px #d9a44188,0 8px 20px #0009;z-index:3}body .stage .lks button{position:static;translate:none;width:auto;height:auto;min-height:40px;margin:0;padding:8px 15px;border-radius:20px;background:none;box-shadow:none;border:0;color:#d5dbee;font:700 calc(15px*var(--z,1))/1.1 Figtree;white-space:nowrap}body .stage .lks button.on{background:#ffc766;color:#22160c}
-@media(orientation:landscape),(min-width:860px){.stage:has(>.zbt)>.lks{bottom:62px}}
-@media(max-width:859px) and (orientation:portrait){body .stage>.lks{bottom:auto;top:8px}}
 /* trafika: dva reda robe staju i na male ekrane */
 .kiosk .goods+.gnx+.acts2,.kiosk .goods+.acts2{position:sticky;bottom:0;z-index:2}
 @media(max-height:760px) and (orientation:portrait){.k3{grid-template-rows:minmax(150px,1fr) auto!important;padding-block:8px}.k3 .kb{gap:6px}.k3 .bub{padding:7px 12px;gap:4px}.k3 .bub .mini{width:30px;height:30px}.k3 .bub p{font-size:calc(15.5px*var(--z,1));line-height:1.28}.bub .gin small{font-size:calc(15px*var(--z,1));line-height:1.25}.gin{padding-top:5px}.gin b{font-size:calc(17px*var(--z,1))}.goods{gap:4px 6px}.gt{padding:4px 2px;gap:1px}.gt .gd{width:30px;height:30px;padding:1px}.kiosk .acts2 .btn{min-height:44px}}
