@@ -1,0 +1,19 @@
+// Povratak: kad je posao gotov, ekipa se sama vraća, a ishod stigne kao kartica. Dodir na karticu otvara ceo izveštaj.
+// Coming home: when a job is done the team drives back on its own and the outcome arrives as a card. Tap it for the full report.
+let cards=[],cardOn=null,cardT=0,lvWait=[];
+const CARDT=4.6;
+/* ovi ishodi zaslužuju ceo ekran: prvi posao u igri, protivnici i lične misije */
+const bigEnd=c=>!!G.tut||BOSS.test(c.k)||!!own(c.k);
+function settle(c){if(bigEnd(c)){/* veliki ishod čeka da se zatvori ono što igrač upravo radi */if(V.t=='')show(resolve(c));else if(V.t=='bot')resolve(c);else c.t=.4;return}
+ const R=resolve(c);if(R.lv?.length)lvWait=[...new Set([...lvWait,...R.lv])];G.hold=2.4;cards.push(R)}
+const cardLine=R=>{const s=tr(CALL[R.k].x[R.win?2:3]),m=s.match(/^.{20,}?[.!?](?=\s|$)/);return m?m[0]:s};
+const cardHTML=R=>`<button class="bk ${R.win?'ok':'no'}" data-rep="1" aria-label="${_('Ceo izveštaj','Full report')}"><span class="bkc">${R.crew.map(i=>photo(i)).join('')}</span><span class="bkt"><b>${tr(CALL[R.k].x[0])}</b><small>${cardLine(R)}</small></span><span class="stamp ${R.win?'ok':'no'}">${R.win?_('Rešeno!','Solved!'):_('Nije uspelo','It didn’t work')}</span>${R.lv.length?`<em>${_('Novi nivo','Level up')}: ${R.lv.map(i=>nm(i)).join(', ')}</em>`:''}<i></i></button>`;
+function cardTick(dt){const e=$('#back');if(!G||G.over||G.prac){if(cardOn||cards.length||lvWait.length){cards=[];cardOn=null;lvWait=[]}e.classList.remove('on');return}
+ /* dok je otvoren neki prozor, kartica čeka ispod */
+ if(V.t){return}
+ if(cardOn){cardT-=dt;if(cardT<=.35)e.classList.remove('on');if(cardT<=0)cardOn=null;return}
+ if(cards.length&&cutT<=0){const R=cardOn=cards.shift();cardT=cards.length?CARDT*.6:CARDT;e.innerHTML=cardHTML(R);e.classList.remove('on');e.offsetWidth;e.classList.add('on');W3?.burst(CALL[R.k].loc,R.win);buzz(R.win?'win':'miss');if(R.win){beep(660,.12);beep(990,.2,.1)}else{beep(220,.2);beep(165,.35,.14)}return}
+ if(lvWait.length&&cutT<=0&&!cutQ.length)lvShow(lvWait.splice(0))}
+/* smena se ne završava dok se poslednji ishod ne vidi */
+const cardsOpen=()=>!!(cards.length||lvWait.length||cardOn&&cardT>1.2);
+function cardOpen(){const R=cardOn;if(!R)return;cardOn=null;$('#back').classList.remove('on');const l=R.lv;/* novi nivo se pokazuje posle izveštaja */lvWait=lvWait.filter(i=>!l.includes(i));buzz('tap');show(R)}

@@ -13,6 +13,7 @@
 </head><body data-s="menu">
 <div id="medal" role="status"></div>
 <div id="cut" role="status"></div>
+<div id="back" role="status"></div>
 <div id="boot" aria-hidden="true"><img src="img/logo.png" alt="" width="400" height="400"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="shade" aria-hidden="true"></div>
@@ -30,7 +31,7 @@
 <div id="ov" role="dialog" aria-modal="true" tabindex="-1"></div>
 <script>
 /* Show the logo first, then load the game: building the town keeps the page busy for a moment. */
-(()=>{let on=0;const go=()=>{if(on++)return;for(const f of ['art','data','sea','deep','signs','chat','news','voice','room','deeds','desk','street','post','world','touch','motion','tactics','panels','film','caller','mem','inv','near','night','plus','own','app','hints','manual','sound','game']){const s=document.createElement('script');s.src='js/'+f+'.js';s.async=false;document.body.append(s)}},
+(()=>{let on=0;const go=()=>{if(on++)return;for(const f of ['art','data','sea','deep','signs','chat','news','voice','room','deeds','desk','street','post','world','touch','motion','tactics','panels','film','caller','mem','inv','near','night','plus','own','app','hints','manual','sound','back','game']){const s=document.createElement('script');s.src='js/'+f+'.js';s.async=false;document.body.append(s)}},
  im=document.querySelector('#boot img'),soon=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(go)));
 if(im.complete)soon();else im.onload=im.onerror=soon;setTimeout(go,1000)})();
 </script>

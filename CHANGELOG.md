@@ -2,6 +2,13 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.55.0: Ekipa se sama vraća
+
+- Kad je posao gotov, ekipa odmah kreće nazad. Više ne moraš da pritisneš „✓“.
+- Ishod stigne kao kartica: slike tima, da li je rešeno i jedna rečenica. Dodirni je ako hoćeš ceo izveštaj sa kuglicom i petouglom.
+- Prvi posao u igri, veliki protivnici i lične misije i dalje imaju svoj ekran.
+- Novi nivo se pokaže čim kartica prođe, a smena se ne završava dok ne vidiš poslednji ishod.
+
 ## 0.54.0: Pravi snimci
 
 - Kiša, grmljavina, telefon, motor kombija i koraci sada su pravi snimci, a ne napravljeni zvuci.

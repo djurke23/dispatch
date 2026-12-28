@@ -130,7 +130,7 @@ function step(dt){if(!G||G.over||G.prac)return;G.t+=dt;if(G.tut&&G.n>1){/* dok t
  moonTick(dt);rashTry();if(G.mode==3)cityBy(-dt*(.38+.08*G.lvl)*G.calls.filter(c=>c.s=='wait').length);
  for(const q of[...G.queue])if(q.at<=G.t&&spawn(q))G.queue.splice(G.queue.indexOf(q),1);
  if(!G.calls.length&&G.queue.length&&G.queue[0].at>G.t+4&&G.t>3&&G.mode!=2)G.queue.forEach(q=>q.at-=dt*2);
- for(const c of[...G.calls]){if(!G.calls.includes(c))continue;c.t-=dt;/* poslednjih 10% čekanja je Osmin dodatak */if(c.s=='wait'&&c.t<c.T*.09&&on('osma'))power('osma');if(c.t>0)continue;const C=CALL[c.k];if(c.tel?.lie==2&&c.s=='go'){prankHit(c);continue}if(c.tel?.lie==2&&c.s=='wait'){drop(c);toast(_('Na vezi više nema nikoga. Bila je šala.','Nobody on the line any more. It was a prank.'));if((V.t=='call'||V.t=='tel')&&V.id==c.id)close();continue}
+ for(const c of[...G.calls]){if(!G.calls.includes(c))continue;if(c.s=='done'&&c.t>9&&!G.prac)c.t=1/* stare sačuvane smene */;c.t-=dt;/* poslednjih 10% čekanja je Osmin dodatak */if(c.s=='wait'&&c.t<c.T*.09&&on('osma'))power('osma');if(c.t>0)continue;const C=CALL[c.k];if(c.tel?.lie==2&&c.s=='go'){prankHit(c);continue}if(c.tel?.lie==2&&c.s=='wait'){drop(c);toast(_('Na vezi više nema nikoga. Bila je šala.','Nobody on the line any more. It was a prank.'));if((V.t=='call'||V.t=='tel')&&V.id==c.id)close();continue}
   if(c.s=='wait'&&!G.cry&&on('drekavka')&&!own(c.k)){G.cry=1;c.t=c.T=15;{const o=mate(c);if(o)o.t=o.T=15}power('drekavka');toast(_('Krik za ceo grad: poziv čeka još malo','A Scream for the Whole Town: the call holds on'));beep(880,.3);continue}
   if(c.s=='wait'){const o=mate(c);if(o)pass(c,o);drop(c);jot(0,c.k,[],-1);if(!own(c.k))memo(c.k,0);toast(_('Niko nije stigao: ','Nobody came: ')+tr(C.x[0]));if(!own(c.k)){G.bad++;if(G.miss){G.miss=0;toast(_('Miran glas: grad ti ovo ne zamera','Calm Voice: the town lets this one go'))}else hitTrust();echo(c)}if(!G.mode&&TRACK.includes(c.k))remember(c.k,-1);chain(c.k);beep(170,.3);if((V.t=='call'||V.t=='tel')&&V.id==c.id)close()}
   else if(c.s=='go'){c.s='work';c.t=c.T=5}
@@ -140,6 +140,7 @@ function step(dt){if(!G||G.over||G.prac)return;G.t+=dt;if(G.tut&&G.n>1){/* dok t
   /* bez igrača tim se snalazi sam */
   else if(c.s=='duel'){if(C.ch){c.s='ask';c.asked=1;c.t=c.T=14}else ready(c)}
   else if(c.s=='ask'||c.s=='mini'||c.s=='hack'){if(V.t==c.s&&V.id==c.id)close();ready(c)}
+  else if(c.s=='done')settle(c)
   else c.t=0}
  for(const i of G.team){const h=G.h[i];if(h.s=='back'||h.s=='rest'){h.t-=dt;if(h.t<=0)h.s=='back'?(hero(i,'rest',restT(i,h.hurt?1.8:1)),h.daze=h.tea=h.wet=0):hero(i,'ready',0)}
   if(h.s!='out')mood(i,dt*G.mods.mood*(h.s=='back'?0:.75));
@@ -148,10 +149,10 @@ function step(dt){if(!G||G.over||G.prac)return;G.t+=dt;if(G.tut&&G.n>1){/* dok t
  if(G.off&&G.t>G.off&&V.t==''){const f=G.team.filter(can).sort((a,b)=>G.h[a].mood-G.h[b].mood)[0];if(f){G.off=0;show({t:'off',id:f})}}
  if(G.evt&&G.t>G.evt&&V.t==''){G.evt=0;const k=pickEvt();if(k){save();beep(520,.1);show({t:'evt',k})}}
  noxTry();
- if(!G.queue.length&&!G.calls.length)G.mode==1?wave():finish(true)}
+ if(G.hold>0)G.hold-=dt;else if(!G.queue.length&&!G.calls.length&&(V.t!=''||!cardsOpen()))G.mode==1?wave():finish(true)}
 /* u izgubljenom satu promašen poziv zvoni još jednom, teži za 1, i može da vrati poverenje */
 function echo(c){if(G.wx!='eho'||c.echo||BOSS.test(c.k)||G.trust<=0)return false;G.queue.push({at:G.t+9,k:c.k,echo:1,mini:false,roll:G.fr?.pop()});return true}
-function ready(c){c.s='done';c.t=1e9;c.T=1e9;beep(990,.12)}
+function ready(c){c.s='done';/* ekipa se sama vraća čim odahne; u vežbi čeka igrača */c.t=c.T=G.prac?1e9:1.6;beep(990,.12)}
 function drop(c){G.calls.splice(G.calls.indexOf(c),1)}
 function chain(k){if(NEXT[k])G.queue.unshift({at:G.t+3,k:NEXT[k],roll:G.fr?.pop()})}
 function remember(k,v){if(k=='vukbes'){if(v>0)S.flags.vuk=1}else S.flags[k]=v}
@@ -264,7 +265,7 @@ const pose=(i,p)=>p=='wolf'&&!POSE.wolf.includes(i)?i+'-pow':POSE[p]?.includes(i
 const worn=i=>{const h=G?.h[i];return h?.beast?'wolf':h&&(h.s=='rest'||h.hurt>0||h.mood<=30)?'low':''};
 $('#lb').innerHTML=Object.keys(LOC).map(()=>'<span></span>').join('');
 const jot=(w,k,t=[],s=w?1:0)=>{(G.log||=[]).unshift([w,k]);G.log.length=Math.min(G.log.length,9);const r={k,w:s,t:[...t]};(G.rep||=[]).push(r);return r};
-function clearMap(){cutQ=[];cutT=0;$('#cut').className='';for(const o of[pins,toks])for(const k in o){o[k].remove();delete o[k]}seen={};lastTrust=5}
+function clearMap(){cards=[];cardOn=null;lvWait=[];$('#back').classList.remove('on');cutQ=[];cutT=0;$('#cut').className='';for(const o of[pins,toks])for(const k in o){o[k].remove();delete o[k]}seen={};lastTrust=5}
 /* poruka iznad sobe, gde se obična ne vidi */
 function toast2(s){const o=ov.querySelector('.bs');if(!o)return;o.querySelector('.say')?.remove();o.insertAdjacentHTML('beforeend',`<p class="say" role="status">${tr(s)}</p>`)}
 function toast(s){const e=$('#toast');e.textContent=s;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),2600)}
@@ -320,6 +321,7 @@ function scene(dt){if(roomOn())return roomScene(dt);if(V.t=='film')return filmSc
  const calls=[],vans=[],home={},jobs=[];
  if(G){for(const c of G.calls){const l=CALL[c.k].loc,h=urgent(c);calls.push({loc:l,hot:h,c:c.s=='done'?[.35,1,.5]:h?[1,.2,.08]:own(c.k)?[1,.75,.2]:c.echo?[.6,.4,1]:c.s=='wait'?[1,.62,.22]:[.3,.6,1]});if(V.t!='jam'||V.id!=c.id)jobs.push({id:c.id,k:c.k,loc:l,foe:!!foeOf(c.k),st:/wait|go/.test(c.s)?'wait':c.s=='done'?'done':'work',team:/wait|go/.test(c.s)?[]:c.team.map(face3)});if(c.team.length)vans.push({loc:l,q:c.s=='go'?1-c.t/c.T:.985,park:c.s!='go'});if(c.s=='help')vans.push({loc:l,q:1-c.t/c.T})}
   for(const i of G.team){const h=G.h[i];if(h.s=='back'&&h.loc)home[h.loc+h.T]={loc:h.loc,q:h.t/h.T,back:1}}vans.push(...Object.values(home))}
+ if(G&&cardOn&&!V.t)jobs.push({id:cardOn.jid,k:cardOn.k,loc:CALL[cardOn.k].loc,foe:false,st:cardOn.win?'win':'lose',team:[]});
  const bc=G&&(V.t=='res'&&foeOf(V.k)&&!(V.seen&&V.win&&!NEXT[V.k])?V:G.calls.find(c=>foeOf(c.k)));
  if(G&&V.t=='res'){const l=CALL[V.k].loc;jobs.push({id:V.jid,k:V.k,loc:l,foe:!!foeOf(V.k),st:V.show||V.seen?V.win?'win':'lose':'done',team:V.crew||[]});vans.push({loc:l,q:.985,park:1})}
  if(!G&&!cine()&&!/^(shop|shifts)$/.test(V.t))jobs.push(...DEMO);
@@ -351,7 +353,7 @@ function draw(){if(!G)return;
  map.style.visibility=V.t&&V.t!='pause'?'hidden':'';
  if(G.trust!=lastTrust){const lost=G.trust<lastTrust;lastTrust=G.trust;if(lost){const f=$('#flash');f.classList.remove('on');f.offsetWidth;f.classList.add('on');W3?.shake(.7);if(V.t!='res')buzz('shock')}}
  const cs=S.lang+G.n+G.calls.map(c=>c.id+c.s+urgent(c)).join()+(G.log||[]).length+G.ok+'/'+G.bad+G.lvl+G.mode;
- if(cs!=csig){csig=cs;const st={wait:_('čeka','waiting'),go:_('tim je na putu','team on the way'),work:_('tim radi','team at work'),ask:_('traži odluku','needs a decision'),mini:_('veza puca','signal breaking up'),hack:_('treba spojiti žice','needs rewiring'),duel:_('obračun čeka','showdown waiting'),jam:_('nevolja, tim zove!','trouble, team calling!'),help:_('pomoć je na putu','help on the way'),done:_('pročitaj ishod','read the outcome')};
+ if(cs!=csig){csig=cs;const st={wait:_('čeka','waiting'),go:_('tim je na putu','team on the way'),work:_('tim radi','team at work'),ask:_('traži odluku','needs a decision'),mini:_('veza puca','signal breaking up'),hack:_('treba spojiti žice','needs rewiring'),duel:_('obračun čeka','showdown waiting'),jam:_('nevolja, tim zove!','trouble, team calling!'),help:_('pomoć je na putu','help on the way'),done:_('gotovo, vraćaju se','done, heading back')};
   $('#calls').innerHTML=G.calls.map(c=>{const n=!seen[c.id];seen[c.id]=1;return`<button class="tick ${n?'new':urgent(c)?'hot':''} ${c.s=='done'?'ok':''} ${own(c.k)?'star':''}" data-pin="${c.id}"><span class="tki">${SIGN[signOf(c)]}</span>${tr(CALL[c.k].x[0])}<small>${c.s=='wait'?tr(KINDS[kindOf(c.k)][0])+', ':''}${st[c.s]}</small><i data-bar="${c.id}"></i></button>`}).join('')||`<p>${_('Telefon ćuti. Za sada.','The phone is quiet. For now.')}</p>`;
   $('#log').innerHTML=(G.log||[]).map(l=>`<p class="${l[0]?'w':'l'}">${tr(CALL[l[1]].x[0])}: ${l[0]?_('rešeno','solved'):_('propalo','failed')}</p>`).join('')}
  document.querySelectorAll('[data-bar]').forEach(e=>{const c=G.calls.find(c=>c.id==e.dataset.bar);if(c)e.style.width=(c.s=='done'||(dark&&c.s=='wait')?100:100*c.t/c.T)+'%'});
@@ -627,7 +629,7 @@ function guide(){if(!G||G.over||G.prac)return null;const T=G.tut;
    if(!sel.includes(b))return{k:'swap',q:`[data-pick="${b}"]`,top:1,stop:1,x:_(`Može i tako, ali šansa je manja. Probaj ${need}: ${nm(b)}.`,`That could work, but the odds are lower. For ${need}, try ${nm(b)}.`)};
    return{k:'send',q:'[data-a=send]',top:1,stop:1,x:_('Odličan izbor. Što više upaljenih crtica, to veća šansa. Sad pritisni „Pošalji“.','Great choice. The more bars light up, the better the odds. Now press “Send”.')}}
   if(V.t)return null;
-  if(c)return c.s=='done'?{k:'done',q:pin,stop:1,x:_('Posao je gotov. Pritisni „✓“ da saznaš kako je prošlo.','The job is done. Tap “✓” to find out how it went.')}:{k:'go',q:'#spd',x:_('Kombi je krenuo. Kad ti je dosadno da čekaš, ovim dugmetom ubrzavaš vreme.','The van is on its way. If you get tired of waiting, this button speeds up time.')};
+  if(c)return c.s=='done'?null:{k:'go',q:'#spd',x:_('Kombi je krenuo. Kad ti je dosadno da čekaš, ovim dugmetom ubrzavaš vreme.','The van is on its way. If you get tired of waiting, this button speeds up time.')};
   return T.trust?{k:'team',q:'#roster',stop:1,ok:_('Preuzimam smenu','I’ll take it from here'),x:_('Posle posla tim se odmara, a krug na slici pokazuje raspoloženje. Pritisni sliku da vidiš moć i manu. To je sve, telefon je tvoj.','After a job the team rests, and the circle on each portrait shows their mood. Tap a portrait to see a power and a flaw. That’s all, the phone is yours.')}
    :{k:'trust',q:'#trust',stop:1,ok:got,x:_('Ove sijalice su poverenje grada. Propušten ili propao poziv gasi jednu. Kad se ugase sve, smena je izgubljena.','These lamps are the town’s trust. A missed or failed call puts one out. When they are all dark, the shift is lost.')}}
  if(!T&&!V.t&&!G.mode&&G.lvl>0&&!S.tips.moc&&G.t>1&&G.team.some(ready4))return{k:'tipmoc',tip:'moc',q:'#roster .pw',stop:1,ok:_('Jasno','Got it'),x:tr(TIP.moc)};
@@ -690,7 +692,7 @@ function decide(j){const o=LEVEL[G.lvl].dec.o[j];S.decs[G.lvl]=o[2];S.flags[o[2]
 document.addEventListener('click',e=>{if(typing&&!e.target.closest('button'))return typeEnd();if(e.target==ov&&/^(call|hero)$/.test(V.t))return close();const pb=e.target.closest('span[data-pow]');if(pb)return powTap(pb.dataset.pow,0);const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.fs!=null)return statTap(+d.fs);if(d.hc!=null)return cardGo(+d.hc);
  if(d.prac)return pracStart(d.prac);if(d.cat){V.q='';V.c=+d.cat;show();return}if(d.pref){const[k,v]=d.pref.split(',');beep(420,.04);return setPref(k,+v)}if(d.pow)return powTap(d.pow,d.tgt==null?0:+d.tgt);if(d.rash)return rashDo(d.rash);if(d.train)return trainStart(d.train);if(d.cri)return start(3,+d.cri);if(d.go)return mazeGo(+d.go);if(d.z){V.z=!V.z;if(V.z)howlNow();return show()}if(d.lead){sel=[d.lead,...sel.filter(i=>i!=d.lead)];const o=own(G.calls.find(c=>c.id==V.id)?.k||'');if(o&&sel.includes(o))sel=[o,...sel.filter(i=>i!=o)];buzz('hit');beep(520,.07);return show()}
  if(b.classList.contains('sw')){V.sw=d.a;beep(b.classList.contains('on')?240:420,.04)}
- if(d.a)ACT[d.a]();else if(d.lv)start(0,+d.lv);else if(d.pin){MOTION.mark(b);openPin(+d.pin)}else if(d.pick){buzz('tap');pick(d.pick);if(sel.includes(d.pick))hey(d.pick)}else if(d.seat){seat(d.seat);if(V.sel.includes(d.seat))hey(d.seat)}else if(d.aim){aim(d.aim);hey(d.aim)}else if(d.say)answer(+d.say);else if(d.hack)hackTurn(+d.hack);else if(d.jam)jamPick(d.jam);else if(d.part)partDo(d.part);else if(d.fin)finDo(d.fin);
+ if(d.rep)return cardOpen();if(d.a)ACT[d.a]();else if(d.lv)start(0,+d.lv);else if(d.pin){MOTION.mark(b);openPin(+d.pin)}else if(d.pick){buzz('tap');pick(d.pick);if(sel.includes(d.pick))hey(d.pick)}else if(d.seat){seat(d.seat);if(V.sel.includes(d.seat))hey(d.seat)}else if(d.aim){aim(d.aim);hey(d.aim)}else if(d.say)answer(+d.say);else if(d.hack)hackTurn(+d.hack);else if(d.jam)jamPick(d.jam);else if(d.part)partDo(d.part);else if(d.fin)finDo(d.fin);
  else if(d.hero){hey(d.hero,3);show({t:'hero',id:d.hero})}else if(d.buy){const was=S.base[d.buy];buy(d.buy);show();if(S.base[d.buy]>was){buzz('win');W3?.room?.shine(d.buy)}}else if(d.nook!=null)show({t:'base',nook:d.nook});else if(d.chat)talkTo(d.chat);else if(d.ans)reply(+d.ans);else if(d.eq){cycle(d.eq);show()}else if(d.dec){decide(+d.dec);close()}
  else if(d.pk)pkDo(+d.pk);else if(d.up)pkAsk('up',d.up);else if(d.tal)pkAsk('tal',d.tal);else if(d.me)pkAsk('me',d.me);
  else if(d.shop)shopDo(d.shop);
@@ -746,6 +748,6 @@ const FPS={n:0,t:0,was:0,off:0,wait:0};function fpsTick(ms,n){if(FPS.off||S.low|
 let last=0,saveT=0,logo=$('#boot');function loop(n){/* zakazuje se prvo, da jedna greška ne zamrzne igru */requestAnimationFrame(loop);fpsTick(n-last,n);const dt=Math.min(.1,(n-last)/1000);last=n;
  if(G&&!G.over){const held=guide()?.stop;if(!V.t&&(saveT+=dt)>5){saveT=0;save()}const f=V.t==''?speed:V.t=='call'||V.t=='ask'||V.t=='tel'?.25:V.t=='jam'&&!V.out&&!S.slow?.5:0;if(f&&!held)step(dt*f);if(V.t=='duel')duelTick(dt);if(V.t=='train'&&!held)trainTick(dt);if(V.t=='res')fateTick(dt);if(V.t=='hack'&&!held)hackTick(dt);if(V.t=='jam'&&!V.out){const c=G.calls.find(c=>c.id==V.id),e=$('#think');if(c&&e)e.style.width=100*c.t/c.T+'%'}if(V.t=='mini'&&!S.slow){V.left-=dt;const e=$('#mt');if(e)e.style.width=Math.max(0,V.left/9*100)+'%';if(V.left<=0)endMini()}}
  if(V.t=='scn'&&!document.hidden)sceneTick(dt);if(V.t=='film'&&!document.hidden)filmTick(dt);if(V.t=='tel')telTick(dt);
- cutTick(dt);popTick(dt);soundTick(dt);TOUCH.tick(dt);MOTION.tick(dt);if(n-drawn>=1000/pace(n)-3){const d=Math.min(.1,(n-drawn)/1000);drawn=n;scene(d);draw()}drawGuide(guide());if(logo){const l=logo;logo=null;l.classList.add('off');setTimeout(()=>l.remove(),600)}}
+ cutTick(dt);popTick(dt);cardTick(dt);soundTick(dt);TOUCH.tick(dt);MOTION.tick(dt);if(n-drawn>=1000/pace(n)-3){const d=Math.min(.1,(n-drawn)/1000);drawn=n;scene(d);draw()}drawGuide(guide());if(logo){const l=logo;logo=null;l.classList.add('off');setTimeout(()=>l.remove(),600)}}
 async function boot(){await Promise.race([restore(),new Promise(r=>setTimeout(r,1500))]);applyPref();matchMedia('(prefers-reduced-motion:reduce)').addEventListener?.('change',applyPref);achieve();show();requestAnimationFrame(loop);webBoot()}
 boot();
