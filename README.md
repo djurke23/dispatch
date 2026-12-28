@@ -8,7 +8,7 @@ Radiš u noćnoj centrali izmišljenog balkanskog gradića. Telefon zvoni: koza 
 
 **[Igraj u pregledaču](https://djurke23.github.io/dispatch/www/)**, na telefonu ili računaru. Posle prvog otvaranja radi i bez interneta, a dugme „Instaliraj“ je dodaje na početni ekran telefona.
 
-**Verzija 0.61.0 (probna).** Šta je novo piše u [CHANGELOG.md](CHANGELOG.md).
+**Verzija 0.62.0 (probna).** Šta je novo piše u [CHANGELOG.md](CHANGELOG.md).
 
 ## Kako se igra
 1. Zazvoni poziv na mapi. Pročitaj opis, jer on otkriva koje su osobine potrebne.
@@ -47,7 +47,9 @@ Prva smena te vodi korak po korak, a ostalo se otvara postepeno. Igra počinje n
 - **Napravi svoju noć:** složiš pozive, vreme, protivnika i tim, pa drugaru pošalješ kod
 
 **I još**
-- 50 dostignuća, trafika sa opremom i nova igra plus sa težim pravilima
+- garderoba: kape, šalovi i boje odela za svih 13 likova
+- foto-režim: izabereš mesto, ekipu, poze i svetlo, pa sliku pošalješ drugarima
+- 53 dostignuća u vitrini, trafika sa opremom i nova igra plus sa težim pravilima
 - tri težine, veličina slova, paleta za daltoniste, manje pokreta i igra bez vremenskog pritiska
 - radi bez interneta, bez naloga i bez reklama
 - napredak se čuva sam, pa i usred smene

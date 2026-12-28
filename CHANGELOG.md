@@ -2,6 +2,14 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.62.0: Foto-režim
+
+- Slikaj: na početnom ekranu i u pauzi. Izabereš mesto, do petoro ljudi, pozu za svakog, svetlo i vreme.
+- Jedan prst okreće kameru, dva prsta približavaju.
+- Na sliku možeš da zalepiš naslikan izraz nekog iz ekipe, a Promešaj sam složi kadar.
+- Slika izlazi na papiru sa natpisom, spremna da je pošalješ drugarima.
+- Likovi se slikaju u onome što nose iz garderobe.
+
 ## 0.61.0: Garderoba, makete i vitrina
 
 - Garderoba: 10 kapa, 6 stvari oko vrata i 8 boja odela. Probaš pre kupovine, kupiš jednom, a posle mogu da nose svi. Vidi se na mapi, u bazi i u filmovima. Vunena kapa je besplatna. Ulaz je iz prozora Tim i iz trafike.
