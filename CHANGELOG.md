@@ -2,6 +2,17 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.71.0: Dolina ispod grada
+- **Prvi grad** više nije prazan ispod kuća: tu su njive, salaši, vodenica, drveni most, voćnjak i ovce. Reka teče do kraja ekrana.
+- **Ormarić sa žicama**: žice više ne nestaju kad dodirneš polje.
+- **Zvuk**: u gradu se čuje samo kiša, i grom uz nju. Nema više šuma u pozadini, ni vrata, motora i koraka kad tim kreće ili stiže.
+- **Ishod posla** je zbijeniji, a dugme „Dalje“ je uvek na ekranu.
+- **Ormar** stoji: sve stvari i svi likovi su na jednom ekranu, bez pomeranja levo i desno.
+- **Tim** u meniju ima crveni broj kad te čeka poen, talenat ili tvoja veština. Otvara odmah onoga ko čeka i vodi te do sledećeg.
+- **Šef Radoje** ima tri nova izraza: dok objašnjava, kad se naljuti i kad se smeje.
+- U uvodu okvir oko petougla više ne seče pečat „Rešeno!“.
+- Ispravljeno: slika je na trenutak zastajala kad protivnik ode.
+
 ## 0.70.0: Novo lice, tabla i puna tezga
 
 - **Dva probna lika u novom izgledu.** Grof Ajvar i Vule kao zver su izvajani iz početka, sa kosom, krznom i borama. U prozoru Tim izaberi Sada, Novo ili Pikseli i uporedi.

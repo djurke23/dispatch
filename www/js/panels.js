@@ -16,10 +16,13 @@ function deckStats(i,c,x){const v=k=>Math.max(0,eff(i)[k]-(G.h[i].hurt?1:0)),ks=
 
 /* ---------- tim: lik preko celog ekrana, tekst u karticama ---------- */
 const newFor=i=>!daily()&&(S.h[i].pts||S.h[i].l>=TLVL&&S.tal[i]==null);
+/* koliko izbora čeka u timu: poeni, talenti i tvoje veštine. To je crveni broj u meniju */
+const teamN=()=>daily()?0:mine().reduce((n,i)=>n+(S.h[i].pts||0)+(S.h[i].l>=TLVL&&S.tal[i]==null?1:0),0)+Math.max(0,meFree());
 function heroCards(i){const h=S.h[i],busy=G&&!G.over,l=[],pips=(n,m,t)=>`<span class="pips" role="img" aria-label="${t}">${Array.from({length:m},(_x,k)=>`<i class="${n>k?'on':''}"></i>`).join('')}</span>`;
  if(!daily()&&h.pts)l.push([_('Novi poen','New point'),`<div class="pls">${plus(i)}</div>`,1]);
  if(!daily()&&h.l>=TLVL&&S.tal[i]==null)l.push([_('Izaberi talenat','Choose a talent'),talBtns(i),1]);
  if(!daily()&&meFree()>0)l.push([_('Tvoj nivo','Your level'),meBox(),1]);
+ {const o=daily()||newFor(i)?null:mine().find(k=>k!=i&&newFor(k));if(o)l.push([_('Još neko čeka','Someone else is waiting'),`<div class="nxw">${photo(o)}<p>${_(`${nm(o)} ima nov izbor.`,`${nm(o)} has a new choice.`)}</p><button class="btn go" data-show="${o}">${_('Pogledaj','Take a look')}</button></div>`,1])}
  l.push([_('Moć i mana','Power and flaw'),`<p>${tr(HERO[i].perk)}</p><p><b>${_('Mana','Flaw')}:</b> ${tr(HERO[i].flaw)}</p>`]);
  l.push([tr(POWER[i].n),`<p>${tr(POWER[i].x)}</p><small class="bond">${_('Uvežbano','Trained')}${trPips(i)}</small>`]);
  l.push([_('Poverenje','Trust'),`<small class="bond">${_('Veruje ti','Trusts you')}${pips(Math.floor((bond(i)+10)/20),5,bond(i)+'%')}</small>${OUT[i]&&nearOn()?`<small class="bond">${S.near.who==i?S.near.k=='l'?_('Nešto više od prijateljstva','Something more than friendship'):_('Tvoja najbliža osoba','The person closest to you'):_('Izlasci','Outings')}${hearts(i)}</small>`:''}${pairRow(i)}`]);

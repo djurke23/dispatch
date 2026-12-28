@@ -159,7 +159,12 @@ const { problems, images } = run(() => {
   MAGHI.forEach(x => pair(x, 'MAGHI'));
   // sounds: every wave is clean, loops have no seam, and the mix follows the weather and the vans
   for (const k in WAVES) { const [loop, f] = WAVES[k], a = f(); let m = 0, bad = 0; for (const x of a) { if (!(Math.abs(x) <= 1)) bad = 1; m = Math.max(m, Math.abs(x)); } ok(!bad && m > .4, 'bad wave: ' + k); if (!loop) ok(Math.abs(a.at(-1)) < .06, 'wave is cut off: ' + k); else { let d = 0; for (let i = 1; i < a.length; i++) d = Math.max(d, Math.abs(a[i] - a[i - 1])); ok(Math.abs(a[0] - a.at(-1)) <= d + .001, 'loop clicks: ' + k); } }
-  { S = fresh(); V = { t: '' }; newGame(0, 6); V = { t: '' }; G.wx = 'struja'; G.calls = []; let m = soundMix(); ok(m.rain > .2 && m.engine == 0, 'rain mix'); G.calls = [{ id: 1, k: 'golub', s: 'go', t: 3, T: 3, team: ['todorac'] }]; ok(soundMix().engine > 0, 'engine mix'); V = { t: 'pause' }; ok(soundMix().engine == 0, 'engine while paused'); G = null; V = { t: 'base' }; ok(soundMix().cut < 1000, 'inside'); S = fresh(); V = { t: 'menu' }; }
+  { S = fresh(); V = { t: '' }; newGame(0, 6); V = { t: '' }; G.wx = 'struja'; G.calls = []; let m = soundMix(); ok(m.rain > .2 && !m.wind && !m.engine && !m.sea, 'only rain in town'); G.calls = [{ id: 1, k: 'golub', s: 'go', t: 3, T: 3, team: ['todorac'] }]; ok(Object.keys(soundMix()).join() == 'cut,rain,sea', 'a van on the road is silent'); G = null; V = { t: 'base' }; ok(soundMix().cut < 1000, 'inside'); S = fresh(); V = { t: 'menu' }; }
+  // the red number on Team in the menu: points, talents and the player's own skill, gone once they are spent
+  { S = fresh(); G = null; V = { t: 'menu' }; ok(teamN() == 0 && !/class="bdg"/.test(VIEW.menu()), 'red number without a reason'); S.h.roga.pts = 2; S.h.ajvar.l = TLVL; S.tal.ajvar = null; ok(teamN() == 3, 'red number count ' + teamN()); ok(/class="bdg"[^>]*>3</.test(VIEW.menu()), 'no red number in the menu');
+    V = { t: 'team', i: 'todorac' }; ok(/data-show="(roga|ajvar)"/.test(heroCards('todorac').map(x => x[1]).join('')), 'nobody points to the next one waiting'); S.h.roga.pts = 0; S.tal.ajvar = 1; ok(teamN() == 0, 'red number stays'); S = fresh(); V = { t: 'menu' }; }
+  // Radoje's face follows his words, in both languages
+  for (const [x, m] of [['Predsednik opštine je poslao koverat.', 'mad'], ['The mayor sent an envelope.', 'mad'], ['Zaradili smo nešto novca.', 'joy'], ['We’ve earned some money.', 'joy'], ['Pa dobro.', '']]) ok(radF(x) == m, 'Radoje: ' + x);
   // the call sheet never gives the answer away, but shows what the player marks; the team screen has a card for everything
   for (const g of ['sr', 'en']) { S = fresh(); S.lang = g; newGame(0, 5); G.tut = 0; G.team = G.team.filter(i => i != 'roga'); const c = { id: 77, k: 'golub', s: 'wait', t: 20, T: 20, team: [], roll: 5 }; G.calls.push(c); V = { t: 'call', id: c.id }; sel = [];
     ok(!callStats(c).length && /data-fs/.test(VIEW.call()), 'the sheet gives the stats away'); c.fs = [1]; const h = VIEW.call(); ok(/class="top"/.test(h) && !/undefined|NaN/.test(h), 'marked stat'); S.known.push('golub'); ok(callStats(c).length && !/data-fs/.test(VIEW.call()), 'known call');
@@ -343,7 +348,7 @@ const { problems, images } = run(() => {
   ok(s.lv == 10 && s.stars.length == LEVEL.length && s.tal && s.ev && s.cat === 0 && s.echo === 0, 'old save does not load');
   // master portraits: only from level 5, only where the picture exists, never in the daily shift
   /* poze: bez slike ostaje osnovna, umor se vidi samo dok traje, moć se javlja jednom u smeni */
-  ok(Object.values(POSE).flat().every(i => ALL.includes(i)), 'pose for nobody');
+  ok(Object.values(POSE).flat().every(i => ALL.includes(i) || NPC[i]), 'pose for nobody');
   { const keep = POSE.low; POSE.low = ['roga']; S = fresh(); newGame(0, 0); const p = i => pose(i, worn(i));
     ok(p('roga') == 'roga-full', 'tired pose on a fresh hero'); hero('roga', 'rest', 9); ok(p('roga') == 'roga-low', 'no tired pose at rest');
     hero('roga', 'ready', 0); G.h.roga.hurt = 5; ok(p('roga') == 'roga-low', 'no tired pose when hurt'); G.h.roga.hurt = 0; G.h.roga.mood = 20; ok(p('roga') == 'roga-sad', 'no sad pose at low heart'); { V = { t: 'part', k: 'quit', st: 'ask', id: 'roga' }; S.bond.roga = 30; const a = feel('roga'); S.bond.roga = 10; const b = feel('roga'); V.st = 'end'; ok(a == 'sad' && b == 'mad' && feel('roga') == 'joy', 'faces of a departure'); S.gone.roga = 5; ok(feel('roga') == 'sad', 'sad goodbye'); delete S.gone.roga; V = {}; } POSE.low = keep; ok(pose('nona', 'talk') == 'nona-full', 'missing pose has no fallback');
@@ -377,7 +382,7 @@ for (const id of /LKS=new Set\(\[([^\]]*)/.exec(readFileSync(at('js/room.js'), '
   const b = gunzipSync(readFileSync(f)), n = b.readUInt32LE(0), h = JSON.parse(b.subarray(4, 4 + n)); for (const k of ['torso', 'head', 'armU', 'armF', 'armFL', 'legU', 'legF', 'eyes', 'lid']) if (!(h.p[k]?.[1] > 0)) throw new Error(`sculpted ${id} has no ${k}`);
   if (b.length != Math.ceil((4 + n) / 4) * 4 + h.nv * 16 + h.ni * 4 && b.length != 4 + n + h.nv * 16 + h.ni * 4) throw new Error('a cut-off figure: ' + id);
 }
-for (const f of ['figura', 'room', 'deeds', 'kulise', 'desk', 'roba', 'stall', 'gadget', 'street', 'kutak']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+for (const f of ['figura', 'room', 'deeds', 'kulise', 'desk', 'roba', 'stall', 'gadget', 'street', 'kutak', 'dolina']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
 const shapes = run(() => {
   const bad = [], no = () => {}, m = () => new Float32Array(16), P = (...a) => { if (a.flat(3).some(v => typeof v == 'number' && !Number.isFinite(v))) throw Error('NaN'); return [0, 0, 0]; };
   const K = { hex: h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), mul: m, model: m, M: m, look: () => ({ m: m() }), eyeOf: no, own: f => (f(), new Float32Array(10)), mesh: no, set: no, box: P, cone: P, blob: P, quad: P, disc: P, pan: P, Pt: P, px: P, ring: P, ft: no, shade: no, light: no, ground: () => 0, face: () => 0, site: j => (j.van = [3, 3], [0, 0, 0]), WARM: [[1, 1, 1], [1, 1, 1], [1, 1, 1]], WOOD: [1, 1, 1], STONE: [1, 1, 1], INK: [0, 0, 0] };
