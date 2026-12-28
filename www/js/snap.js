@@ -10,7 +10,7 @@ const snapNew=()=>{const m=mine();return{t:'snap',p:'pijaca',w:m.slice(0,3),md:O
 /* nalepnice: naslikani izrazi onih koji su na slici */
 const snapSt=()=>V.w.filter(i=>HERO[i]).flatMap(i=>['full','joy','talk','low','sad','mad',...mst(i)?['pow']:[]].filter(p=>p=='full'||POSE[p].includes(i)).map(p=>i+'-'+p));
 const snm=i=>NPC[i]?tr(NPC[i]):nm(i);let snapG=null;const snapF=new Map;
-function snapHTML(){if(V.pic)return`<div class="snr"><img src="${V.pic}" alt="${_('Tvoja slika','Your picture')}"><p>${V.tip?_('Zadrži prst na slici da je sačuvaš.','Press and hold the picture to save it.'):''}</p><div class="row">${B('snapcap','Drugi natpis','Another caption','','','again0')}${B('snapback','Slikaj ponovo','Take another','','','snap')}${B('snapsend','Pošalji','Send','go','','share')}</div></div>`;
+function snapHTML(){if(V.pic)return`<div class="snr"><img src="${V.pic}" alt="${_('Tvoja slika','Your picture')}"><p>${V.tip?_('Zadrži prst na slici da je sačuvaš.','Press and hold the picture to save it.'):''}</p><div class="row">${B('snapcap','Drugi natpis','Another caption','','','again0')}${B('snapback','Slikaj ponovo','Take another','','','snap')}${wallOn()?B('snaphang','Na zid','Hang it up','','','album'):''}${B('snapsend','Pošalji','Send','go','','share')}</div></div>`;
  const pick=V.sel&&V.w.includes(V.sel)?V.sel:V.w[0],chip=(d,on,x,l='')=>`<button ${d} class="${on?'on':''}" aria-pressed="${!!on}" ${l?`aria-label="${l}"`:''}>${x}</button>`;V.sel=pick;
  const body={p:()=>snapPlaces().map(k=>chip(`data-sn="p${k}"`,V.p==k,`<span>${tr(LOC[k][2])}</span>`)).join(''),
   w:()=>snapFolk().map(i=>chip(`data-sn="w${i}"`,V.w.includes(i),photo(i),snm(i))).join(''),
@@ -49,8 +49,10 @@ async function snapCard(){const v=V,s=v.raw,W=1080,M=44,iw=W-M*2,ih=Math.round(c
  x.fillStyle='#2a1d0c';x.textAlign='left';x.textBaseline='alphabetic';let f=50;const cap=tr(SCAP[v.cp%SCAP.length]);do x.font=`700 ${f}px "Zilla Slab",serif`;while(x.measureText(cap).width>iw&&--f>26);x.fillText(cap,M,M+ih+76);
  x.font='30px "Courier Prime",monospace';x.fillStyle='#7a5f3c';x.fillText(tr(LOC[v.p][2]),M,M+ih+130);x.textAlign='right';x.fillStyle='#a5402f';x.font='700 32px "Zilla Slab",serif';x.fillText(_('Tmurovac, noćna smena','Tmurovac Night Shift'),W-M,M+ih+130);
  const bl=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));if(V!=v&&V.raw!=s||V.t!='snap')return;if(!bl)return toast(_('Slika nije uspela, probaj opet','The picture failed, try again'));if(v.pic)URL.revokeObjectURL(v.pic);show({...v,pic:URL.createObjectURL(bl),bl,go:0})}
-async function snapSend(){const f=new File([V.bl],'tmurovac.jpg',{type:'image/jpeg'});if(navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name=='AbortError')return}
- if(!native('Preferences')&&!matchMedia('(pointer:coarse)').matches){const a=document.createElement('a');a.href=V.pic;a.download=f.name;a.click();return}show({...V,tip:1})}
+/* deljenje; netačno kad telefon to ne ume, pa slika mora da se zadrži prstom */
+async function sendPic(bl,url){const f=new File([bl],'tmurovac.jpg',{type:'image/jpeg'});if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return 1}catch(e){if(e.name=='AbortError')return 1}
+ if(!native('Preferences')&&!matchMedia('(pointer:coarse)').matches){const a=document.createElement('a');a.href=url;a.download=f.name;a.click();return 1}return 0}
+async function snapSend(){if(!await sendPic(V.bl,V.pic)&&V.pic)show({...V,tip:1})}
 const snapEnd=o=>{if(V.pic)URL.revokeObjectURL(V.pic);const{pic,bl,raw,tip,...v}=V;show({...v,cut:1,...o})};
 const SVIEW={snap:snapHTML},SACT={snap(){prev.push(V);show(snapNew())},snapback:()=>snapEnd({}),snapsend:snapSend,snapcap(){V.cp=(V.cp+1)%SCAP.length;snapCard()},
  snapgo(){if(V.go||V.pic)return;V.go=1;stir();buzz('hit');beep(1400,.03);setTimeout(()=>beep(700,.05),70);const e=ov.querySelector('.snv');if(e&&!calm)e.classList.add('fl')},

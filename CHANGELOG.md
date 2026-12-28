@@ -2,6 +2,13 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.64.0: Izlasci, bioskop i zid sa slikama
+
+- Izlasci su sada u 3D-u: svako te čeka na svom mestu, a prstom prelaziš od jednog do drugog. Ko ti još ne veruje, okrenut je leđima.
+- Bioskop Mesec: svaka filmska scena ima plakat. Izaberi ga i pusti film ponovo. Ulaz je u albumu, pod Zbirka.
+- Zid sa slikama: pet slika iz foto-režima možeš da okačiš u bazi, i stvarno vise uramljene na zidu sobe.
+- Sa zida sliku možeš da pogledaš, pošalješ ili skineš.
+
 ## 0.63.0: Tuga i ljutnja
 
 - Sedam novih slika: tužni Todorac, Promaja, Baba Roga i Drekavka, i ljuti Promaja, Baba Roga i Drekavka.

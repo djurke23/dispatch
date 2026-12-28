@@ -10,7 +10,7 @@ const fake = () => { const own = {}; const p = new Proxy(function () {}, {
   set: (_, k, v) => (own[k] = v, true), apply: () => p }); return p; };
 const ctx = vm.createContext({ console, performance, document: fake(), window: {}, localStorage: { getItem: () => null, setItem() {} },
   addEventListener() {}, setInterval() {}, setTimeout() {}, clearTimeout() {}, requestAnimationFrame() {}, matchMedia: () => ({ matches: true }) });
-for (const f of ['art', 'ui', 'data', 'sea', 'deep', 'peak', 'signs', 'chat', 'news', 'voice', 'motion', 'tactics', 'wear', 'panels', 'vitrina', 'snap', 'film', 'caller', 'mem', 'inv', 'near', 'night', 'plus', 'own', 'app', 'hints', 'manual', 'sound', 'back', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+for (const f of ['art', 'ui', 'data', 'sea', 'deep', 'peak', 'signs', 'chat', 'news', 'voice', 'motion', 'tactics', 'wear', 'panels', 'vitrina', 'snap', 'film', 'kino', 'caller', 'mem', 'inv', 'near', 'night', 'plus', 'own', 'app', 'hints', 'manual', 'sound', 'back', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
 const run = fn => vm.runInContext(`(${fn})()`, ctx);
 
 const { problems, images } = run(() => {
@@ -66,6 +66,8 @@ const { problems, images } = run(() => {
     S.stars.fill(3); S.lv = 16; for (let n = 0; n < nkList().length; n++) { V = { t: 'nights', n }; ok(!/undefined|NaN/.test(nightsHTML()), 'diorama text ' + n); } }
   // photo mode: names, places that are open, at most five people, and nobody gets lost from the picture
   [...SMOVE, ...SLIGHT, ...SWX, ...STAB].forEach(m => pair(m[1], 'photo ' + m[0])); SCAP.forEach(c => pair(c, 'caption'));
+  for (const lang of ['sr', 'en']) { S = fresh(); S.lang = lang; V = { t: 'kino' }; ok(!/undefined|NaN/.test(kinoHTML() + kinoDoor()) && !kinoHTML().includes('<img'), 'cinema before the first film'); for (const k in FILM) S.film[k] = 1; for (const k in FILM) { ok(kinoInfo(k, 1).includes(tr(FILM[k].n)) && filmSec(k) > 3, 'poster of ' + k); ok(!!FILM[k], k) } V = { t: 'kino' }; ok(kinoHTML().split('img/f-').length == Object.keys(FILM).length + 1, 'posters');
+    V = { t: 'wall' }; ok(wallHTML().split('data-wf').length == WN + 1, 'frames on the wall'); V = { t: 'out' }; for (const i of nearOf()) for (let n = 0; n < 4; n++) { S.near.l[i] = n; V = { t: 'out', n: 0 }; V.n = outKs().indexOf(i); ok(!/undefined|NaN/.test(outHTML()), 'outing of ' + i) } }
   for (const lang of ['sr', 'en']) { S = fresh(); S.lang = lang; S.stars[0] = 3; ok(snapPlaces().every(k => !LOC[k][3] && !NEWLOC.includes(k)), 'photo of a closed place'); S.stars.fill(3); S.lv = 16; V = snapNew(); for (const t of STAB) { snapTap({ sn: 't' + t[0] }); ok(!/undefined|NaN/.test(snapHTML()), 'photo text ' + t[0]); }
     for (const i of snapFolk()) if (!V.w.includes(i)) snapTap({ sn: 'w' + i }); ok(V.w.length == 5, 'people in the frame'); for (const i of [...V.w]) snapTap({ sn: 'w' + i }); ok(V.w.length == 1, 'empty frame'); for (let n = 0; n < 40; n++) { SACT.snapmix(); ok(V.w.length > 1 && V.w.length < 5 && LOC[V.p] && !/undefined|NaN/.test(snapHTML()), 'shuffled photo'); } }
   // films: both languages, real places in the right town, a way in for every one, quick presses with both outcomes
