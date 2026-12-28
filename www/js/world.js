@@ -353,7 +353,7 @@ function init(c,lo){low=lo;cv=c;try{
   site(j){const p=route(j.loc,.985*stopAt(j.loc));let b;if(j.foe&&bt)b=[bt.p[0],flr(bt.p[0],bt.p[2]+3.4),bt.p[2]+3.4];else{const[x,y]=siteOf(j.loc),X=(x-500)/10,Z=(y-320)/10;b=[X,flr(X,Z),Z]}j.van=[((p.x-500)/10-b[0])/.8,((p.y-320)/10-b[2])/.8];return b}});
  street=window.StreetOf?.({gl,mesh,own,box,cone,blob,pan,hex,M,mul,model,px,ft,shade,route,PATH,LOC,flr,vanY,room,prog,INK});if(street)street.rain.onbolt=()=>api.onbolt?.();
  desk=window.DeskOf?.({gl,P,bind:()=>post.bind(),mesh,own,box,cone,blob,quad,disc,pan,Pt,hex,M,mul,model,look,eyeOf,px,ring,shade,flush:sprites,lm:()=>lmT,WOOD,STONE,INK,room,deeds});
- stall=desk&&window.StallOf?.({gl,box,cone,blob,quad,disc,pan,Pt,hex,M,mul,model,look,eyeOf,px,flush:sprites,WOOD,STONE,INK,room},desk.kit);dio=desk&&window.DioOf?.({gl,box,cone,blob,quad,disc,pan,Pt,hex,M,mul,model,look,eyeOf,px,flush:sprites,WOOD,INK},desk.kit,desk.PARTS.desk);gadget=desk&&window.GadgetOf?.({gl,own,mesh,box,cone,blob,quad,disc,pan,Pt,hex,M,mul,look,eyeOf,px,ft,flush:sprites,WOOD,INK},desk.kit);
+ stall=desk&&window.StallOf?.({gl,mesh,own,low,box,cone,blob,quad,disc,pan,Pt,hex,M,mul,model,look,eyeOf,px,flush:sprites,WOOD,STONE,INK,room},desk.kit);dio=desk&&window.DioOf?.({gl,box,cone,blob,quad,disc,pan,Pt,hex,M,mul,model,look,eyeOf,px,flush:sprites,WOOD,INK},desk.kit,desk.PARTS.desk);gadget=desk&&window.GadgetOf?.({gl,own,mesh,box,cone,blob,quad,disc,pan,Pt,hex,M,mul,look,eyeOf,px,ft,flush:sprites,WOOD,INK},desk.kit);
  V=[];if(!ok)c.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});if(!ok)c.addEventListener('webglcontextrestored',()=>{lost=false;init(cv,low)});ok=true;api.ok=true;return true}catch(e){console.warn('3D off:',e);api.ok=false;return false}}
 
 /* ---------- kamera / camera ---------- */
@@ -458,7 +458,7 @@ function frame(dt,s){if(!ok||lost)return;/* na dobar udarac slika na trenutak st
  /* put kroz sve smene: tačkice od mesta do mesta */
  if(s.road)s.road.keys.forEach((k,i,a)=>{if(!i)return;const[x0,y0]=LOC[a[i-1]],[x1,y1]=LOC[k],n=Math.round(hypot(x1-x0,y1-y0)/9),on=i<=s.road.done;for(let j=1;j<n;j++){const u=j/n,x=mix(x0,x1,u),y=mix(y0,y1,u)+14,X=(x-500)/10,Z=(y-320)/10,q=on?.65+.5*sin(T*3-j*.5-i*3):.3;px([X,max(flr(X,Z),0)+1.4+sin(u*Math.PI)*1.6,Z],on?[1.5*q,.9*q,.3*q]:[.5*q,.65*q,1.1*q],0,(on?2.1:1.7)*c.d/90)}});
  sprites(VP,cv.height/2/t);if(s.desk)gl.disable(gl.SCISSOR_TEST);
- if(s.desk||s.stage||s.stall||s.gad||s.dio){pt.length=fx.length=0;if(s.dio)dio.frame(dt,{...s.dio,calm},w,h,cv);else if(s.gad)api.cells=gadget.frame(dt,{...s.gad,mx,my,calm},w,h,cv);else if(s.stall)stall.frame(dt,{...s.stall,mx,calm},w,h,cv);else if(s.desk)api.cells=desk.frame(dt,{...s.desk,calm},w,h,cv);else desk.stage(dt,{...s.stage,calm},w,h,cv)}
+ if(s.desk||s.stage||s.stall||s.gad||s.dio){pt.length=fx.length=0;if(s.dio)dio.frame(dt,{...s.dio,calm},w,h,cv);else if(s.gad)api.cells=gadget.frame(dt,{...s.gad,mx,my,calm},w,h,cv);else if(s.stall)api.cells=stall.frame(dt,{...s.stall,mx,calm},w,h,cv);else if(s.desk)api.cells=desk.frame(dt,{...s.desk,calm},w,h,cv);else desk.stage(dt,{...s.stage,calm},w,h,cv)}
  post.end({glow:s.desk?.13:s.stage?.07:s.stall||s.dio?.12:s.gad?.3:dof?.24:.36,hi:s.desk||s.stage||s.stall||s.gad||s.dio?0:(dof?.7:.4)*(1-wx.white*.85),blur:dof,vig:s.desk?.12:s.film?.42:.3,grade:1})}
 /* sjajni oblici i tačke, na kraju svakog kadra */
 function sprites(VP,pxl){gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.ONE,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);

@@ -2,6 +2,14 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.68.0: Roba je na tezgi
+
+- U Svrakinoj trafici roba stoji na tezgi. Dodirni nešto i ono se podigne i okreće, a Svraka ti kaže šta misli o tome.
+- Kupuješ tek na dugme „Kupi“, pa se ništa ne kupi slučajno. Kad kupiš, stvar ide tebi, a novčići upadnu u kasu.
+- Crveni čaršav je za ono što ostaje zauvek, plavi za ono što važi jednu noć.
+- Kad kupiš umotano u novine, vidiš šta je bilo unutra.
+- U položenom telefonu sva dugmad trafike sada staju na ekran.
+
 ## 0.67.0: Svako ima svoju pozornicu
 
 - U Timu svaki lik stoji pred svojim kulisama: Todorac u štali, Baba Roga kraj peći, Moruna u trsci, a iza Mraka na zidu je senka koja radi šta hoće.
