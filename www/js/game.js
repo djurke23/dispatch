@@ -223,7 +223,7 @@ function buzz(x){if(S.nobuzz||document.hidden)return;const C=native(),[seq,ms]=B
  if(C)for(const[t,m,k]of seq){const go=()=>C.nativePromise('Haptics',m,m=='impact'?{style:k}:{type:k}).catch(()=>{});t?setTimeout(go,t):go()}
  else if(canBuzz()&&navigator.userActivation?.hasBeenActive!==false)navigator.vibrate(ms)}
 /* zvono starog telefona */
-const ring=()=>{for(let i=0;i<10;i++)beep(i%2?920:1150,.05,i*.045+(i>4?.16:0))};
+const ring=()=>sfx('bell',.34);
 function beep(f,d,w=0){if(S.mute||!AC)return;try{note(f,d,AC.currentTime+w,.09,'triangle','s')}catch(e){}}
 addEventListener('pointerdown',()=>{try{AC=AC||new AudioContext();if(AC.state!='running')AC.resume()}catch(e){}});
 /* originalna tema: takt 7/8, melodija se sklapa u hodu i ubrzava kad ima više poziva */
@@ -466,7 +466,7 @@ function trickTick(dt){const e=V.el+=dt,p=V.pw;let v=1,dim=1;
  else if(V.trick=='hop'){V.hop-=dt;if(V.hop<=0){const lo=V.w/2,hi=1-V.w/2,far=V.c<.5?[Math.min(hi,V.c+.22),hi]:[lo,Math.max(lo,V.c-.22)];V.c=far[0]+Math.random()*(far[1]-far[0]);V.hop=(1+Math.random()*.7)/p}dim=V.hop<.24?.35:1}
  const z=$('#zn'),f=$('#fz');if(z){z.style.left=(V.c-V.w/2)*100+'%';z.style.width=V.w*100+'%';z.style.opacity=dim}if(f)f.style.opacity=clamp(1-(e-1.1*p)*2,0,1);
  return v*V.dir}
-function strike(){const c=duelCall();if(!c||V.st!='aim')return;const q=grade(V.x,V.c,V.w);V.res.push(q);c.bonus+=PTS[q];if(!q)mood(V.who,-6);if(q==2)cutQ.unshift([V.who,['Savršen udarac','Perfect strike'],'duel']);V.st='after';V.left=1.7;if(V.r>1)duelEnd(foeOf(c.k),V.res.reduce((a,x)=>a+x,0));{const v=V.who,b=()=>W3?.beast(q?'hit':'atk',q==2);if(q&&!calm&&W3?.ok){W3.strike(v);setTimeout(b,230)}else b()}
+function strike(){const c=duelCall();if(!c||V.st!='aim')return;const q=grade(V.x,V.c,V.w);V.res.push(q);sfx('thud',[.3,.5,.75][q],0,q?1:.8);c.bonus+=PTS[q];if(!q)mood(V.who,-6);if(q==2)cutQ.unshift([V.who,['Savršen udarac','Perfect strike'],'duel']);V.st='after';V.left=1.7;if(V.r>1)duelEnd(foeOf(c.k),V.res.reduce((a,x)=>a+x,0));{const v=V.who,b=()=>W3?.beast(q?'hit':'atk',q==2);if(q&&!calm&&W3?.ok){W3.strike(v);setTimeout(b,230)}else b()}
  buzz(['miss','hit','perfect'][q]);if(q)beep(q==2?990:700,.15),q==2&&beep(1320,.2,.1);else beep(120,.35);show()}
 function duelNext(){const c=duelCall();if(!c)return close();V.used[V.who]=(V.used[V.who]||0)+1;if(V.r<2){V.r++;V.st='pick';V.who=null;return show()}
  S.duels++;if(V.res.every(q=>q==2)){S.ace++;c.ace=1}achieve();save();if(CALL[c.k].ch){c.s='ask';c.t=c.T=14;openPin(c.id)}else show(resolve(c))}
@@ -746,6 +746,6 @@ const FPS={n:0,t:0,was:0,off:0,wait:0};function fpsTick(ms,n){if(FPS.off||S.low|
 let last=0,saveT=0,logo=$('#boot');function loop(n){/* zakazuje se prvo, da jedna greška ne zamrzne igru */requestAnimationFrame(loop);fpsTick(n-last,n);const dt=Math.min(.1,(n-last)/1000);last=n;
  if(G&&!G.over){const held=guide()?.stop;if(!V.t&&(saveT+=dt)>5){saveT=0;save()}const f=V.t==''?speed:V.t=='call'||V.t=='ask'||V.t=='tel'?.25:V.t=='jam'&&!V.out&&!S.slow?.5:0;if(f&&!held)step(dt*f);if(V.t=='duel')duelTick(dt);if(V.t=='train'&&!held)trainTick(dt);if(V.t=='res')fateTick(dt);if(V.t=='hack'&&!held)hackTick(dt);if(V.t=='jam'&&!V.out){const c=G.calls.find(c=>c.id==V.id),e=$('#think');if(c&&e)e.style.width=100*c.t/c.T+'%'}if(V.t=='mini'&&!S.slow){V.left-=dt;const e=$('#mt');if(e)e.style.width=Math.max(0,V.left/9*100)+'%';if(V.left<=0)endMini()}}
  if(V.t=='scn'&&!document.hidden)sceneTick(dt);if(V.t=='film'&&!document.hidden)filmTick(dt);if(V.t=='tel')telTick(dt);
- cutTick(dt);popTick(dt);TOUCH.tick(dt);MOTION.tick(dt);if(n-drawn>=1000/pace(n)-3){const d=Math.min(.1,(n-drawn)/1000);drawn=n;scene(d);draw()}drawGuide(guide());if(logo){const l=logo;logo=null;l.classList.add('off');setTimeout(()=>l.remove(),600)}}
+ cutTick(dt);popTick(dt);soundTick(dt);TOUCH.tick(dt);MOTION.tick(dt);if(n-drawn>=1000/pace(n)-3){const d=Math.min(.1,(n-drawn)/1000);drawn=n;scene(d);draw()}drawGuide(guide());if(logo){const l=logo;logo=null;l.classList.add('off');setTimeout(()=>l.remove(),600)}}
 async function boot(){await Promise.race([restore(),new Promise(r=>setTimeout(r,1500))]);applyPref();matchMedia('(prefers-reduced-motion:reduce)').addEventListener?.('change',applyPref);achieve();show();requestAnimationFrame(loop);webBoot()}
 boot();

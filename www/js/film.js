@@ -101,7 +101,7 @@ const newFilm=k=>filmOn()&&FILM[k]&&!S.film[k]&&(!FILM[k].if||FILM[k].if());
 /* then(ok) se zove na kraju; ok je true ako je brz pritisak uspeo, null ako ga nije bilo */
 function playFilm(k,then,x={}){if(!x.again&&!newFilm(k))return then(null);S.film[k]=1;save();show({t:'film',k,i:0,u:0,ok:null,then,wx:FILM[k].wx||'',...x});shotIn()}
 const shotOf=()=>FILM[V.k].s[V.i],shotTx=()=>{const s=shotOf();return V.ok?s.ok||s.x:s.no||s.x};
-const SND={wind:()=>[98,110,92].forEach((f,n)=>beep(f,1.3,n*.4)),boom:()=>{beep(62,.9);beep(49,1.2,.08);buzz('shock')},hit:()=>[147,196,294,392].forEach((f,n)=>beep(f,.7,n*.05)),bell:()=>{beep(330,1.8);beep(494,1.4,.02);beep(330,1.8,1.1)},owl:()=>{beep(392,.28);beep(349,.5,.4)},tick:()=>[0,.25,.5,.75,1].forEach((t,n)=>beep(700+n*40,.05,t)),howl:()=>howlNow(),ring:()=>{ring();buzz('ring')},win:()=>[392,494,587,784].forEach((f,n)=>beep(f,.3,n*.1))};
+const SND={wind:()=>sfx('wind',.45,0,1.1),boom:()=>{sfx('thunder',.7);sfx('thud',.6);buzz('shock')},hit:()=>[147,196,294,392].forEach((f,n)=>beep(f,.7,n*.05)),bell:()=>{beep(330,1.8);beep(494,1.4,.02);beep(330,1.8,1.1)},owl:()=>{beep(392,.28);beep(349,.5,.4)},tick:()=>[0,.25,.5,.75,1].forEach((t,n)=>beep(700+n*40,.05,t)),howl:()=>howlNow(),ring:()=>{ring();buzz('ring')},win:()=>[392,494,587,784].forEach((f,n)=>beep(f,.3,n*.1))};
 /* tiha podloga ispod kadra */
 function pad(){if(!AC||S.nomusic)return;const r=[73.4,82.4,65.4,87.3][V.i%4]*(FILM[V.k].tod>.9?1.5:1),t=AC.currentTime+.02;try{[1,1.5,2,2.4].forEach((q,i)=>note(r*q,3.6,t+i*.09,.05-i*.008,'triangle'))}catch(e){}}
 function shotIn(){const s=shotOf();V.cut=1;V.u=0;V.q=s.q?{t:0,r:null}:null;pad();SND[s.snd]?.();if(s.sh&&!calm)W3.shake(s.sh);if(s.a)W3.beast?.(s.a=='hit'?'hit':'atk',1);if(s.fl)buzz('tap')}

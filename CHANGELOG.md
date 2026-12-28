@@ -2,6 +2,16 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.53.0: Zvuk grada
+
+- **Kiša se čuje**: dobuje dok pada nad gradom, a u bazi zvuči prigušeno, kao kroz prozor.
+- **Grmljavina**: grom stigne sekund ili dva posle munje.
+- **Kombi**: vrata, paljenje i motor koji brunda dok je ekipa na putu. Kad stignu, čuju se vrata i koraci, po snegu drugačije nego po kaldrmi.
+- **Telefon** zvoni kao stari telefon sa pravim zvoncetom.
+- Vetar noću, jači kad duva bura, i talasi u Svetu 2.
+- Udarci u obračunu sada imaju i težinu, ne samo ton.
+- Kad izađeš iz igre, sav zvuk staje. Jačinu menjaš u podešavanjima, pod „Zvuci“.
+
 ## 0.52.0: Čistiji ekrani
 
 - **List poziva**: umesto pet brojeva ispod svake slike sada stoje samo oni koji su važni. Označi šta misliš da treba (Snaga, Brzina, Jezik, Znanje, Živci), pa se vidi samo to, a najbolji u timu je zlatan. Kad si poziv već imao, prave osobine su označene same. Sve osobine i dalje vidiš kad zadržiš prst na slici.
