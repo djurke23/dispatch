@@ -28,8 +28,14 @@ function heroCards(i){const h=S.h[i],busy=G&&!G.over,l=[],pips=(n,m,t)=>`<span c
  if(S.items.length)l.push([_('Oprema','Gear'),`${S.eq[i]?`<p>${tr(ITEM[S.eq[i]][1])}</p>`:`<p>${_('Ne nosi ništa. Svaki komad nosi jedna osoba.','Wearing nothing. Each piece is worn by one person.')}</p>`}<button class="eq" data-eq="${i}">${S.eq[i]?tr(ITEM[S.eq[i]][0]):_('Daj opremu','Hand out gear')}</button>`]);
  if(gone().length)l.push([_('Otišli iz tima','Left the team'),`<p>${gone().map(k=>nm(k)).join(', ')}</p>`]);
  return l}
+/* red sličica gore: ostaje gde ga je prst ostavio, a kad se lik promeni, sam otklizi do njega */
+let stT=0;function stripTo(s,i){if(!s)return;if(V.hs!=null)s.scrollLeft=V.hs;if(V.hsi==i)return;const o=s.querySelector('.on'),first=V.hsi==null;V.hsi=i;if(!o||s.scrollWidth<=s.clientWidth+1)return;
+ const a=s.getBoundingClientRect(),b=o.getBoundingClientRect(),x0=s.scrollLeft,x=clamp(x0+b.x-a.x-(a.width-b.width)/2,0,s.scrollWidth-s.clientWidth),n=++stT;if(first||calm){s.scrollLeft=V.hs=x;return}
+ /* prozor se u međuvremenu može iscrtati ponovo, pa se red traži u svakom kadru */
+ const t0=performance.now(),f=q=>{const e=ov.querySelector('.strip');if(n!=stT||!e||V.hsi!=i)return;const u=clamp((q-t0)/320,0,1);e.scrollLeft=V.hs=x0+(x-x0)*(1-(1-u)**3);if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+if(typeof document!='undefined')document.addEventListener?.('pointerdown',e=>{if(e.target.closest?.('.strip'))stT++},true);
 function teamHTML(){const m=mine(),i=m.includes(V.i)?V.i:m[0],h=S.h[i];V.i=i;const l=heroCards(i),n=V.hc=Math.min(V.hc||0,l.length-1);
- Promise.resolve().then(()=>{const e=ov.querySelector('.hcs'),s=ov.querySelector('.strip');if(!e?.clientWidth)return;e.scrollLeft=e.clientWidth*n;if(V.hs!=null&&s)s.scrollLeft=V.hs});
+ Promise.resolve().then(()=>{const e=ov.querySelector('.hcs'),s=ov.querySelector('.strip');stripTo(s,i);if(e?.clientWidth)e.scrollLeft=e.clientWidth*n});
  /* na uspravnom telefonu dugme stoji na ivici ploče, da ga ploča nikad ne pokrije */
  const zb=i=='vule'?`<button class="btn go zbt" data-z="1">${V.z?_('Vrati odelo','Back to the suit'):_('Pretvori u zver','Turn into the beast')}</button>`:'';
  return`<div class="tm"><div class="stage" data-spin="1"><button data-turn="-1" aria-label="${_('Prethodni lik','Previous')}">‹</button><button data-turn="1" aria-label="${_('Sledeći lik','Next')}">›</button>${zb}</div>

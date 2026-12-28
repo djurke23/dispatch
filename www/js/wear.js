@@ -52,7 +52,7 @@ plast(){const c=hex('#8f2636'),d=hex('#6f1c2a');for(let i=0;i<5;i++){const x=(i-
 
 /* ---------- prozor ---------- */
 function wardHTML(){const m=mine(),i=m.includes(V.i)?V.i:m[0];V.i=i;V.tb??='h';const w=S.wear[i]||{},l=Object.keys(WEAR).filter(k=>WEAR[k][0]==V.tb),k=V.tr,p=k&&wprice(k);
- Promise.resolve().then(()=>{const s=ov.querySelector('.strip'),g=ov.querySelector('.wgr');if(s&&V.hs!=null)s.scrollLeft=V.hs;if(g&&V.gs)g.scrollLeft=V.gs});
+ Promise.resolve().then(()=>{const s=ov.querySelector('.strip'),g=ov.querySelector('.wgr');stripTo(s,V.i);if(g&&V.gs)g.scrollLeft=V.gs});
  return`<div class="tm wd">${desky()?`<div class="stage" data-spin="1"><button data-wn="-1" aria-label="${_('Prethodni lik','Previous')}">‹</button><button data-wn="1" aria-label="${_('Sledeći lik','Next')}">›</button></div>`:''}
  <div class="strip">${m.map(q=>`<button data-wi="${q}" class="${q==i?'on':''}" aria-label="${nm(q)}" aria-pressed="${q==i}">${photo(q)}</button>`).join('')}</div>
  <div class="sheet tmc"><div class="row nmr"><h2>${nm(i)}</h2>${coin()}</div>
@@ -61,7 +61,7 @@ function wardHTML(){const m=mine(),i=m.includes(V.i)?V.i:m[0];V.i=i;V.tb??='h';c
  <p class="wtx">${k?`<b>${tr(WEAR[k][2])}.</b> ${WEAR[k][0]=='c'?_('Svraka farba dok čekaš.','The Magpie dyes it while you wait.'):tr(WEAR[k][3])}`:w[V.tb]?`<b>${tr(WEAR[w[V.tb]][2])}.</b> ${V.tb=='c'?'':tr(WEAR[w[V.tb]][3])}`:_('Kupi jednom, pa mogu da nose svi. Vidi se i na mapi i u bazi.','Buy it once and anyone can wear it. It shows on the map and at the base.')}</p>
  <div class="row acts">${B('back','Zatvori','Close',k?'':'go')}${k?`<button class="btn go" data-wbuy="${k}" ${S.coins<p?'disabled':''}>${S.coins<p?`${_('Fali ti','You need')} ${cash(p-S.coins)}`:`${_('Kupi','Buy')} ${cash(p)}`}</button>`:''}</div></div></div>`}
 function wardPut(i,k){const w=S.wear[i]={...S.wear[i]},t=k?WEAR[k][0]:V.tb;if(k)w[t]=k;else delete w[t];if(!Object.keys(w).length)delete S.wear[i];V.tr='';save()}
-function wardTap(d){if(V.t!='ward')return 0;const m=mine();if(d.wi||d.wn){V.i=d.wi||m[(m.indexOf(V.i)+ +d.wn+m.length)%m.length];V.tr='';buzz('tap');hey(V.i)}else if(d.wt){V.tb=d.wt;V.tr='';V.gs=0;buzz('tap');beep(520,.04)}
+function wardTap(d){if(V.t!='ward')return 0;const m=mine();if(d.wi||d.wn){V.i=d.wi||m[(m.indexOf(V.i)+ +d.wn+m.length)%m.length];V.tr='';/* Zatvori vraća na istog lika u Timu */const p=prev[prev.length-1];if(p?.t=='team')p.i=V.i;buzz('tap');hey(V.i)}else if(d.wt){V.tb=d.wt;V.tr='';V.gs=0;buzz('tap');beep(520,.04)}
  else if(d.wk){if(d.wk=='0')wardPut(V.i,'');else if(wown(d.wk))wardPut(V.i,d.wk);else V.tr=d.wk;buzz('tap');beep(d.wk=='0'?300:660,.05)}
  else if(d.wbuy){const k=d.wbuy,p=wprice(k);if(wown(k)||S.coins<p)return 1;S.coins-=p;S.wown.push(k);wardPut(V.i,k);buzz('hit');beep(880,.09);hey(V.i);toast(_('Kupljeno. Sad mogu da nose svi.','Bought. Now anyone can wear it.'))}
  else return 0;show();return 1}

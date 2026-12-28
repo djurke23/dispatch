@@ -2,6 +2,11 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.65.2: Red sličica prati lika
+
+- U Timu i Garderobi red sličica gore sam otklizi do lika kog gledaš, do poslednjeg.
+- Garderoba se otvara na liku koji je bio izabran u Timu, a kad je zatvoriš, ostaješ na istom liku.
+
 ## 0.65.1: Mrak pokazuje osećanja
 
 - Mrak ima dve nove slike: tužnu, kad smena propadne ili mu je teško, i veselu, kad posao uspe. Senka iza njega kaže više nego on.
