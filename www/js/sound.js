@@ -48,7 +48,7 @@ function hum(k,v,cut=9000,r=1){let b=beds[k];if(!b){if(v<.004)return;const s=AC.
  if(v<.004&&t-b.off>3){b.s.stop();b.g.disconnect();delete beds[k]}}
 /* koliko se šta čuje u ovom trenutku; bez zvuka se i proverava, pa stoji odvojeno */
 function soundMix(){const inn=/^(base|chat|team|gear|night|nights)$/.test(V.t),talk=/^(scn|date|jam|tel|ask)$/.test(V.t),q=V.t=='pause'?.35:talk?.55:1,wx=G?G.wx:V.wx||'',mv=G&&!G.over&&V.t!='pause'?G.calls.filter(c=>c.s=='go').length+new Set(G.team.filter(i=>G.h[i].s=='back').map(i=>G.h[i].loc)).size:0;
- return{cut:inn?750:9000,rain:raining()*.34*q,wind:(wx=='bura'?.4:wx=='sneg'||wx=='jugo'?.16:.035)*q,sea:townOf()?(inn?.05:.15)*q:0,engine:mv?Math.min(.13,.065+mv*.025)*(V.t?.4:1):0,rate:1.25+Math.min(3,mv)*.06}}
+ return{cut:inn?750:9000,rain:raining()*.34*q,wind:(wx=='bura'?.4:wx=='sneg'||wx=='jugo'?.16:townOf()==2?.11:.035)*q,sea:townOf()==1?(inn?.05:.15)*q:0,engine:mv?Math.min(.13,.065+mv*.025)*(V.t?.4:1):0,rate:1.25+Math.min(3,mv)*.06}}
 const heard={g:null,m:{}};let sndAt=0;
 /* svaki polazak pali motor, a na mestu se čuju vrata i koraci */
 function soundEvents(){if(!G||G.over){heard.g=null;return}const m={};for(const c of G.calls)m[c.id]=c.s;if(heard.g===G){for(const c of G.calls){const a=heard.m[c.id];if(a==c.s||!a)continue;if(a=='wait'&&c.s=='go'){sfx('door',.3);sfx('start',.34,.22)}else if(a=='go'){sfx('door',.32);steps(G.wx=='sneg'?'snow':'stone',2+c.team.length,.3,.26)}}}heard.g=G;heard.m=m}

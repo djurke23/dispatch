@@ -2,6 +2,15 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.58.0: Svet 3, Krivo Nebo
+
+- Novi svet na planini: snežno selo iznad oblaka, sa žičarom koja vozi, zvezdarnicom, skakaonicom, zaleđenim jezerom i zvezdama koje su popadale po sokacima.
+- Šest novih smena i 29 novih poziva, svaki sa svojom 3D scenom. Otvara se kad u Suvom Zatonu preživiš petu smenu, na mapi svih smena.
+- Nebo se njiše. Na strani na koju nagne šansa je manja, a na suprotnoj veća, pa se nekad isplati sačekati.
+- Novi veliki protivnik: Nosač, ovan pod nebom. Ima svoju borbu, svoju muziku i svoje filmove.
+- Deda Vedran, čuvar zvezdarnice, vodi te kroz priču. Poslednja odluka vodi u jedan od dva kraja.
+- Uz to: tri scene između smena, tri noćna događaja, tri dostignuća, planinske novine i nova strana u uputstvu.
+
 ## 0.57.0: Mini-igre su prave naprave
 
 - Releji su sada razvodni ormar u 3D-u: dugmad se okreću u ležištu, struja svetli i teče kroz cevi, a sijalica na kraju zaista zasija.

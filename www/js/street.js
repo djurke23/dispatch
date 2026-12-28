@@ -17,7 +17,7 @@ const man=i=>part('p'+i,()=>{const c=hex(COAT[i]),s=hex(SKIN[i]);box(0,-.08,0,.5
  wing=sea=>part('w'+sea,()=>{const c=hex(sea?'#dfe4ea':'#1f1d27');box(.42,-.02,0,.8,.04,.3,c);box(.95,-.02,-.06,.4,.03,.18,sea?hex('#4c5160'):c)});
 
 /* ---------- ko gde ide / who goes where ---------- */
-const PAIRS=[[['kafana','toplana'],['groblje','stanica'],['pozoriste','suma'],['rudnik','reka']],[['solana','posta'],['kapela','olupina'],['ulica','hotel'],['kino','ribarnica']]];
+const PAIRS=[[['kafana','toplana'],['groblje','stanica'],['pozoriste','suma'],['rudnik','reka']],[['solana','posta'],['kapela','olupina'],['ulica','hotel'],['kino','ribarnica']],[['pilana','zicara'],['jezero','vidikovac'],['katun','skakaonica']]];
 const towns={},R3=(x,y)=>[(x-500)/10,(y-320)/10];
 const town=tn=>towns[tn]??=(()=>{const ks=Object.keys(PATH).filter(k=>(LOC[k][3]||0)==tn);
  return{peds:Array.from({length:15},(_,i)=>({k:ks[(i*5+2)%ks.length],u:hsh(i+tn*50),side:(i%2?1:-1)*(6.4+hsh(i*3)*2),v:7+hsh(i*7)*4,i,dir:i%3?1:-1,a:0,w:0})),
@@ -64,6 +64,6 @@ function frame(dt,T,s){const o=[],w=town(s.tn),far=s.cam.d>58,near=(x,z)=>!far&&
   const x=p.x-sin(c.h)*c.off,y=p.y+cos(c.h)*c.off,[X,Z]=R3(x,y);c.X=X;c.Z=Z;if(s.busy(X,Z))continue;const Y=vanY(x,y),F=[cos(c.h),sin(c.h)],D=[-F[1],F[0]];put(car(c.i),model([X,Y,Z],-c.h,.86));
   if(c.w<=1||c.w>6)for(const e of[-.26,.26]){const b=[X+F[0]*.9+D[0]*e,Y+.42,Z+F[1]*.9+D[1]*e],g=(d,k,al)=>[[X+F[0]*d+D[0]*k,Y+.1,Z+F[1]*d+D[1]*k],[1,.9,.66],al];ft([b,[1,.9,.66],.2],g(4,e-.75,0),g(4,e+.75,0));px(b,[1,.88,.6],0,.62);px([X-F[0]*.9+D[0]*e,Y+.42,Z-F[1]*.9+D[1]*e],[1,.1,.05],0,c.v<9?.7:.42)}}
  /* ptice kruže, a pred kišom se sklone */
- const up=1-min(1,s.wet*1.6);if(up>.05&&!s.low)for(let i=0;i<5;i++){const[bx,by]=LOC[s.tn?'luka':'crkva'],a=t*(.2+i*.02)+i*1.3,r=7+i*2.1,X=(bx-500)/10+cos(a)*r,Z=(by-320)/10+sin(a)*r*.8,Y=11+i*1.1+sin(t*.6+i)*1.2,B=mul(model([X,Y,Z],-a,.95*up),M([0,0,0],0,0,.3)),f=sin(t*(s.tn?4.2:7)+i*2)*(sin(t*.5+i)>.1?.55:.08);o.push([birdB(s.tn),B,1],[wing(s.tn),mul(B,M([0,0,0],0,0,f)),1],[wing(s.tn),mul(B,M([0,0,0],PI,0,f)),1])}
+ const up=1-min(1,s.wet*1.6);if(up>.05&&!s.low)for(let i=0;i<5;i++){const[bx,by]=LOC[['crkva','luka','dom'][s.tn]],a=t*(.2+i*.02)+i*1.3,r=7+i*2.1,X=(bx-500)/10+cos(a)*r,Z=(by-320)/10+sin(a)*r*.8,Y=11+i*1.1+sin(t*.6+i)*1.2,B=mul(model([X,Y,Z],-a,.95*up),M([0,0,0],0,0,.3)),f=sin(t*(s.tn?4.2:7)+i*2)*(sin(t*.5+i)>.1?.55:.08);o.push([birdB(s.tn),B,1],[wing(s.tn),mul(B,M([0,0,0],0,0,f)),1],[wing(s.tn),mul(B,M([0,0,0],PI,0,f)),1])}
  return o}
 return{frame,rain}};

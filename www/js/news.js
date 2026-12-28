@@ -1,8 +1,8 @@
 // Jutarnje novine: tekstovi, slaganje broja iz onoga što se te noći desilo i slika za deljenje
 // The morning paper: texts, building an issue out of the night that just happened, and the picture to share
 const NEWS={
- mast:[['Tmurovački glasnik','The Tmurovac Herald'],['Zatonski svetionik','The Dry Cove Beacon']],
- sub:[['Izlazi kad se kafa skuva','Printed as soon as the coffee is ready'],['Izlazi sa plimom','Out with the tide']],
+ mast:[['Tmurovački glasnik','The Tmurovac Herald'],['Zatonski svetionik','The Dry Cove Beacon'],['Planinski odjek','The Mountain Echo']],
+ sub:[['Izlazi kad se kafa skuva','Printed as soon as the coffee is ready'],['Izlazi sa plimom','Out with the tide'],['Izlazi dvaput, drugi put tiše','Printed twice, the second time quietly']],
  price:[['Cena: jedno jaje','Price: one egg'],['Cena: po dogovoru','Price: negotiable'],['Besplatno za duhove','Free for ghosts'],['Cena: dva novčića','Price: two coins'],['Cena: lepa reč','Price: a kind word']],
  /* uvodnik zavisi od poverenja grada, od 0 do 5 sijalica */
  mood:[['Građani traže novog dežurnog, novi telefon i novu noć, tim redom.','Citizens demand a new dispatcher, a new phone and a new night, in that order.'],
@@ -17,6 +17,13 @@ const NEWS={
  quiet:[['Noćas se niko nije posvađao. Redakcija je sumnjičava.','Nobody quarrelled last night. The editors are suspicious.'],['Iz noćne službe nema tračeva. Molimo zaposlene da se potrude.','No gossip from the night desk. We ask the staff to make an effort.'],['Radoje je juče skuvao dobru kafu. Komisija ispituje kako.','Radoje made a good coffee yesterday. A committee is looking into it.']],
  wx:[['Prognoza: noć, zatim dan.','Forecast: night, followed by day.'],['Prognoza: magla do kolena, optimizam do pasa.','Forecast: fog up to the knees, optimism up to the waist.'],['Prognoza: vedro, osim kod komšije.','Forecast: clear, except next door.'],['Prognoza: vetar umeren, osim kad Kapetan Promaja kine.','Forecast: moderate wind, unless Captain Draft sneezes.'],['Prognoza: moguće žabe. Ponesite kišobran i strpljenje.','Forecast: possible frogs. Bring an umbrella and patience.'],['Prognoza: oblak nad vetrenjačom je običan. Provereno je.','Forecast: the cloud over the windmill is an ordinary one. We checked.'],['Prognoza: rosa, zatim Rosa. Dolazi tetka.','Forecast: dew, then Aunt Dew. She is visiting.']],
  seawx:[['Prognoza: more dolazi u uobičajeno vreme. Obujte se.','Forecast: the sea arrives at the usual time. Wear boots.'],['Prognoza: jugo, i svi su zbog toga malo uvređeni.','Forecast: south wind, and everyone is slightly offended by it.'],['Prognoza: talasi do gležnja, priče do kolena.','Forecast: ankle-high waves, knee-deep stories.']],
+ hillwx:[['Prognoza: sneg, ukoso.','Forecast: snow, at an angle.'],['Prognoza: vedro, ali nisko. Pazite na glavu.','Forecast: clear, but low. Mind your head.'],['Prognoza: zvezdani padavinski sistem. Ponesite kofu.','Forecast: scattered stars, some heavy. Bring a bucket.']],
+ hillads:[
+  [0,'Prodajem libelu. Radi, samo se planina ne slaže.','Spirit level for sale. Works fine, the mountain just disagrees.'],
+  [0,'Nađena zvezda, mala, u levoj cipeli. Vlasnik neka se javi pre mraka.','Found: one small star, in a left shoe. Owner please call before dark.'],
+  [0,'Odjek daje časove govora. Časove govora.','Echo gives elocution lessons. Lessons.'],
+  [0,'Menjam sobu sa pogledom na dolinu za sobu sa ravnim podom.','Will swap a room with a valley view for a room with a level floor.'],
+  [0,'Skakač traži cimera. Ozbiljan, odsutan.','Ski jumper seeks flatmate. Serious, mostly away.']],
  /* mali oglasi; prvi član, ako postoji, je uslov */
  ads:[
   [0,'Prodajem ormar. Nalazi se između četvrtog i petog sprata. Kupac sam nosi.','Wardrobe for sale. Located between floors four and five. Buyer collects.'],
@@ -61,7 +68,7 @@ const twoOf=s=>{const m=/^(.*?[^\d\s][.!?])\s+(.+)$/s.exec(s);return m?[m[1],m[2
 const headOf=p=>duo(p,s=>twoOf(s)[0].replace(/\.$/,'')),restOf=p=>duo(p,s=>twoOf(s)[1]),caseOf=k=>duo(CALL[k].x[0],s=>s.replace(/, (prvi|drugi|treći) deo$|, part (one|two|three)$/,''));
 const nameP=i=>[0,1].map(l=>(HERO[i].s||HERO[i].n)[l]),namesP=t=>[t.map(i=>nameP(i)[0]).join(', ').replace(/, ([^,]*)$/,' i $1'),t.map(i=>nameP(i)[1]).join(', ').replace(/, ([^,]*)$/,' and $1')];
 /* ceo broj, sve na oba jezika, pa može da se promeni jezik dok je otvoren */
-function makePaper(win){const sea=seaside()?1:0,r=rng(S.issue+'/'+G.mode+G.lvl+G.score),one=a=>a[r()*a.length|0],seenK={},rep=[];
+function makePaper(win){const sea=world(),r=rng(S.issue+'/'+G.mode+G.lvl+G.score),one=a=>a[r()*a.length|0],seenK={},rep=[];
  /* isti poziv dvaput, ili isti protivnik iz delova: ostaje samo poslednja vest */
  for(const x of[...(G.rep||[])].reverse()){const id=foeOf(x.k)||x.k;if(!seenK[id]){seenK[id]=1;rep.push(x)}}
  const val=x=>(BOSS.test(x.k)?100:own(x.k)?70:0)+CALL[x.k].n*10+(x.w>0?win?12:0:win?6:60)+r()*8;
@@ -82,8 +89,8 @@ function makePaper(win){const sea=seaside()?1:0,r=rng(S.issue+'/'+G.mode+G.lvl+G
  for(const i of G.team){if(G.h[i].mood<30)g.push([6,duo(nameP(i),(s,l)=>l?`${s} is giving no statements. Rest is recommended.`:`${s} ne daje izjave. Preporučuje se odmor.`)]);if(G.pw?.[i])g.push([4,duo(nameP(i),(s,l)=>l?`Witnesses can talk of nothing else: ${s}, “${MASTER[i][0][1]}”.`:`Očevici pričaju samo o jednom: ${s}, „${MASTER[i][0][0]}“.`)])}
  P.talk=shuffle(g,r).sort((a,b)=>b[0]-a[0]).slice(0,2).map(x=>x[1]);if(!P.talk.length)P.talk=[one(NEWS.quiet)];
  P.desk=G.did?{head:EVT[G.did.k].n,body:headDot(G.did.r)}:null;
- P.trust=clamp(G.trust,0,5);P.mood=NEWS.mood[clamp(G.trust,0,5)];P.wx=one(sea?NEWS.seawx:NEWS.wx);
- P.ads=shuffle((sea?[...NEWS.seaads,...NEWS.ads.slice(0,8)]:NEWS.ads).filter(a=>!a[0]||a[0]()),r).slice(0,3).map(a=>[a[1],a[2]]);return P}
+ P.trust=clamp(G.trust,0,5);P.mood=NEWS.mood[clamp(G.trust,0,5)];P.wx=one([NEWS.wx,NEWS.seawx,NEWS.hillwx][sea]);
+ P.ads=shuffle((sea?[...sea>1?NEWS.hillads:NEWS.seaads,...NEWS.ads.slice(0,8)]:NEWS.ads).filter(a=>!a[0]||a[0]()),r).slice(0,3).map(a=>[a[1],a[2]]);return P}
 
 /* ---------- prikaz ---------- */
 const newsHTML=P=>`<div class="np ${V.old?'old':''}"><header><small><span>${_('Broj','No.')} ${P.no}</span><span>${tr(P.day)}</span><span>${tr(P.price)}</span></small><h1>${tr(NEWS.mast[P.sea])}</h1><small class="c">${tr(NEWS.sub[P.sea])}</small></header>
