@@ -31,7 +31,7 @@ const PARTS={
  lamp(){cyl(0,0,0,.42,.08,12,BR);tap(0,.08,0,.08,1.1,.08,.07,.07,BR,-.22);tap(-.22,1.14,0,.07,.8,.07,.06,.06,BR,.5);cone(.42,1.62,.1,.5,.42,14,hex('#3f6b4c'),.16);cyl(.42,1.6,.1,.4,.03,12,[1,.9,.62],2)},
  mug(){cyl(0,0,0,.24,.44,12,W);cyl(0,.44,0,.2,.015,12,hex('#3a2216'));box(.29,.1,0,.05,.26,.06,W);box(.25,.32,0,.1,.05,.06,W);box(.25,.08,0,.1,.05,.06,W);box(0,.2,.2,.24,.08,.09,RED)},
  papers(){for(let i=0;i<4;i++){const x=i*.12,z=i*.07;flat(x,.012+i*.012,z,.95,1.2,i%2?CR:W)}for(let i=0;i<6;i++)flat(.3,.055,-.2+i*.13,.6-(i%3)*.12,.03,hex('#9a9282'));flat(.12,.056,-.33,.24,.06,RED)},
- plinth(){cyl(0,-.24,0,1.5,.12,24,hex('#4a2c1a'));cyl(0,-.12,0,1.32,.12,24,WOOD);cyl(0,-.015,0,1.34,.03,24,BR)}};
+ plinth(){cyl(0,-.24,0,1.5,.12,40,hex('#4a2c1a'));cyl(0,-.12,0,1.32,.12,40,WOOD);/* prsten od mesinga, tamnija ploča i meka senka pod nogama */cyl(0,-.03,0,1.34,.045,40,BR);cyl(0,.0,0,1.25,.021,40,hex('#8a5a38'));const r=[1.25,.95,.72,.5,.3],q=[.92,.8,.6,.38,.2],p=(a,k)=>Pt(cos(a)*k,.026,sin(a)*k),C=hex('#8a5a38');for(let j=0;j<5;j++)for(let i=0;i<40;i++){const a=i/40*TAU,b=(i+1)/40*TAU,k=r[j+1]||0;quad(p(a,r[j]),p(b,r[j]),p(b,k),p(a,k),C.map(v=>v*q[j]),0,null,1)}}};
 const cyl2=(x,y,z,r,col)=>{const o=Pt(x,y,z-.1),p=(a,k,d)=>Pt(x+cos(a)*k,y+sin(a)*k,z+d);for(let i=0;i<10;i++){const a=i/10*TAU,b=(i+1)/10*TAU;quad(p(a,r,0),p(b,r,0),p(b,r*.8,.09),p(a,r*.8,.09),col,0,o);quad(p(a,r*.8,.09),p(b,r*.8,.09),Pt(x,y,z+.09),Pt(x,y,z+.09),DK,0,o)}};
 const MS={},part=k=>MS[k]??=(()=>{const d=own(PARTS[k]);return{m:mesh(d,[3,3,3,1]),n:d.length/10}})();
 /* kako se šta crta: [deo, matrica u prostoru predmeta]. t vreme, h koliko je podignut (0..1) */
@@ -71,7 +71,7 @@ function stage(dt,s,w,h,cv){T+=dt;const t=s.calm?1:T,r=s.rect;if(s.id!=lastId){l
  if(!held){spinA+=spinV*dt;spinV*=Math.exp(-dt*2.6);const o=spinA-TAU*Math.round(spinA/TAU)-.12;if(abs(spinV)<.6)spinA-=o*(1-Math.exp(-dt*2.2))}
  const tl=room.F[s.id].k*(s.id=='zver'?2.35:2.05),q=h/(2*TN),d=max((tl+1.1)*q/r.h,3.1*q/r.w),c={x:0,y:tl*.46,z:0,d,p:.16,a:0},eye=eyeOf(c),L=look(eye,[0,c.y,0]),ox=(r.x+r.w/2)/w*2-1,oy=1-(r.y+r.h/2)/h*2,VP=proj(L,w/h,ox,oy);
  const list=[[part('desk'),model([0,-.24,-3.2],0)],[part('plinth'),model([0,0,0],spinA)]],md=T-act0<1.7?'wave':T-act0<5?room.TRADE[s.id]:'stand';room.figure(s.id,t,s.calm?'stand':md,model([0,0,0],spinA),list);
- const sh=cast(list.slice(1),4.5,[-5,12,7]);paint(list,0,cv,VP,eye,sh,[[[2.6,3.4,3.2],[1,.78,.5],4,.08],[[-3.4,2.4,1],[.45,.6,1],2.4,.08],[[.4,2.2,4.4],[1,.9,.78],2.4,.08]],t,[.85,.78,.76],[.2,.2,.29]);
+ const sh=cast(list.slice(1),4.5,[-5,12,7]);paint(list,0,cv,VP,eye,sh,[[[2.6,3.4,3.2],[1,.8,.56],2.1,.08],[[-3,2.6,-1.6],[.42,.6,1],3,.1],[[-1.2,1.8,4.6],[1,.9,.8],.7,.07]],t,[.62,.56,.5],[.17,.18,.27]);
  if(!s.calm)for(let i=0;i<10;i++){const u=(t*.12+i*.1)%1,a=i*2.4;px([cos(a)*1.7,u*tl*1.2,sin(a)*1.5],[1,.7,.35].map(v=>v*.35*sin(u*PI)),0,.09)}
  flush(VP,cv.height/2/TN)}
 const kit={tap,cyl,flat,paint,proj,cast,TN,make(f){const d=own(f);return{m:mesh(d,[3,3,3,1]),n:d.length/10}}};

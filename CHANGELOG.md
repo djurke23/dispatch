@@ -2,6 +2,12 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.66.0: Lepši likovi
+
+- Svi likovi u 3D-u su novi: zaobljene glave, ruke i noge umesto kocki, prave oči sa sjajem, obrve i usta po naravi, okrugle naočare i meka ivica svetla. Vidi se svuda: u Timu, bazi, trafici, izlascima, filmovima i na mapi.
+- Postolje u Timu više ne blešti: drvo sa mesinganim prstenom i senka pod nogama.
+- Plakati u bioskopu su slikani ponovo, sa novim likovima.
+
 ## 0.65.2: Red sličica prati lika
 
 - U Timu i Garderobi red sličica gore sam otklizi do lika kog gledaš, do poslednjeg.
