@@ -8,7 +8,7 @@ Radiš u noćnoj centrali izmišljenog balkanskog gradića. Telefon zvoni: koza 
 
 **[Igraj u pregledaču](https://djurke23.github.io/dispatch/www/)**, na telefonu ili računaru, bez instalacije.
 
-**Verzija 0.43.0 (probna).** Šta je novo piše u [CHANGELOG.md](CHANGELOG.md).
+**Verzija 0.44.0 (probna).** Šta je novo piše u [CHANGELOG.md](CHANGELOG.md).
 
 ## Kako se igra
 1. Zazvoni poziv na mapi. Pročitaj opis, jer on otkriva koje su osobine potrebne.
@@ -21,7 +21,7 @@ Prva smena te vodi korak po korak, a ostalo se otvara postepeno. Igra počinje n
 
 ## Šta sve ima
 **Priča**
-- 20 smena u tri poglavlja, od Tmurovca do gradića iz kog je otišlo more
+- 20 smena u dva sveta: Tmurovac i gradić iz kog je otišlo more
 - četiri različita kraja glavne priče i dva kraja na moru, zavisno od tvojih odluka
 - filmske scene, razgovori između smena i jutarnje novine koje pišu o tvojoj noći
 

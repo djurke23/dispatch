@@ -12,17 +12,17 @@ const TRAIT=[
  [['Ruka','Hand'],[['leva ruka','left hand'],['desna ruka','right hand']]],
  [['Doba','Hours'],[['pre ponoći','before midnight'],['posle ponoći','after midnight'],['pred zoru','before dawn']]]];
 const SUS=[
- {id:'s_perka',t:[1,1,1,1,1],n:['Udova Perka','Widow Perka'],d:['Sve vidi sa prozora','Sees it all from her window'],v:{f:228,o:'sawtooth',q:1.1,len:.12,gap:.1,j:3,g:-3,n:.16,v:.85},hat:'<path class="h" d="M27 56c-6-48 52-48 46 0l-6 9c2-30-32-30-34 0z"/><circle class="g" cx="50" cy="20" r="5"/>',
+ {id:'s_perka',t:[1,1,1,1,1],n:['Udova Perka','Widow Perka'],d:['Sve vidi sa prozora','Sees it all from her window'],v:{f:228,o:'sawtooth',q:1.1,len:.12,gap:.1,j:3,g:-3,n:.16,v:.85},
   no:['Ja? Ja samo gledam. Gledanje još nije zločin, proverila sam.','Me? I only watch. Watching isn’t a crime yet, I checked.']},
- {id:'s_kazimir',t:[1,0,2,0,0],n:['Kazimir','Kazimir'],d:['Popravlja satove i navike','Repairs clocks and habits'],v:{f:135,o:'triangle',q:.96,len:.08,gap:.12,j:.6,g:0,n:.05,v:1.4},hat:'<path class="h" d="M30 38q20-22 40 0l-4 2H34z"/><circle class="h" cx="58" cy="46" r="7"/><path class="h" d="M65 46h10"/>',
+ {id:'s_kazimir',t:[1,0,2,0,0],n:['Kazimir','Kazimir'],d:['Popravlja satove i navike','Repairs clocks and habits'],v:{f:135,o:'triangle',q:.96,len:.08,gap:.12,j:.6,g:0,n:.05,v:1.4},
   no:['U to vreme sam navijao sat. U svako vreme navijam sat. Pitajte sat.','I was winding a clock at the time. I’m always winding a clock. Ask the clock.']},
- {id:'s_zozo',t:[2,1,0,1,2],n:['Zozo trubač','Zozo the Trumpeter'],d:['Svira i kad ne treba','Plays when nobody asked'],v:{f:148,o:'sawtooth',q:.9,len:.11,gap:.09,j:6,g:4,n:.08,vib:[6,.6],v:.95},hat:'<path class="h" d="M22 34h56l-8-5q-4-18-20-18T30 29z"/><path class="g" d="M70 26l8-14 3 2-6 14z"/>',
+ {id:'s_zozo',t:[2,1,0,1,2],n:['Zozo trubač','Zozo the Trumpeter'],d:['Svira i kad ne treba','Plays when nobody asked'],v:{f:148,o:'sawtooth',q:.9,len:.11,gap:.09,j:6,g:4,n:.08,vib:[6,.6],v:.95},
   no:['Da sam bio ja, čulo bi se. Ja ništa ne umem tiho.','If it had been me, you’d have heard it. I can’t do anything quietly.']},
- {id:'s_bukvic',t:[2,2,0,0,0],n:['Profesor Bukvić','Professor Bukvić'],d:['U penziji, ali ispravlja','Retired, still correcting'],v:{f:96,o:'sawtooth',q:.93,len:.15,gap:.12,j:1.2,g:-1.5,n:.12,v:.95},hat:'<path class="h" d="M28 32l22-10 22 10-22 9z"/><path class="h" d="M36 46h11v7H36zM53 46h11v7H53zM47 49h6"/>',
+ {id:'s_bukvic',t:[2,2,0,0,0],n:['Profesor Bukvić','Professor Bukvić'],d:['U penziji, ali ispravlja','Retired, still correcting'],v:{f:96,o:'sawtooth',q:.93,len:.15,gap:.12,j:1.2,g:-1.5,n:.12,v:.95},
   no:['Optužba ima tri greške, od kojih su dve u padežu.','Your accusation contains three mistakes, two of them in grammar.']},
- {id:'s_cveta',t:[0,2,1,0,1],n:['Cveta poštarka','Cveta the Postwoman'],d:['Nosi pisma, čita koverte','Carries letters, reads envelopes'],v:{f:206,o:'triangle',q:1.12,len:.08,gap:.08,j:4,g:1.5,n:.07,v:1.3},hat:'<path class="h" d="M27 34q0-20 23-20t23 20l8 4H27z"/><path class="g" d="M43 22h14v9H43z"/>',
+ {id:'s_cveta',t:[0,2,1,0,1],n:['Cveta poštarka','Cveta the Postwoman'],d:['Nosi pisma, čita koverte','Carries letters, reads envelopes'],v:{f:206,o:'triangle',q:1.12,len:.08,gap:.08,j:4,g:1.5,n:.07,v:1.3},
   no:['Ja unosim stvari u kuće, ne iznosim. To je ceo smisao pošte.','I bring things into houses, I don’t take them out. That’s the whole point of the post.']},
- {id:'s_mileva',t:[0,0,2,1,2],n:['Mileva pekarka','Mileva the Baker'],d:['Budna pre kvasca','Up before the yeast'],v:{f:176,o:'sawtooth',q:1,len:.1,gap:.11,j:2.5,g:-2,n:.18,v:.9},hat:'<path class="h" d="M32 36c-14-8-4-24 8-20 4-10 18-10 21 0 13-3 20 13 7 20z"/>',
+ {id:'s_mileva',t:[0,0,2,1,2],n:['Mileva pekarka','Mileva the Baker'],d:['Budna pre kvasca','Up before the yeast'],v:{f:176,o:'sawtooth',q:1,len:.1,gap:.11,j:2.5,g:-2,n:.18,v:.9},
   no:['Pogledaj mi ruke. Brašno. Uvek brašno. Našli biste otiske i na mesecu.','Look at my hands. Flour. Always flour. You’d find my prints on the moon.']}];
 for(const p of SUS)VOICE[p.id]=p.v;
 /* tragovi: [osobina][vrednost] = [dokaz, izjava] */

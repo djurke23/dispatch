@@ -2,6 +2,14 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.44.0: Dva sveta i znakovi
+- **Svaki svet ima svoju mapu.** Svet 1 je Tmurovac sa 15 smena, svet 2 je Suvi Zaton sa 5. Između njih ideš strelicama ili prevlačenjem, a drugi svet možeš da pogledaš i dok je zaključan.
+- **Znakovi na pozivima:** odmah se vidi da li je napad, spasavanje, kvar, razgovor, potera, čudo ili lična misija. Mala slušalica znači da možeš da postaviš pitanja.
+- **Siluete:** svako ko zove i svako ko je osumnjičen ima svoju crnu siluetu.
+- **Još četiri prostorije u bazi** posle pete smene: dnevna, arhiva, vežbalište i bašta, svaka sa po tri nivoa.
+- Još sedam likova ima umornu sliku.
+- Tim stoji u ravnim redovima: osmoro je sada 4 i 4.
+
 ## 0.43.0: Posebne noći
 - **Nedeljni izazov:** osam neobičnih pravila se smenjuje svake nedelje, na primer samo tri lika ili cela noć u magli. Isto je za sve igrače.
 - Prva pobeda sa svakim pravilom daje pečat. Tri pečata i svih osam donose posebne nagrade.

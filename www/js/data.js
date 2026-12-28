@@ -175,7 +175,7 @@ const SKILL=[
 const MLVL=5,TLVL=3,TCOST=40;
 /* poze, svaka je img/<id>-<poza>.webp (640x800): pow je majstorska moć, talk razgovor, low umor. Ko nije na spisku, ostaje na osnovnoj slici.
    poses: pow is the master power, talk a conversation, low tired or hurt. Anyone not listed keeps the base picture. */
-const POSE={pow:['todorac','promaja','roga','ajvar','drekavka','moruna','mrak','kvar','bezimeni','vule','osma','soljana'],talk:[],low:['todorac','promaja','roga','ajvar','drekavka'],wolf:['vule']};
+const POSE={pow:['todorac','promaja','roga','ajvar','drekavka','moruna','mrak','kvar','bezimeni','vule','osma','soljana'],talk:[],low:['todorac','promaja','roga','ajvar','drekavka','moruna','mrak','kvar','bezimeni','vule','osma','dubina'],wolf:['vule']};
 const own=k=>k.startsWith('p_')?k.slice(2):null;
 const PIC=k=>(/^(zmaj|ala|voz|sat|obrad|rak|kara)\d$/.exec(k)||[])[1];
 const NEXT={kvar1:'kvar2',zmaj1:'zmaj2',zmaj2:'zmaj3',ala1:'ala2',ala2:'ala3',voz1:'voz2',voz2:'voz3',sat1:'sat2',sat2:'sat3',obrad1:'obrad2',obrad2:'obrad3',kara1:'kara2',kara2:'kara3'},BOSS=/^(zmaj|ala|voz|sat|obrad|kvar|rak|kara)\d$/;
@@ -369,11 +369,11 @@ const foeOf=k=>BOSS.test(k)?k.slice(0,-1):null;
 const said=(id,n)=>(S.scn[id]||[])[n];
 /* objašnjenje kad se znak prvi put pojavi na mapi */
 const TIP={moc:['Munja na slici znači da lik ima moć na dugme. Pritisni je kad ti zatreba: radi jednom u smeni, dok je lik u centrali.','A bolt on a portrait means they have a power you can trigger. Tap it when you need it: it works once a shift, while they are at the desk.'],
- ask:['Krug sa „?“: tim traži tvoju odluku. Pritisni ga pre nego što vreme istekne, ili će odlučiti sami.','A circle with “?”: the team needs a decision. Tap it before time runs out, or they will decide alone.'],
- mini:['Krug sa „~“: veza puca. Uhvati frekvenciju i tim dobija veću šansu.','A circle with “~”: the signal is breaking up. Find the frequency and the team gets better odds.'],
- hack:['Krug sa „#“: treba spojiti žice. Okreći releje dok struja ne stigne do sijalice.','A circle with “#”: the wires need fixing. Turn the relays until power reaches the bulb.'],
- jam:['Krug sa „!?“: tim je u nevolji. Javi se brzo i reci im šta da rade.','A circle with “!?”: the team is in trouble. Answer quickly and tell them what to do.'],
- duel:['Krug sa „!!“: obračun. Izaberi ko odgovara i zaustavi kazaljku u zelenom.','A circle with “!!”: a showdown. Choose who answers and stop the needle in the green.']};
+ ask:['Krug sa upitnikom: tim traži tvoju odluku. Pritisni ga pre nego što vreme istekne, ili će odlučiti sami.','A circle with a question mark: the team needs a decision. Tap it before time runs out, or they will decide alone.'],
+ mini:['Krug sa talasom: veza puca. Uhvati frekvenciju i tim dobija veću šansu.','A circle with a wave: the signal is breaking up. Find the frequency and the team gets better odds.'],
+ hack:['Krug sa utikačem: treba spojiti žice. Okreći releje dok struja ne stigne do sijalice.','A circle with a plug: the wires need fixing. Turn the relays until power reaches the bulb.'],
+ jam:['Krug sa trouglom: tim je u nevolji. Javi se brzo i reci im šta da rade.','A circle with a triangle: the team is in trouble. Answer quickly and tell them what to do.'],
+ duel:['Krug sa mačevima: obračun. Izaberi ko odgovara i zaustavi kazaljku u zelenom.','A circle with swords: a showdown. Choose who answers and stop the needle in the green.']};
 const SCN=[
  {id:'krov',at:0,loc:'hq',n:['Krov centrale','The office roof'],s:[
   ['roga','Sedi, dete. Ovde pijemo čaj kad grad utihne. To je do sada bilo dvaput.','Sit down, child. We have tea up here when the town goes quiet. That has happened twice.'],
@@ -596,7 +596,9 @@ const JAM={
   {k:1,n:5,x:['Nanjušio sam dva traga! Jedan je naš, drugi je kobasica. Ne znam koji je koji!','I’ve got two scents! One is ours, the other is sausage. I can’t tell which is which!'],r:['Trči za jačim','Chase the stronger one'],w:['Bio je naš! A i kobasica je bila usput.','It was ours! And the sausage was on the way.'],l:['Bila je kobasica. I njen vlasnik. I njegov pas.','It was the sausage. And its owner. And his dog.']},
   {k:2,n:4,x:['Zapela mi je kravata za ogradu, a gomila misli da sam napao ogradu.','My tie is caught in the fence, and the crowd thinks I attacked the fence.'],r:['Objasni, sa osmehom','Explain, with a smile'],w:['Manje zuba, više osmeha. Upalilo je!','Fewer teeth, more smile. It worked!'],l:['Previše zuba.','Too many teeth.']}]};
 const BACK={todorac:['Povlačim se. Peške, da se zna.','Pulling out. On foot, for the record.'],promaja:['Vraćam se! Drž’te prozore!','Coming back! Hold on to your windows!'],roga:['Pametno, dete. Živa baba vredi dve hrabre.','Wise, child. One living granny is worth two brave ones.'],ajvar:['Povlačenje. Kako istorijski.','A retreat. How historic.'],drekavka:['(šapatom) Hvala. Idem na prstima.','(whispering) Thank you. I’ll tiptoe.'],moruna:['Vraćam se. Reka zna kad treba da skrene.','Coming back. A river knows when to bend.'],mrak:['Vraćam se. Senka kaže da dolazi kasnije.','Heading back. My shadow says it will follow later.'],kvar:['Razumno. Zapisaću da je neko razuman.','Sensible. I shall note that somebody was sensible.'],bezimeni:['Odlazim sa mesta. Prvi put na vreme.','I leave my post. For once, in time.'],vule:['Vraćam se! Bez kobasice. Skoro bez kobasice.','Coming back! Without the sausage. Almost without the sausage.']};
-const BASE={centrala:[['Centrala','Switchboard'],['Pozivi čekaju 10% duže','Calls wait 10% longer']],garaza:[['Garaža','Garage'],['Put traje 10% kraće','Travel is 10% shorter']],ambulanta:[['Ambulanta','Clinic'],['Povrede prolaze 25% brže','Injuries heal 25% faster']],kuhinja:[['Kuhinja','Kitchen'],['Odmor je kraći za 10%, a raspoloženje raste brže','Rest is 10% shorter and moods recover faster']]};
+const BASE={centrala:[['Centrala','Switchboard'],['Pozivi čekaju 10% duže','Calls wait 10% longer']],garaza:[['Garaža','Garage'],['Put traje 10% kraće','Travel is 10% shorter']],ambulanta:[['Ambulanta','Clinic'],['Povrede prolaze 25% brže','Injuries heal 25% faster']],kuhinja:[['Kuhinja','Kitchen'],['Odmor je kraći za 10%, a raspoloženje raste brže','Rest is 10% shorter and moods recover faster']],
+ /* otvaraju se posle pete smene */dnevna:[['Dnevna','Lounge'],['Tim počinje smenu bolje volje: +5','The team starts the shift in a better mood: +5']],arhiva:[['Arhiva','Archive'],['Zarada na kraju smene je veća za 6%','You earn 6% more at the end of a shift']],vezbe:[['Vežbalište','Gym'],['Šansa na svakom pozivu je veća za 1%','Odds on every call are 1% better']],vrt:[['Bašta','Garden'],['Čajevi čuvaju tim: povrede su ređe za 12%','Herbal teas protect the team: injuries are 12% rarer']]};
+const ROOMS2=['dnevna','arhiva','vezbe','vrt'],NOBASE=Object.fromEntries(Object.keys(BASE).map(k=>[k,0]));
 const BCOST=[50,90,150];
 const ITEM={
  /* nagrade za nove krugove: 9 je +1 na svaku osobinu */
@@ -696,10 +698,10 @@ const ACH=[
  ['ala',['Zatišje','The Calm'],['Smiri Alu iz oblaka.','Calm the Ala in the clouds.'],1,s=>s.solved.ala3||0,2,5],
  ['voz',['Poslednja stanica','Last Stop'],['Dovedi voz bez šina do stanice.','Bring the train without rails to the station.'],1,s=>s.solved.voz3||0,2,8],
  ['kvarok',['Bez kvara','No Breakdown'],['Dočekaj zoru sa Dr Kvar u timu.','Reach the dawn with Dr Breakdown still on the team.'],1,s=>+(s.flags.kvarok>0&&s.stars[9]>0),3,9],
- ['zora',['Zora','Dawn'],['Završi prvo poglavlje.','Finish chapter one.'],10,s=>starry(s).slice(0,10).filter(x=>x).length,3],
+ ['zora',['Zora','Dawn'],['Preživi prvih deset smena.','Survive the first ten shifts.'],10,s=>starry(s).slice(0,10).filter(x=>x).length,3],
  ['eho',['Drugi put bolje','Better the Second Time'],['Ispravi pet eha.','Set five echoes right.'],5,s=>s.echo,2,10],
  ['kara',['Na svojim nogama','On Her Own Two Feet'],['Pomozi Karakondžuli da siđe na zemlju.','Help the Karakondzhula down to the ground.'],1,s=>s.solved.kara3||0,2,11],
  ['nazad',['Vrata su otvorena','The Door Is Open'],['Pozovi nazad nekoga ko je otišao.','Call back someone who left.'],1,s=>s.came.length,2,12],
- ['obrad',['Kraj Obradove smene','End of Obrad’s Shift'],['Završi drugo poglavlje.','Finish chapter two.'],5,s=>starry(s).slice(10,15).filter(x=>x).length,3,10],
+ ['obrad',['Kraj Obradove smene','End of Obrad’s Shift'],['Završi svih petnaest smena u svetu 1.','Finish all fifteen shifts in world 1.'],5,s=>starry(s).slice(10,15).filter(x=>x).length,3,10],
  ['kraj',['Poslednja reč','The Last Word'],['Dovedi priču do kraja.','Bring the story to an ending.'],1,s=>s.ends.length,2,14],
  ['krajevi',['Sve moglo je drugačije','It Could All Have Been Different'],['Vidi sva četiri kraja.','See all four endings.'],4,s=>s.ends.length,3,14]];
