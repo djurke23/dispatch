@@ -2,6 +2,13 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.82.0: Lepši 3D likovi
+- Svi 3D likovi su ponovo izvajani: veće i življe oči, blaža lica, topliji osmeh i manje bora.
+- Bolje proporcije: duže noge, tanje ruke, uredan struk i opušteniji stav.
+- Novo svetlo na koži i odelu: senke su mekše i toplije, a ivice lika lepo svetle na bini.
+- Isto važi za meštane, Svraku i Radoja, u bazi, trafici, filmovima i na izlascima.
+- Filmski plakati u albumu su ponovo slikani sa novim likovima.
+
 ## 0.81.0: Živi likovi i ko zove
 - Svaki poziv sada ima onoga ko zove: silueta, ime i jedna rečenica njegovim rečima, 166 različitih.
 - Portreti na karticama žive: likovi trepću i dišu, trgnu se kad ih izabereš, a posle posla pokažu da li im je bilo lepo ili teško.
