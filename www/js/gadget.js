@@ -51,9 +51,10 @@ const walls=m=>()=>{const w=hex('#6f95dc'),c=hex('#a9c6f5'),W=(x,z,a,b)=>{box(x,
  for(let p=0;p<m.length;p++){const x=MX(p),z=MZ(p);if(!(m[p]&1))W(x,z-.5,1.1,.1);if(!(m[p]&8))W(x-.5,z,.1,1.1);if(p%MW==MW-1&&!(m[p]&2))W(x+.5,z,.1,1.1);if(p>=m.length-MW&&!(m[p]&4))W(x,z+.5,1.1,.1);
   box(x,0,z,.09,.012,.09,hex('#2f6a68'));for(const[d,a,b]of[[2,.5,0],[4,0,.5]])if(m[p]&d)box(x+a,0,z+b,a?.8:.05,.01,b?.8:.05,hex('#1f4a4c'))}};
 const MS={},part=k=>MS[k]??=make(PARTS[k]),built={},form=(slot,key,f)=>{const b=built[slot];if(b?.key==key)return b.q;const q=make(f);built[slot]={key,q};return q};
+const sled=K.room&&window.SledOf?.(K,Q);
 let T=0,lx=0,ly=0,ang=[],lift=[],who=null,sp=null,bg=null,ba=0,ga=0,won=0;
 /* s: v je stanje igre (V), rect prozor, zap 0..1, kind wires|maze|radio. Vraća ćelije releja u pikselima. */
-function frame(dt,s,w,h,cv){T+=dt;const v=s.v,t=s.calm?1.2:T,r=s.rect,q=h/(2*TN),e=1-Math.exp(-dt*16),id=v.id+s.kind+(v.m?.length||0)+(v.goal??'')+v.from+'_'+v.to;if(id!=who){who=id;ang=[];lift=[];sp=bg=null;ga=1;won=0}
+function frame(dt,s,w,h,cv){if(s.kind=='sled')return sled.frame(dt,s,w,h,cv);T+=dt;const v=s.v,t=s.calm?1.2:T,r=s.rect,q=h/(2*TN),e=1-Math.exp(-dt*16),id=v.id+s.kind+(v.m?.length||0)+(v.goal??'')+v.from+'_'+v.to;if(id!=who){who=id;ang=[];lift=[];sp=bg=null;ga=1;won=0}
  won=v.ok?min(1,won+dt*2):0;lx+=((s.mx||0)-lx)*(1-Math.exp(-dt*3));ly+=((s.my||0)-ly)*(1-Math.exp(-dt*3));const sw=s.calm?0:1,zap=s.zap||0,list=[],cells=[];let bw,bh,c,li,VP,eye;
  const cam=(b,o,p,a,y=0,z=0)=>{bw=b;bh=o;const d=max(bh*q/r.h,bw*q/r.w)+.6;c={x:0,y,z,d,p,a};eye=eyeOf(c);const L=look(eye,[0,y,z]);VP=proj(L,w/h,(r.x+r.w/2)/w*2-1,1-(r.y+r.h/2)/h*2)};
  const to=(x,y,z)=>{const m=VP,W=m[3]*x+m[7]*y+m[11]*z+m[15];return[((m[0]*x+m[4]*y+m[8]*z+m[12])/W*.5+.5)*w,(.5-(m[1]*x+m[5]*y+m[9]*z+m[13])/W*.5)*h]};

@@ -79,6 +79,9 @@ const FILM={
  k_penzija:{n:['Prva smena neba','First Shift under the Sky'],town:2,ram:1,tod:1.15,lean:0,s:[
   {d:4.4,at:'katun',c:[-.4,.12,10,3],c1:[0,.15,8.5,3.2],x:['Nosač je legao. Sneg je bio mekši nego što je pamtio.','The Bearer lay down. The snow was softer than he remembered.'],snd:'bell'},
   {d:4,at:'@greben',c:[.5,.18,5,1.4],c1:[.1,.15,4,1.4],crew:'raise',x:['Prva četvorka je podigla ruke. Nebo je bilo lakše nego što su mislili.','The first four raised their hands. The sky was lighter than they expected.'],snd:'win'}]},
+ k_prolece:{n:['Proleće, na vreme','Spring, Right on Time'],town:2,tod:1.2,lean:0,s:[
+  {d:4.4,at:'jezero',c:[-.5,.14,11,2],c1:[-.1,.17,8.5,2.2],x:['Led na jezeru je pukao uz jedan dug, zadovoljan uzdah.','The ice on the lake cracked with one long, contented sigh.'],snd:'wind'},
+  {d:4,at:'@zicara',c:[.5,.18,5,1.4],c1:[.1,.15,4,1.4],crew:'wave',x:['Mahali su joj svi. Neki obema rukama.','Everyone waved to her. Some with both hands.'],snd:'win'}]},
  k_zajedno:{n:['Trinaest kolona','Thirteen Columns'],tod:1.15,s:[
   {d:4,at:'@hq',c:[.6,.2,6,1.4],c1:[.1,.16,4.6,1.4],crew:'cheer',x:['Raspored ima trinaest kolona. Nijedna nije prazna.','The rota has thirteen columns. None of them is empty.'],snd:'win'},
   {d:4,at:[480,360],c:[.1,.34,20,3],c1:[.4,.22,34,4],T:['Trinaesta smena','The Thirteenth Shift'],snd:'bell'}]},

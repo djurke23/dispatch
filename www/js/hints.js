@@ -200,4 +200,14 @@ p_osma:['1Radila je na sedam šaltera|3pismo','1She worked seven counters|3a let
 p_dubina:['0Brod je potonuo|2nije kriv','0The ship went down|2wasn’t his fault'],
 p_strmka:['1Stignite na vrh pre nje|2recite joj','1Get to the top before she does|2tell her that this time'],
 p_hush:['0Podignite balvan|2recite mu da neko čeka','0Lift the log|2tell him that someone is waiting'],
-p_soljana:['2ne ume da priđe sama|3alat i jedna fotografija','2can’t bring herself to go in alone|3tools and a photograph']};
+p_soljana:['2ne ume da priđe sama|3alat i jedna fotografija','2can’t bring herself to go in alone|3tools and a photograph'],
+sneskovi:['2Smirite ih|3nađite u starom pravilniku','2Calm them down|3find out what the old house rules say'],
+rano:['2Zabavite je razgovorom|3protumači pozivnicu','2Keep her talking|3make sense of the invitation'],
+duga:['1Stignite ga|2ubedite kupce','1Catch him|2persuade the customers'],
+mecava:['0Zakačite se za stub|2objasnite joj pravac','0Hold on to a pylon|2explain the way'],
+svece:['0Odlomite one koje nose krov|3izračunajte koja se lomi poslednja','0Break off the ones that carry the roof|3work out first which one has to go last'],
+pahulja:['3Nađite razliku|2lepo ga saopštite','3Find the difference|2break it gently'],
+ledolom:['0Pridržite gomilu|1brzo skinite čoveka','0Steady the pile|1quickly get the man off'],
+nanos:['1spustite pre nego što|3čita najhitnija','1get them down before|3read the urgent ones'],
+klupko:['3Nađite kraj|1trčite sa njim','3Find the loose end|1run with it'],
+trka3:['0Popnite se do nje|2recite joj nešto lepo|1spustite se sa njom','0Climb up to her|2tell her something nice|1ride down the whole mountain with her']};

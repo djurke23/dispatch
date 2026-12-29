@@ -2,6 +2,16 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.76.0: Ispraćaj zime
+
+- Dve nove smene u svetu 3: Odjuga i Ispraćaj zime. Nosač više nije kraj, posle njega planina počinje da kaplje.
+- Deset novih poziva: sneškovi koji traže azil, proleće koje je došlo prerano, duga na kriške, mećava koja je izgubila put i druge nevolje.
+- Nova mini-igra: spust sankama u 3D-u. Tvoj tim sedi na sankama, a ti biraš stazu, preskačeš balvane i skupljaš zvonca. Može i u vežbaonici.
+- Strmka na sankama podnosi jedan udarac više.
+- Nov kraj trećeg sveta, sa svojim filmom i posterom, i jedan razgovor u domu.
+- Dva nova dostignuća.
+- Kad je uključeno igranje bez žurbe, sanke idu sporije.
+
 ## 0.75.0: Izrazi lica i veliki protivnici
 
 - Likovi u 3D-u sada imaju izraze lica: smeju se, tuguju i ljute se. Izraz prati razgovor, umor, poverenje i ono što rade.

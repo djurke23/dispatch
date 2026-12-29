@@ -295,13 +295,16 @@ const MOVE={
  raise:(t,r)=>{r.r=[-2.4+sin(t*1.2)*.08,.1];r.l=[-.2,.15];r.nod=-.1},
  clap:(t,r)=>{const q=abs(sin(t*9))*.3;r.l=r.r=[-1.35,-.1-q*.4];r.nod=.05},
  /* Svraka: sedi na tezgi i vrti ključ; priča rukama; pruža kupljeno */
+ /* sanke: sedi, drži konopac; sankeup: ruke uvis u skoku */
+ sanke:(t,r)=>{r.legs=[[-1.42,.35],[-1.42,.35]];r.wide=.12;r.lean=.1+sin(t*7)*.02;r.l=[-.95,.12,.5];r.r=[-.95,.12,.5];r.nod=-.06;r.turn=sin(t*.7)*.16},
+ sankeup:(t,r)=>{r.legs=[[-1.35,.2],[-1.35,.2]];r.wide=.2;r.lean=-.14;r.l=[-2.75+sin(t*11)*.14,.3,.15];r.r=[-2.75-sin(t*11)*.14,.3,.15];r.nod=-.2},
  bleji:(t,r)=>{const q=sin(t*1.7),z=max(0,sin(t*.37))**8;r.legs=[[-1.5,1.3+q*.24],[-1.68,1.02-q*.3]];r.wide=.1;r.lean=-.1+sin(t*.8)*.02;r.l=[.42,.3,.12];r.r=[-1.15-z*.5,.12,1.35];r.it='key';r.iy=t*2.6;r.turn=sin(t*.43)*.5;r.nod=.04+q*.03;r.roll=sin(t*.85)*.02},
  prica:(t,r)=>{const q=sin(t*3.1);r.legs=[[-1.5,1.35],[-1.62,1.1+q*.1]];r.wide=.1;r.lean=.14+q*.02;r.r=[-1.2+q*.3,.22,1.15];r.it='key';r.iy=.6+q*.5;r.l=[-.75-sin(t*2.2)*.25,.28,1.2];r.turn=sin(t*.9)*.22;r.nod=sin(t*4.3)*.06},
  daje:(t,r)=>{r.legs=[[-1.5,1.3],[-1.6,1.15]];r.wide=.1;r.lean=.26;r.r=[-1.45+sin(t*2)*.04,-.05,.25];r.l=[-.4,.2,.9];r.nod=-.06+sin(t*2)*.03;r.turn=-.05},
  wavesit:(t,r)=>{r.legs=[[-1.5,1.35],[-1.62,1.1]];r.wide=.1;r.r=[-2.7,.3+sin(t*8)*.35];r.l=[.4,.3,.12];r.turn=sin(t)*.15;r.nod=-.08},
  wave:(t,r)=>{r.r=[-2.7,.3+sin(t*7)*.3];r.turn=sin(t)*.2}};
 function figure(id,t,k,B0,out){const f=F[id],p=partsOf(id),r={lean:0,turn:0,nod:sin(t*1.4)*.03,l:[-.05,.1],r:[-.05,.1],y:0,z:0,roll:0};(MOVE[k]||MOVE.stand)(t,r,id);if(p.st&&(k=='stand'||!MOVE[k])){r.r=[p.st.r[0]+sin(t*1.3)*.02,p.st.r[1],p.st.r[2]+sin(t*1.3)*.03];r.l=p.st.l}blow(id,r);if(p.lean){r.lean+=p.lean;r.l=[r.l[0]-p.lean,...r.l.slice(1)];r.r=[r.r[0]-p.lean,...r.r.slice(1)]}const br=sin(t*1.7+id.length)*.012,B=mul(B0,M([0,r.y,r.z],0,0,r.roll,f.k)),g=r.legs,dn=p.legU&&g?HIP-max(...g.map(([h,q])=>L1*cos(h)+L2*cos(h+q))):0,T=mul(B,M([0,HIP+br-dn,0],0,r.lean)),H=mul(T,M(p.at||[0,.76,.01],r.turn,r.nod-(p.lean||0)*.7,0,p.hs||1));
- out.push([p.torso,T],[p.head,H]);if(!p.legU)out.push([p.legs,mul(B,M([0,HIP,0],0,k=='walk'?sin(t*8)*.12:0,k=='walk'?sin(t*4)*.05:0))]);limbs(p,T,B,r,out);face(id,p,t,H,/^(talk|argue|raise|prica)$/.test(k)?1:/^(scream|scare|cheer)$/.test(k)?2:0,out,k=='scare'?.5:0);moodOn(id,p,k,t,H,out);
+ out.push([p.torso,T],[p.head,H]);if(!p.legU)out.push([p.sit&&/^sanke/.test(k)?p.sit:p.legs,mul(B,M([0,HIP,0],0,k=='walk'?sin(t*8)*.12:0,k=='walk'?sin(t*4)*.05:0))]);limbs(p,T,B,r,out);face(id,p,t,H,/^(talk|argue|raise|prica)$/.test(k)?1:/^(scream|scare|cheer)$/.test(k)?2:0,out,k=='scare'?.5:0);moodOn(id,p,k,t,H,out);
  dress(id,T,H,out);if(p.scarf&&!wearOf(id).n)for(const o of[0,1])out.push([p.scarf,mul(T,M([.08,.66-o*.1,.12],.7+sin(t*2.6+o)*.3,0,.1+sin(t*4+o*1.3)*.16,.9-o*.2))])}
 
 /* ---------- kadar / the frame ---------- */
