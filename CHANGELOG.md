@@ -2,6 +2,13 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.78.0: Dosije protivnika
+- Nova enciklopedija u albumu, pod „Protivnici“: deset velikih protivnika stoji na postolju u 3D-u. Prevuci prstom da ih okreneš, dodirni ih da se naljute.
+- Koga još nisi sreo, vidi se samo kao senka sa očima, uz trag u kojoj smeni čeka. Posle susreta saznaješ ime, trik i šta traži, a kad ga pobediš, otključava se i njegova tajna.
+- Uz svakog stoje delovi, broj obračuna i savršeni obračuni, velika slika i film. Crveni broj na albumu kaže da ima nečeg novog.
+- Sedam novih slika za moć na delu: Todorac, Promaja, Baba Roga, Grof Ajvar, Drekavka, Soljana i Tihomir.
+- Soljana ima svoje lice za radost, tugu i ljutnju, a Strmka novi glavni portret.
+
 ## 0.77.0: Nova lica
 - Vule, Moruna, doktorka Kvar i Bezimeni sad imaju svoje lice za radost, tugu i ljutnju: posle uspeha, posle promašaja i u razgovorima.
 - Pet novih slika za moć na delu: Vule zavija pre nego što postane zver, Moruna vlada vodom, Kvar spaja žice, Bezimeni diže štit, a Mrakova senka ide sama.

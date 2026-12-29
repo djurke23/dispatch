@@ -8,7 +8,7 @@ Radiš u noćnoj centrali izmišljenog balkanskog gradića. Telefon zvoni: koza 
 
 **[Igraj u pregledaču](https://djurke23.github.io/dispatch/www/)**, na telefonu ili računaru. Posle prvog otvaranja radi i bez interneta, a dugme „Instaliraj“ je dodaje na početni ekran telefona.
 
-**Verzija 0.77.0 (probna).** Šta je novo piše u [CHANGELOG.md](CHANGELOG.md).
+**Verzija 0.78.0 (probna).** Šta je novo piše u [CHANGELOG.md](CHANGELOG.md).
 
 ## Kako se igra
 1. Zazvoni poziv na mapi. Pročitaj opis, jer on otkriva koje su osobine potrebne.
@@ -22,6 +22,7 @@ Prva smena te vodi korak po korak, a ostalo se otvara postepeno. Igra počinje n
 ## Šta sve ima
 **Priča**
 - 33 smene u tri sveta: Tmurovac (na engleskom Gloomford), gradić iz kog je otišlo more i planina nad kojom nebo visi nakrivo
+- Dosije protivnika u albumu: deset velikih protivnika na 3D postolju, zaključani dok ih ne sretneš
 - četiri različita kraja glavne priče, četiri na moru i dva na planini, zavisno od tvojih odluka
 - filmske scene, razgovori između smena i jutarnje novine koje pišu o tvojoj noći
 

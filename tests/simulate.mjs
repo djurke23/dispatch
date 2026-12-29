@@ -11,7 +11,7 @@ const fake = () => { const own = {}; const p = new Proxy(function () {}, {
   set: (_, k, v) => (own[k] = v, true), apply: () => p }); return p; };
 const ctx = vm.createContext({ console, performance, document: fake(), window: {}, localStorage: { getItem: () => null, setItem() {} },
   addEventListener() {}, setInterval() {}, setTimeout() {}, clearTimeout() {}, requestAnimationFrame() {}, matchMedia: () => ({ matches: true }) });
-for (const f of ['art', 'ui', 'data', 'sea', 'deep', 'peak', 'odjuga', 'signs', 'chat', 'news', 'voice', 'sanke', 'motion', 'tactics', 'wear', 'dolazak', 'panels', 'vitrina', 'snap', 'film', 'kino', 'caller', 'mem', 'inv', 'near', 'night', 'plus', 'own', 'app', 'hints', 'goals', 'sveska', 'manual', 'sound', 'back', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+for (const f of ['art', 'ui', 'data', 'sea', 'deep', 'peak', 'odjuga', 'signs', 'chat', 'news', 'voice', 'sanke', 'motion', 'tactics', 'wear', 'dolazak', 'panels', 'vitrina', 'snap', 'film', 'kino', 'dosije', 'caller', 'mem', 'inv', 'near', 'night', 'plus', 'own', 'app', 'hints', 'goals', 'sveska', 'manual', 'sound', 'back', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
 const run = fn => vm.runInContext(`(${fn})()`, ctx);
 
 const { problems, images } = run(() => {
@@ -68,6 +68,12 @@ const { problems, images } = run(() => {
   for (const lang of ['sr', 'en']) { S = fresh(); S.lang = lang; S.coins = 100; S.stars[0] = 3; V = { t: 'ward', i: 'roga' }; ok(!/undefined|NaN/.test(wardHTML()), 'wardrobe text'); wardTap({ wk: 'slama' }); ok(wearOf('roga').h == 'slama' && !S.wear.roga, 'trying on is not wearing');
     wardTap({ wbuy: 'slama' }); ok(S.coins == 40 && S.wear.roga.h == 'slama', 'buying a hat'); wardTap({ wi: 'todorac' }); wardTap({ wk: 'slama' }); ok(S.coins == 40 && S.wear.todorac.h == 'slama', 'a bought hat is for everyone'); wardTap({ wk: 'plast' }); wardTap({ wbuy: 'plast' }); ok(S.coins == 40 && !S.wear.todorac.n, 'bought without money'); V.tb = 'h'; wardTap({ wk: '0' }); ok(!S.wear.todorac, 'hat does not come off');
     // the case of medals, the cupboard and the dioramas
+    /* dosije protivnika: tri stanja svake strane, na oba jezika */
+    { const old = [S.solved, S.known, S.film, S.foe]; ok(FOEK.length == Object.keys(FOEX).length && FOEK.every(k => FOE[k] && FOEX[k]) && Object.keys(FOE).every(k => FOEX[k]), 'every foe has a page');
+      for (const k of FOEK) { const l = foeLvl(k); ok(FOEX[k].l ? l == -1 : l > 0, 'foe page shift ' + k);
+        for (const st of [0, 1, 2]) { S.known = []; S.film = {}; S.foe = {}; S.solved = {}; if (st == 1) S.known = [k + '1']; if (st == 2) S.solved = { [foeLast(k)]: 1 }; ok(foeSt(k) == st, 'foe state ' + k + st);
+          for (const g of ['sr', 'en']) { S.lang = g; V = { t: 'foes', k }; const h = VIEW.foes(); ok(!/undefined|NaN|null/.test(h), 'foe page text ' + k + st); ok(h.includes(tr(FOE[k].n)) == st > 0, 'foe name shown too early ' + k); ok(h.includes(tr(FOEX[k].s)) == (st == 2), 'foe secret ' + k); } ok(!foeNew(k), 'foe page seen'); } }
+      S.foe = {}; foeLog('zmaj', [2, 2, 2]); foeLog('zmaj', [0, 1, 2]); ok(S.foe.zmaj.n == 2 && S.foe.zmaj.p == 1 && S.foe.zmaj.b == 6, 'showdown record'); [S.solved, S.known, S.film, S.foe] = old; }
     S.ach = [ACH[0][0]]; for (const a of ACH) { V = { t: 'album', m: a[0] }; ok(!/undefined|NaN/.test(achCase()), 'medal text ' + a[0]); } S.items = Object.keys(ITEM).slice(0, 3); for (const g in ITEM) { V = { t: 'gear', g }; ok(!/undefined|NaN/.test(gearCase()), 'cupboard text ' + g); }
     V = { t: 'gear', g: S.items[1] }; gearGive('roga'); gearGive('mrak'); ok(S.eq.mrak == S.items[1] && !S.eq.roga, 'gear on two people'); gearGive('mrak'); ok(!S.eq.mrak, 'gear does not come off'); V.g = Object.keys(ITEM)[5]; gearGive('mrak'); ok(!S.eq.mrak, 'gave gear that is not owned');
     S.stars.fill(3); S.lv = 16; for (let n = 0; n < nkList().length; n++) { V = { t: 'nights', n }; ok(!/undefined|NaN/.test(nightsHTML()), 'diorama text ' + n); } }
