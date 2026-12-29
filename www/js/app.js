@@ -1,7 +1,7 @@
 /* Igra sa linka: dodavanje na početni ekran, rad bez interneta, nova verzija i slanje utiska.
    The web build: adding it to the home screen, playing offline, updates and sending feedback.
    VER i spisak u sw.js upisuje scripts/pack.mjs. */
-const VER='0.79.0';
+const VER='0.80.0';
 let instEv=null,newSW=null,swT=0,lastErr='';
 try{lastErr=localStorage.getItem('tm-err')||''}catch(e){}
 const errNote=(m,f,l)=>{lastErr=`${VER}: ${m||'?'} (${String(f||'').split('/').pop()}:${l||0})`.slice(0,160);try{localStorage.setItem('tm-err',lastErr)}catch(e){}};

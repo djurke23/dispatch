@@ -1,0 +1,17 @@
+/* Petougao osobina: veliki na listu poziva i mali na portretima.
+   The pentagon of stats: the big one on the call sheet and the small one on portraits.
+   Prsten znači stvaran broj, pa se sa slike čita ko koliko ima. */
+const RC=[110,103],RR=72,RAY=[0,1,2,3,4].map(k=>{const a=(k*72-90)*Math.PI/180;return[Math.cos(a),Math.sin(a)]});
+/* udeo poluprečnika za vrednost v od najviše m: nula je mali petougao, da oblik nikad ne nestane */
+const radQ=(v,m)=>.1+.9*Math.max(0,Math.min(1,v/m)),radP=(k,q,c=RC,r=RR)=>[c[0]+RAY[k][0]*r*q,c[1]+RAY[k][1]*r*q].map(x=>+x.toFixed(1)),radL=(f,c,r)=>RAY.map((_x,k)=>radP(k,f(k),c,r).join()).join(' ');
+let radWas=null;
+/* r je šta poziv traži (null dok se ne zna), f je snaga izabranih */
+function radar(r,f,cls=''){const m=Math.max(5,...(r||f))+(r?1:0),step=m>14?4:m>9?3:2,q=f.map(v=>radQ(v,m)),now=radL(k=>q[k]),was=radWas&&!calm&&radWas.p!=now?radWas:null;radWas={p:now,q};
+ const mv=(a,x,y)=>x==y?'':`<animate attributeName="${a}" from="${x}" to="${y}" dur=".35s" calcMode="spline" keyTimes="0;1" keySplines=".16 1 .3 1"/>`,rings=[];for(let v=step;v<m;v+=step)rings.push(v);
+ const st=k=>r?!r[k]?'z':f[k]>=r[k]?'y':'n':'';
+ return`<svg class="rad ${cls}" viewBox="0 0 220 203" role="img" aria-label="${STAT.map((s,k)=>r&&!r[k]?'':`${tr(s)} ${f[k]}${r?' / '+r[k]:''}`).filter(Boolean).join(', ')}"><polygon class="b0" points="${radL(()=>1.03)}"/><polygon class="b1" points="${radL(()=>1)}"/>${rings.map(v=>`<polygon class="g" points="${radL(()=>radQ(v,m))}"/>`).join('')}${RAY.map((_x,k)=>{const[x,y]=radP(k,1);return`<path class="g" d="M${RC}L${x} ${y}"/>`}).join('')}${r?`<polygon class="r" points="${radL(k=>radQ(r[k],m))}"/>`:''}<polygon class="f" points="${now}">${was?`<animate attributeName="points" from="${was.p}" to="${now}" dur=".35s" calcMode="spline" keyTimes="0;1" keySplines=".16 1 .3 1"/>`:''}</polygon>${r?RAY.map((_x,k)=>r[k]>f[k]?`<path class="gap" d="M${radP(k,q[k]).join(' ')}L${radP(k,radQ(r[k],m)).join(' ')}"/>`:'').join('')+RAY.map((_x,k)=>{if(!r[k])return'';const[x,y]=radP(k,radQ(r[k],m));return`<circle class="rd" r="4" cx="${x}" cy="${y}"/>`}).join(''):''}${RAY.map((_x,k)=>{const[x,y]=radP(k,q[k]),o=was?radP(k,was.q[k]):[x,y];return`<circle class="fd ${st(k)}" r="4.500" cx="${x}" cy="${y}">${mv('cx',o[0],x)}${mv('cy',o[1],y)}</circle>`}).join('')}${RAY.map(([a,b],k)=>{const x=110+a*93,y=103+b*(k?93:87),t=k==0?[19,6]:k==2?[17,8]:k==3?[-17,8]:[0,30],tx=r?r[k]?f[k]+'/'+r[k]:'':f[k];return`<g class="v ${st(k)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="14"/><path d="${IP[k]}" transform="translate(-8 -8) scale(.8)"/><text x="${t[0]}" y="${t[1]}" text-anchor="${k==0||k==2?'start':k==3?'end':'middle'}">${tx}</text></g>`}).join('')}</svg>`}
+/* mali petougao na portretu: oblik lika, a iza njega šta poziv traži kad se to zna */
+function mini5(i,r){const e=eff(i).map(v=>Math.max(0,v-(G?.h[i]?.hurt?1:0))),m=Math.max(6,...e,...(r||[])),c=[20,21],P=f=>radL(f,c,18);
+ return`<svg class="mrad" viewBox="0 0 40 38" aria-hidden="true"><polygon class="b" points="${P(()=>1)}"/>${r?`<polygon class="n" points="${P(k=>radQ(r[k],m))}"/>`:''}<polygon class="s" points="${P(k=>radQ(e[k],m))}"/></svg>`}
+/* nivo i iskustvo: krug se puni do sledećeg nivoa */
+const lvDot=i=>daily()||!S.h[i]?'':`<span class="lvd" style="--x:${Math.min(100,Math.round(S.h[i].xp/S.h[i].l*20))}%" aria-label="${_('Nivo','Level')} ${S.h[i].l}">${S.h[i].l}</span>`;

@@ -11,7 +11,7 @@ const fake = () => { const own = {}; const p = new Proxy(function () {}, {
   set: (_, k, v) => (own[k] = v, true), apply: () => p }); return p; };
 const ctx = vm.createContext({ console, performance, document: fake(), window: {}, localStorage: { getItem: () => null, setItem() {} },
   addEventListener() {}, setInterval() {}, setTimeout() {}, clearTimeout() {}, requestAnimationFrame() {}, matchMedia: () => ({ matches: true }) });
-for (const f of ['art', 'ui', 'data', 'sea', 'deep', 'peak', 'odjuga', 'signs', 'chat', 'news', 'voice', 'sanke', 'motion', 'tactics', 'wear', 'dolazak', 'panels', 'vitrina', 'snap', 'film', 'kino', 'dosije', 'caller', 'mem', 'inv', 'near', 'night', 'plus', 'own', 'app', 'hints', 'goals', 'zamah', 'sveska', 'manual', 'sound', 'back', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+for (const f of ['art', 'ui', 'petougao', 'data', 'sea', 'deep', 'peak', 'odjuga', 'signs', 'chat', 'news', 'voice', 'sanke', 'motion', 'tactics', 'wear', 'dolazak', 'panels', 'vitrina', 'snap', 'film', 'kino', 'dosije', 'caller', 'mem', 'inv', 'near', 'night', 'plus', 'own', 'app', 'hints', 'goals', 'zamah', 'sveska', 'manual', 'sound', 'back', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
 const run = fn => vm.runInContext(`(${fn})()`, ctx);
 
 const { problems, images } = run(() => {
@@ -68,6 +68,12 @@ const { problems, images } = run(() => {
   for (const lang of ['sr', 'en']) { S = fresh(); S.lang = lang; S.coins = 100; S.stars[0] = 3; V = { t: 'ward', i: 'roga' }; ok(!/undefined|NaN/.test(wardHTML()), 'wardrobe text'); wardTap({ wk: 'slama' }); ok(wearOf('roga').h == 'slama' && !S.wear.roga, 'trying on is not wearing');
     wardTap({ wbuy: 'slama' }); ok(S.coins == 40 && S.wear.roga.h == 'slama', 'buying a hat'); wardTap({ wi: 'todorac' }); wardTap({ wk: 'slama' }); ok(S.coins == 40 && S.wear.todorac.h == 'slama', 'a bought hat is for everyone'); wardTap({ wk: 'plast' }); wardTap({ wbuy: 'plast' }); ok(S.coins == 40 && !S.wear.todorac.n, 'bought without money'); V.tb = 'h'; wardTap({ wk: '0' }); ok(!S.wear.todorac, 'hat does not come off');
     // the case of medals, the cupboard and the dioramas
+    /* petougao, mali petougao i traka pozivaoca, na oba jezika */
+    { const old = S; for (const l of ['sr', 'en']) { S = fresh(); S.lang = l; newGame(0, 5); V = { t: '' };
+      const bad = h => /NaN|undefined|Infinity/.test(h); ok(!bad(radar(null, [0, 0, 0, 0, 0])) && !bad(radar([0, 3, 7, 0, 20], [2, 5, 1, 0, 30])), 'radar ' + l);
+      ok((radar([4, 2, 0, 0, 0], [1, 5, 0, 0, 0]).match(/class="gap"/g) || []).length == 1, 'radar gap'); for (const i of G.team) ok(!bad(mini5(i) + mini5(i, [1, 0, 6, 0, 0]) + lvDot(i)), 'mini ' + i);
+      for (let p = 0; p < CALLER.length; p++) for (let lie = 0; lie < 3; lie++) for (const [q, out] of [[[], 0], [['near'], 0], [['near', 'sure'], lie ? 1 : 0]]) { const c = { id: 5, k: 'koza', s: 'wait', t: 9, T: 9, team: [], tel: { p, lie, q, out, sure: q.length > 1 ? 1 : 0, top: q.length ? [0, 1] : 0 } }, h = lineHTML(c) + telRow(c); ok(!bad(h) && /data-a="tel"/.test(h) == (q.length < 2 && !out), 'caller strip ' + [l, p, lie, q, out]); }
+      ok(lineHTML({ id: 1, k: 'koza' }) == '', 'no caller, no strip'); } G = null; S = old; }
     /* zamah, špic i dug grada */
     { const old = S; S = fresh(); newGame(0, 5); V = { t: '' }; G.evt = G.off = G.rash = 0; G.calls = []; const C = (k, sure, o = {}) => ({ id: G.n++, k, s: 'done', t: 1, T: 1, go: 3, team: ['todorac'], sure, ...o });
       ok(G.rush && !G.mo, 'rush set'); const pts = []; for (let n = 0; n < 8; n++) pts.push(resolve(C('koza', 100)).pts); ok(G.mo == 8 && pts[2] == Math.round(pts[0] * 1.25) && pts[4] == Math.round(pts[0] * 1.5) && pts[7] == pts[0] * 2, 'momentum points ' + pts); resolve(C('koza', 0)); ok(G.mo == 5 && G.moB == 8, 'momentum drop ' + G.mo);

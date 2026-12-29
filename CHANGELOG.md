@@ -2,6 +2,14 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.80.0: Novi petougao i ko zove
+- Veliki petougao je detaljniji: tamna ploča, podeoci po stvarnim brojevima, tačke na uglovima i crvena crta tačno tamo gde timu nešto fali.
+- Svaki lik ima mali petougao na portretu, pa se odmah vidi u čemu je dobar. Kad se zna šta poziv traži, crveno pokazuje šta tom liku fali.
+- Na kartici je i nivo, u krugu koji se puni iskustvom do sledećeg nivoa.
+- Ko je na vezi sada stoji u traci preko prizora, sa slikom, živom linijom glasa i dugmetom Pitaj. Na listu zato ima više mesta za tim.
+- Natpisi Odmor i Vraća se pune se kako vreme prolazi.
+- I petougao sreće ima podeoke i tačke.
+
 ## 0.79.0: Zamah, špic i 120 slika
 - Zamah: rešeni pozivi zaredom dižu vrednost poena na ×1,25, ×1,5 i ×2, donose novčiće, a grad jače svetli. Neuspeh ga spušta za jedan stepen.
 - Špic: od pete smene jednom u noći tri poziva stignu skoro odjednom. Čekaju duže i vrede duplo, a za špic bez greške dobijaš još 15 novčića i 200 poena.
