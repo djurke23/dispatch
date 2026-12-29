@@ -2,7 +2,7 @@
 // Special nights as dioramas on a stand: the hourglass, the night-builder's table, the endless planet and the town in crisis.
 window.DioOf=(K,Q,floor)=>{
 const{gl,box,cone,blob,quad,disc,pan,Pt,hex,M,mul,model,look,eyeOf,px,flush,WOOD,INK}=K,{tap,cyl,flat,paint,proj,cast,make,TN}=Q,{sin,cos,min,max,abs,PI,round}=Math,TAU=PI*2,mix=(a,b,t)=>a+(b-a)*t;
-const BR=hex('#a87426'),RED=hex('#c23b2c'),CR=hex('#f0e2c0'),DK=hex('#23222b'),ST=hex('#9aa1ad'),GR=hex('#4f7f4a'),LIT=[1,.74,.34],W=hex('#f3eee2'),SAND=hex('#e2b765'),BLU=hex('#24467e'),WL=['#d9b98a','#c9a06a','#b9c0c9','#d8a98a'].map(hex),RF=['#a5402f','#7d3a2c','#3f6f7a','#8a5a34'].map(hex);
+const BR=hex('#a87426'),RED=hex('#c23b2c'),CR=hex('#f0e2c0'),DK=hex('#23222b'),ST=hex('#9aa1ad'),GR=hex('#4f7f4a'),LIT=[1,.74,.34],W=hex('#f3eee2'),SAND=K.mt(hex('#e2b765'),0),BLU=hex('#24467e'),WL=['#d9b98a','#c9a06a','#b9c0c9','#d8a98a'].map(hex),RF=['#a5402f','#7d3a2c','#3f6f7a','#8a5a34'].map(hex);
 /* kućica: sedi na y, prozori svetle */
 const hut=(x,z,s,k=0,y=0,h=.5,lit=1.6)=>{box(x,y,z,s,s*h*1.5,s*.86,WL[k%4]);tap(x,y+s*h*1.5,z,s*1.22,s*.55,s*1.1,s*1.1,.02,RF[k%4]);for(const a of[-.24,.24])pan(x+a*s,y+s*h*.55,z+s*.43,s*.2,s*.26,0,LIT,lit);box(x+s*.3,y+s*h*1.5+s*.1,z-s*.12,s*.13,s*.5,s*.13,DK)};
 const PARTS={

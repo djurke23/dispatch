@@ -83,7 +83,7 @@ function frame(dt,s,w,h,cv){T+=dt;const r=s.rect,t=s.calm?1.2:T;if(s.k!=cur){inT
  for(let i=0;i<8;i++){const x=(i-3.5)*3.5,z=-6.2-3.4*cos(x*.12)+abs(x)*.12;list.push([part('stub'),M([x,0,z])])}for(const x of[-5.4,-1.85,1.85,5.4])list.push([part('lampa'),M([x,0,-4.6+abs(x)*.12])]);
  if(on>.02)for(const p of[-1,1])list.push([part(cur),M([p*2.02,-(1-e)*1.3,2.15],p>0?-.55:PI*.18,0,0,.62*max(.01,on))]);
  const sc=F.s*(.86+.14*e),B=mul(M([dir*(1-e)*3.2,TH-F.d*sc,0],a+dir*(1-e)*1.1),new Float32Array([sc,0,0,0,0,sc,0,0,0,0,sc,0,0,0,0,1])),fg=foe(cur,t,hit).map(([m,n,x])=>[{m,n},mul(B,x)]);list.push(...fg);
- const eye=[0,2.5+dNow*.075,dNow],L=look(eye,[0,1.95,0]),as=w/h,n0=.5,f0=120,ox=(r.x+r.w/2)/w*2-1,oy=1-(r.y+r.h/2)/h*2,VP=mul(new Float32Array([1/(TN*as),0,0,0,0,1/TN,0,0,-ox,-oy,-(f0+n0)/(f0-n0),-1,0,0,-2*f0*n0/(f0-n0),0]),L.m);
+ const eye=[0,2.5+dNow*.075,dNow],L=look(eye,[0,1.95,0]),as=w/h,n0=.5,f0=120,ox=(r.x+r.w/2)/w*2-1,oy=1-(r.y+r.h/2)/h*2,VP=(K.post.eye=[n0,f0,TN*as,TN,ox,oy],mul)(new Float32Array([1/(TN*as),0,0,0,0,1/TN,0,0,-ox,-oy,-(f0+n0)/(f0-n0),-1,0,0,-2*f0*n0/(f0-n0),0]),L.m);
  /* zaključan: gori samo svetlo iza njega, pa se vidi senka i oči */
  const li=[[[0,2.8,on<.5?-7.6:-3.4],C.map(x=>.25+x*.9),on<.5?2.4:2.9,on<.5?.3:.05],[[-3.4,4.6,4.4],[1,.82,.6],2.3*on,.05],[[3.6,2.4,3.4],C,(1.5+hit*2.2)*on,.07],[[0,.7,3.2],[1,.7,.4],.6*on,.12],[[-5.4,2,-4],LIT,.3+.6*on,.45-.35*on],[[5.4,2,-4],LIT,.3+.6*on,.45-.35*on]];
  paint(list,0,cv,VP,eye,cast(list.slice(1),6.4,[-5,12,7]),li,t,[.5,.48,.5].map(x=>x*on),[.004+.186*on,.005+.197*on,.012+.278*on],[bg,dNow+3,.075]);

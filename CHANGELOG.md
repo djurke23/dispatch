@@ -2,6 +2,16 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.86.0: Novo ruho grada
+- Svaki materijal sada izgleda drugačije: mesing i lak se sjaje, drvo ima godove, tkanina je meka, kamen je hrapav, a staklo hvata odsjaj.
+- U uglovima, ispod streha i ispod predmeta ima blage senke, pa stvari stoje na tlu umesto da lebde. Senke su mekše, a slika je oštrija.
+- Brda, obala i sneg su obli, bez krupnih trouglova.
+- Jele, borovi, palme i krošnje su nacrtani iznova.
+- Škola, crkva, sahat-kula, toplana, pošta i ostale velike zgrade dobile su okvire na prozorima, vence, kamene uglove i ciglu. Krovovi imaju debljinu i strehe.
+- Kombi, automobili i ribarski čamci su zaobljeni, sa pravim točkovima i trupom.
+- Pozornice u Timu imaju platno, daske ili kamen iza lika, a kod Todorca su prave bale sena.
+- Ispravljeno: zaleđeno jezero u Krivom Nebu više ne pocrni povremeno.
+
 ## 0.85.0: Nova baza
 - Cela baza je napravljena iznova, u istom oblom stilu kao likovi: zidovi sa tapetama i lamperijom, daske na podu, pločice u kuhinji i ambulanti, kameni temelj i žbunje oko kuće.
 - Dnevna soba ima pravi trosed sa jastucima i ćebetom, fotelju sa ušima i ćilim sa šarama.

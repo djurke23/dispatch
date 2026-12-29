@@ -65,7 +65,7 @@ function frame(dt,s,w,h,cv){T+=dt;const v=s.v,r=s.rect,up=w<h,t2=up?.7:.46,D=v.d
  spr=spr.filter(p=>{p[6]-=dt;p[0]+=p[3]*dt;p[1]+=p[4]*dt;p[2]+=p[5]*dt;p[4]-=7*dt;if(p[6]>0)px([p[0],p[1],p[2]],[.5,.56,.68].map(c=>c*p[6]*1.2),.1,.24);return p[6]>0});
  /* pahulje lete u susret */for(let i=0;i<(K.low?26:54);i++){const u=hs(i),z=-46+((D*1.1+(s.calm?0:T*3)+hs(i+90)*60)%60);px([(u-.5)*24+px0*.5,.6+hs(i+40)*9+Y(z)*.6,z],[.5,.56,.68],.1,.09+hs(i+7)*.08)}
  for(let i=0;i<60;i++){const a=(hs(i+200)-.5)*150-c1*20;px([a,-6+hs(i+300)*62,-110],[.85,.88,1].map(c=>c*(.35+.5*hs(i+5))),0,.35+hs(i+17)*.45)}px([-22-c1*20,36,-108],[.5,.55,.68],0,34);px([-22-c1*20,36,-107],[1.1,1.08,.95],0,8);
- const hit=max(0,s.zap||0),k=up?.62:.4,eye=[px0*k+(s.mx||0)*.25,(up?5:3.7)+v.y*.25,up?8.4:7.6],L=look(eye,[px0*k*.9,up?.9:1.1,-6]),as=w/h,n0=.5,f0=170,ox=(r.x+r.w/2)/w*2-1,oy=(1-(r.y+r.h/2)/h*2)*.5,VP=mul(new Float32Array([1/(t2*as),0,0,0,0,1/t2,0,0,-ox,-oy,-(f0+n0)/(f0-n0),-1,0,0,-2*f0*n0/(f0-n0),0]),L.m);
+ const hit=max(0,s.zap||0),k=up?.62:.4,eye=[px0*k+(s.mx||0)*.25,(up?5:3.7)+v.y*.25,up?8.4:7.6],L=look(eye,[px0*k*.9,up?.9:1.1,-6]),as=w/h,n0=.5,f0=170,ox=(r.x+r.w/2)/w*2-1,oy=(1-(r.y+r.h/2)/h*2)*.5,VP=(K.post.eye=[n0,f0,t2*as,t2,ox,oy],mul)(new Float32Array([1/(t2*as),0,0,0,0,1/t2,0,0,-ox,-oy,-(f0+n0)/(f0-n0),-1,0,0,-2*f0*n0/(f0-n0),0]),L.m);
  px([px0,1.2+v.y,-1.6],[.7,.5,.2],0,1.9);const li=[[[px0,1.9+v.y,-3.4],[1,.76,.42],1.15,.07],[[px0,3.4,4.6],[.85,.9,1],.55,.05],[[px0,1.5,0],[1,.25,.12],hit*4,.12]];
  const near=list.filter(([,m])=>m[14]>-15&&abs(m[12])<11);paint(list,0,cv,VP,eye,cast(near,12,[-5,12,5]),li,s.calm?1.2:T,[.44,.5,.74],[.2,.25,.42],[[.05,.08,.18],20,.012]);
  flush(VP,cv.height/2/t2);return[]}

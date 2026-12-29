@@ -1,13 +1,13 @@
 // Zaobljeni oblici za likove: ista mera kao kutije i kupe iz world.js, ali sa mekim ivicama i glatkim senčenjem.
 // Rounded shapes for the figures: the same measures as the boxes and cones in world.js, with soft edges and smooth shading.
 // Oči, obrve i usta su takođe ovde. Svaka tačka dobija e=-0.2: šejder po tome zna da je lik i crta ivicu svetla.
-window.RoundOf=({quad,box,cone,Pt,low,INK})=>{
+window.RoundOf=({quad,box,cone,Pt,low,INK,ME=(c,e)=>e})=>{
 const{sin,cos,min,max,abs,PI,hypot,pow,sign}=Math,TAU=PI*2,mix=(a,b,t)=>a+(b-a)*t;
 /* prsten zaobljenog pravougaonika, tri tačke po uglu */
 const ring=(cx,y,cz,hw,hd,k)=>{const r=min(hw,hd)*k,o=[];for(const[sx,sz,a]of[[1,1,0],[-1,1,1],[-1,-1,2],[1,-1,3]])for(let i=0;i<3;i++){const t=(a+i/2)*PI/2;o.push(Pt(cx+sx*(hw-r)+cos(t)*r,y,cz+sz*(hd-r)+sin(t)*r))}return o};
 const skin=(R,col,e,o)=>{const n=R[0].length;for(let j=1;j<R.length;j++)for(let i=0;i<n;i++){const q=(i+1)%n;quad(R[j-1][i],R[j-1][q],R[j][q],R[j][i],col,e,o)}for(const r of[R[0],R.at(-1)])for(let i=1;i<n-1;i+=2)quad(r[0],r[i],r[i+1],r[min(i+2,n-1)],col,e,o)};
 function flat(x,y,z,w,h,d,w2,d2,col,dx,dz,e){const o=Pt(x+dx/2,y+h/2,z+dz/2),b=[[-1,1],[1,1],[1,-1],[-1,-1]],lo=b.map(([a,q])=>Pt(x+a*w/2,y,z+q*d/2)),hi=b.map(([a,q])=>Pt(x+dx+a*w2/2,y+h,z+dz+q*d2/2));for(let i=0;i<4;i++){const j=(i+1)%4;quad(lo[i],lo[j],hi[j],hi[i],col,e,o)}quad(...hi,col,e,o);quad(...lo,col,e,o)}
-function tap(x,y,z,w,h,d,w2,d2,col,dx=0,dz=0,e=0){const s=min(max(w,w2),max(d,d2),h);if(low||h<=0||s<.045||max(w,d,h)<.1)return flat(x,y,z,w,h,d,w2,d2,col,dx,dz,e);
+function tap(x,y,z,w,h,d,w2,d2,col,dx=0,dz=0,e=0){e=ME(col,e,max(w,w2),h,max(d,d2));const s=min(max(w,w2),max(d,d2),h);if(low||h<=0||s<.045||max(w,d,h)<.1)return flat(x,y,z,w,h,d,w2,d2,col,dx,dz,e);
  const b=min(h*.36,s*.24,.075),R=[[0,b],[b*.3,b*.32],[b,0],[h-b,0],[h-b*.3,b*.32],[h,b]].map(([v,i])=>{const u=v/h,q=min(i,.42*min(mix(w,w2,u),mix(d,d2,u)));return ring(x+dx*u,y+v,z+dz*u,max(.004,mix(w,w2,u)/2-q),max(.004,mix(d,d2,u)/2-q),.62)});skin(R,col,e,Pt(x+dx/2,y+h/2,z+dz/2))}
 /* puna lopta: k 2 je elipsoid, veće je punije */
 function ell(x,y,z,rx,ry,rz,col,e=0,k=2,n=0){n=n||(max(rx,ry)>.2?18:max(rx,ry)>.08?12:9);const m=max(5,n*.5|0),o=Pt(x,y,z),c=(v,q)=>sign(v)*pow(abs(v),2/q),R=[];for(let j=0;j<=m;j++){const a=-PI/2+PI*j/m,q=c(cos(a),k),r=[];for(let i=0;i<n;i++){const t=i/n*TAU;r.push(Pt(x+cos(t)*rx*q,y+c(sin(a),k)*ry,z+sin(t)*rz*q))}R.push(r)}for(let j=1;j<=m;j++)for(let i=0;i<n;i++){const q=(i+1)%n;quad(R[j-1][i],R[j-1][q],R[j][q],R[j][i],col,e,o)}}

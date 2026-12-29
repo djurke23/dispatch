@@ -1,7 +1,7 @@
 // Život u gradu i kiša / town life and rain: walkers, cars, cats, birds, lightning.
 // Zove ga world.js. Ništa ovde ne utiče na pravila igre, samo na sliku.
 window.StreetOf=K=>{
-const{gl,mesh,own,box,cone,blob,pan,hex,M,mul,model,px,ft,shade,route,PATH,LOC,flr,vanY,room,prog,INK}=K,{sin,cos,hypot,min,max,abs,floor,PI}=Math,TAU=PI*2;
+const{shell,tyre,gl,mesh,own,box,cone,blob,pan,hex,M,mul,model,px,ft,shade,route,PATH,LOC,flr,vanY,room,prog,INK}=K,{sin,cos,hypot,min,max,abs,floor,PI}=Math,TAU=PI*2;
 const mk=f=>{const d=own(f);return{m:mesh(d,[3,3,3,1]),n:d.length/10}},memo={},part=(k,f)=>memo[k]??=mk(f),hsh=n=>{const v=sin(n*127.1+3.7)*43758.5;return v-floor(v)};
 const mixA=(a,b,k)=>{let d=(b-a)%TAU;if(d>PI)d-=TAU;if(d<-PI)d+=TAU;return a+d*k};
 
@@ -10,7 +10,8 @@ const COAT=['#4f6f8f','#8a4a4a','#5d7350','#7a6a94','#b07c42'],SKIN=['#e2b08c','
 const man=i=>part('p'+i,()=>{const c=hex(COAT[i]),s=hex(SKIN[i]);box(0,-.08,0,.58,.8,.36,c);for(const x of[-.36,.36]){box(x,.05,0,.16,.62,.2,c);box(x,-.08,0,.14,.14,.16,s)}box(0,.74,0,.42,.44,.4,s);box(0,1.06,-.03,.48,.2,.46,hex(HAIR[i]));if(i%2)box(0,.72,-.2,.46,.5,.12,hex(HAIR[i]))}),
  leg=part('leg',()=>{box(0,-.78,0,.2,.8,.24,hex('#2f3448'));box(0,-.78,.07,.21,.13,.36,INK)}),
  brolly=i=>part('u'+i,()=>{cone(0,1.35,0,.95,.36,9,hex(BROLLY[i]));box(0,.3,.0,.05,1.1,.05,INK)}),
- car=i=>part('c'+i,()=>{const c=hex(CARS[i]),g=hex('#ffd998');box(0,.24,0,1.9,.42,.86,c);box(-.12,.66,0,1.06,.36,.76,c);box(-.12,1.02,0,.96,.05,.7,c.map(v=>v*.8));for(const z of[-1,1])for(const x of[-.38,.14])pan(x,.7,z*.38,.4,.26,z>0?0:1,g,.7);pan(.41,.7,0,.6,.26,2,g,.7);for(const x of[-.6,.6])for(const z of[-.42,.42])box(x,.04,z,.36,.36,.12,INK);for(const z of[-.3,.3]){box(.96,.42,z,.05,.14,.18,[1,.92,.7],2);box(-.96,.42,z,.05,.12,.18,[1,.14,.08],2)}if(i==3)box(-.12,1.07,0,.8,.12,.5,hex('#6a452c'))}),
+ car=i=>part('c'+i,()=>{const c=hex(CARS[i]),g=hex('#ffd998');K.mt(c,5);const M1=hex('#9aa1ad');shell([[-.99,.66,.3,.54],[-.93,.8,.22,.64],[-.6,.88,.19,.68],[.4,.88,.19,.68],[.82,.84,.2,.62],[.95,.76,.24,.56],[1,.6,.32,.48]],c,0,5,24);/* kabina: osvetljena stakla, stubići i krov */shell([[-.72,.7,.6,.72],[-.55,.72,.6,.99],[.2,.72,.6,.99],[.46,.7,.6,.72]],g,.7,7,20);shell([[-.62,.6,.95,1],[-.5,.72,.95,1.07],[.1,.72,.95,1.07],[.25,.6,.95,1]],c,0,5,16);
+  for(const z of[-.36,.36]){box(-.14,.62,z,.07,.36,.05,c);for(const[a,b,q]of[[-.72,-.57,-1],[.46,.22,1]]){const s=z<0?-1:1,p=(x,y,k)=>K.Pt(x,y,s*k),o=[0,.8,0],e=-.05;for(const[k0,k1]of[[.372,.352]])K.quad(p(a-q*.1,.62,k0),p(a+q*.02,.62,k0),p(b+q*.03,1,k1),p(b-q*.08,1,k1),c,e,o);K.quad(p(a+q*.02,.62,.372),p(b+q*.03,1,.352),p(b+q*.03,1,.28),p(a+q*.02,.62,.29),c,e,o)}}for(const q of[-1,1.01])shell([[q-.03,.6,.24,.32],[q,.78,.22,.34],[q+.03,.6,.24,.32]],M1,0,4,10);for(const x of[-.58,.6])for(const z of[-1,1])tyre(x,.2,z*.39,.2,.13,z,M1);for(const z of[-.3,.3]){box(.985,.4,z*.9,.05,.13,.16,[1,.92,.7],2);box(-.985,.42,z*.9,.05,.12,.18,[1,.14,.08],2)}if(i==3)box(-.12,1.07,0,.8,.12,.5,hex('#6a452c'))}),
  cat=i=>part('m'+i,()=>{const c=hex(['#2d2a33','#d08a45','#cfc8bd'][i]);box(0,.2,0,.2,.22,.56,c);box(0,.34,.32,.24,.22,.22,c);for(const x of[-.08,.08]){cone(x,.54,.32,.05,.12,4,c);box(x*.7,.42,.44,.04,.05,.02,[.75,1,.35],2)}for(const x of[-.07,.07])for(const z of[-.2,.2])box(x,0,z,.07,.22,.07,c)}),
  tail=i=>part('t'+i,()=>{const c=hex(['#2d2a33','#d08a45','#cfc8bd'][i]);box(0,0,-.02,.07,.46,.07,c)}),
  birdB=sea=>part('b'+sea,()=>{const c=hex(sea?'#eef0f2':'#25232e');blob(0,-.12,0,.16,.26,6,c);box(0,-.07,.28,.14,.13,.5,c);cone(0,-.02,.6,.06,.08,4,hex('#e0a52e'))}),
