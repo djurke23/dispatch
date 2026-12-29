@@ -2,6 +2,14 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.84.0: Cela ekipa u novom ruhu
+- Svi likovi iz tima, i još Svraka, Radoje i Vule kao zver, izvajani su iznova u istom stilu: prave oči sa kapcima, krupni pramenovi kose, odeća sa naborima, kragnama, dugmadi i džepovima.
+- Dubina ima bradu punu algi i kapu sa sidrom, Osma pravih osam pipaka, Tihomir krzno od glave do pete i vrata doma na ruci, a Bezimeni gnezdo sa jajima na ramenu.
+- Vule kao zver je krupniji i strašniji: griva, kandže, razjapljena čeljust i pocepano odelo.
+- Izrazi lica, šeširi, šalovi i boje odela rade sa svim novim likovima.
+- Stvari na stolu u glavnom meniju su napravljene ponovo: brodić na talasima, karta sa rekom i šumom, peščanik, kalendar sa precrtanim danima, kućica centrale, tabla istrage, album sa peharom, lampa i šolja.
+- Plakati u bioskopu su slikani ponovo, sa novim likovima.
+
 ## 0.83.0: Novi likovi, prva trojka
 
 - Mrak, dr Kvar i Vule izvajani su iz početka u novom, lepšem 3D izgledu: veće glave, prave oči i kapci, čista kosa i krzno, odela sa reverima, kragnama i dugmadima.

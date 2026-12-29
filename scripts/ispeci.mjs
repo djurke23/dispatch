@@ -9,7 +9,7 @@ import { cpus } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { simplify } from './skrati.mjs';
 const dir = new URL('.', import.meta.url), out = new URL('../www/models/', dir), ctx = vm.createContext({ window: {}, Math, Float32Array, Int32Array });
-for (const f of ['vajar', 'gradjani', 'nemani', 'ljudi', 'novi', 'glina']) vm.runInContext(readFileSync(new URL(f + '.js', dir), 'utf8'), ctx);
+for (const f of ['vajar', 'gradjani', 'nemani', 'ljudi', 'oblici', 'ekipa', 'bica', 'novi', 'glina']) vm.runInContext(readFileSync(new URL(f + '.js', dir), 'utf8'), ctx);
 const hex = h => [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2);
 mkdirSync(out, { recursive: true });
 const only = process.argv.slice(2), lib = o => ctx.window.SculptOf({ hex, INK: hex('#1a1530'), ...o }).makes;

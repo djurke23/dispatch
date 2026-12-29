@@ -26,10 +26,10 @@ function glava(o){const{SK,SD,SR}=o,e={x:.084,y:.335,z:.112,r:.062,up:.42,lo:-.6
   o.extra?.(B)};
  const s0=clay(.0095,base),z=(x,y)=>on(s0,x,y),mo=u=>[u*m.w,m.y+m.sm*u*u+m.as*u];
  /* usne se dodaju, pa crta usta traži površinu sa usnama */
- const usne=B=>{base(B);const L=(u,d)=>{const[x,y]=mo(u);return[x,y+d,z(x,y+d)-m.t*.35]};B.chain([-.96,-.5,-.12,.12,.5,.96].map(u=>[...L(u,m.t*(abs(u)<.3?.62:.5)),m.t*(abs(u)>.9?.35:.72)]),m.col,{k:.008}).chain([-.7,-.3,.3,.7].map(u=>[...L(u,-m.t*.85),m.t*(abs(u)>.6?.5:.95)]),m.col,{k:.008})},s1=clay(.0095,usne),z1=(x,y)=>on(s1,x,y);
- const skin=clay(.0095,B=>{usne(B);o.fine?.(B,z)},SOFT);
+ const usta=B=>{const L=(u,d)=>{const[x,y]=mo(u);return[x,y+d,z(x,y+d)-m.t*.35]};B.chain([-.96,-.5,-.12,.12,.5,.96].map(u=>[...L(u,m.t*(abs(u)<.3?.62:.5)),m.t*(abs(u)>.9?.35:.72)]),m.col,{k:.005}).chain([-.7,-.3,.3,.7].map(u=>[...L(u,-m.t*.85),m.t*(abs(u)>.6?.5:.95)]),m.col,{k:.005})},usne=B=>{base(B);usta(B)},s1=clay(.0095,usne),z1=(x,y)=>on(s1,x,y);
+ /* usne su svoj, finiji komad: tako im je ivica čista */const skin=clay(.0095,B=>{base(B);o.fine?.(B,z)},SOFT);
  const K=kapci(e,eR,mx(SK,SR,o.lc??.3),mx(SK,SR,.18)),at=K.at,LC=mx(SK,SR,o.lc??.3);
- const out=[skin,...K.b,
+ const out=[skin,clay(.0062,usta,{br:.2,ao:.3}),...K.b,
   clay(.0048,B=>{const P=[];for(let i=0;i<=12;i++){const[x,y]=mo((i/6-1)*1.05);P.push([x,y,z1(x,y)+.0014,i%12?.0048:.003])}B.chain(P,hex('#4a1d18'),{k:.003});B.two(s=>B.ell(s*n.r*.48,n.y-n.r*.82,n.z-.002,.0075,.0045,.008,hex('#4a1d18'),{k:.002}))},{br:0,ao:0})];
  if(o.brow!==0)out.push(clay(.0068,B=>B.two(s=>{const P=[],N=7;for(let i=0;i<=N;i++){const u=i/N,x=mix(b.x0,b.x1,u),y=b.y+(s>0?b.as:0)+sin(u*PI*.85)*b.arch+(1-u)*b.in+u*b.out;P.push([s*x,y,z(s*x,y)+b.t*.25,b.t*(u<.15?.8:u<.55?1:mix(1,.28,(u-.55)/.45))])}B.chain(P,b.col,{k:.006})}),{br:.35,ao:.4}));
  o.more?.(out,z,skin);
@@ -43,7 +43,7 @@ const NADL=(c,a,b,o={})=>part([clay(.0135,B=>B.ell(0,-.045,0,a*.96,a*1.02,a*.95,
 /* rukav se završava ravno, ispod njega viri manžetna q */
 const PODL=(c,hd,a,b,o={})=>part([clay(.0125,B=>{B.cap(0,0,0,0,-.25,0,a,b,c);if(o.cuff)B.cap(0,-.215,0,0,-.25,0,b+.013,b+.015,o.cuff,{k:.004});B.box(0,-.372,0,.2,.1,.2,.004,null,{sub:1,k:.006}).cap(0,-.24,0,0,-.4,0,b-.016,b-.016,null,{sub:1,k:.006})},{disp:crz(.005,7,12,4),dye:1,...SOFT}),...(o.q?[clay(.0105,B=>B.cap(0,-.24,0,0,-.262,0,b-.004,b-.004,o.q).box(0,-.388,0,.2,.1,.2,.004,null,{sub:1,k:.005}),SOFT)]:[]),hd,...(o.ex||[])]);
 const BUTI=(c,a,b)=>part([clay(.0145,B=>B.cap(0,.02,0,0,-.39,0,a,b,c).ell(0,-.05,0,a*1.03,.15,a*1.05,c,{k:.05}),{disp:crz(.006,5,8,7),...SOFT})]);
-const CIP=(c,s,z)=>clay(.0095,B=>{const so=mx(c,INK,.55);B.ell(0,-.332,-.005,.058*s,.05,.072*z,c).chain([[0,-.335,.03,.05*s],[0,-.345,.09*z,.05*s],[0,-.352,.14*z,.044*s]],c,{k:.03}).box(0,-.46,.05,.3,.0785,.4,.002,null,{sub:1,k:.003}).box(0,-.379,.055*z,.06*s,.0105,.145*z,.0095,so,{k:.002}).ell(0,-.3,.03,.036*s,.03,.04,mx(c,INK,.3),{sub:1,k:.01});for(let i=0;i<3;i++)B.cap(-.02*s,-.296-i*.009,.058+i*.02,.02*s,-.296-i*.009,.058+i*.02,.0055,.0055,mx(c,hex('#d8c8a8'),.45),{k:.003})},SOFT);
+const CIP=(c,s,z)=>clay(.0095,B=>{const so=mx(c,INK,.55);B.ell(0,-.332,-.005,.058*s,.05,.072*z,c).chain([[0,-.335,.03,.05*s],[0,-.345,.09*z,.05*s],[0,-.352,.14*z,.044*s]],c,{k:.03}).box(0,-.46,.05,.3,.0785,.4,.002,null,{sub:1,k:.003}).box(0,-.379,.056*z,.052*s,.0105,.126*z,.0095,so,{k:.002}).ell(0,-.3,.03,.036*s,.03,.04,mx(c,INK,.3),{sub:1,k:.01});for(let i=0;i<3;i++)B.cap(-.02*s,-.296-i*.009,.058+i*.02,.02*s,-.296-i*.009,.058+i*.02,.0055,.0055,mx(c,hex('#d8c8a8'),.45),{k:.003})},SOFT);
 const POTK=(c,sh,a,b,s=1,z=1)=>part([clay(.0135,B=>B.cap(0,0,0,0,-.29,0,a,b,c).cap(0,-.24,.004,0,-.33,.004,b,b+.012,c,{k:.03}).box(0,-.42,0,.2,.1,.2,.004,null,{sub:1,k:.006}),{disp:plus(crz(.005,6,9,3),bend(.006,-.27,.06,85)),...SOFT}),CIP(sh,s,z)]);
 /* rever: list pun na sredini, leži na telu T; pts [x,y,poluprečnik] */
 const list=(B,T,s,pts,c,o={})=>B.chain(pts.map(([x,y,r])=>[s*x,y,on(T,s*x,y)+(o.up??.004),r]),c,{s:[1,o.th??.42],k:o.k??.016});
@@ -55,7 +55,9 @@ const POJAS=(T0,c,k,q=.024)=>{const b=clay(.0095,B=>{T0(k)(B);B.box(0,.569,0,.6,
 /* ono što je ispod: isti oblik, samo tanji za q, pa nikad ne probija */
 const ISPOD=(T0,c,q=.024,f=crz(.005,7,5,9))=>clay(.0125,B=>{T0(c)(B);B.box(0,-.49,0,.6,.5,.6,.004,null,{sub:1,k:.004})},{disp:(x,y,z)=>q+f(x,y,z),...SOFT});
 
-return{
+/* ostatak ekipe je u ekipa.js (ljudi) i bica.js (stvorenja), sa istim alatom */
+const ALAT={hex,INK,clay,part,flip,ns,h3,ss,mix,mx,ball,glint,eyeOut,dist,on,grad,crz,bend,plus,SOFT,kapci,glava,HAND,NADL,PODL,BUTI,CIP,POTK,list,OKOV,dugme,POJAS,ISPOD};Object.assign(ALAT,window.OBLICI(ALAT));
+return{...window.EKIPA?.(ALAT),...window.BICA?.(ALAT),
 /* ---------- Mrak: velika ćelava glava, tužne oči, kaput od somota ---------- */
 mrak(){const SK=hex('#dda582'),SD=hex('#b0705a'),SR=hex('#c9604a'),CO=hex('#a4482a'),CD=hex('#6d2918'),SH=hex('#efe5cd'),TI=hex('#3c2c34'),TR=hex('#4c4248'),TD=hex('#352d36'),ST=hex('#8f7f7c'),K0=hex('#2c1c18');
  const cord=(x,y,z)=>mx(mx(CD,CO,ss(-.3,.5,y)*.45+.55),CD,ss(.55,.95,.5+.5*sin(Math.atan2(x,z+.001)*52))*.55),co=grad(mx(CD,CO,.55),CO,-.25,.45),rk=(x,y,z)=>mx(CO,CD,ss(.55,.95,.5+.5*sin(Math.atan2(x,z+.001)*17))*.5);
