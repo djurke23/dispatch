@@ -11,7 +11,7 @@ const fake = () => { const own = {}; const p = new Proxy(function () {}, {
   set: (_, k, v) => (own[k] = v, true), apply: () => p }); return p; };
 const ctx = vm.createContext({ console, performance, document: fake(), window: {}, localStorage: { getItem: () => null, setItem() {} },
   addEventListener() {}, setInterval() {}, setTimeout() {}, clearTimeout() {}, requestAnimationFrame() {}, matchMedia: () => ({ matches: true }) });
-for (const f of ['art', 'ui', 'petougao', 'data', 'sea', 'deep', 'peak', 'odjuga', 'signs', 'zovu', 'chat', 'news', 'voice', 'sanke', 'motion', 'tactics', 'wear', 'dolazak', 'panels', 'vitrina', 'snap', 'film', 'kino', 'dosije', 'caller', 'mem', 'inv', 'near', 'night', 'plus', 'own', 'app', 'hints', 'goals', 'zamah', 'zivo', 'sveska', 'manual', 'sound', 'back', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+for (const f of ['art', 'ui', 'petougao', 'data', 'sea', 'deep', 'peak', 'odjuga', 'signs', 'zovu', 'chat', 'news', 'voice', 'sanke', 'motion', 'tactics', 'wear', 'dolazak', 'panels', 'vitrina', 'snap', 'film', 'kino', 'dosije', 'caller', 'mem', 'inv', 'near', 'night', 'plus', 'own', 'app', 'tajno', 'novo', 'hints', 'goals', 'zamah', 'zivo', 'sveska', 'manual', 'sound', 'back', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
 const run = fn => vm.runInContext(`(${fn})()`, ctx);
 
 const { problems, images } = run(() => {
@@ -466,6 +466,18 @@ const saves = await vm.runInContext(`(async () => { const bad = [], K = KEY, mk 
   kept = false; const before = S; window.Capacitor.nativePromise = async () => { throw Error('x') }; await restore(); if (S != before || kept) bad.push('failed read changes the save'); delete window.Capacitor; kept = false; S = fresh(); V = { t: 'menu' }; return bad; })()`, ctx);
 problems.push(...saves.map(x => 'saves: ' + x));
 problems.push(...shapes);
+// what's new: every version in the changelog is on the list, in the same order, in both languages, and the pages hold them all
+{ const heads = [...readFileSync(new URL('../CHANGELOG.md', import.meta.url), 'utf8').matchAll(/^## (\d+\.\d+\.\d+)/gm)].map(m => m[1]);
+  const r = run(() => { const bad = []; if (NOVO[0][0] != VER) bad.push('the newest entry is not ' + VER); for (const e of NOVO) if (!e[1] || !e[2] || !e[3].length || e[3].some(b => b.length != 2 || !b[0] || !b[1])) bad.push('unfinished entry ' + e[0]);
+    for (const l of ['sr', 'en']) { S.lang = l; const n = newsPages().flatMap(p => p[1]).length; if (n != NOVO.length) bad.push(`pages lose entries (${l}): ${n}`); } S.lang = 'sr'; return { bad, list: NOVO.map(e => e[0]) }; });
+  if (heads.join() != r.list.join()) r.bad.push('the changelog and the list differ: ' + heads.filter(v => !r.list.includes(v)).concat(r.list.filter(v => !heads.includes(v)))); problems.push(...r.bad.map(x => 'what is new: ' + x)); }
+// the test mode opens everything, keeps to its own place and leaves the real game as it was
+{ const r = await vm.runInContext(`(async () => { const bad = [], box = {}, old = [localStorage.getItem, localStorage.setItem]; localStorage.getItem = k => box[k] ?? null; localStorage.setItem = (k, v) => { box[k] = v }; localStorage.removeItem = k => { delete box[k] };
+  G = null; S = fresh(); S.coins = 41; S.stars[0] = 2; S.lang = 'sr'; V = { t: 'menu' }; save(); devDo('all');
+  if (!dev || S.coins != 9999) bad.push('does not start'); LEVEL.forEach((l, i) => { if (!unlocked(i)) bad.push('shift ' + i + ' is locked') }); if (mine().length != ALL.length) bad.push('team: ' + mine().length + ' of ' + ALL.length); for (const k in OPENS) if (!opened(k)) bad.push(k + ' is closed'); if (newIn() || teamN()) bad.push('something still waits on the menu');
+  for (const i of ALL) if (S.h[i].st.some(v => v > 9)) bad.push(i + ' has a stat above 9'); S = load(JSON.parse(JSON.stringify(S))); devDo('cash'); devDo('pts'); if (S.coins != 14999 || !teamN()) bad.push('coins or points');
+  if (JSON.parse(box[KEY]).coins != 41) bad.push('the real game was overwritten'); for (const l of [0, 5, 14, 15, 24, 25, LEVEL.length - 1]) { newGame(0, l); G = null; } await devBack(); if (dev || S.coins != 41 || S.stars[0] != 2 || JSON.parse(box[KEY]).coins != 41) bad.push('does not give the real game back');
+  [localStorage.getItem, localStorage.setItem] = old; S = fresh(); V = { t: 'menu' }; return bad; })()`, ctx); problems.push(...r.map(x => 'test mode: ' + x)); }
 // the offline copy: every file is on the list with the right stamp, and everything the page and the manifest ask for is there
 { const sw = readFileSync(at('sw.js'), 'utf8'), list = JSON.parse(/const FILES=(\{[^}]*\})/.exec(sw)[1]), html = readFileSync(at('index.html'), 'utf8'), man = JSON.parse(readFileSync(at('manifest.webmanifest'), 'utf8'));
   for (const p in list) if (!existsSync(at(p)) || createHash('sha256').update(readFileSync(at(p))).digest('hex').slice(0, 12) != list[p]) problems.push('offline copy is out of date: ' + p);

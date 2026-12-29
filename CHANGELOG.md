@@ -2,6 +2,10 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.87.0: Šta je novo
+- Podešavanja, stanica Ostalo: „Šta je novo“. Sveska sa svim verzijama, od prve do današnje, na oba jezika. Lista se prstom, a jezičci vode pravo na starije verzije.
+- Kad stigne nova verzija, crveni broj na radiju u glavnom meniju javlja da ima nečeg novog.
+
 ## 0.86.0: Novo ruho grada
 - Svaki materijal sada izgleda drugačije: mesing i lak se sjaje, drvo ima godove, tkanina je meka, kamen je hrapav, a staklo hvata odsjaj.
 - U uglovima, ispod streha i ispod predmeta ima blage senke, pa stvari stoje na tlu umesto da lebde. Senke su mekše, a slika je oštrija.
