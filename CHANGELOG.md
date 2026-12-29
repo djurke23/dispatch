@@ -7,7 +7,7 @@ Najnovija verzija je na vrhu. Igra je još u izradi.
 - Dnevna soba ima pravi trosed sa jastucima i ćebetom, fotelju sa ušima i ćilim sa šarama.
 - Svaka nadogradnja izgleda bogatije: centrala sa kablovima i starim telefonima, šporet od bakra, okrugao kombi na dizalici, bolnički krevet, tegovi, puzavica oko prozora.
 - Treći nivo dnevne sobe je sada džuboks sa svetlećim cevima.
-- Moruna ima kadu na šapama, sa penom i patkicom, a mačka je nova i kad spava i kad gleda spolja.
+- Moruna ima kadu na šapama, sa penom i patkicom, a mačka je nova i kad šeta po sobi i kad gleda kroz prozor.
 - Tvoje slike u ramovima na zidu više nisu kockaste.
 - Strmka više ne stoji u stočiću.
 - Baza se sprema unapred dok si na meniju, pa se otvara bez zastoja.
