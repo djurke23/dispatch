@@ -426,11 +426,14 @@ for (const id0 of /LKS=new Set\(\[([^\]]*)/.exec(readFileSync(at('js/room.js'), 
   if (!Array.isArray(h.at) || !(h.w > 0) || !(h.hs > 0)) throw new Error('sculpted figure without its joints: ' + id);
   if (b.length != Math.ceil((4 + n) / 4) * 4 + h.nv * 16 + h.ni * 4 && b.length != 4 + n + h.nv * 16 + h.ni * 4) throw new Error('a cut-off figure: ' + id);
 }
-for (const f of ['figura', 'room', 'deeds', 'kulise', 'desk', 'roba', 'stall', 'gadget', 'street', 'kutak', 'dolina']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+for (const f of ['figura', 'soba', 'room', 'deeds', 'kulise', 'desk', 'roba', 'stall', 'gadget', 'street', 'kutak', 'dolina']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
 const shapes = run(() => {
   const bad = [], no = () => {}, m = () => new Float32Array(16), P = (...a) => { if (a.flat(3).some(v => typeof v == 'number' && !Number.isFinite(v))) throw Error('NaN'); return [0, 0, 0]; };
   const K = { hex: h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), mul: m, model: m, M: m, look: () => ({ m: m() }), eyeOf: no, own: f => (f(), new Float32Array(10)), mesh: no, set: no, box: P, cone: P, blob: P, quad: P, disc: P, pan: P, Pt: P, px: P, ring: P, ft: no, shade: no, light: no, ground: () => 0, face: () => 0, site: j => (j.van = [3, 3], [0, 0, 0]), WARM: [[1, 1, 1], [1, 1, 1], [1, 1, 1]], WOOD: [1, 1, 1], STONE: [1, 1, 1], INK: [0, 0, 0] };
   K.room = window.RoomOf(K); const X = K.deeds = window.DeedsOf(K), Y = window.DeskOf(K);
+  { const sb = window.SobaOf(K, window.RoundOf(K), new Proxy({}, { get: () => [.5, .5, .5] })); const go = (n, f) => { try { f(); } catch (e) { bad.push('room part ' + n + ': ' + e.message); } };
+    go('shell', sb.shell); go('tub', sb.tub); go('shade', sb.shade); for (const k in sb.cat) go('cat ' + k, sb.cat[k]); for (const o of [0, 1]) go('base', () => sb.base(o, o * 8, o * 6, o));
+    for (const k in sb.CORNER) for (let l = 0; l < 4; l++) go(k + ' ' + l, () => sb.CORNER[k](l)); if (Object.keys(sb.CORNER).length != 8) bad.push('the base has eight corners'); }
   for (const k in Y.PARTS) try { Y.PARTS[k](); } catch (e) { bad.push('desk part ' + k + ': ' + e.message); }
   { const st = window.StallOf(K, Y.kit), gd = window.GadgetOf(K, Y.kit); for (const [n, o] of [['stall', st], ['gadget', gd]]) for (const k in o.PARTS) try { o.PARTS[k](); } catch (e) { bad.push(n + ' part ' + k + ': ' + e.message); }
     for (const H of [3, 4]) for (let a = 0; a < H; a++) for (const f of [gd.cab(H, a, H - 1 - a), gd.live(H, a, 0, 0), gd.live(H, a, 0, 1), gd.walls(Array(49).fill(5))]) try { f(); } catch (e) { bad.push('cabinet: ' + e.message); }

@@ -2,6 +2,16 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.85.0: Nova baza
+- Cela baza je napravljena iznova, u istom oblom stilu kao likovi: zidovi sa tapetama i lamperijom, daske na podu, pločice u kuhinji i ambulanti, kameni temelj i žbunje oko kuće.
+- Dnevna soba ima pravi trosed sa jastucima i ćebetom, fotelju sa ušima i ćilim sa šarama.
+- Svaka nadogradnja izgleda bogatije: centrala sa kablovima i starim telefonima, šporet od bakra, okrugao kombi na dizalici, bolnički krevet, tegovi, puzavica oko prozora.
+- Treći nivo dnevne sobe je sada džuboks sa svetlećim cevima.
+- Moruna ima kadu na šapama, sa penom i patkicom, a mačka je nova i kad spava i kad gleda spolja.
+- Tvoje slike u ramovima na zidu više nisu kockaste.
+- Strmka više ne stoji u stočiću.
+- Baza se sprema unapred dok si na meniju, pa se otvara bez zastoja.
+
 ## 0.84.0: Cela ekipa u novom ruhu
 - Svi likovi iz tima, i još Svraka, Radoje i Vule kao zver, izvajani su iznova u istom stilu: prave oči sa kapcima, krupni pramenovi kose, odeća sa naborima, kragnama, dugmadi i džepovima.
 - Dubina ima bradu punu algi i kapu sa sidrom, Osma pravih osam pipaka, Tihomir krzno od glave do pete i vrata doma na ruci, a Bezimeni gnezdo sa jajima na ramenu.
