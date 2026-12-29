@@ -13,7 +13,7 @@ const GOAL={
  many:{x:['Pošalji na teren # različitih ljudi','Send # different people out'],n:6,v:G=>new Set((G.rep||[]).flatMap(r=>r.t)).size},
  lead:{x:['Neka tim vode # različite osobe','Have # different people lead a team'],n:3,v:G=>new Set(gWon(G).filter(r=>r.t.length>1).map(r=>r.t[0])).size},
  hero:{x:['@ rešava # poziva','@ solves # calls'],n:2,who:1,v:(G,g)=>gWon(G).filter(r=>r.t.includes(g.i)).length},
- pow:{x:['Upotrebi # moći na dugme','Use # powers'],n:2,ok:G=>(G.mode||G.lvl>1)&&!rule('goli'),v:G=>G.pw||0},
+ pow:{x:['Upotrebi # moći na dugme','Use # powers'],n:2,ok:G=>(G.mode||G.lvl>1)&&!rule('goli'),v:G=>G.npw||0},
  miss:{x:['Ne propusti nijedan poziv','Miss no calls'],n:1,end:1,v:G=>(G.rep||[]).some(r=>r.w<0&&!r.vs)?0:1},
  hurt:{x:['Neka niko ne bude povređen','Keep everyone unhurt'],n:1,end:1,v:G=>G.ht?0:1},
  trust:{x:['Završi noć sa bar 4 sijalice','End the night with at least 4 lamps'],n:1,end:1,ok:G=>!G.mode&&ngCap()>=5,v:G=>G.trust>=4?1:0}};
@@ -32,7 +32,7 @@ const goalLi=()=>`<ul class="gls">${G.goals.map(g=>{const v=goalV(g),x=goalLost(
 let goalT=0;function goalCard(){const e=$('#gcard');if(!e||!G?.goals||G.gs)return;G.gs=1;e.innerHTML=`<h3>${_('Zadaci za noćas','Tonight’s goals')}</h3>${goalLi()}`;e.classList.add('on');clearTimeout(goalT);goalT=setTimeout(()=>e.classList.remove('on'),6500);[523,659].forEach((f,j)=>beep(f,.08,j*.08))}
 const goalHide=()=>{clearTimeout(goalT);$('#gcard')?.classList.remove('on')};
 /* svaki kadar smene, bez otvorenog prozora */
-let goalR='';function goalStep(){if(!G.goals)return;if(!G.gs)goalCard();const r=(G.rep||[]).length+'.'+(G.pw||0)+'.'+(G.ht||0);if(r!=goalR){goalR=r;goalTick()}}
+let goalR='';function goalStep(){if(!G.goals)return;if(!G.gs)goalCard();const r=(G.rep||[]).length+'.'+(G.npw||0)+'.'+(G.ht||0);if(r!=goalR){goalR=r;goalTick()}}
 const goalsHTML=()=>`<div class="sheet paper"><div><small>${runName(G)}</small><h2>${_('Zadaci za noćas','Tonight’s goals')}</h2></div>${goalLi()}<p>${_(`Sva tri donose još ${GALL} novčića.`,`All three bring ${GALL} more coins.`)}${S.goal.s?` ${_(`Noći zaredom sa sva tri: ${S.goal.s}.`,`Nights in a row with all three: ${S.goal.s}.`)}`:''}</p>${B('back','Nazad u smenu','Back to the shift','go')}</div>`;
 const goalEnd=()=>G.goals?`<div class="gle"><h3>${_('Zadaci za noćas','Tonight’s goals')} ${G.goals.filter(g=>g.d).length} / ${G.goals.length}</h3>${goalLi()}${G.gall?`<p class="gll">${_('Sva tri!','All three!')} ${cash(GALL,'+')}${S.goal.s>1?` ${_(`Noći zaredom: ${S.goal.s}`,`Nights in a row: ${S.goal.s}`)}`:''}</p>`:''}</div>`:'';
 const GVIEW={goals:goalsHTML},GACT={goals(){goalHide();goalTick();sub('goals')}};

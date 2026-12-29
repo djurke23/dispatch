@@ -28,7 +28,7 @@ const charges=i=>(G.ch??={})[i]??(1+(!daily()&&S.tr[i]>=TRMAX?1:0)+(item(i)=='os
 const usable=i=>armed()&&!rule('goli')&&!!G.h[i]&&!!POWER[i]&&/ready|rest/.test(G.h[i].s)&&!G.h[i].no&&(i=='vule'?G.h.vule.s=='ready'&&G.h.vule.beast!=2&&!(G.h.vule.cd>0):charges(i)>0);
 const targets=i=>{const t=POWER[i].t;return G.calls.filter(c=>t=='work'?c.s=='work':t=='wait'?c.s=='wait'&&!(i=='kvar'&&BOSS.test(c.k)):t=='field'?/^(go|work|ask|mini|hack|jam|help|duel)$/.test(c.s)&&!(i=='strmka'?c.rope:c.cover):c.s!='done'&&!c.shadow)};
 const ready4=i=>usable(i)&&(POWER[i].t=='self'?!!POWER[i].ok():targets(i).length>0);
-function usePower(i,c){const P=POWER[i];if(!ready4(i)||P.t!='self'&&!targets(i).includes(c))return false;const m=P.go(c);if(!m)return false;if(i=='mrak')c.shadow=1;if(i!='vule')G.ch[i]=charges(i)-1;S.pows++;G.pw=(G.pw||0)+1;achieve();save();
+function usePower(i,c){const P=POWER[i];if(!ready4(i)||P.t!='self'&&!targets(i).includes(c))return false;const m=P.go(c);if(!m)return false;if(i=='mrak')c.shadow=1;if(i!='vule')G.ch[i]=charges(i)-1;S.pows++;G.npw=(G.npw||0)+1;achieve();save();
  cutQ.unshift(i=='vule'?[i,G.h.vule.beast?P.n:['Nazad u odelo','Back in the suit'],'',G.h.vule.beast?'morph':'suit']:[i,P.n,'','act']);if(i=='vule'&&G.h.vule.beast)howlNow();toast(tr(m));sig='';return true}
 const howlNow=()=>{[196,262,349,440,466,440,415].forEach((f,n)=>beep(f,.34,n*.13));buzz('shock')};
 /* mesec sam pretvara Vuleta oko sredine smene, dok ne završi svoju misiju ili ne postane majstor */

@@ -2,6 +2,12 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.77.0: Nova lica
+- Vule, Moruna, doktorka Kvar i Bezimeni sad imaju svoje lice za radost, tugu i ljutnju: posle uspeha, posle promašaja i u razgovorima.
+- Pet novih slika za moć na delu: Vule zavija pre nego što postane zver, Moruna vlada vodom, Kvar spaja žice, Bezimeni diže štit, a Mrakova senka ide sama.
+- Sve slike jednog lika staju u jedan red ispod velikog portreta, bez pomeranja u stranu.
+- Popravljeno: zadatak za noć u kom treba upotrebiti moći više ne broji pogrešno.
+
 ## 0.76.0: Ispraćaj zime
 
 - Dve nove smene u svetu 3: Odjuga i Ispraćaj zime. Nosač više nije kraj, posle njega planina počinje da kaplje.
