@@ -32,7 +32,7 @@ function oweSet(rep,ch){if(daily()||G.prac||rep.why?.[0]!='luck'||ch<60||G.owe)r
 
 /* ---------- poeni lete ---------- */
 let flo=[];
-const scoreNow=()=>G.score-flo.reduce((a,f)=>a+f.n,0)-cards.reduce((a,R)=>a+(R.pts||0),0);
+const scoreNow=()=>G.score-flo.reduce((a,f)=>a+f.n,0)-cards.reduce((a,R)=>a+(R.pts||0),0)-(cardOn&&cardW>0?cardOn.pts||0:0);
 function floatUp(R){if(!R.pts||calm)return;const L=LOC[CALL[R.k].loc],p=spot(L[0],L[1],6),n=document.createElement('div');n.className='flo';n.textContent='+'+R.pts;document.body.append(n);flo.push({e:n,n:R.pts,x:clamp(p[0],40,innerWidth-40),y:clamp(p[1],90,innerHeight-120),t:0})}
 function floTick(dt){if(!flo.length)return;const b=$('#score').getBoundingClientRect(),X=b.x+b.width/2,Y=b.y+b.height/2;for(let i=flo.length;i--;){const f=flo[i];f.t+=dt;const h=Math.min(1,f.t/.55),u=Math.min(1,Math.max(0,(f.t-.7)/.5)),e=u*u*u;
   if(u>=1||!G){f.e.remove();flo.splice(i,1);if(G){const s=$('#score');s.classList.remove('hit');s.offsetWidth;s.classList.add('hit')}continue}

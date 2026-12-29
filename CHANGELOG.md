@@ -2,6 +2,14 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.81.0: Živi likovi i ko zove
+- Svaki poziv sada ima onoga ko zove: silueta, ime i jedna rečenica njegovim rečima, 166 različitih.
+- Portreti na karticama žive: likovi trepću i dišu, trgnu se kad ih izabereš, a posle posla pokažu da li im je bilo lepo ili teško.
+- Kartica sa ishodom prvo odigra petougao sa lopticom, pa tek onda kaže da li je uspelo. Dodir preskače čekanje.
+- Loptica u velikom petouglu ostavlja trag, udara o ivicu uz varnice i iskri kad stane tik uz granicu.
+- Kraj smene je sada tabela tima: zvezda noći, koliko je ko rešio i ko je dobio nov nivo. Sve staje na jedan ekran.
+- Propali i propušteni pozivi zovu ponovo sledeće noći: teži su za 1, ali vrede duplo i vraćaju jedno poverenje.
+
 ## 0.80.0: Novi petougao i ko zove
 - Veliki petougao je detaljniji: tamna ploča, podeoci po stvarnim brojevima, tačke na uglovima i crvena crta tačno tamo gde timu nešto fali.
 - Svaki lik ima mali petougao na portretu, pa se odmah vidi u čemu je dobar. Kad se zna šta poziv traži, crveno pokazuje šta tom liku fali.

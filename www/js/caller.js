@@ -62,8 +62,8 @@ function telTick(dt){V.w+=dt;if(calm)return;V.a=(V.a??1)+((typing?1:.22)-(V.a??1
 /* na listu poziva: šta se saznalo u razgovoru */
 const telRow=c=>{const t=c.tel;if(!t||!(t.out||t.top||t.sure))return'';return`<div class="tlr"><small class="soft ${t.lie==2&&t.out?'':'ok'}">${t.out?t.lie==1?_('Preterivanje je priznato: -2 na svaku osobinu.','They admitted exaggerating: -2 on every stat.'):_('Šala. Nema potrebe da iko ide.','A prank. Nobody needs to go.'):(t.sure?_('Glas je bio miran. ','The voice was steady. '):'')+(t.top?_('Najvažnije: ','Most important: ')+t.top.map(i=>icon(i)+' '+tr(STAT[i])).join(', '):'')}</small>${t.out&&t.lie==2?B('hang','Spusti slušalicu','Hang up','go'):''}</div>`};
 /* ko zove: traka preko prizora, iznad lista. Dok ima pitanja, cela traka je dugme. */
-const lineOn=c=>!!c?.tel;
-const lineHTML=c=>{const t=c.tel;if(!t)return'';const n=t.out?0:ASKS-t.q.length,p=callerOf(c),bad=t.lie&&t.q.length?'bad':'';
+const lineOn=c=>!!c&&(!!c.tel||!!ZOVE[c.k]);
+const lineHTML=c=>{const t=c.tel,z=ZOVE[c.k];if(!t)return z?`<div class="lin rec"><span class="lip">${person({id:z[0]})}</span><span class="lit"><b>${_(z[1],z[2])}</b><q>${c.due?_('Opet ja. ','Me again. '):''}${_(z[3],z[4])}</q></span></div>`:'';const n=t.out?0:ASKS-t.q.length,p=callerOf(c),bad=t.lie&&t.q.length?'bad':'';
  const x=`<span class="lip">${person(p)}</span><span class="lit"><b>${tr(p.n)}</b><small>${n==2?_('Na vezi: imaš dva pitanja','On the line: you have two questions'):n?_('Na vezi: još jedno pitanje','On the line: one more question'):t.out?t.lie==2?_('Ovo je bila šala','This was a prank'):_('Priznaje da preteruje','Admits to exaggerating'):_('Čeka vaš tim','Waiting for your team')}</small><i class="vox ${bad}" aria-hidden="true">${Array.from({length:26},(_x,j)=>`<i style="--h:${(.25+.75*Math.abs(jag(j+c.id))).toFixed(2)};--d:${(-Math.abs(jag(j*3+1))*1.1).toFixed(2)}s"></i>`).join('')}</i></span>`;
  return n?`<button class="lin askb" data-a="tel">${x}<em>${_('Pitaj','Ask')}</em></button>`:`<div class="lin">${x}</div>`};
 for(const p of CALLER)VOICE[p.id]=p.v;

@@ -11,7 +11,7 @@ const fake = () => { const own = {}; const p = new Proxy(function () {}, {
   set: (_, k, v) => (own[k] = v, true), apply: () => p }); return p; };
 const ctx = vm.createContext({ console, performance, document: fake(), window: {}, localStorage: { getItem: () => null, setItem() {} },
   addEventListener() {}, setInterval() {}, setTimeout() {}, clearTimeout() {}, requestAnimationFrame() {}, matchMedia: () => ({ matches: true }) });
-for (const f of ['art', 'ui', 'petougao', 'data', 'sea', 'deep', 'peak', 'odjuga', 'signs', 'chat', 'news', 'voice', 'sanke', 'motion', 'tactics', 'wear', 'dolazak', 'panels', 'vitrina', 'snap', 'film', 'kino', 'dosije', 'caller', 'mem', 'inv', 'near', 'night', 'plus', 'own', 'app', 'hints', 'goals', 'zamah', 'sveska', 'manual', 'sound', 'back', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+for (const f of ['art', 'ui', 'petougao', 'data', 'sea', 'deep', 'peak', 'odjuga', 'signs', 'zovu', 'chat', 'news', 'voice', 'sanke', 'motion', 'tactics', 'wear', 'dolazak', 'panels', 'vitrina', 'snap', 'film', 'kino', 'dosije', 'caller', 'mem', 'inv', 'near', 'night', 'plus', 'own', 'app', 'hints', 'goals', 'zamah', 'zivo', 'sveska', 'manual', 'sound', 'back', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
 const run = fn => vm.runInContext(`(${fn})()`, ctx);
 
 const { problems, images } = run(() => {
@@ -73,7 +73,15 @@ const { problems, images } = run(() => {
       const bad = h => /NaN|undefined|Infinity/.test(h); ok(!bad(radar(null, [0, 0, 0, 0, 0])) && !bad(radar([0, 3, 7, 0, 20], [2, 5, 1, 0, 30])), 'radar ' + l);
       ok((radar([4, 2, 0, 0, 0], [1, 5, 0, 0, 0]).match(/class="gap"/g) || []).length == 1, 'radar gap'); for (const i of G.team) ok(!bad(mini5(i) + mini5(i, [1, 0, 6, 0, 0]) + lvDot(i)), 'mini ' + i);
       for (let p = 0; p < CALLER.length; p++) for (let lie = 0; lie < 3; lie++) for (const [q, out] of [[[], 0], [['near'], 0], [['near', 'sure'], lie ? 1 : 0]]) { const c = { id: 5, k: 'koza', s: 'wait', t: 9, T: 9, team: [], tel: { p, lie, q, out, sure: q.length > 1 ? 1 : 0, top: q.length ? [0, 1] : 0 } }, h = lineHTML(c) + telRow(c); ok(!bad(h) && /data-a="tel"/.test(h) == (q.length < 2 && !out), 'caller strip ' + [l, p, lie, q, out]); }
-      ok(lineHTML({ id: 1, k: 'koza' }) == '', 'no caller, no strip'); } G = null; S = old; }
+      ok(lineHTML({ id: 1, k: 'koza' }).includes('<q>') && lineHTML({ id: 1, k: 'zmaj1' }) == '', 'the strip of a plain call'); } G = null; S = old; }
+    /* ko zove: svaki običan poziv ima ime, siluetu i rečenicu koja staje u dva reda */
+    for (const k in CALL) { if (BOSS.test(k) || own(k)) continue; const z = ZOVE[k]; ok(z?.length == 5 && SIL[z[0]] && z.every(x => x), 'nobody is calling: ' + k); if (z) ok(z[3].length <= 74 && z[4].length <= 78, 'the caller talks too long: ' + k); } for (const k in ZOVE) ok(CALL[k], 'caller for unknown call ' + k);
+    /* pozivi koji se vraćaju, tabela tima i kartica sa lopticom */
+    { const old = S; for (const l of ['sr', 'en']) { S = fresh(); S.lang = l; newGame(0, 5); V = { t: '' }; G.evt = G.off = G.rash = 0; const C = (k, sure, o = {}) => ({ id: G.n++, k, s: 'done', t: 1, T: 1, go: 3, team: ['todorac', 'roga'], sure, ...o }), bad = h => /NaN|undefined|Infinity/.test(h);
+      let R = resolve(C('koza', 0)); resolve(C('duh', 0)); resolve(C('duh', 100)); resolve(C('trava', 0)); resolve(C('zmaj1', 0)); ok(!bad(cardAsk(R) + cardHTML(R)), 'outcome card'); G.rep.push({ k: 'golub', w: -1, t: [] }); G.over = 1; dueSave(); ok(S.due.join() == 'trava,golub', 'calls to come back: ' + S.due);
+      V = { t: 'end', win: true, st: 2 }; const e = teamEnd(); ok(!bad(e) && e.includes(tr(CALL.golub.x[0])) && tallyOf(G.rep)[0].w == 1, 'team table'); V = { t: '' };
+      newGame(0, 6); V = { t: '' }; ok(G.queue.filter(q => q.due).length == 2, 'due calls are not in the queue'); const c = C('trava', 100, { due: 1 }), n = need({ ...c, due: 0 }); need(c).forEach((v, i) => ok(v == (n[i] ? n[i] + 1 : 0), 'due is not harder')); G.trust = 3; const m = G.coins; R = resolve(c); ok(G.trust == 4 && G.coins >= m + 12, 'due reward'); resolve(C('golub', 0, { due: 1 })); dueSave(); ok(!S.due.length, 'a due call comes back only once');
+      S.due = ['galeb', 'koza']; newGame(0, SEA + 1); ok(G.queue.filter(q => q.due).map(q => q.k).join() == 'galeb', 'due from another world'); newGame(2, 0); ok(!G.queue.some(q => q.due), 'due in the daily shift'); } G = null; S = old; }
     /* zamah, špic i dug grada */
     { const old = S; S = fresh(); newGame(0, 5); V = { t: '' }; G.evt = G.off = G.rash = 0; G.calls = []; const C = (k, sure, o = {}) => ({ id: G.n++, k, s: 'done', t: 1, T: 1, go: 3, team: ['todorac'], sure, ...o });
       ok(G.rush && !G.mo, 'rush set'); const pts = []; for (let n = 0; n < 8; n++) pts.push(resolve(C('koza', 100)).pts); ok(G.mo == 8 && pts[2] == Math.round(pts[0] * 1.25) && pts[4] == Math.round(pts[0] * 1.5) && pts[7] == pts[0] * 2, 'momentum points ' + pts); resolve(C('koza', 0)); ok(G.mo == 5 && G.moB == 8, 'momentum drop ' + G.mo);
