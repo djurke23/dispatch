@@ -2,7 +2,7 @@
    Stari ekran se premesti u sloj koji ne prima dodir i tamo završi svoj pokret, pa igra nikad ne čeka animaciju.
    Učitava se pre game.js, a ov, calm i ostalo čita tek kad zatreba. / Leaving screens, unfolding paper, the team boarding the van. */
 const MOTION=(()=>{
- let old=null,anim=null,from=null,down=0,fly=[];
+ let old=null,anim=null,from=null,down=0,fly=[],seal='';
  const EASE='cubic-bezier(.16,1,.3,1)',GO='cubic-bezier(.5,0,.85,.5)',side=()=>innerHeight<561&&innerWidth>559||innerWidth>859;
  const wipe=()=>{old?.remove();old=null};
  /* zove se pre nego što show() zameni sadržaj */
@@ -11,12 +11,12 @@ const MOTION=(()=>{
   wipe();const g=old=document.createElement('div'),cl=ov.className,el=ov.firstElementChild,tops=[...ov.querySelectorAll('.sheet,.kiosk,.goods')].map(e=>[e,e.scrollTop]).filter(a=>a[1]),t0=ov.scrollTop;
   g.id='ov';g.className=cl+' bye';g.setAttribute('aria-hidden','true');g.inert=true;const d=down;down=0;
   while(ov.firstChild)g.append(ov.firstChild);ov.after(g);g.scrollTop=t0;for(const[e,t]of tops)e.scrollTop=t;
-  const file=/\bfile\b/.test(cl),sheet=el.classList.contains('sheet'),end=()=>{if(old==g)wipe();else g.remove()};
+  const sl=seal;seal='';const file=/\bfile\b/.test(cl),sheet=el.classList.contains('sheet'),end=()=>{if(old==g)wipe();else g.remove()};
   let k,ms;
   if(d){el.style.transform='';k=[{transform:`translateY(${d}px)`},{transform:`translateY(${innerHeight}px)`}];ms=Math.max(140,260*(1-d/innerHeight))}
-  else if(file){const s=side()?'translateX(104%)':'translateY(104%)';k=[{transform:'none'},{transform:s}];ms=230}
+  else if(file){const s=side()?'translateX(104%)':'translateY(104%)';k=[{transform:'none'},{transform:s}];ms=230;if(sl){/* pečat udari, pa list ode */const p=document.createElement('div');p.className='sent';p.textContent=sl;g.append(p);const b=el.getBoundingClientRect();p.style.left=b.x+b.width/2+'px';p.style.top=b.y+Math.min(b.height*.42,innerHeight*.4)+'px';k=[{transform:'none',easing:'linear'},{transform:'scale(.992)',offset:.3},{transform:'none',offset:.56,easing:GO},{transform:s}];ms=520;p.animate([{opacity:0,transform:'translate(-50%,-50%) rotate(-9deg) scale(2.6)'},{opacity:1,transform:'translate(-50%,-50%) rotate(-9deg) scale(1)',offset:.26},{opacity:1,transform:'translate(-50%,-50%) rotate(-9deg) scale(1)',offset:.56},{opacity:0,transform:`translate(-50%,-50%) ${s} rotate(-9deg)`}],{duration:ms,fill:'forwards'})}}
   else if(sheet){k=[{transform:'none',opacity:1},{transform:next?'translateY(-14px) scale(.985)':'translateY(30px) scale(.965)',opacity:0}];ms=next?150:190}
-  if(k){el.style.animation='none';const a=el.animate(k,{duration:ms,easing:d||file?GO:'ease-in',fill:'forwards'});a.onfinish=end}else ms=200;
+  if(k){el.style.animation='none';const a=el.animate(k,{duration:ms,easing:sl?'linear':d||file?GO:'ease-in',fill:'forwards'});a.onfinish=end}else ms=200;
   g.animate([{opacity:1,backgroundColor:getComputedStyle(g).backgroundColor},{opacity:k&&!sheet||!k?0:1,backgroundColor:'#0000'}],{duration:ms,easing:'ease-in',fill:'forwards'}).onfinish=end;
   if(sheet)g.style.backgroundImage='none';setTimeout(end,ms+120)}
  /* zove se posle: novi list izraste iz papirića ili znaka koji je dodirnut */
@@ -32,4 +32,4 @@ const MOTION=(()=>{
    if(k)k.style.opacity=u<1?0:'';
    if(u>=1||!G){f.n.remove();fly.splice(i,1);if(G){k?.animate?.([{scale:1.5},{scale:1}],{duration:260,easing:EASE});buzz('tap')}continue}
    const s=1+(w/f.w-1)*e;f.n.style.transform=`translate(${f.x+(x-f.x)*e}px,${f.y+(y-f.y)*e-Math.sin(u*Math.PI)*70}px) translate(-50%,-50%) scale(${s}) rotate(${Math.sin(u*Math.PI)*-10}deg)`;f.n.style.borderRadius=(6+44*e)+'%'}}
- return{leave,enter,mark,board,tick,pull:d=>down=d,busy:()=>!!(old||fly.length)}})();
+ return{leave,enter,stamp:x=>seal=x,mark,board,tick,pull:d=>down=d,busy:()=>!!(old||fly.length)}})();

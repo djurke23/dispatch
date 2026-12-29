@@ -2,6 +2,14 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.79.0: Zamah, špic i 120 slika
+- Zamah: rešeni pozivi zaredom dižu vrednost poena na ×1,25, ×1,5 i ×2, donose novčiće, a grad jače svetli. Neuspeh ga spušta za jedan stepen.
+- Špic: od pete smene jednom u noći tri poziva stignu skoro odjednom. Čekaju duže i vrede duplo, a za špic bez greške dobijaš još 15 novčića i 200 poena.
+- Grad ti duguje: kad je tim bio dobar, a falila je samo sreća, sledeći poziv ima 10% veću šansu.
+- Snimak noći: na kraju smene cela noć se za nekoliko sekundi odvrti preko grada. Dodir preskače.
+- Pečat „Poslato“ kad pošalješ tim, poeni lete sa mape do brojača, a šansa se vrti dok biraš ekipu.
+- Podešavanja imaju novu stanicu FPS: 30, 60, 120 ili bez ograničenja, štednja baterije, puna ili laka grafika i brojač slika.
+
 ## 0.78.0: Dosije protivnika
 - Nova enciklopedija u albumu, pod „Protivnici“: deset velikih protivnika stoji na postolju u 3D-u. Prevuci prstom da ih okreneš, dodirni ih da se naljute.
 - Koga još nisi sreo, vidi se samo kao senka sa očima, uz trag u kojoj smeni čeka. Posle susreta saznaješ ime, trik i šta traži, a kad ga pobediš, otključava se i njegova tajna.

@@ -1,11 +1,39 @@
 import UIKit
 import Capacitor
+import WebKit
 
 /// The game fills the whole screen: no clock or battery, and a swipe from an edge
 /// has to be made twice, so nobody leaves a shift by accident.
 class GameViewController: CAPBridgeViewController {
     override var prefersStatusBarHidden: Bool { true }
     override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { .all }
+
+    override func webViewConfiguration(for instanceConfiguration: InstanceConfiguration) -> WKWebViewConfiguration {
+        let config = super.webViewConfiguration(for: instanceConfiguration)
+        #if DEBUG
+        allowFullRefreshRate(config.preferences)
+        #endif
+        return config
+    }
+
+    #if DEBUG
+    /// WebKit holds pages near 60 frames a second, even on a 120 Hz screen, and has no public switch for it.
+    /// This one is private, so it stays out of release builds: the App Store would reject it.
+    private func allowFullRefreshRate(_ preferences: WKPreferences) {
+        let list = NSSelectorFromString("_features"), change = NSSelectorFromString("_setEnabled:forFeature:")
+        let type = WKPreferences.self as AnyObject
+        guard type.responds(to: list), preferences.responds(to: change),
+              let features = type.perform(list)?.takeUnretainedValue() as? [NSObject],
+              let method = preferences.method(for: change) else { return }
+        typealias Change = @convention(c) (NSObject, Selector, Bool, NSObject) -> Void
+        let set = unsafeBitCast(method, to: Change.self)
+        for feature in features where feature.responds(to: NSSelectorFromString("key")) {
+            if feature.value(forKey: "key") as? String == "PreferPageRenderingUpdatesNear60FPSEnabled" {
+                set(preferences, change, false, feature)
+            }
+        }
+    }
+    #endif
 
     override func capacitorDidLoad() {
         super.capacitorDidLoad()

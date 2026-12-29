@@ -12,7 +12,7 @@ function cardTick(dt){const e=$('#back');if(!G||G.over||G.prac){if(cardOn||cards
  /* dok je otvoren neki prozor, kartica čeka ispod */
  if(V.t){return}
  if(cardOn){cardT-=dt;if(cardT<=.35)e.classList.remove('on');if(cardT<=0)cardOn=null;return}
- if(cards.length&&cutT<=0){const R=cardOn=cards.shift();cardT=cards.length?CARDT*.6:CARDT;e.innerHTML=cardHTML(R);e.classList.remove('on');e.offsetWidth;e.classList.add('on');W3?.burst(CALL[R.k].loc,R.win);buzz(R.win?'win':'miss');if(R.win){beep(660,.12);beep(990,.2,.1)}else{beep(220,.2);beep(165,.35,.14)}return}
+ if(cards.length&&cutT<=0){const R=cardOn=cards.shift();cardT=cards.length?CARDT*.6:CARDT;e.innerHTML=cardHTML(R);e.classList.remove('on');e.offsetWidth;e.classList.add('on');W3?.burst(CALL[R.k].loc,R.win);floatUp(R);buzz(R.win?'win':'miss');if(R.win){beep(660,.12);beep(990,.2,.1)}else{beep(220,.2);beep(165,.35,.14)}return}
  if(lvWait.length&&cutT<=0&&!cutQ.length)lvShow(lvWait.splice(0))}
 /* smena se ne završava dok se poslednji ishod ne vidi */
 const cardsOpen=()=>!!(cards.length||lvWait.length||cardOn&&cardT>1.2);
