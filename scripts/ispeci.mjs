@@ -9,7 +9,7 @@ import { cpus } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { simplify } from './skrati.mjs';
 const dir = new URL('.', import.meta.url), out = new URL('../www/models/', dir), ctx = vm.createContext({ window: {}, Math, Float32Array, Int32Array });
-for (const f of ['vajar', 'gradjani', 'nemani', 'ljudi', 'glina']) vm.runInContext(readFileSync(new URL(f + '.js', dir), 'utf8'), ctx);
+for (const f of ['vajar', 'gradjani', 'nemani', 'ljudi', 'novi', 'glina']) vm.runInContext(readFileSync(new URL(f + '.js', dir), 'utf8'), ctx);
 const hex = h => [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2);
 mkdirSync(out, { recursive: true });
 const only = process.argv.slice(2), lib = o => ctx.window.SculptOf({ hex, INK: hex('#1a1530'), ...o }).makes;
@@ -31,7 +31,7 @@ const round = o => { for (const k of ['head', 'lid', 'mouth', 'own_h']) { const 
 if (!only.length) { const ids = Object.keys(lib({})), self = fileURLToPath(import.meta.url); let bad = 0; await Promise.all(Array.from({ length: Math.max(1, cpus().length - 1) }, async () => { while (ids.length) { const id = ids.shift(); await new Promise(r => spawn(process.execPath, [self, id], { stdio: 'inherit' }).on('exit', c => { if (c) { bad = 1; console.log('NIJE USPEO', id); } r(); })); } })); process.exit(bad); }
 const SIZE = [['', { coarse: 1.12 }, .5], ['-m', { coarse: 1.45, thin: 3.2 }, .2]];
 for (const [end, opt, keep] of SIZE) { const makes = lib(opt); for (const id of only.length ? only : Object.keys(makes)) {
-  if (FAR.test(id) && !end || id[1] == '_' && end) continue; ctx.window.HDN = 0; const o = makes[id](); delete o.far; if (id[1] != '_') { if (ctx.window.HDN) round(o); if (o.legU) { if (ctx.window.HDN || id == 'vule') waist(o.torso); tall(o.legU, -.39); tall(o.legF, -.39); } else if (o.legs) tall(o.legs, -.78); } if (id[1] != '_' && !/^(snow|spook|diver|zver)$/.test(id)) slope(o); const head = { p: {} }, vb = [], ib = []; let nv = 0, raw = 0;
+  if (FAR.test(id) && !end || id[1] == '_' && end) continue; ctx.window.HDN = 0; const o = makes[id](); delete o.far; if (id[1] != '_') { if (ctx.window.HDN) round(o); if (o.legU) { if (ctx.window.HDN) waist(o.torso); tall(o.legU, -.39); tall(o.legF, -.39); } else if (o.legs) tall(o.legs, -.78); } if (id[1] != '_' && !/^(snow|spook|diver|zver)$/.test(id)) slope(o); const head = { p: {} }, vb = [], ib = []; let nv = 0, raw = 0;
   for (const [k, d0] of Object.entries(o)) {
     if (!d0.BYTES_PER_ELEMENT) { head[k] = d0; continue; }
     /* iste tačke postaju jedna, pa se mreža skrati */

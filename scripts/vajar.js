@@ -38,4 +38,4 @@ let sn=0;function strand(out,p,r,col,tip=col){if(thin>1){if(sn++%Math.round(thin
 /* jedan deo: tela, pa krzno (after dobija mesta na površini) */
 const part=(bodies,after)=>{const out=[],sp=[];for(const b of bodies)mesh(b,bodies,out,sp);after?.(out,sp);return new Float32Array(out)};
 const flip=d=>{const o=d.slice();for(let i=0;i<o.length;i+=10){o[i]*=-1;o[i+3]*=-1}return o};
-return{clay,part,flip,tufts,strand,ns,h3,ss,mix,cl,makes:window.GLINA?.({hex,INK,clay,part,flip,tufts,strand,ns,h3,ss,mix,cl})||{}}};
+return{clay,part,flip,tufts,strand,ns,h3,ss,mix,cl,makes:window.GLINA?.({hex,INK,clay,part,flip,tufts,strand,ns,h3,ss,mix,cl,dist})||{}}};

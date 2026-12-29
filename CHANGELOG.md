@@ -2,6 +2,14 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.83.0: Novi likovi, prva trojka
+
+- Mrak, dr Kvar i Vule izvajani su iz početka u novom, lepšem 3D izgledu: veće glave, prave oči i kapci, čista kosa i krzno, odela sa reverima, kragnama i dugmadima.
+- Novim licima se izrazi mnogo bolje vide: osmeh, tuga i ljutnja.
+- Telefon na stolu je napravljen ponovo: brojčanik leži na kućištu, slušalica stoji na nosačima i ništa se ne seče.
+- Svrakina trafika na stolu je nova, sa robom na pultu, a Svraka stoji pored nje.
+- Ostale stvari na stolu imaju mekše ivice.
+
 ## 0.82.0: Lepši 3D likovi
 - Svi 3D likovi su ponovo izvajani: veće i življe oči, blaža lica, topliji osmeh i manje bora.
 - Bolje proporcije: duže noge, tanje ruke, uredan struk i opušteniji stav.
