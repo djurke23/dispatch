@@ -78,6 +78,7 @@ const GLYPH=(()=>{const f=d=>`<path fill-rule="evenodd" d="${d}"/>`,l=(d,x='')=>
  prva:f('M15 2.5a9.5 9.5 0 1 0 6.5 13A8.5 8.5 0 0 1 15 2.5z'),zvezde:f(st),
  zvezde10:`<g transform="translate(6.5 0) scale(.46)">${f(st)}</g><g transform="translate(0 11) scale(.46)">${f(st)}</g><g transform="translate(13 11) scale(.46)">${f(st)}</g>`,
  album:f('M2 5c4-1.5 8-1 10 1 2-2 6-2.5 10-1v14c-4-1.5-8-1-10 1-2-2-6-2.5-10-1zM11 8v9h2V8z'),album60:l('M15.5 15.5 21 21M7 10h6',`<circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/>`),
+ mirko:l('M2 12l5-5 5 4 5-4 5 5M4 14l6 6 2-2 2 2 6-6'),udvoje:f('M9 20 2.5 13A4.300 4.300 0 0 1 9 7.500 4.300 4.300 0 0 1 15.500 13zM16.500 14.500 12 9.500q2-5 5-3 5-2 5 2.500-.5 2.500-5.500 5.500z'),
  licna:f('M2 5h20l-10 8zM2 8l10 8 10-8v11H2z'),svih10:f('M2 7l5.5 5L12 3l4.5 9L22 7l-2 13H4z'),
  poverenje:f('M12 21 3.5 12.5C-1 7 6 1 12 7c6-6 13 0 8.5 5.5z'),parovi:f('M8 4a3.2 3.2 0 1 1 0 6.4A3.2 3.2 0 0 1 8 4zM16 4a3.2 3.2 0 1 1 0 6.4A3.2 3.2 0 0 1 16 4zM1.5 20q0-8 6.5-8 3 0 4 2 1-2 4-2 6.5 0 6.5 8z'),
  talenti:f('M10 2l2.3 6.7L19 11l-6.7 2.3L10 20l-2.3-6.7L1 11l6.7-2.3zM19 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'),majstor:l('M5 10l7-6 7 6M5 15.5l7-6 7 6M5 21l7-6 7 6'),

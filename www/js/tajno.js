@@ -15,6 +15,7 @@ function devFull(){const s=fresh(),all=o=>Object.fromEntries(Object.keys(o).map(
  s.known=Object.keys(CALL);for(const k of s.known)if(!/^p_/.test(k))s.solved[k]=1;s.mem=memFrom(s.solved);for(const k of FOEK)s.foe[k]={n:3,p:1,b:0,v:2};
  for(const k in s.base)s.base[k]=3;s.items=Object.keys(ITEM);s.trin=Object.keys(TRINK);s.wown=Object.keys(WEAR);s.ach=ACH.map(a=>a[0]);s.paid=[...s.ach];s.cri=[3,3,3];s.loy=90;s.cat=2;s.me={xp:0,l:MEMAX,sk:[3,3,3]};
  for(const i of ALL){s.bond[i]=90;const h=s.h[i];h.l=MLVL;for(let n=1;n<MLVL;n++){const k=h.st.reduce((a,v,j)=>v<9&&(a<0||v>h.st[a])?j:a,-1);h.st[k]++}s.tal[i]=0}
+ for(const d of DUO){s.duos.push(d[0]+d[1]);s.pair[pk(d[0],d[1])]=8;s.hem[pk(d[0],d[1])]=3}s.hemn=10;
  return s}
 /* prelazak na drugu igru: slika i podešavanja prate onu koja se učita */
 function devSwap(s){const a=lowG();S=s;nameTag();popQ=[];G=null;clearMap();prev=[];sig=csig='';applyPref();if(a!=lowG())W3?.init($('#gl'),lowG())}

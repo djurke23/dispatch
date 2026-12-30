@@ -684,6 +684,8 @@ const num=o=>Object.keys(o).length;
 const ACH=[
  ['munja',['Puna utičnica','Fully Charged'],['Upotrebi moći na dugme 25 puta.','Trigger powers 25 times.'],25,s=>s.pows||0,2],
  ['par',['Kao dva prsta','Like Two Fingers'],['Neka jedan par reši 15 poziva zajedno.','Have one pair solve 15 calls together.'],15,s=>Math.max(0,...Object.values(s.pair||{})),2],
+ ['mirko',['Mirovni pregovori','Peace Talks'],['Pomiri tri para koja se ne podnose.','Reconcile three pairs who can’t stand each other.'],3,s=>Object.keys(s.hem||{}).filter(k=>HEMS[k]?.[3]&&s.hem[k]>2).length,2],
+ ['udvoje',['Udvoje je lakše','Better Together'],['Izvedi deset zajedničkih poteza.','Pull off ten joint moves.'],10,s=>s.hemn||0,2],
  ['krizna',['Grad stoji','The Town Stands'],['Izdrži treći stepen krizne noći.','Survive level three of the Crisis Night.'],1,s=>+(s.cri[2]>0),3],
  ['prva',['Prva noć','First Night'],['Preživi prvu smenu.','Survive the first shift.'],1,s=>+(s.stars[0]>0),1],
  ['zvezde',['Čisto nebo','Clear Sky'],['Osvoji tri zvezde u jednoj smeni.','Earn three stars in one shift.'],1,s=>+starry(s).includes(3),1],

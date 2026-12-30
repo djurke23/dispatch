@@ -4,7 +4,7 @@
 
 /* ---------- zamah ----------
    G.mo je broj uspeha zaredom, stepen od 0 do 3. Neuspeh spušta za jedan stepen. Nema ga u dnevnoj smeni, da svi igraju isto. */
-const MOST=[0,3,5,8],MOX=[1,1.25,1.5,2],moOn=()=>!!G&&G.mode!=2&&!G.prac&&!G.tut&&(G.mode>0||G.lvl>0);
+const MOST=[0,3,5,8],MOX=[1,1.25,1.5,2],moOn=()=>!!G&&G.mode!=2&&!G.prac&&!G.tut&&krec('mo');
 const moL=(n=G?.mo||0)=>n>=MOST[3]?3:n>=MOST[2]?2:n>=MOST[1]?1:0,moTx=l=>'×'+(S.lang=='en'?String(MOX[l]):String(MOX[l]).replace('.',','));
 function moUp(){if(!moOn())return 0;const a=moL();G.mo=(G.mo||0)+1;G.moB=Math.max(G.moB||0,G.mo);const l=moL();if(l>a)G.moN=l;return l}
 function moDown(){if(!moOn()||!G.mo)return;const l=moL();G.mo=l?MOST[l-1]:0;if(l)toast(_('Zamah popušta','Losing momentum'))}
@@ -15,7 +15,7 @@ function moDraw(){const e=$('#mo');if(!e)return;const on=moOn()&&G.mo>0,n=on?G.m
 
 /* ---------- špic ----------
    Jednom u smeni sledeća tri obična poziva stignu odjednom. Čekaju duže i vrede duplo, a posle njih je mirno. */
-function rushInit(){G.rush=!G.mode&&G.lvl>3?{at:G.dur*(.3+Math.random()*.25),s:0,n:0,ok:0,no:0}:null}
+function rushInit(){G.rush=!G.mode&&krec('rush')?{at:G.dur*(.3+Math.random()*.25),s:0,n:0,ok:0,no:0}:null}
 const rushQ=()=>G.queue.filter(q=>!q.vs&&!SAGK[q.k]&&!q.echo&&!q.jam&&!BOSS.test(q.k)&&!own(q.k)&&q.k!='kvar1');
 function rushStep(){const R=G.rush;if(!R||R.s>1)return;
  if(!R.s){if(G.t<R.at||!/^(bot)?$/.test(V.t)||G.calls.length>2||G.calls.some(c=>BOSS.test(c.k)))return;const s=new Set(G.calls.map(c=>CALL[c.k].loc)),l=[];for(const q of rushQ()){const p=CALL[q.k].loc;if(!s.has(p)&&l.length<3){s.add(p);l.push(q)}}

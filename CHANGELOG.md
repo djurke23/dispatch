@@ -2,6 +2,16 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.92.0: Hemija
+- Hemija: ko često radi zajedno, sve bolje se slaže, i to se vidi u šansi. Kad se dvoje dovoljno zbliže, popričaju u bazi i dobiju zajednički potez, jednom u smeni.
+- Neki parovi se ne podnose i u početku smetaju jedno drugom. Posle nekoliko zajedničkih uspeha mogu da se pomire, a ti biraš šta će im reći Radoje.
+- Nova strana Hemija u bazi pokazuje ko se sa kim slaže i koliko još fali do zajedničkog poteza.
+- Ekran poziva staje ceo na ekran: opis, petougao, tim i dugme se vide odjednom, bez skrolovanja.
+- Nove prepreke: plima i magla na moru, lavina i led na planini.
+- Tri nove odluke usred posla čiju posledicu vidiš tek sledeće noći, na cedulji na početku smene.
+- Prvih sedam smena uvodi novine malo po malo, a objašnjenja više ne iskaču jedno za drugim. Ko je dalje stigao, ništa ne gubi.
+- Ronjenje i sanke rade brže, pa slika ostaje oštra.
+
 ## 0.91.0: Grad koji pamti
 - Tim sada javlja prepreku usred posla: zaključana vrata, gužva, mrak, visina, gusan ili uplašen svedok. Biraš da li da krenu na silu ili da sačekaju, a ko ume baš to, nudi svoj siguran način.
 - Pozivi u nastavcima: u svakom svetu jedan isti pozivalac zove tri noći. Priča ide drugačije ako uspeš, ako ne uspeš ili ako ga odbiješ. Na kraju čeka 150 novčića.

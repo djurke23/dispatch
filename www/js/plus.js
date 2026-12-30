@@ -12,6 +12,12 @@ const RULE={
  goli:[['Bez trikova','No Tricks'],['Moći na dugme ne rade.','Powers on a button don’t work.'],20],
  tama:[['Po osećaju','By Feel'],['Šansa se ne vidi dok biraš tim.','You can’t see the odds while you pick the team.'],15]};
 /* šta se kad otvara: broj je smena posle koje se stvar pojavi u meniju. Po jedna-dve nove stvari na svaku noć. */
+/* šta se kad pojavi u smenama (redni broj smene od nule), da prvih šest noći ne donese sve odjednom:
+   1 pozivi, odluka, releji; 2 moći, vođa, radio-veza; 3 zadaci, nevolja, hemija, veliki protivnik; 4 pozivalac na vezi, vreme, događaj;
+   5 zamah, prepreke, lična misija; 6 špic, nastavci, ko krene sam, slobodan dan; 7 sukob poziva i izbori koji se osete sutra.
+   Ko je smenu već prešao ili je stvar već upoznao, ne gubi je ni kad ponavlja rane smene. */
+const KREC={goal:[2,'l_goal'],hem:[2,'l_hem'],evt:[3],mo:[4,'l_mo'],fork:[4,'l_fork'],pm:[4],rush:[5,'l_rush'],rash:[5],off:[5],vs:[6,'l_vs'],next:[6,'l_next']};
+const krec=k=>!!G&&(G.mode>0||G.lvl>=KREC[k][0]||past(KREC[k][0])||!!S.tips[KREC[k][1]]);
 const OPENS={team:0,shop:0,base:1,shifts:1,album:2,out:2,inv:3,daily:3,endless:4,cri:5,base2:5,week:6,own:7};
 /* ko je igrao po starom rasporedu, zadržava sve što je već imao (S.ops) */
 const OPOLD={shifts:0,team:0,base:0,album:0,shop:0,daily:1,endless:2,out:2,inv:3,cri:4,week:5,own:6,base2:4};
@@ -58,7 +64,7 @@ const PRIZE=['kazaljka','slusalica','mesec'];
 /* krug je završen kad se izabere kraj priče */
 function ngDone(){const n=S.ng;if(!n.n||n.fin)return null;n.fin=1;n.ok++;n.top=Math.max(n.top,n.r.length);const k=PRIZE.find(k=>!S.items.includes(k));if(k)S.items.push(k);else S.coins+=300;return k||'nova'}
 const plusOn=()=>!!S.end&&S.stars[LAST]>0;
-function plusGo(r){if(!plusOn())return;const f=fresh(),n=S.ng;Object.assign(S,{ng:{...n,n:n.n+1,r:[...r],st:starry(S),fin:0},lv:0,stars:f.stars,saga:{},scn:{},gone:{},part:{},plea:{},off:{},came:[],decs:{},end:'',kv:0,run:null,flags:S.flags.vuk>0?{vuk:1}:{}});
+function plusGo(r){if(!plusOn())return;const f=fresh(),n=S.ng;Object.assign(S,{ng:{...n,n:n.n+1,r:[...r],st:starry(S),fin:0},lv:0,stars:f.stars,saga:{},nx:[],scn:{},gone:{},part:{},plea:{},off:{},came:[],decs:{},end:'',kv:0,run:null,flags:S.flags.vuk>0?{vuk:1}:{}});
  for(const i of ALL)if(S.bond[i]<50)S.bond[i]=50;S.loy=Math.max(50,S.loy);save();buzz('shock');[784,659,523,392,330].forEach((q,i)=>beep(q,.3,i*.13));prev=[];start(0,0)}
 const NGIN=()=>[['radoje','Sat na kuli je otkucao trinaest, pa se vratio na početak. Kalendar kaže: prva noć. Svi se ponašaju kao da se tek upoznajemo.','The tower clock struck thirteen, then went back to the start. The calendar says first night. Everyone acts as if we’ve only just met.'],
  ...(nearEnd()?[[S.near.who,'Čudno. Prvi put smo u istoj sobi, a znam kako piješ kafu.','Strange. We’re in the same room for the first time, and I know how you take your coffee.']]:[]),

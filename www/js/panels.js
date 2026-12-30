@@ -7,6 +7,10 @@
 const callKnown=c=>S.known.includes(c.k)||!!c.seen||on('roga')||!!G.tut&&c.id==1;
 function callStats(c){const r=need(c);if(callKnown(c))return r.map((n,k)=>[n,k]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]).sort();
  if(easy()&&S.hint&&HINT[c.k])return[...new Set(HINT[c.k][0].split('|').map(p=>+p[0]))].sort();return c.fs||[]}
+/* list poziva mora ceo da stane na ekran: zbija se u koracima (data-f 0 do 7, stilovi su u game.css), i ne vraća se dok je isti poziv otvoren */
+const FITS=7;function fitCall(){const s=ov.querySelector('.sheet.file');if(typeof innerWidth=='undefined'||!s?.dataset)return;const k=[V.id,innerWidth,innerHeight].join();if(V.fk!=k){V.fk=k;V.fl=0}
+ for(let n=V.fl||0;n<=FITS;n++){s.dataset.f=V.fl=n;if(s.scrollHeight<=s.clientHeight+1)break}V.top=s.getBoundingClientRect().top}
+if(typeof addEventListener!='undefined')addEventListener('resize',()=>{if(V?.t=='call')fitCall()});
 function statBar(c){if(callKnown(c)||easy()&&S.hint&&HINT[c.k])return'';const f=c.fs||[];
  return`<div class="fsb" role="group" aria-label="${_('Šta misliš da treba','What do you think it needs')}"><small>${_('Šta treba ovde?','What does it take?')}</small>${STAT.map((s,k)=>`<button data-fs="${k}" class="${f.includes(k)?'on':''}" aria-pressed="${f.includes(k)}" aria-label="${tr(s)}">${icon(k)}</button>`).join('')}${f.length==1?`<b>${tr(STAT[f[0]])}</b>`:''}</div>`}
 function statTap(k){const c=G?.calls.find(c=>c.id==V.id);if(!c||V.t!='call')return;const f=c.fs||[];c.fs=f.includes(k)?f.filter(x=>x!=k):[...f,k].slice(-3).sort();buzz('tap');beep(f.includes(k)?300:520,.05);show()}
@@ -25,7 +29,8 @@ function heroCards(i){const h=S.h[i],busy=G&&!G.over,l=[],pips=(n,m,t)=>`<span c
  {const o=daily()||newFor(i)?null:mine().find(k=>k!=i&&newFor(k));if(o)l.push([_('Još neko čeka','Someone else is waiting'),`<div class="nxw">${photo(o)}<p>${_(`${nm(o)} ima nov izbor.`,`${nm(o)} has a new choice.`)}</p><button class="btn go" data-show="${o}">${_('Pogledaj','Take a look')}</button></div>`,1])}
  l.push([_('Moć i mana','Power and flaw'),`<p>${tr(HERO[i].perk)}</p><p><b>${_('Mana','Flaw')}:</b> ${tr(HERO[i].flaw)}</p>`]);
  l.push([tr(POWER[i].n),`<p>${tr(POWER[i].x)}</p><small class="bond">${_('Uvežbano','Trained')}${trPips(i)}</small>`]);
- l.push([_('Poverenje','Trust'),`<small class="bond">${_('Veruje ti','Trusts you')}${pips(Math.floor((bond(i)+10)/20),5,bond(i)+'%')}</small>${OUT[i]&&nearOn()?`<small class="bond">${S.near.who==i?S.near.k=='l'?_('Nešto više od prijateljstva','Something more than friendship'):_('Tvoja najbliža osoba','The person closest to you'):_('Izlasci','Outings')}${hearts(i)}</small>`:''}${pairRow(i)}`]);
+ l.push([_('Poverenje','Trust'),`<small class="bond">${_('Veruje ti','Trusts you')}${pips(Math.floor((bond(i)+10)/20),5,bond(i)+'%')}</small>${OUT[i]&&nearOn()?`<small class="bond">${S.near.who==i?S.near.k=='l'?_('Nešto više od prijateljstva','Something more than friendship'):_('Tvoja najbliža osoba','The person closest to you'):_('Izlasci','Outings')}${hearts(i)}</small>`:''}`]);
+ if(!daily())l.push([_('Hemija','Chemistry'),pairRow(i)]);
  if(S.tal[i]!=null)l.push([tr(TAL[i][S.tal[i]][0]),`<p>${tr(TAL[i][S.tal[i]][1])}</p>${busy?'':`<button class="eq" data-swap="${i}" ${S.coins<TCOST?'disabled':''}>${_('Zameni talenat','Swap talent')}: ${TCOST}</button>${pkBox('swap',i)}`}`]);
  if(mst(i))l.push([tr(MASTER[i][0]),`<p>${tr(MASTER[i][1])}</p>`]);
  if(S.items.length)l.push([_('Oprema','Gear'),`${S.eq[i]?`<p>${tr(ITEM[S.eq[i]][1])}</p>`:`<p>${_('Ne nosi ništa. Svaki komad nosi jedna osoba.','Wearing nothing. Each piece is worn by one person.')}</p>`}<button class="eq" data-eq="${i}">${S.eq[i]?tr(ITEM[S.eq[i]][0]):_('Daj opremu','Hand out gear')}</button>`]);

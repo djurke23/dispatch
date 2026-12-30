@@ -50,9 +50,9 @@ function seats(t){const r={add:[0,0,0,0,0],notes:[]};if(t.length<2)return r;cons
 /* ---------- naleti i parovi ---------- */
 const runOf=i=>G?.h[i]?.run||0,RUN=n=>n>2?10:n>1?5:0;
 const PAIRL=[3,8,15],PAIRV=[0,3,6,10],pk=(a,b)=>[a,b].sort().join('+'),pairN=(a,b)=>S.pair[pk(a,b)]||0,pairL=(a,b)=>PAIRL.filter(n=>pairN(a,b)>=n).length;
-const pairsIn=t=>t.flatMap((a,i)=>t.slice(i+1).map(b=>[a,b])),bestPair=t=>daily()?null:pairsIn(t).map(p=>[...p,pairL(...p)]).filter(p=>p[2]).sort((a,b)=>b[2]-a[2])[0]||null;
+const pairsIn=t=>t.flatMap((a,i)=>t.slice(i+1).map(b=>[a,b])),bestPair=t=>daily()?null:pairsIn(t).map(p=>[...p,pairL(...p)]).filter(p=>p[2]&&hemKind(p[0],p[1])!='cold').sort((a,b)=>b[2]-a[2])[0]||null;
 const pairNote=(p,i)=>_(`${nm(p[0])} i ${nm(p[1])}`,`${nm(p[0])} and ${nm(p[1])}`);
-const pairRow=i=>{const l=mine().filter(k=>k!=i&&pairN(i,k)).sort((a,b)=>pairN(i,b)-pairN(i,a)).slice(0,3);return l.length?`<div class="prs"><small>${_('Najbolje radi sa','Works best with')}</small>${l.map(k=>`<span>${face(k)}<b>${nm(k)}</b><span class="pips" role="img" aria-label="${pairL(i,k)}/3">${[1,2,3].map(n=>`<i class="${pairL(i,k)>=n?'on':''}"></i>`).join('')}</span></span>`).join('')}</div>`:''};
+const pairRow=i=>{if(daily())return'';const l=mine().filter(k=>k!=i&&(pairN(i,k)||hemD(i,k)&&S.duos.includes(hemD(i,k)[0]+hemD(i,k)[1]))).sort((a,b)=>Math.abs(hemVal(i,b))-Math.abs(hemVal(i,a))||pairN(i,b)-pairN(i,a)).slice(0,3);return`<div class="prs">${l.map(k=>`<span class="hmc ${hemKind(i,k)}"><i>${HMI[hemKind(i,k)]}</i>${photo(k)}<b>${nm(k)}</b><em>${hemVal(i,k)>0?'+':''}${hemVal(i,k)}%</em><span class="pips" role="img" aria-label="${pairL(i,k)}/3">${[1,2,3].map(n=>`<i class="${pairL(i,k)>=n?'on':''}"></i>`).join('')}</span></span>`).join('')}<button class="btn hmo" data-a="hem"><i>${HMI.like}</i>${_('Hemija u timu','Team chemistry')}</button></div>`};
 
 /* ---------- pametniji pozivi ----------
    SOFT: previše jedne osobine kvari posao [osobina, najviše, zašto]. TABU: ko ovde smeta. STAR: potez koji ima samo jedan lik. */

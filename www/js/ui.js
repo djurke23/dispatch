@@ -9,6 +9,7 @@ const BICO=(()=>{const l=(d,x='')=>`<path fill="none" stroke="currentColor" stro
  again0:l('M5 12a7 7 0 1 0 2.3-5.2M7 3v4.2h4.2'),menu:l('M10 4H5v16h5M13.5 8l4.5 4-4.5 4M18 12H9.5'),
  team:l('M3.5 19q.5-5 5-5t5 5M15 14.2q4.8-.5 5.5 4.8','<circle cx="8.5" cy="8.5" r="3" fill="none" stroke="currentColor" stroke-width="2.1"/><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M15.5 5.7a2.9 2.9 0 0 1 0 5.6"/>'),
  gear:l('M4 8h16v12H4zM8.5 8V5.5q0-1.5 1.5-1.5h4q1.5 0 1.5 1.5V8M4 13h6M14 13h6M10 11.5h4v3.5h-4z'),
+ hem:f('M8.500 14.500 3.200 9.200a3.700 3.700 0 0 1 5.300-5.200 3.700 3.700 0 0 1 5.300 5.200zM16 20.500l-4.600-4.600 3.900-3.900q.5-.5.9-1.200a3.400 3.400 0 0 1 4.300 5.200z'),
  outing:l('M12 20s-7.5-4.6-7.5-10A4 4 0 0 1 12 7.6 4 4 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z'),
  shop:l('M4 9.5 5.5 4h13L20 9.5q-2 2.5-4 0-2 2.5-4 0-2 2.5-4 0-2 2.5-4 0zM5.5 11.5V20h13v-8.5M10 20v-5h4v5'),
  base:l('M3.5 11.5 12 4.5l8.5 7M6 10v9.5h12V10M10 19.5v-5h4v5'),
