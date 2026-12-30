@@ -11,7 +11,7 @@ const fake = () => { const own = {}; const p = new Proxy(function () {}, {
   set: (_, k, v) => (own[k] = v, true), apply: () => p }); return p; };
 const ctx = vm.createContext({ console, performance, document: fake(), window: {}, localStorage: { getItem: () => null, setItem() {} },
   addEventListener() {}, setInterval() {}, setTimeout() {}, clearTimeout() {}, requestAnimationFrame() {}, matchMedia: () => ({ matches: true }) });
-for (const f of ['art', 'ui', 'petougao', 'data', 'sea', 'deep', 'peak', 'odjuga', 'nastavci', 'donja', 'hemija', 'signs', 'zovu', 'chat', 'news', 'voice', 'sanke', 'zvono', 'motion', 'tactics', 'wear', 'dolazak', 'panels', 'vitrina', 'snap', 'film', 'kino', 'dosije', 'caller', 'mem', 'zastoj', 'trag', 'inv', 'near', 'night', 'plus', 'own', 'app', 'tajno', 'novo', 'hints', 'goals', 'zamah', 'zivo', 'sveska', 'manual', 'sound', 'back', 'pano', 'vodic', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+for (const f of ['art', 'ui', 'petougao', 'data', 'sea', 'deep', 'peak', 'odjuga', 'nastavci', 'donja', 'hemija', 'signs', 'zovu', 'chat', 'news', 'voice', 'sanke', 'zvono', 'motion', 'tactics', 'wear', 'dolazak', 'panels', 'vitrina', 'snap', 'film', 'kino', 'dosije', 'caller', 'mem', 'zastoj', 'trag', 'inv', 'near', 'night', 'plus', 'own', 'app', 'tajno', 'novo', 'prijem', 'hints', 'goals', 'zamah', 'zivo', 'sveska', 'manual', 'sound', 'back', 'pano', 'vodic', 'game']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
 const run = fn => vm.runInContext(`(${fn})()`, ctx);
 
 const { problems, images } = run(() => {

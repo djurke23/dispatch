@@ -1,7 +1,7 @@
 /* Igra sa linka: dodavanje na početni ekran, rad bez interneta, nova verzija i slanje utiska.
    The web build: adding it to the home screen, playing offline, updates and sending feedback.
    VER i spisak u sw.js upisuje scripts/pack.mjs. */
-const VER='0.93.0';
+const VER='0.94.0';
 let instEv=null,newSW=null,swT=0,lastErr='';
 try{lastErr=localStorage.getItem('tm-err')||''}catch(e){}
 const errNote=(m,f,l)=>{lastErr=`${VER}: ${m||'?'} (${String(f||'').split('/').pop()}:${l||0})`.slice(0,160);try{localStorage.setItem('tm-err',lastErr)}catch(e){}};
@@ -47,6 +47,6 @@ async function fbSend(){const v=V;if(v.a.every(x=>x<0)&&!v.tx.trim())return toas
 async function linkCopy(){try{await navigator.clipboard.writeText(location.origin+location.pathname);toast(_('Link je kopiran','Link copied'))}catch(e){toast(location.origin+location.pathname)}}
 /* na kraju smene pita jednom po verziji, i to tek posle druge smene ili posle poraza */
 const fbAsk=()=>!G.mode&&S.fb!=VER&&(G.lvl>0||!V.win)?`<button class="btn" data-a="fb">${_('Kako ti se čini igra?','How do you like the game?')}<br><small>${_('Pošalji utisak, traje pola minuta','Send feedback, it takes half a minute')}</small></button>`:'';
-const menuTop=()=>`<div class="mtop">${dev?`<button class="lang nu" data-a="dev">${_('Proba','Test')}</button>`:''}<button class="lang" data-a="lang">${_('English','Srpski')}</button>${newSW?`<button class="lang nu" data-a="upd">${_('Nova verzija','Update')}</button>`:canInst()?`<button class="lang" data-a="inst">${_('Instaliraj','Install')}</button>`:''}<button class="lang" data-a="fb">${_('Utisak','Feedback')}</button>${snapOn()?`<button class="lang" data-a="snap">${_('Slikaj','Photo')}</button>`:''}</div>`;
+const menuTop=()=>`<div class="mtop">${dev?`<button class="lang nu" data-a="dev">${_('Proba','Test')}</button>`:''}${newSW?`<button class="lang nu" data-a="upd">${_('Nova verzija','Update')}</button>`:canInst()?`<button class="lang" data-a="inst">${_('Instaliraj','Install')}</button>`:''}${desky()?'':`<button class="lang" data-a="lang">${_('English','Srpski')}</button><button class="lang" data-a="fb">${_('Utisak','Feedback')}</button>${snapOn()?`<button class="lang" data-a="snap">${_('Slikaj','Photo')}</button>`:''}`}</div>`;
 const appSet=()=>`<div class="row">${newSW&&!G?B('upd','Pređi na novu verziju','Switch to the new version','go'):''}${canInst()?B('inst','Dodaj na početni ekran','Add to home screen'):''}<button class="btn" data-a="news0">${_('Šta je novo','What’s new')}${newsNew()?' <em class="bdg">1</em>':''}</button>${B('fb','Pošalji utisak','Send feedback')}</div>${dev?B('dev','Režim za probu','Test mode'):''}<button class="ver" data-a="ver">${_('Verzija','Version')} ${VER}</button>`;
 const AVIEW={inst:instHTML,fb:fbHTML},AACT={set0:()=>show({t:'set'}),inst:instGo,upd:updGo,cplink:linkCopy,fb(){prev.push(V);show(fbNew())},fbgo:fbSend};

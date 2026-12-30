@@ -2,6 +2,14 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.94.0: Prvi dan na poslu
+- Kiša je sada samo kiša: iz snimka je skinuto brujanje koje je ličilo na melodiju, a nema više ni povremenog pištanja.
+- Kiša i grom imaju svoju jačinu u podešavanjima.
+- Prvi dan počinje prijavom za posao: jezik, zvuk, veličina slova i težina, pa potpis.
+- Foto-aparat i pismo za utisak stoje na stolu, umesto dugmadi u uglu.
+- Kopija napretka: sačuvaj ga u fajl i vrati na novom telefonu.
+- Podsetnik za dnevnu smenu, ako ga želiš. Izabereš sat, a kad odigraš, poruke tog dana nema.
+
 ## 0.93.0: Licem u lice
 - U bazi sada razgovaraš sa pravim likom, izbliza. Usta prate glas, ruke se pomeraju, a lice se promeni čim odgovoriš.
 - Ekipa pamti tvoj odgovor i podseti te na njega sledeći put.

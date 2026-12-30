@@ -19,7 +19,7 @@ function devFull(){const s=fresh(),all=o=>Object.fromEntries(Object.keys(o).map(
  return s}
 /* prelazak na drugu igru: slika i podešavanja prate onu koja se učita */
 function devSwap(s){const a=lowG();S=s;nameTag();popQ=[];G=null;clearMap();prev=[];sig=csig='';applyPref();if(a!=lowG())W3?.init($('#gl'),lowG())}
-function devGo(s){if(!dev){save();dev=1;try{localStorage.setItem('tm-dev','1')}catch(e){}}devSwap(s);save();buzz('win');show({t:'menu'})}
+function devGo(s){if(!dev){save();dev=1;try{localStorage.setItem('tm-dev','1')}catch(e){}}devSwap(s);save();buzz('win');show(homeV())}
 async function devBack(){dev=0;try{localStorage.removeItem('tm-dev')}catch(e){}kept=false;let s=null;try{s=parse(localStorage.getItem(KEY))}catch(e){}devSwap(load(s||{}));show({t:'menu'});await restore();if(V.t=='menu')show()}
 function devHTML(){const D=(x,sr,en,s1='',s2='',c='')=>`<button class="btn ${c}" data-dev="${x}">${_(sr,en)}${s1?`<br><small>${_(s1,s2)}</small>`:''}</button>`;
  return`<div class="sheet dvs"><div><small>${dev?_('Uključen','On'):_('Isključen','Off')}</small><h2>${_('Režim za probu','Test mode')}</h2></div>
@@ -28,6 +28,6 @@ function devHTML(){const D=(x,sr,en,s1='',s2='',c='')=>`<button class="btn ${c}"
  :`${D('all','Otključaj sve','Unlock everything','Svi likovi na nivou 5, sve smene, sobe, oprema i 9.999 novčića','Everyone at level 5, every shift, room and item, and 9,999 coins','go')}
  ${D('new','Kreni kao nov igrač','Start as a new player','Od prve smene, sa uvodom','From the first shift, with the tutorial')}
  ${dev?`<div class="row">${D('cash','+5.000 novčića','+5,000 coins')}${D('pts','Svima +3 poena','+3 points for all')}</div>${D('back','Vrati se u svoju igru','Back to my real game')}`:''}`}${B('back','Zatvori','Close','ghost')}</div>`}
-function devDo(x){if(x=='win'||x=='lose'){if(dev&&G&&!G.over){prev=[];finish(x=='win')}return}if(G)return;if(x=='all')return devGo(devFull());if(x=='new'){const s=fresh();for(const k of KEEP)s[k]=S[k];s.nv=VER;return devGo(s)}
+function devDo(x){if(x=='win'||x=='lose'){if(dev&&G&&!G.over){prev=[];finish(x=='win')}return}if(G)return;if(x=='all')return devGo(devFull());if(x=='new'){const s=fresh();for(const k of KEEP)s[k]=S[k];s.nv=VER;s.fst=0;return devGo(s)}
  if(!dev)return;if(x=='back')return devBack();if(x=='cash')S.coins+=5000;if(x=='pts')for(const i of ALL)S.h[i].pts+=3;save();buzz('hit');toast(_('Dodato','Added'));show()}
 const DEVV={dev:devHTML},TACT={ver:devTap,dev:()=>sub('dev')};

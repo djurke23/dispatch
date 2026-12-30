@@ -15,7 +15,7 @@ const buf=s=>new Float32Array(s*WSR|0);
 /* [ponavlja se, talas] */
 const WAVES={
  /* radio između dve stanice: šum koji zavija */stat:[0,()=>{const a=highp(lowp(hiss(.42*WSR|0),4200),700),n=a.length;let p=0;for(let i=0;i<n;i++){const u=i/n;p+=(420+900*u*u)/WSR*6.283;a[i]=(a[i]*.55+Math.sin(p)*.16)*Math.min(1,u*14)*(1-u)**1.4}return level(a,.6)}],
- rain:[1,()=>{const a=seam(highp(lowp(hiss(6.5*WSR|0),5200),500),.5);for(let i=0;i<a.length;i++)a[i]*=.3;for(let i=0;i<1500;i++)ping(a,Math.random()*6,900+Math.random()**2*4200,.002+Math.random()*.005,Math.random()**4*.9,1);return level(a,.8)}],
+ rain:[1,()=>{const a=seam(highp(lowp(hiss(6.5*WSR|0),5200),500),.5);for(let i=0;i<a.length;i++)a[i]*=.3;/* kapi su kratak šum, bez tona, da kiša ne zvuči kao melodija */for(let i=0;i<900;i++)puff(a,Math.random()*5.9,.004+Math.random()*.012,Math.random()**4*.7,6000,900);return level(a,.8)}],
  wind:[1,()=>{const a=seam(highp(lowp(hiss(9*WSR|0),650),140),1),n=a.length;for(let i=0;i<n;i++){const u=6.283*i/n;a[i]*=.55+.28*Math.sin(u*2)+.17*Math.sin(u*5+1)}return level(a,.8)}],
  sea:[1,()=>{const a=seam(lowp(hiss(13*WSR|0),1500),1),n=a.length;for(let i=0;i<n;i++){const u=(i/n*2)%1;a[i]*=.16+.84*(u<.35?(u/.35)**2:Math.exp(-(u-.35)*4.6))*(1-Math.max(0,u-.9)*4)}return level(a,.8)}],
  /* zvono starog telefona: dva zvonceta i čekić između njih */
@@ -41,7 +41,7 @@ function hum(k,v,cut=9000,r=1){let b=beds[k];if(!b){if(v<.004)return;const s=AC.
  if(v<.004&&t-b.off>3){b.s.stop();b.g.disconnect();delete beds[k]}}
 /* koliko se šta čuje u ovom trenutku; bez zvuka se i proverava, pa stoji odvojeno */
 function soundMix(){const inn=/^(base|chat|team|gear|night|nights)$/.test(V.t),talk=/^(scn|date|jam|tel|ask)$/.test(V.t),q=V.t=='pause'?.35:talk?.55:1,wx=G?G.wx:V.wx||'';
- return{cut:inn?750:9000,rain:raining()*.34*q,sea:townOf()==1?(inn?.05:.15)*q:0}}
+ return{cut:inn?750:9000,rain:raining()*.3*q*((S.vr??10)/10)**1.6,sea:townOf()==1?(inn?.05:.15)*q:0}}
 /* polazak i dolazak kombija su namerno tihi: ni vrata, ni motor, ni koraci. U pozadini je samo kiša, a na moru i more */
 let sndAt=0;
 function soundTick(dt){if((sndAt+=dt)<.1)return;sndAt=0;if(AC?.state!='running')return;recLoad();try{const m=S.mute?{cut:9000}:soundMix();for(const k of['rain','sea'])hum(k,m[k]||0,m.cut)}catch(e){}}
