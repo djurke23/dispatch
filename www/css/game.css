@@ -460,7 +460,7 @@ body.cbl{--ok:#4fa8ff;--red:#ef8a1d}body.cbl .pin.ok span{background:radial-grad
 #bar,#roster,.deck,.crew,.strip,.mm{--z:1}#ctl button{flex:none}
 body.cbl .rad .v.n circle{fill:#a85400;stroke:#ffc98a}body.cbl .rad .v.y circle{fill:#1f5f9e;stroke:#a8d5ff}body.cbl .rad .r,body.cbl .rad .rd{stroke:#ffb066}body.cbl .rad .r{fill:#ff9a2e22}body.cbl .rad .gap{stroke:#ff8a1d}body.cbl .rad .fd.y{fill:#7cc4ff}body.cbl .rad .v.n text{fill:#ffb066}body.cbl .rad .v.y text{fill:#8fd0ff}body.cbl .paper .rad .v.n text{fill:#a85400}body.cbl .paper .rad .v.y text{fill:#1f5f9e}
 /* ---------- filmske scene ---------- */
-#ov[data-v=film]{padding:0;background:none;backdrop-filter:none;display:block;overflow:hidden}
+#ov:is([data-v=film],[data-v=go]){padding:0;background:none;backdrop-filter:none;display:block;overflow:hidden}
 .film{position:absolute;inset:0;cursor:pointer;animation:none}
 .fb{position:absolute;left:0;right:0;top:0;height:calc(54px + var(--st));background:#04060c;display:block;animation:fbt .6s var(--out) backwards}@keyframes fbt{from{transform:translateY(-100%)}}
 .fb.lo{top:auto;bottom:0;height:auto;min-height:calc(128px + env(safe-area-inset-bottom));padding:18px 24px calc(18px + env(safe-area-inset-bottom));animation-name:fbb;display:grid;align-content:center;justify-items:center;gap:5px;text-align:center}@keyframes fbb{from{transform:translateY(100%)}}

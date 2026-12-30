@@ -16,7 +16,7 @@ const arrive=(k,at,o,a,b,q,ok,no)=>({n:FOE[k].n,foe:k,...o,s:[
 /* odlazak: poslednji kadar protivnika, pa tim */
 const leave=(k,at,o,x,y)=>({n:o.n,foe:k,...o,end:1,s:[
  {d:2.8,at,b:1,a:'hit',c:[.3,.16,o.r||8,o.h||3.4],c1:[.05,.2,(o.r||8)*1.1,(o.h||3.4)+.3],x,snd:'hit'},
- {d:3.6,at:'@'+at,c:[-.35,.2,3.9,1.3],c1:[.1,.16,3.3,1.2],crew:'cheer',x:y,snd:'win'}]});
+ {d:3.6,at:'@'+at,c:[-.35,.2,3.9,1.3],c1:[.1,.16,3.3,1.2],crew:'win',x:y,snd:'win'}]});
 const FILM={
  uvod:{n:['Grad pod oblakom','A Town Under a Cloud'],tod:0,s:[
   {d:4.4,at:[480,360],c:[.75,.24,34,3],c1:[.35,.34,25,3],x:['Tmurovac. Svetla se pale prerano, a gase kad ih se neko seti.','Gloomford. The lights come on too early and go out when someone remembers them.'],snd:'wind'},
@@ -75,7 +75,7 @@ const FILM={
   {d:4,at:'@dom',c:[.4,.16,4.4,1.3],c1:[.05,.14,3.7,1.3],crew:'wave',van:['dom',.9,1],x:['Ne naginji se. Ti stojiš pravo.','Don’t lean. You are the one standing straight.'],snd:'win'}]},
  k_pravonebo:{n:['Pravo nebo','A Straight Sky'],town:2,foe:'ovan',tod:1.15,lean:0,s:[
   {d:4.4,at:'greben',b:1,c:[-.3,.1,15,5],c1:[.1,.13,13,5.6],x:['Rog je uvezan. Sajla škripi, ali nebo ne.','The horn is splinted. The cable creaks, but the sky doesn’t.'],snd:'bell'},
-  {d:4,at:'@dom',c:[.5,.18,5,1.4],c1:[.1,.15,4,1.4],crew:'cheer',x:['Sunce je izašlo tačno tamo gde piše u kalendaru.','The sun came up exactly where the calendar says it should.'],snd:'win'}]},
+  {d:4,at:'@dom',c:[.5,.18,5,1.4],c1:[.1,.15,4,1.4],crew:'win',x:['Sunce je izašlo tačno tamo gde piše u kalendaru.','The sun came up exactly where the calendar says it should.'],snd:'win'}]},
  k_penzija:{n:['Prva smena neba','First Shift under the Sky'],town:2,ram:1,tod:1.15,lean:0,s:[
   {d:4.4,at:'katun',c:[-.4,.12,10,3],c1:[0,.15,8.5,3.2],x:['Nosač je legao. Sneg je bio mekši nego što je pamtio.','The Bearer lay down. The snow was softer than he remembered.'],snd:'bell'},
   {d:4,at:'@greben',c:[.5,.18,5,1.4],c1:[.1,.15,4,1.4],crew:'raise',x:['Prva četvorka je podigla ruke. Nebo je bilo lakše nego što su mislili.','The first four raised their hands. The sky was lighter than they expected.'],snd:'win'}]},
@@ -83,7 +83,7 @@ const FILM={
   {d:4.4,at:'jezero',c:[-.5,.14,11,2],c1:[-.1,.17,8.5,2.2],x:['Led na jezeru je pukao uz jedan dug, zadovoljan uzdah.','The ice on the lake cracked with one long, contented sigh.'],snd:'wind'},
   {d:4,at:'@zicara',c:[.5,.18,5,1.4],c1:[.1,.15,4,1.4],crew:'wave',x:['Mahali su joj svi. Neki obema rukama.','Everyone waved to her. Some with both hands.'],snd:'win'}]},
  k_zajedno:{n:['Trinaest kolona','Thirteen Columns'],tod:1.15,s:[
-  {d:4,at:'@hq',c:[.6,.2,6,1.4],c1:[.1,.16,4.6,1.4],crew:'cheer',x:['Raspored ima trinaest kolona. Nijedna nije prazna.','The rota has thirteen columns. None of them is empty.'],snd:'win'},
+  {d:4,at:'@hq',c:[.6,.2,6,1.4],c1:[.1,.16,4.6,1.4],crew:'win',x:['Raspored ima trinaest kolona. Nijedna nije prazna.','The rota has thirteen columns. None of them is empty.'],snd:'win'},
   {d:4,at:[480,360],c:[.1,.34,20,3],c1:[.4,.22,34,4],T:['Trinaesta smena','The Thirteenth Shift'],snd:'bell'}]},
  k_jutro:{n:['Prvo pravo jutro','The First Real Morning'],tod:1.2,s:[
   {d:4,at:'sat',c:[-.3,.06,5,6],c1:[.05,.05,4.2,8],x:['Kazaljka je preskočila trinaest i nije se okrenula.','The hand skipped thirteen and did not look back.'],snd:'bell'},
@@ -96,13 +96,13 @@ const FILM={
   {d:4.2,at:'sat',c:[-.2,.06,5,6],c1:[.05,.04,3.4,8],x:['Samo jedan prozor nije ugašen. Tu se neko javlja.','Only one window stayed lit. Somebody answers there.'],snd:'ring'}]},
  k_olupina:{n:['Kula na steni','The Tower on Its Rock'],town:1,tod:1.15,tower:1,s:[
   {d:4,at:'lanterna',c:[-.4,.12,9,4.6],c1:[0,.14,8,5],x:['Kula je opet na svojoj steni. Skoro pravo.','The tower is back on its rock. Almost straight.'],snd:'bell'},
-  {d:4,at:'@riva',c:[.5,.18,5,1.4],c1:[.1,.15,4,1.4],crew:'cheer',x:['More se vratilo, tiho, kao neko ko je zaboravio ključeve.','The sea came back, quietly, like someone who had forgotten their keys.'],snd:'win'}]},
+  {d:4,at:'@riva',c:[.5,.18,5,1.4],c1:[.1,.15,4,1.4],crew:'win',x:['More se vratilo, tiho, kao neko ko je zaboravio ključeve.','The sea came back, quietly, like someone who had forgotten their keys.'],snd:'win'}]},
  k_salter:{n:['Osmi šalter radi','Counter Eight Is Open'],town:1,lamp:1,foe:'sedma',tod:1.15,s:[
   {d:4.4,at:'posta',b:1,c:[-.35,.14,14,4],c1:[.05,.17,12.5,4.4],x:['Na vratima pošte piše: od osam do dva, i po potrebi noću.','The sign on the post office says: eight till two, and at night if needed.'],snd:'bell'},
   {d:4,at:'@posta',c:[.5,.18,5,1.4],c1:[.1,.15,4,1.4],crew:'wave',x:['Osma je sela na prvi šalter, Sedma na osmi. Između njih je red.','Octavia sat down at the first counter, Septima at the eighth. Between them, a queue.'],snd:'win'}]},
  k_plima:{n:['Prva pošta','First Post'],town:1,lamp:1,tod:1.15,s:[
   {d:4,at:'posta',c:[-.4,.14,10,4],c1:[0,.16,8.5,4.2],x:['Voda je došla do praga, ostavila jedno pismo i povukla se.','The water came up to the doorstep, left one letter and withdrew.'],snd:'bell'},
-  {d:4,at:'@posta',c:[.5,.18,5,1.4],c1:[.1,.15,4,1.4],crew:'cheer',x:['Pismo je bilo suvo. Osma ga je otvorila istog jutra.','The letter was dry. Octavia opened it that same morning.'],snd:'win'}]},
+  {d:4,at:'@posta',c:[.5,.18,5,1.4],c1:[.1,.15,4,1.4],crew:'win',x:['Pismo je bilo suvo. Osma ga je otvorila istog jutra.','The letter was dry. Octavia opened it that same morning.'],snd:'win'}]},
  k_setac:{n:['Svetlo koje ide u susret','A Light That Comes to Meet You'],town:1,foe:'rak',tod:1.15,s:[
   {d:4.4,at:'lanterna',b:1,c:[-.3,.12,13,4.6],c1:[.1,.16,12,5],x:['Svetlo ide obalom. Brodovi idu za njim.','The light walks along the shore. The ships follow it.'],snd:'bell'},
   {d:4,at:'@riva',c:[.5,.18,5,1.4],c1:[.1,.15,4,1.4],crew:'wave',x:['Na karti sada piše: svetionik, uglavnom ovde.','The chart now says: lighthouse, mostly here.'],snd:'win'}]}};

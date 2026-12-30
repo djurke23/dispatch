@@ -199,7 +199,7 @@ function frame(jobs,t,dt,calm){list=[];const on={};
    pool:R=>{const c=[.12,.3,.42];ring(...P(0,.1,0),R*.6,R*.62,c,.9);ring(...P(0,.12,0),R*(.5+(tt*.3)%1*.5),.2,[.4,.6,.7],.5*(1-(tt*.3)%1))}};
   if(!j.foe)for(const[f,...x]of j.d||D[j.k]||[['svet',['f0','f3']]])ACTS[f](a,...x);
   /* tim: iskoči iz kombija, zauzme mesto i radi svoje */
-  const n=j.team.length;j.team.forEach((id,i)=>{const p=l.p[id]??={at:t+i*.18},u=calm?1:min(1,max(0,(t-p.at)/.7)),e=1-(1-u)**3,q=j.foe?[[-3.1,1.5],[3.1,1.5],[-1.7,3],[1.9,3]][i%4]:n<2?[-1.75,1.15]:[[-1.95,.85],[1.95,.85],[-.75,2],[.95,2]][i%4],v=j.van||[0,3],x=mix(v[0],q[0],e),z=mix(v[1],q[1],e),ry=Math.atan2(-x,-z),face=win||j.st=='done'?K.face():ry,md=u<1?'walk':win?'cheer':lose?'sad':j.st=='done'?'wave':room.TRADE[id]||'stand';
+  const n=j.team.length;j.team.forEach((id,i)=>{const p=l.p[id]??={at:t+i*.18},u=calm?1:min(1,max(0,(t-p.at)/.7)),e=1-(1-u)**3,q=j.foe?[[-3.1,1.5],[3.1,1.5],[-1.7,3],[1.9,3]][i%4]:n<2?[-1.75,1.15]:[[-1.95,.85],[1.95,.85],[-.75,2],[.95,2]][i%4],v=j.van||[0,3],x=mix(v[0],q[0],e),z=mix(v[1],q[1],e),ry=Math.atan2(-x,-z),face=win||j.st=='done'?K.face():ry,md=u<1?'walk':win?'win':lose?'sad':j.st=='done'?'wave':room.TRADE[id]||'stand';
    if(u<=0)return;a.man(id,md,[x,z],u<1?ry:face,sin(u*PI)*.7,i*.9);
    if(u==1&&j.st=='work'){const bx=sin(ry),bz=cos(ry);if(id=='promaja')for(let k=0;k<7;k++){const w=(tt*1.2+k/7)%1;px(P(x+bx*(.5+w*2)+sin(w*9+k)*.2,1.5+sin(w*7+k)*.25,z+bz*(.5+w*2)),[.35*(1-w),.45*(1-w),.55*(1-w)],.1,.5+w*.6)}
     if(id=='drekavka'&&sin((tt+i*.9*1.37)*1.5)>.1)for(let k=0;k<3;k++){const w=(tt*1.6+k/3)%1;ring(...P(x,1.2,z),.3+w*1.8,.18,[.8,.5,1],.5*(1-w))}

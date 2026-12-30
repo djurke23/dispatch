@@ -2,6 +2,12 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.95.0: Pobednički potezi
+- Svako slavi na svoj način: Promaja se zavrti u vazduhu, Todorac pokazuje mišiće, Zver zavija, Bezimeni salutira.
+- Prvi tim u smeni i svaki tim za veliki poziv isprati kamera: utrče u kombi i krenu. Dodir preskače.
+- Kad se veliki posao završi, kamera priđe timu i polako ga obiđe.
+- U foto-režimu ima nova poza: Slavi po svom.
+
 ## 0.94.0: Prvi dan na poslu
 - Kiša je sada samo kiša: iz snimka je skinuto brujanje koje je ličilo na melodiju, a nema više ni povremenog pištanja.
 - Kiša i grom imaju svoju jačinu u podešavanjima.

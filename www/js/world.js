@@ -519,7 +519,7 @@ function frame(dt,s){if(!ok||lost)return;/* na dobar udarac slika na trenutak st
  for(const a of calls){const[x,y]=LOC[a.loc],X=(x-500)/10,Z=(y-320)/10,Y=max(hgt(x,y),tn?max(sea,-4.2):-.8)+.2,h=TOP[a.loc]+1.2,pl=.7+.3*sin(T*(a.hot?9:3.2));light([X,Y+2.2,Z+2.4],a.c,2.6*pl,.09);
   for(const[b,o]of[[1.05,.14],[.4,.32]]){const r=L.r,p=(k,y,t)=>[[X+r[0]*b*k,Y+y,Z+r[2]*b*k],a.c,t*pl*o];ft(p(-1,0,0),p(0,0,1),p(0,h,.55),p(-1,0,0),p(0,h,.55),p(-1,h,0),p(1,0,0),p(0,0,1),p(0,h,.55),p(1,0,0),p(0,h,.55),p(1,h,0))}
   const g=(T*(a.hot?1.1:.5))%1;ring(X,Y+.1,Z+.6,1.2+g*4.2,.5,a.c,(1-g)*.55)}
- for(const v of vans){const r=PATH[v.loc],p=route(v.loc,v.q*stopAt(v.loc)),X=(p.x-500)/10,Z=(p.y-320)/10,Y=vanY(p.x,p.y),a=p.a+(v.back?Math.PI:0);v.m=model([X,Y,Z],-a,.92);const F=[cos(a),sin(a)];
+ for(const v of vans){const r=PATH[v.loc],p=v.at?{x:v.at[0]*10+500,y:v.at[1]*10+320,a:v.at[2]}:route(v.loc,v.q*stopAt(v.loc)),X=(p.x-500)/10,Z=(p.y-320)/10,Y=vanY(p.x,p.y),a=p.a+(v.back?Math.PI:0);v.m=model([X,Y,Z],-a,.92);const F=[cos(a),sin(a)];
   if(!v.park){light([X+F[0]*2.6,Y+1.1,Z+F[1]*2.6],[1,.8,.45],1.7,.22);const S=[-F[1],F[0]];for(const o of[-.3,.3]){const b=[X+F[0]*1.05+S[0]*o,Y+.5,Z+F[1]*1.05+S[1]*o],q=(d,k,al)=>[[X+F[0]*d+S[0]*k,Y+.12,Z+F[1]*d+S[1]*k],[1,.85,.5],al];ft([b,[1,.85,.5],.3],q(5,o-.95,0),q(5,o+.95,0));px(b,[1,.85,.55],0,.9)}}
   {const w=calm?0:T*7+X;if(!v.park)light([X+cos(w)*1.9,Y+1.3,Z+sin(w)*1.9],[1,.16,.08],2.4,.13);px([X,Y+1.5,Z],[1,.25,.12],0,1.3+.9*cos(w));if(!v.park)for(const o of[0,Math.PI]){const q=(r,k)=>[X+cos(w+o+k)*r,Y+1.5,Z+sin(w+o+k)*r];ft([[X,Y+1.5,Z],[1,.2,.1],.34],[q(4.6,-.2),[1,.2,.1],0],[q(4.6,.2),[1,.2,.1],0])}}
   /* putanja svetli do cilja */
@@ -529,7 +529,7 @@ function frame(dt,s){if(!ok||lost)return;/* na dobar udarac slika na trenutak st
  lit=light;const crew=deeds?deeds.frame(s.jobs||[],T,dt,calm):[];if(deeds&&s.mem)deeds.keep(s.mem,s.jobs||[],s.vans||[],T,calm,crew,Object.keys(LOC).filter(k=>(LOC[k][3]||0)==tn));
  if(s.film&&room){room.look=!low;s.film.figs.forEach(([id,md,X,Z,ry],i)=>{const Y=flr(X,Z);shade([X,Y+.06,Z],.55);room.figure(id,(calm?1.2:T)+i*1.37,md,model([X,Y,Z],ry,1),crew)});room.look=0;const q=s.film.figs;if(q.length)light([q[0][2]*.5+q.at(-1)[2]*.5,s.film.cam.y+2.4,q[0][3]+3],[1,.86,.66],1.5-wx.white*.9,.05)}
  /* Svraka sedi pred trafikom */if(!tn&&room&&!s.film?.figs.length&&!s.stall&&bt?.loc!='pijaca'){const[x,y]=LOC.pijaca,X=(x-500)/10+.35,Z=(y-320)/10+2.62,Y=hgt(x,y)+.52;room.figure('svraka',calm?1.4:T,'bleji',model([X,Y,Z],.35,.86),crew)}
- if(street&&!s.film?.figs.length){const J=(s.jobs||[]).map(j=>{const[x,y]=siteOf(j.loc);return[(x-500)/10,(y-320)/10]});crew.push(...street.frame(dt,T,{tn,cam:c,vans,beast:bt?.p,wet,tod,calm,low,busy:(x,z)=>J.some(([a,b])=>hypot(x-a,z-b)<4)}));street.rain.bolt()}
+ if(street&&!s.film?.figs.length&&!s.film?.solo){const J=(s.jobs||[]).map(j=>{const[x,y]=siteOf(j.loc);return[(x-500)/10,(y-320)/10]});crew.push(...street.frame(dt,T,{tn,cam:c,vans,beast:bt?.p,wet,tod,calm,low,busy:(x,z)=>J.some(([a,b])=>hypot(x-a,z-b)<4)}));street.rain.bolt()}
  light([0,4,4],[1,.62,.25],1.1,.05);
  /* u filmu se skloni sve što stoji između kamere i likova */
  let hide=null;if(s.film&&s.film.clear!=null&&s.film.clear!==0){const X=c.x-eye[0],Z=c.z-eye[2],D=hypot(X,Z)||1,ux=X/D,uz=Z/D;hide=(x,z)=>{const p=x-eye[0],q=z-eye[2],k=p*ux+q*uz,l=abs(p*uz-q*ux);return k<D-s.film.clear&&k>-4&&l<k*t*as+3}}
