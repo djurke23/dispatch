@@ -3,6 +3,7 @@
 # and where that square sits in the big picture (<id>-full.webp, 640x800): CROP = [size, x, y].
 from PIL import Image, ImageDraw, ImageFilter
 import math, os
+# luca is not in EYES: her closed eyes (luca-zmur.webp) come straight from the 3D figure
 EYES = {
  'todorac': [[156, 153, 21, 12, 0], [40, 171, 9, 11, 0]], 'promaja': [[159, 158, 18, 9, 0], [241, 153, 17, 9, 0]],
  'roga': [[203, 208, 18, 9, 3], [269, 212, 17, 9, 0]], 'ajvar': [[176, 197, 23, 10, -3], [92, 210, 15, 10, 0]],

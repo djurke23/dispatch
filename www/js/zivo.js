@@ -3,7 +3,7 @@
 
 /* ---------- treptaj, dah i reakcije ----------
    img/<id>-zmur.webp su sklopljene oči (scripts/trepni.py), leže tačno preko slike lika i trepnu na nekoliko sekundi. */
-const ZMUR='todorac promaja roga ajvar drekavka moruna mrak kvar bezimeni vule osma dubina soljana hush strmka'.split(' ');
+const ZMUR='todorac promaja roga ajvar drekavka moruna mrak kvar bezimeni vule osma dubina soljana hush strmka luca'.split(' ');
 const zmur=(i,p)=>{const w=p=='wolf';if(p&&!w||!ZMUR.includes(i))return'';const n=ALL.indexOf(i);return`<img class="zm" src="img/${w?'vule-wolf':i}-zmur.webp" alt="" style="animation-delay:-${(n*1.7%5).toFixed(1)}s;animation-duration:${(4.3+n*.37%2.6).toFixed(1)}s">`};
 let RE={};
 const REACT=2.8,reOf=i=>{const r=RE[i];if(!r)return null;if(performance.now()-r.t>REACT*1e3){delete RE[i];return null}return r};

@@ -1,10 +1,9 @@
-// Donja Varoš: četvrti svet, za sada samo mapa. Grad pod zemljom, sa gljivama, kristalima i jednim zrakom mesečine.
-// Underlow: the fourth world, a map only for now. A town under the ground, with mushrooms, crystals and one ray of moonlight.
-/* W4 je broj sveta (LOC[k][3]). Nema smena, poziva ni spomenika: roadHTML i panoHTML ga prikazuju sa pečatom „Uskoro“. */
-const W4=3,W4N=['Donja Varoš','Underlow'],SOON=()=>_('Uskoro','Coming soon');
+// Donja Varoš: mapa četvrtog sveta (smene su u kucanje.js). Grad pod zemljom, sa gljivama, kristalima i jednim zrakom mesečine.
+// Underlow: the map of world four (its shifts are in kucanje.js). A town under the ground, with mushrooms, crystals and one ray of moonlight.
+/* W4 je broj sveta (LOC[k][3]) */
+const W4=3,W4N=['Donja Varoš','Underlow'];
 Object.assign(LOC,{gljivar:[404,414,['Gljivarska pijaca','Mushroom Market'],3],opera:[650,206,['Kristalna opera','Crystal Opera'],3],naopako:[812,300,['Hotel „Naopačke“','Hotel Upside Down'],3],ponor:[196,262,['Ponor želja','Wishing Chasm'],3],skela:[640,508,['Skela','The Raft Stop'],3],krtice:[128,436,['Krtičja pošta','Mole Post'],3],vodopad:[356,170,['Tihi vodopad','The Quiet Waterfall'],3],okno:[886,452,['Donji lift','The Down Lift'],3]});
 const W4K=Object.keys(LOC).filter(k=>LOC[k][3]==W4);
-const W4T=['Neko dole već kuca. Još ne znamo šta hoće, ali kuca pristojno.','Somebody down there is already knocking. We don’t know what they want yet, but they knock politely.'];
 const W4WAY={gljivar:[[456,392],[404,424]],vodopad:[[440,330],[392,268],[362,206]],ponor:[[440,330],[392,268],[292,274],[206,284]],krtice:[[456,392],[404,424],[300,440],[210,462],[136,456]],opera:[[552,318],[606,278],[646,242]],naopako:[[552,318],[606,278],[700,300],[806,328]],okno:[[558,378],[650,398],[770,430],[878,474]],skela:[[558,378],[606,440],[636,488]]};
 /* tlo pećine: ravno dno, strmi zidovi, jezero napred */
 const donjaH=(x,y)=>{const{sin,cos,min,max,exp,hypot}=Math,sm=(a,b,v)=>{v=min(1,max(0,(v-a)/(b-a)));return v*v*(3-2*v)},G=(a,b,s)=>exp(-((x-a)**2+(y-b)**2)/(s*s)),w=sin(x*.017+y*.011)*cos(y*.021-x*.006),
@@ -60,8 +59,8 @@ function build(ways,road,hgt){
  for(const[x,y,r,q]of[[330,640,3.2,1],[800,625,3.6,2],[90,660,2.6,0],[560,690,2.3,3],[960,700,3,1],[210,735,3.4,2],[700,760,3,0],[420,800,2.6,1],[60,830,3,3],[880,835,3.4,0],[590,880,3.2,2],[270,900,2.8,0]]){at(x,y,0,-1.02);for(let i=0;i<5;i++){const a=i/5*TAU+q;blob(cos(a)*r*.55,-.35,sin(a)*r*.4,r*.62,1.3,9,i%2?ROCK:ROCK2)}cone(0,.05,0,r*.9,.4,12,hex('#2f5a4a'),r*.7);shroom(-r*.42,-.3,r*.42,r*.75,q,.4);shroom(r*.1,-.75,r*.3,r*1.05,q+1,.4);shroom(r*.5,.1,r*.2,r*.34,q+2,.4);if(q%2)crystal(r*.45,-.5,.9,q);else{at(x+3,y+6,0,-.72);home(x+4,y+7,.2,.62,q+1)}at(x,y,0,-1.02);lamp(0,1,r*.8,CAPS[q][1],1.1)}
  const ls=[];for(const p of ways)for(let s=3;s<p.length;s+=3){const[x0,y0]=p[s],a=p[s-1],l=hypot(x0-a[0],y0-a[1])||1,x=x0-(y0-a[1])/l*8,y=y0+(x0-a[0])/l*8;if(ls.some(q=>hypot(x-q[0],y-q[1])<34)||road(x,y)<6||shore(x,y))continue;ls.push([x,y]);at(x,y);fenjer();lamp(0,1.8,0,[1,.62,.25],1)}}
 /* zrak mesečine, svetle spore i dva splava */
-let raft=null;function draw(T,calm,put){const t=calm?1:T,c=[.62,.78,1];for(let i=0;i<4;i++){const w=1.5+i*.9,x=0+sin(t*.13+i)*.25,q=(k,y)=>[x+k-y*.145,y,.9-y*.105];for(const[y0,a0,y1,a1]of[[.8,.012,34,.12],[34,.12,62,.09],[62,.09,120,0]]){const m=y=>w*(1-y/170);ft([q(-m(y0),y0),c,a0],[q(m(y0),y0),c,a0],[q(m(y1),y1),c,a1]);ft([q(-m(y0),y0),c,a0],[q(m(y1),y1),c,a1],[q(-m(y1),y1),c,a1])}}
- for(let i=0;i<26;i++){const u=(t*.02*(1+i%4*.3)+i*.0385)%1,y=18*(1-u)+1;px([sin(i*2.4+t*.1)*1.7-y*.145,y,.9+cos(i*3.1)*1.3-y*.105],c.map(v=>v*.5*sin(u*PI)),0,.34)}
+let raft=null;function draw(T,calm,put,ry){const t=calm?1:T,c=[.62,.78,1],rx=ry?ry[0]:0,rz=ry?ry[1]:.9;for(let i=0;i<4;i++){const w=1.5+i*.9,x=rx+sin(t*.13+i)*.25,q=(k,y)=>[x+k-y*.145,y,rz-y*.105];for(const[y0,a0,y1,a1]of[[.8,.012,34,.12],[34,.12,62,.09],[62,.09,120,0]]){const m=y=>w*(1-y/170);ft([q(-m(y0),y0),c,a0],[q(m(y0),y0),c,a0],[q(m(y1),y1),c,a1]);ft([q(-m(y0),y0),c,a0],[q(m(y1),y1),c,a1],[q(-m(y1),y1),c,a1])}}
+ for(let i=0;i<26;i++){const u=(t*.02*(1+i%4*.3)+i*.0385)%1,y=18*(1-u)+1;px([rx+sin(i*2.4+t*.1)*1.7-y*.145,y,rz+cos(i*3.1)*1.3-y*.105],c.map(v=>v*.5*sin(u*PI)),0,.34)}
  for(let i=0;i<46;i++){const a=i*2.4,u=(t*.03+i*.31)%1;px([sin(a*3.1)*45+sin(t*.3+a)*1.5,1+u*7,cos(a*1.7)*20-2+cos(t*.25+a)*1.4],CAPS[i%4][1].map(v=>v*.45*sin(u*PI)),0,.6)}
  raft??=(()=>{const d=own(()=>{for(let i=0;i<5;i++)box(-.8+i*.4,-.05,0,.36,.2,2.2,i%2?WOOD:hex('#8a6242'));box(0,.15,-.7,.08,1.7,.08,INK);cone(0,1.7,-.7,.2,.34,8,[1,.75,.35],.2,2)});return{m:mesh(d,[3,3,3,1]),n:d.length/10}})();
  for(let i=0;i<3;i++){const u=t*.05+i*2.1,p=[[7,29],[24,31],[-20,30]][i],X=p[0]+sin(u)*4,Z=p[1]+cos(u*.8)*1.6;put(raft.m,raft.n,model([X,-1.02+sin(t*1.1+i)*.05,Z],u*.4+i,1));px([X-sin(u*.4+i)*.7,.85,Z-cos(u*.4+i)*.7],[.6,.38,.14],0,2.4)}}

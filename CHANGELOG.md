@@ -2,6 +2,13 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.96.0: Donja Varoš
+- Otvoren je četvrti svet: Donja Varoš, grad ispod Tmurovca. Pet smena, 26 poziva i dva kraja. Ulazi se kad završiš priču o ovnu u Krivom Nebu.
+- Dole nema meseca, samo jedan zrak koji šeta po varoši. Gde padne, posao ide lakše; u mraku ide teže.
+- Timu se pridružuje Luča, koja svetli: s njom tim nikad nije u mraku.
+- Dočekuje te Rovko, upravnik krtičje pošte. A iza zida neko kuca.
+- Novi filmovi, tragovi po varoši, stvari za album, tri dostignuća i lekcija o mesečini.
+
 ## 0.95.0: Pobednički potezi
 - Svako slavi na svoj način: Promaja se zavrti u vazduhu, Todorac pokazuje mišiće, Zver zavija, Bezimeni salutira.
 - Prvi tim u smeni i svaki tim za veliki poziv isprati kamera: utrče u kombi i krenu. Dodir preskače.

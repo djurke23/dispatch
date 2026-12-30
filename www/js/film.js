@@ -35,6 +35,8 @@ const FILM={
  sedma:arrive('sedma','jama',{town:1,lamp:1,r:10,h:4,z:7},['Modra jama. Na ivici stoje bicikli, složeni po veličini.','The Blue Hole. On its edge stand bicycles, sorted by size.'],['Onda je jama otvorila oko.','Then the hole opened an eye.'],['Skloni ljude od ivice!','Get people off the edge!'],['Svi su se odmakli. Oko je klimnulo, koliko oko može.','Everyone stepped back. The eye nodded, as far as an eye can.'],['Dvoje je već uzelo broj i selo da čeka.','Two people had already taken a number and sat down to wait.']),
  ovan:arrive('ovan','katun',{town:2,r:11,h:5,z:7},['Katun. Sneg na padini je ležao mirno celu zimu.','The shepherds’ huts. The snow on the slope had lain still all winter.'],['Onda je padina ustala.','Then the slope stood up.'],['Sklanjaj stado!','Move the flock!'],['Ovce su prešle potok u redu, po dve. Jedna se vratila da ga pozdravi.','The sheep crossed the stream in line, two by two. One went back to say hello to him.'],['Ovce su se razbežale. Čobani su bili brži.','The sheep scattered. The shepherds were faster.']),
  ovan2:leave('ovan','greben',{n:['Laka glava','A Weight Off'],town:2,r:12,h:5,lean:0},['Nosač je podigao glavu. Prvi put nije zadrhtao.','The Bearer lifted his head. For the first time, he didn’t tremble.'],['Iznad planine se nebo zakačilo pravo, kao da je oduvek tako.','Above the mountain the sky settled straight, as if it had always been that way.']),
+ kuca:arrive('kuca','krtice',{town:3,r:10.5,h:4,z:7},['Krtičja pošta. Pisma su stajala mirno, svako u svojoj rupi.','The Mole Post. The letters were standing quietly, each in its own hole.'],['Onda je zid pokucao.','Then the wall knocked.'],['Izvedi krtice!','Get the moles out!'],['Izašle su u redu, po broju smene. Poslednja je zaključala, iz navike.','They came out in order, by shift number. The last one locked up, out of habit.'],['Razbežale su se u trideset tunela. Sve su izašle kod pekare.','They scattered into thirty tunnels. Every one of them came out at the bakery.']),
+ kuca2:leave('kuca','okno',{n:['Odgovor','The Answer'],town:3,r:10.5,h:4},['Kucalo je spustio šapu. Slušao je, celim telom.','The Knocker lowered his paw. He was listening with his whole body.'],['Odozgo su stigla tri kucaja. Pa pauza. Pa smeh, prvo jedan, pa svi.','From above came three knocks. Then a pause. Then laughter, first one voice, then all of them.']),
  zmaj2:leave('zmaj','toplana',{n:['Topla zima','A Warm Winter']},['Zmaj je obećao da će grejati do aprila.','The dragon has promised to heat the town until April.'],['Račun stiže na njegovo ime.','The bill will be in his name.']),
  ala2:leave('ala','tvrdjava',{n:['Pravi čvor','The Right Knot'],r:9,tod:.95},['Čvor drži. Ala priznaje da je zagonetka bila dobra.','The knot holds. The Ala admits it was a good riddle.'],['Kapa je pala na zemlju tek ujutru.','The hat did not come down until morning.']),
  voz2:leave('voz','rudnik',{n:['Poslednja stanica','Last Stop'],wx:'sneg',h:2.6},['Voz je ušao u brdo, polako, bez ijednog tunela.','The train went into the hill, slowly, without any tunnel.'],['Mašinovođa je mahnuo. Svi su mahnuli nazad.','The driver waved. Everyone waved back.']),
@@ -82,6 +84,16 @@ const FILM={
  k_prolece:{n:['Proleće, na vreme','Spring, Right on Time'],town:2,tod:1.2,lean:0,s:[
   {d:4.4,at:'jezero',c:[-.5,.14,11,2],c1:[-.1,.17,8.5,2.2],x:['Led na jezeru je pukao uz jedan dug, zadovoljan uzdah.','The ice on the lake cracked with one long, contented sigh.'],snd:'wind'},
   {d:4,at:'@zicara',c:[.5,.18,5,1.4],c1:[.1,.15,4,1.4],crew:'wave',x:['Mahali su joj svi. Neki obema rukama.','Everyone waved to her. Some with both hands.'],snd:'win'}]},
+ k_vrata:{n:['Čovek sa kašikom','The Man with the Spoon'],town:3,foe:'kuca',tod:.5,s:[
+  {d:4.4,at:'okno',b:1,c:[.08,.1,11,3.4],c1:[.24,.12,9.8,3.6],men:[['radoje','raise',2.2,5.2]],w:'radoje',x:['Dobro veče. Izvini što kasnim. Preselili smo se.','Good evening. Sorry I’m late. We moved house.'],snd:'bell'},
+  {d:4.2,at:'@okno',c:[.45,.16,3.4,1.3],c1:[.12,.14,2.7,1.3],men:[['radoje','cheer',0,.6],['luca','look',-1.3,.2],['rovko','wave',1.3,.3]],x:['Kucali su do jutra. Niko nije tražio da prestanu.','They knocked until morning. Nobody asked them to stop.'],snd:'win'}]},
+ k_linija:{n:['Lokal broj tri','Extension Three'],town:3,foe:'kuca',tod:.5,s:[
+  {d:4.4,at:'okno',b:1,c:[.5,.12,12,3.9],c1:[.2,.14,11,4],x:['Slušalica velika kao kazan. Prvi put u životu ne mora da se saginje.','A receiver the size of a cauldron. For the first time in his life he doesn’t have to stoop.'],snd:'bell'},
+  {d:4,at:'@krtice',c:[.5,.18,4.6,1.4],c1:[.1,.15,3.6,1.4],crew:'wave',x:['Na tabli u centrali trepnula je lampica, skroz dole. Tri puta.','On the switchboard a little lamp flickered, right at the bottom. Three times.'],snd:'win'}]},
+ varos:{n:['Liftom nadole','The Lift Down'],town:3,tod:.3,s:[
+  {d:4.4,at:'okno',c:[.5,.2,12,5],c1:[.2,.18,9,3.6],x:['Lift ide jedanaest minuta. Posle desetog prestaneš da gledaš na sat.','The lift takes eleven minutes. After the tenth you stop looking at your watch.'],snd:'wind'},
+  {d:4.4,at:[505,335],c:[-.6,.34,40,3],c1:[-.2,.4,30,2],x:['Donja Varoš. Sve što je Tmurovac ikad izgubio, uredno složeno.','Underlow. Everything Gloomford ever lost, neatly put away.'],snd:'owl'},
+  {d:4,at:'@krtice',c:[.4,.16,4.2,1.3],c1:[.05,.14,3.4,1.3],men:[['rovko','bow',0,.6]],w:'rovko',x:['Dobro došli. Pazite na glavu, mi već trista godina ne pazimo.','Welcome. Mind your heads. We haven’t, for three hundred years.'],snd:'win'}]},
  k_zajedno:{n:['Trinaest kolona','Thirteen Columns'],tod:1.15,s:[
   {d:4,at:'@hq',c:[.6,.2,6,1.4],c1:[.1,.16,4.6,1.4],crew:'win',x:['Raspored ima trinaest kolona. Nijedna nije prazna.','The rota has thirteen columns. None of them is empty.'],snd:'win'},
   {d:4,at:[480,360],c:[.1,.34,20,3],c1:[.4,.22,34,4],T:['Trinaesta smena','The Thirteenth Shift'],snd:'bell'}]},
@@ -107,7 +119,7 @@ const FILM={
   {d:4.4,at:'lanterna',b:1,c:[-.3,.12,13,4.6],c1:[.1,.16,12,5],x:['Svetlo ide obalom. Brodovi idu za njim.','The light walks along the shore. The ships follow it.'],snd:'bell'},
   {d:4,at:'@riva',c:[.5,.18,5,1.4],c1:[.1,.15,4,1.4],crew:'wave',x:['Na karti sada piše: svetionik, uglavnom ovde.','The chart now says: lighthouse, mostly here.'],snd:'win'}]}};
 /* kada koja scena ide pre smene, a kad odu svi koji u njoj glume, preskače se */
-const FILMAT={0:'uvod',4:'svadja',10:'eho',13:'selo',15:'more',[HILL]:'planina'};
+const FILMAT={0:'uvod',4:'svadja',10:'eho',13:'selo',15:'more',[HILL]:'planina',[DNO]:'varos'};
 const beforeShift=l=>l==9&&S.kv?S.kv==1?'odlazi':'besna':FILMAT[l];
 
 /* ---------- puštanje ---------- */
@@ -137,7 +149,7 @@ function filmScene(dt){const F=FILM[V.k],s=shotOf(),x=shotTx(),d=Math.max(s.d||3
  const figs=men.map(([id,md,x0,z0,x1=x0,z1=z0,r])=>{const go=x1!=x0||z1!=z0,X=x0+(x1-x0)*u,Z=z0+(z1-z0)*u,dir=r??(go&&u<1?Math.atan2(x1-x0,z1-z0):0);return[id,go&&u>=1&&md=='walk'?'stand':md,at[0]+X,at[2]+Z,dir]});
  W3.frame(dt,{ram:F.ram,mem:s.at[0]=='@'?null:memScene(),film:{cam:{x:at[0],y:at[1]+c[3],z:at[2],a:c[0],p:c[1],r:c[2]},figs,flash:fl,cut:V.cut,clear:Array.isArray(s.at)?0:s.at=='@hq'?-1:s.at[0]=='@'?1.2:4.6},rect:{x:0,y:0,w:innerWidth,h:innerHeight},calm,calls:[],jobs:[],beast:foe,tower:F.lamp?lampOn():F.tower,vans:s.van?[{loc:s.van[0],q:s.van[1]+(s.van[2]-s.van[1])*u,park:s.van[2]>=.98&&u>.9}]:[],wx:F.wx||'',lean:F.lean??.7,tod:F.tod??.35,min:F.tod>.9?330:1420});V.cut=0}
 const defCrew=F=>F.town?[...riders(F.town==1),...F.town==1&&swims(1)?['moruna']:[],...F.tod>1?SEAIDS.slice(0,F.town==1?3:Math.max(4,S.sea)):[]]:crew();
-const filmHTML=()=>{const s=shotOf(),x=shotTx();return`<div class="film" data-a="filmtap"><i class="fb"></i><button class="btn ghost fsk" data-a="filmskip">${_('Preskoči','Skip')}</button>${s.T?`<h2 class="fti">${tr(s.T)}</h2>`:''}${s.q?`<button class="qte" data-a="qte"><i></i><b>${tr(s.q)}</b><small>${_('Pritisni kad se krug poklopi','Press when the ring lines up')}</small></button>`:''}<div class="fb lo">${x&&!s.q?`${s.w?`<b>${nm(s.w)}</b>`:''}<p data-ty="${s.w||'film'}">${tr(x)}</p>`:''}</div></div>`};
+const filmHTML=()=>{const s=shotOf(),x=shotTx();return`<div class="film" data-a="filmtap"><i class="fb"></i><button class="btn ghost fsk" data-a="filmskip">${_('Preskoči','Skip')}</button>${s.T?`<h2 class="fti">${tr(s.T)}</h2>`:''}${s.q?`<button class="qte" data-a="qte"><i></i><b>${tr(s.q)}</b><small>${_('Pritisni kad se krug poklopi','Press when the ring lines up')}</small></button>`:''}<div class="fb lo">${x&&!s.q?`${s.w?`<b>${snm(s.w)}</b>`:''}<p data-ty="${s.w||'film'}">${tr(x)}</p>`:''}</div></div>`};
 /* album: filmovi koji su viđeni mogu da se puste ponovo */
 const filmList=()=>kinoDoor();
 const FVIEW={film:filmHTML,tel:()=>telHTML()};

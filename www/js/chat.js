@@ -93,6 +93,13 @@ soljana:[
  [['Svi me mole za prstohvat, za supu. Niko ne pita da li me to boli.','Everyone asks me for a pinch, for the soup. Nobody asks whether it hurts.'],
   [['Da li boli?','Does it hurt?'],6,['Ne. Ali sada, kad je neko pitao, supa će biti bolja.','No. But now that somebody has asked, the soup will be better.']],
   [['Reći ću im da kupe so.','I’ll tell them to buy salt.'],4,['Kaži im i da je vrate gde su je našli. Šalim se. Malo.','Tell them to put it back where they found it, too. I’m joking. A little.']]]],
+luca:[
+ [['Ugasila sam vam svetlo u hodniku. Pa sam ga upalila. Pa opet ugasila. Dugme je čudna stvar, ne vidi se kome svetliš.','I turned off the light in your corridor. Then I turned it on. Then off again. A switch is a strange thing, you can’t see who you’re lighting.'],
+  [['Nama. Svima ovde.','Us. Everyone here.'],5,['Onda ga ostavljam upaljeno. Sve dok neko ne pita za račun.','Then I’ll leave it on. Until somebody asks about the bill.']],
+  [['Može i bez dugmeta, kad si ti tu.','We don’t need it when you’re around.'],4,['To je najlepši način da mi neko kaže da štedi struju.','That’s the nicest way anyone has ever told me they’re saving electricity.']]],
+ [['Prošla sam jednom kroz svoju ulicu, gore. Sve je osvetljeno. Niko nije podigao glavu.','I once walked through my own street, up there. It’s all lit. Nobody looked up.'],
+  [['Mi bismo je podigli.','We would have looked up.'],3,['Vi biste. Dobro. Zapamtiću to „mi“, zvuči kao mnogo ljudi.','You would. All right. I’ll remember that “we”, it sounds like a lot of people.']],
+  [['Sada te tražimo i po mraku.','These days we look for you in the dark.'],6,['... Pazi, svetlim jače kad mi neko to kaže. Vidiš? Neprijatno je.','... Careful, I get brighter when somebody says that. See? It’s embarrassing.']]]],
 strmka:[
  [['Sela sam na trosed i pala sa njega. Ravan je! Ko pravi ravan trosed? Podmetnula sam knjigu, sad je u redu.','I sat on the sofa and fell off. It’s level! Who makes a level sofa? I put a book under one side, it’s fine now.'],
   [['Koju knjigu?','Which book?'],3,['Pravilnik. Prvi put služi nečemu. Nemoj reći Osmoj.','The rule book. First time it’s been any use. Don’t tell Osma.']],
@@ -121,6 +128,7 @@ vule:[['Mesec je večeras pun sebe.','The moon is full of itself tonight.'],['Kr
 osma:[['Linija dva te traži, a linija tri kaže da ne ideš.','Line two wants you, and line three says don’t go.'],['Sačekaj, dušo, imam punu ruku posla. Šestu.','One moment, dear, I have my hands full. The sixth.']],
 dubina:[['Barometar kaže lepo. Barometar laže.','The barometer says fair. The barometer lies.'],['Mirna noć, kapetane telefona.','A calm night, captain of telephones.']],
 soljana:[['Tiho je kao na dnu, samo suvo.','Quiet as the seabed, only dry.'],['Čuvam ti mesto pored peći.','I’m saving you a place by the stove.']],
+luca:[['Ako ti smeta, mogu malo da se prigušim.','If it bothers you, I can dim myself a little.'],['Kod vas mrak ima samo ćoškove. Kod nas ima i ime.','Your dark only has corners. Ours has a name.']],
 strmka:[['Jesam li ti pričala o ... Jesam. Dobro. Ispričaću ti ponovo, bolja je drugi put.','Have I told you about ... I have. Fine. I’ll tell you again, it’s better the second time.'],['Vežem čvor. Ovaj se zove „strpljenje“. Nikad ga nisam završila.','I’m tying a knot. This one’s called “patience”. I’ve never finished it.']],
 hush:[['Psst. Sve je u redu. Samo sam hteo da šapnem.','Psst. Everything’s fine. I just felt like whispering.'],['Zvono mi je puno vune. Da ne smeta.','My bell is stuffed with wool. So it won’t bother anyone.']],
 radoje:[['Ja se samo javljam na telefon. Ti si taj deo sa mozgom.','I only answer the phone. You’re the part with the brain.'],['Kafa je na šporetu, izveštaji su ispod kafe. Zato su braon.','Coffee’s on the stove, reports are under the coffee. That’s why they’re brown.'],['Kad sam ja počinjao, imali smo jedan telefon i nijednog zmaja. Bilo je dosadno.','When I started we had one phone and no dragons. It was dull.'],['Uloži u bazu, kažem ti. Zadovoljan tim ređe zaboravlja kombi.','Put money into the base, I tell you. A happy team forgets the van less often.']]};

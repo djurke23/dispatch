@@ -25,7 +25,7 @@ const HX = 1.09, HY = .93, hy = y => .3 + (y - .3) * HY;
 const round = o => { for (const k of ['head', 'lid', 'mouth', 'own_h']) { const d = o[k]; if (d) for (let i = 0; i < d.length; i += 10) { d[i] *= HX; d[i + 1] = hy(d[i + 1]); const n = [d[i + 3] / HX, d[i + 4] / HY, d[i + 5]], l = Math.hypot(...n) || 1; for (let j = 0; j < 3; j++) d[i + 3 + j] = n[j] / l; } }
   const e = o.eyes; if (e) for (const s of [-1, 1]) { let x = 0, y = 0, n = 0; for (let i = 0; i < e.length; i += 10) if (e[i] * s > 0) { x += e[i]; y += e[i + 1]; n++; } if (!n) continue; x /= n; y /= n; for (let i = 0; i < e.length; i += 10) if (e[i] * s > 0) { e[i] += x * (HX - 1); e[i + 1] += hy(y) - y; } }
   if (o.my) o.my = hy(o.my); if (o.hat) o.hat = [hy(o.hat[0]), o.hat[1], o.hat[2] * 1.07]; };
-/* prolaznici i gosti (gradjani.js) imaju samo malu */ const FAR = /^(f\d|bride|guard|spook|doll|vedran|miner|diver|pirate|snow)$/;
+/* prolaznici i gosti (gradjani.js) imaju samo malu */ const FAR = /^(f\d|bride|guard|spook|doll|vedran|miner|diver|pirate|snow|rovko)$/;
 /* dve veličine: blizu (tim, prodavnica, razgovor) i daleko (baza, teren, filmovi) */
 /* bez imena se peku svi, svako u svom procesu */
 if (!only.length) { const ids = Object.keys(lib({})), self = fileURLToPath(import.meta.url); let bad = 0; await Promise.all(Array.from({ length: Math.max(1, cpus().length - 1) }, async () => { while (ids.length) { const id = ids.shift(); await new Promise(r => spawn(process.execPath, [self, id], { stdio: 'inherit' }).on('exit', c => { if (c) { bad = 1; console.log('NIJE USPEO', id); } r(); })); } })); process.exit(bad); }
