@@ -2,7 +2,7 @@
 // Your desk in the switchboard: every thing on it opens a part of the game. Also the stand where one figure turns.
 // Raspored se računa u pikselima ekrana, pa se odatle spušta na ploču stola, zato nazivi uvek stoje pod svojim predmetom.
 window.DeskOf=K=>{
-const{gl,P,mesh,own,box:box0,cone:cone0,blob:blob0,quad,disc,pan,Pt,hex,M,mul,model,look,eyeOf,px,shade,flush,WOOD,STONE,INK,room,deeds}=K,{sin,cos,min,max,abs,PI,hypot,floor,sqrt}=Math,TAU=PI*2,mix=(a,b,t)=>a+(b-a)*t;
+const{gl,P,mt,mesh,own,box:box0,cone:cone0,blob:blob0,quad,disc,pan,Pt,hex,M,mul,model,look,eyeOf,px,shade,flush,WOOD,STONE,INK,room,deeds}=K,{sin,cos,min,max,abs,PI,hypot,floor,sqrt}=Math,TAU=PI*2,mix=(a,b,t)=>a+(b-a)*t;
 /* stvari na stolu imaju meke ivice (FIG), ploča stola i papiri ostaju ravni */const RD=window.RoundOf(K),{lathe,rope,smoothL}=RD;let FIG=0;/* široke tanke ploče (korice, tabla, krov) ostaju pravih uglova */const thin=(w,h,d)=>h<.27&&min(w,d)>.55,box=(...a)=>FIG&&!thin(a[3],a[4],a[5])?RD.box(...a):box0(...a),cone=(...a)=>FIG?RD.cone(...a):cone0(...a),blob=(...a)=>FIG?RD.blob(...a):blob0(...a);
 function tap(x,y,z,w,h,d,w2,d2,col,dx=0,dz=0,e=0){if(FIG&&!thin(w,h,d))return RD.tap(x,y,z,w,h,d,w2,d2,col,dx,dz,e);const o=Pt(x+dx/2,y+h/2,z+dz/2),b=[[-1,1],[1,1],[1,-1],[-1,-1]],lo=b.map(([a,q])=>Pt(x+a*w/2,y,z+q*d/2)),hi=b.map(([a,q])=>Pt(x+dx+a*w2/2,y+h,z+dz+q*d2/2));for(let i=0;i<4;i++){const j=(i+1)%4;quad(lo[i],lo[j],hi[j],hi[i],col,e,o)}quad(...hi,col,e,o);quad(...lo,col,e,o)}
 const cyl=(x,y,z,r,h,n,col,e=0)=>cone(x,y,z,r,h,n,col,r,e);
@@ -32,9 +32,9 @@ const PARTS={
   const L=[[-.58,.32],[-.38,.2],[-.3,-.06],[-.04,-.12],[.14,.06],[.36,.02],[.52,-.26]],Q=smoothL(L,6);for(let i=0;i<Q.length-1;i+=2)strip([Q[i],Q[i+1]],.015,RED,.011);L.slice(0,-1).forEach(([x,z])=>{lathe(x,h(x)+.004,z,[[.04,0],[.04,.012],[.03,.018]],18,W);lathe(x,h(x)+.018,z,[[.024,0],[.02,.006]],14,RED)});
   const[x,z]=L.at(-1);lathe(x,h(x),z,[[.012,0],[.012,.3]],8,ST);RD.ell(x,h(x)+.34,z,.075,.075,.075,RED,0,2,18)},
  /* peščanik: staklo je obrtno telo, pesak je u njemu vidljiv kao topla traka */
- glass(){const G2=[.56,.74,.84],S=hex('#f0c25a');for(const y of[0,1.0])lathe(0,y,0,[[.33,0],[.37,.02],[.37,.075],[.33,.1]],32,WOOD);for(const y of[.1,.985])lathe(0,y,0,[[.3,0],[.3,.016]],32,BR);
+ glass(){const S=hex('#f0c25a');for(const y of[0,1.0])lathe(0,y,0,[[.33,0],[.37,.02],[.37,.075],[.33,.1]],32,WOOD);for(const y of[.1,.985])lathe(0,y,0,[[.3,0],[.3,.016]],32,BR);
   for(let i=0;i<3;i++){const a=i/3*TAU+.5,x=cos(a)*.31,z=sin(a)*.31;lathe(x,.1,z,[[.03,0],[.022,.05],[.034,.1],[.018,.17],[.018,.36],[.036,.45],[.018,.54],[.018,.73],[.034,.8],[.022,.85],[.03,.9]],12,BR)}
-  lathe(0,.115,0,[[.2,0],[.245,.05],[.252,.12],[.235,.17]],28,S);lathe(0,.284,0,[[.235,0],[.19,.09],[.1,.18],[.03,.255],[.026,.27]],28,G2);lathe(0,.552,0,[[.026,0],[.1,.07],[.168,.13]],28,S);lathe(0,.681,0,[[.168,0],[.225,.07],[.252,.16],[.24,.25],[.2,.3]],28,G2)},
+  lathe(0,.115,0,[[.19,0],[.23,.05],[.238,.12],[.16,.19],[.02,.25]],28,S);lathe(0,.3,0,[[.009,0],[.009,.26]],8,S);lathe(0,.552,0,[[.012,0],[.088,.07],[.156,.13],[.19,.17],[.1,.15]],28,S)},
  /* kalendar: listovi leže na kosini, prošli dani su precrtani, a današnji zaokružen */
  cal(){tap(0,0,-.05,.94,.09,.52,.9,.48,WOOD);const zf=y=>.08-(y-.09)*.285,P2=(x,y,d=0)=>Pt(x,y+d*.27,zf(y)+d),o=Pt(0,.4,-.6),q=(x,y,w,h,c,d=.006)=>quad(P2(x-w/2,y,d),P2(x+w/2,y,d),P2(x+w/2,y+h,d),P2(x-w/2,y+h,d),c,0,o),ln=(a,b,c,e,w,col,d)=>{const l=hypot(c-a,e-b),X=-(e-b)/l*w,Y=(c-a)/l*w;quad(P2(a-X,b-Y,d),P2(c-X,e-Y,d),P2(c+X,e+Y,d),P2(a+X,b+Y,d),col,0,o)};
   tap(0,.09,-.06,.82,.86,.26,.82,.05,W,0,-.14);for(let i=1;i<3;i++)q(0,.1-i*.006,.8,.012,CR,.012*i);q(0,.71,.82,.24,RED,.014);q(0,.695,.82,.018,DR,.014);for(let i=0;i<7;i++)q(-.3+i*.1,.645,.05,.022,hex('#b9ad94'));
@@ -88,7 +88,7 @@ const PARTS={
   lathe(.42,1.58,.1,[[.52,0],[.53,.02],[.5,.05],[.4,.17],[.3,.26],[.2,.32],[.13,.35],[.1,.42]],44,hex('#3f7a55'));lathe(.42,1.572,.1,[[.525,0],[.535,.012],[.525,.024]],44,BR);lathe(.42,1.565,.1,[[.44,0],[.44,.004]],32,[1,.9,.62],2);lathe(.42,1.98,.1,[[.1,0],[.07,.03]],20,BR)},
  mug(){lathe(0,0,0,[[.19,0],[.225,.03],[.232,.17]],32,W);lathe(0,.17,0,[[.236,0],[.236,.09]],32,RED);lathe(0,.26,0,[[.232,0],[.236,.17],[.225,.185],[.21,.175]],32,W);lathe(0,.434,0,[[.205,0],[.205,.006]],28,hex('#3a2216'));rope(smoothL([[.22,.36],[.33,.36],[.365,.24],[.32,.12],[.22,.1]],5).map(([x,y])=>[x,y,0]),.026,W,10)},
  papers(){for(let i=0;i<4;i++){const x=i*.12,z=i*.07;flat(x,.012+i*.012,z,.95,1.2,i%2?CR:W)}for(let i=0;i<6;i++)flat(.3,.055,-.2+i*.13,.6-(i%3)*.12,.03,hex('#9a9282'));flat(.12,.056,-.33,.24,.06,RED)},
- plinth(){cyl(0,-.24,0,1.5,.12,40,hex('#4a2c1a'));cyl(0,-.12,0,1.32,.12,40,WOOD);/* prsten od mesinga, tamnija ploča i meka senka pod nogama */cyl(0,-.03,0,1.34,.045,40,BR);cyl(0,.0,0,1.25,.021,40,hex('#8a5a38'));const r=[1.25,.95,.72,.5,.3],q=[.92,.8,.6,.38,.2],p=(a,k)=>Pt(cos(a)*k,.026,sin(a)*k),C=hex('#8a5a38');for(let j=0;j<5;j++)for(let i=0;i<40;i++){const a=i/40*TAU,b=(i+1)/40*TAU,k=r[j+1]||0;quad(p(a,r[j]),p(b,r[j]),p(b,k),p(a,k),C.map(v=>v*q[j]),0,null,1)}}};
+ plinth(){cyl(0,-.24,0,1.5,.12,64,hex('#4a2c1a'));cyl(0,-.12,0,1.32,.12,64,WOOD);/* prsten od mesinga, tamnija ploča i meka senka pod nogama */cyl(0,-.03,0,1.34,.045,64,mt(hex('#8a6a3e'),1));cyl(0,.0,0,1.25,.021,64,hex('#8a5a38'));const r=[1.25,.95,.72,.5,.3],q=[.92,.8,.6,.38,.2],p=(a,k)=>Pt(cos(a)*k,.026,sin(a)*k),C=hex('#8a5a38');for(let j=0;j<5;j++)for(let i=0;i<40;i++){const a=i/40*TAU,b=(i+1)/40*TAU,k=r[j+1]||0;quad(p(a,r[j]),p(b,r[j]),p(b,k),p(a,k),C.map(v=>v*q[j]),0,null,1)}}};
 /* obrtno telo: [poluprečnik, visina] odozdo naviše, i cev kroz tačke [x,y,z,debljina gore, debljina napred] */
 const sweep=(L,col,n=16)=>{const p=(q,i)=>Pt(q[0],q[1]+sin(i/n*TAU)*q[3],q[2]+cos(i/n*TAU)*q[4]);for(let j=1;j<L.length;j++){const o=Pt((L[j][0]+L[j-1][0])/2,(L[j][1]+L[j-1][1])/2,L[j][2]);for(let i=0;i<n;i++)quad(p(L[j-1],i),p(L[j-1],i+1),p(L[j],i+1),p(L[j],i),col,0,o)}};
 /* okrugla žica kroz tačke [x,y,z], i ista linija omekšana */
@@ -98,11 +98,11 @@ const HARD=/^(desk|map|papers|plinth|cloth)$/,TILT=Math.atan2(.38,.44);
 const cyl2=(x,y,z,r,col)=>{const o=Pt(x,y,z-.1),p=(a,k,d)=>Pt(x+cos(a)*k,y+sin(a)*k,z+d);for(let i=0;i<22;i++){const a=i/22*TAU,b=(i+1)/22*TAU;quad(p(a,r,0),p(b,r,0),p(b,r*.8,.09),p(a,r*.8,.09),col,0,o);quad(p(a,r*.8,.09),p(b,r*.8,.09),Pt(x,y,z+.09),Pt(x,y,z+.09),DK,0,o)}};
 const MS={},part=k=>MS[k]??=(()=>{let d;if(HARD.test(k))d=own(PARTS[k]);else{FIG=1;try{d=RD.smooth(own(PARTS[k]),.5)}finally{FIG=0}/* ivica svetla po obodu ostaje samo telefonu */if(!/^(body|horn)$/.test(k))for(let i=9;i<d.length;i+=10)if(d[i]<0)d[i]=0}return{m:mesh(d,[3,3,3,1]),n:d.length/10}})();
 /* kako se šta crta: [deo, matrica u prostoru predmeta]. t vreme, h koliko je podignut (0..1) */
-const DRAW={
+let casa=null,panes=[];const DRAW={
  cloth(t,h,put){put('cloth',M([0,0,0],.2+sin(t*2.1)*.02*h,0,sin(t*9)*.03*h,1.05))},
  phone(t,h,put){const r=max(0,sin(t*1.35)-.1)>.3?1:0,s=r*sin(t*46);put('body',M([0,0,0],0,0,s*.012));const Q=M([0,.318,.236],0,TILT);put('plate',Q);put('dial',mul(Q,M([0,0,0],-abs(sin(t*.7))*.5-h*2)));put('stop',Q);put('horn',M([s*.012,.785+r*.05+abs(s)*.03+h*.34,-.2],h*.12,0,s*.05-h*.16))},
  team(t,h,put,out,B){put('stand',M([0,0,0],0,0,0,1.1));[['vule',0,-.24],['mrak',-.33,.08],['kvar',.34,.14]].forEach(([i,x,z],j)=>room.figure(i,t+j*1.7,h>.3?'cheer':sin(t*.6+j*2)>.55?'wave':'stand',mul(B,M([x*1.1,.1,z*1.1],0,0,0,.45)),out))},
- glass(t,h,put){const u=(t*.09)%1,f=u>.9?(u-.9)*10:0;put('glass',M([0,f?sin(f*PI)*.3:0,0],sin(t*.4)*.3,-.34,0))},
+ glass(t,h,put,out,B){const u=(t*.09)%1,f=u>.9?(u-.9)*10:0;const m=M([0,f?sin(f*PI)*.3:0,0],sin(t*.4)*.3,-.34,0);put('glass',m);panes.push([casa??=blow(smoothL([[.2,.115],[.245,.165],[.255,.24],[.235,.31],[.185,.385],[.1,.47],[.034,.535],[.026,.555],[.034,.575],[.1,.625],[.185,.7],[.235,.775],[.255,.85],[.245,.925],[.2,.985]],3)),mul(B,m)])},
  kiosk(t,h,put,out,B){put('kiosk',M([-.19,0,-.04],.16,0,0,.78));room.figure('svraka',t,h>.3?'prica':'bleji',mul(B,M([.44,0,.27],-.25,0,0,.34)),out)},ship(t,h,put){worldOf(seaNext()||0)>1?put('brdo',M([0,0,.12],-.3+sin(t*.4)*.12,0,0,.82)):put('ship',M([0,0,0],-.35+sin(t*.5)*.1,sin(t*1.3)*.03,sin(t*1.1)*.06))},
  radio(t,h,put){put('radio',M([0,abs(sin(t*4.2))*.018,0],-.16))},cork(t,h,put){put('cork',M([0,0,0],-.1,-.16))},house(t,h,put){put('house',M([0,0,0],.4))},cal(t,h,put){put('cal',M([0,0,0],-.18))},map(t,h,put){put('map',M([0,0,0],.14))},album(t,h,put){put('album',M([0,0,0],.2))},book(t,h,put){put('book',M([0,0,0],-.12))}};
 /* ---------- raspored / layout ---------- */
@@ -115,7 +115,7 @@ function cast(list,R,dir){const L=look(dir,[0,0,0]),lm=mul(new Float32Array([1/R
 let noLm=null;/* fog: [boja,od,gustina] za prizore koji idu u daljinu; tada ne važi svetlo gradskih lampi */
 function paint(list,floorN,cv,VP,eye,sh,lights,t,moon,amb,fog){
  K.bind();gl.viewport(0,0,cv.width,cv.height);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(P.m.p);const U=P.m.u,D=new Float32Array(40),E=new Float32Array(30);lights.forEach(([p,q,i,k],j)=>{D.set([...p,k],j*4);E.set(q.map(v=>v*i),j*3)});
- const l=hypot(...sh[2]);gl.uniformMatrix4fv(U('uVP'),false,VP);gl.uniformMatrix4fv(U('uL'),false,sh[1]);gl.uniform3fv(U('uEye'),eye);gl.uniform3fv(U('uMoon'),sh[2].map(v=>v/l));gl.uniform3fv(U('uMC'),moon);gl.uniform3fv(U('uSky'),amb);gl.uniform3fv(U('uGnd'),amb.map(v=>v*.6));gl.uniform3fv(U('uFog'),[.02,.03,.07]);gl.uniform1f(U('uT'),t);for(const[a,b]of[['uPow',0],['uF0',999],['uFD',0],['uMist',0],['uWhite',0],['uSh',1],['uSea',-99]])gl.uniform1f(U(a),b);gl.uniform4fv(U('uD'),D);gl.uniform3fv(U('uDC'),E);
+ const l=hypot(...sh[2]);gl.uniformMatrix4fv(U('uVP'),false,VP);gl.uniformMatrix4fv(U('uL'),false,sh[1]);gl.uniform3fv(U('uEye'),eye);gl.uniform3fv(U('uMoon'),sh[2].map(v=>v/l));gl.uniform3fv(U('uMC'),moon);gl.uniform3fv(U('uSky'),amb);gl.uniform3fv(U('uGnd'),amb.map(v=>v*.6));gl.uniform3fv(U('uFog'),[.02,.03,.07]);gl.uniform1f(U('uT'),t);for(const[a,b]of[['uPow',0],['uF0',999],['uFD',0],['uMist',0],['uWhite',0],['uSh',1],['uSea',-99]])gl.uniform1f(U(a),b);gl.uniform4fv(U('uD'),D);gl.uniform3fv(U('uDC'),E);gl.uniform1i(U('uN'),min(10,lights.length));
  gl.activeTexture(gl.TEXTURE1);if(fog){gl.uniform3fv(U('uFog'),fog[0]);gl.uniform1f(U('uF0'),fog[1]);gl.uniform1f(U('uFD'),fog[2]);gl.uniform1f(U('uWet'),0);gl.uniform1f(U('uWin'),0);if(!noLm){noLm=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,noLm);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST)}}gl.bindTexture(gl.TEXTURE_2D,fog?noLm:K.lm());gl.uniform1i(U('uLM'),1);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,sh[0]);gl.uniform1i(U('uS'),0);
  for(const[q,m]of list){K.moodTo(U,m);gl.uniformMatrix4fv(U('uM'),false,m);gl.bindVertexArray(q.m.a);gl.drawArrays(gl.TRIANGLES,0,q.n)}}
 const proj=(L,as,ox,oy)=>{const n=.5,f=160;K.post.eye=[n,f,TN*as,TN,ox,oy];return mul(new Float32Array([1/(TN*as),0,0,0,0,1/TN,0,0,-ox,-oy,-(f+n)/(f-n),-1,0,0,-2*f*n/(f-n),0]),L.m)};
@@ -123,16 +123,19 @@ const proj=(L,as,ox,oy)=>{const n=.5,f=160;K.post.eye=[n,f,TN*as,TN,ox,oy];retur
 let dropK='',dT0=9;const fall=x=>x<.5?3.4*(1-(x/.5)**2):x<.86?.34*(1-((x-.68)/.18)**2):x<1.06?.09*(1-((x-.96)/.1)**2):0;/* nova stvar padne na sto i odskoči */
 function frame(dt,s,w,h,cv){T+=dt;if((s.drop||'')!=dropK){dropK=s.drop||'';dT0=-.35}else dT0+=dt;if(s.calm)dT0=9;const t=s.calm?1:T,D=20,c={x:0,y:0,z:0,d:D,p:w<h?.86:.8,a:0},eye=eyeOf(c),L=look(eye,[0,0,0]),as=w/h,upx=D*2*TN/h,VP=proj(L,as,0,0);
  const ray=(X,Y)=>{const a=(X/w*2-1)*TN*as,b=(1-Y/h*2)*TN,d=[0,1,2].map(i=>L.f[i]+L.r[i]*a+L.u[i]*b),k=-eye[1]/d[1];return[eye[0]+d[0]*k,0,eye[2]+d[2]*k,k/D]};
- cells=grid(s.items.length-1,w,h,s.top);const zb=ray(w/2,s.top-h*.012)[2],list=[[part('desk'),model([0,0,zb],0)]],solo=[];
+ cells=grid(s.items.length-1,w,h,s.top);const zb=ray(w/2,s.top-h*.012)[2],list=[[part('desk'),model([0,0,zb],0)]],solo=[];panes=[];
  cells.forEach(([X,Y,cw,ch],i)=>{const k=s.items[i],hot=s.hot==k?1:0;up[k]=mix(up[k]||0,hot,1-Math.exp(-dt*14));const g=up[k],side=min(cw*.98,ch*(i?.76:.8)),p=ray(X,Y+ch*(i?{glass:.1,radio:.06,album:.06,cal:.06,ship:.04}[k]||.02:.04)),S=side*upx*p[3]*({team:.68,glass:.74,map:.62,house:.68,radio:.68}[k]||.72),B=model([p[0],g*.12*S,p[2]],-p[0]*.05,S*(1+g*.06));const dy=s.drop==k?fall(dT0):0;if(dy)B[13]+=dy*S;DRAW[k](t+i*1.3,g,(q,m)=>solo.push([part(q),mul(B,m)]),solo,B);if(i==0){const r=sin(t*1.35)>.4;if(r&&!s.calm)for(let j=0;j<2;j++){const u=(t*1.6+j*.5)%1;K.ring(p[0],.03,p[2],S*(.7+u*.5),.12*S,[1,.45,.2],.35*(1-u))}}});
  /* ukrasi uz ivice, samo gde ima mesta */const tall=w<h,pl=ray(tall?w*1.0:w*.985,s.top+(tall?6:h*.03)),pm=ray(tall?w*.03:w*.03,s.top+h*(tall?.016:.05)),q=(tall?.85:1.15);
  if(tall||h>560)solo.push([part('lamp'),model([pl[0]-(tall?.3:-.35),0,pl[2]+.25],PI+.35,q)]);if(!tall||h>760)solo.push([part('mug'),model([pm[0]+.35,0,pm[2]+.2],.5,q*.8)]);
  list.push(...solo);const sh=cast(list.slice(1),8.5,[-6,15,3.5]);
  const cx=ray(w/2,s.top+(h-s.top)*.45),lamp=[pl[0]-1.1,2.6,pl[2]+.9];
  paint(list,0,cv,VP,eye,sh,[[lamp,[1,.74,.4],2.6,.05],[[cx[0]-1.5,4.5,cx[2]],[1,.7,.42],1.5,.045],[[cx[0],3.6,cx[2]+3.5],[1,.78,.55],1,.05]],t,[.5,.42,.4],[.2,.19,.26]);
- px([lamp[0]+.1,1.55*q*.95,lamp[2]-.6],[.7,.45,.18],0,3.4);if(!s.calm&&(!tall||h>760))for(let i=0;i<4;i++){const u=(t*.25+i/4)%1,a=.13*sin(u*PI);px([pm[0]+.35+sin(t+i*2)*.06,.5+u*.9,pm[2]+.2],[a,a,a],a*.5,.3+u*.6)}
+ glaze(panes,VP,eye);px([lamp[0]+.1,1.55*q*.95,lamp[2]-.6],[.7,.45,.18],0,3.4);if(!s.calm&&(!tall||h>760))for(let i=0;i<4;i++){const u=(t*.25+i/4)%1,a=.13*sin(u*PI);px([pm[0]+.35+sin(t+i*2)*.06,.5+u*.9,pm[2]+.2],[a,a,a],a*.5,.3+u*.6)}
  flush(VP,cv.height/2/TN);return cells}
 /* postolje: s.id lik, rect gde treba da stane */
+/* dokle odozgo viri grad iznad kulisa, u tačkama ekrana; ispod toga ga zid potpuno zaklanja, pa world.js taj deo ne crta. 0 znači da se crta ceo. */
+let hideY=0;function wallTop(VP,w,h){let a=null,b=null,px=null;for(let i=0;i<=30;i++){const t=-.12+(PI+.24)*i/30,x=cos(t)*2.35,y=3.1*(.74+.26*sin(max(0,min(PI,t))))-.12,z=-(sin(t)*1.76+.2),q=k=>VP[k]*x+VP[4+k]*y+VP[8+k]*z+VP[12+k],o=q(3),p=[(q(0)/o*.5+.5)*w,(.5-q(1)/o*.5)*h];
+ if(px)for(const e of[0,w])if((px[0]-e)*(p[0]-e)<=0){const u=(e-px[0])/((p[0]-px[0])||1),v=px[1]+(p[1]-px[1])*u;e?b=max(b??0,v):a=max(a??0,v)}px=p}return a==null||b==null?0:min(h,max(a,b,0)+h*.03)}
 let from=null,slT=9,slD=1;const sets=window.SetsOf?.(K,{tap,cyl});
 function stage(dt,s,w,h,cv){T+=dt;const t=s.calm?1:T,r=s.rect;if(s.id!=lastId){/* stari lik odlazi u stranu sa svojim kulisama, novi dolazi za njim */from=lastId&&T-seenT<.4&&!s.calm&&!(s.id=='zver'||lastId=='zver')?lastId:null;slT=from?0:9;slD=s.dir||1;lastId=s.id;act0=T+(from?.3:0);spinV=s.calm||from?0:5;spinA=from?-.9*slD:-1.2}seenT=T;slT+=dt;
  if(!held){spinA+=spinV*dt;spinV*=Math.exp(-dt*2.6);const o=spinA-TAU*Math.round(spinA/TAU)-.12;if(abs(spinV)<.6)spinA-=o*(1-Math.exp(-dt*(from&&slT<.6?1.2:2.2)))}
@@ -142,7 +145,17 @@ function stage(dt,s,w,h,cv){T+=dt;const t=s.calm?1:T,r=s.rect;if(s.id!=lastId){/
  room.look=1;if(from&&slT<.62)one(from,-slD*W*e,-slD*(.2+e),'walk',T);else from=null;
  one(s.id,from?slD*W*(1-e):0,spinA,s.calm?'stand':from?'walk':T-act0<1.7?'wave':T-act0<5?room.TRADE[s.id]:'stand',t);
  const lg=sets?.light(s.id)||[1,.8,.6],sh=cast(list.slice(1),4.5,[-5,12,7]);paint(list,0,cv,VP,eye,sh,[[[2.6,3.4,3.2],[1,.8,.56],2.1,.08],[[-3,2.6,-1.2],[.42,.6,1],2.5,.1],[[2.5,3,-1.7],[1,.66,.4],2,.1],[[-1.2,1.8,4.6],[1,.9,.8],.55,.07],[[0,2.7,-.55],lg,1.5,.35],[[1.7,.7,-.4],lg,.9,.7],[[-1.7,.7,-.4],lg,.9,.7]],t,[.62,.56,.5],[.17,.18,.27]);
+ hideY=from||!sets?.SET[s.id]?0:wallTop(VP,w,h);
  room.look=0;if(!s.calm)sets?.dust(s.id,from?slD*W*(1-e):0,t,tl+.6);
  flush(VP,cv.height/2/TN)}
-const kit={tap,cyl,flat,paint,proj,cast,TN,make(f){const d=own(f);return{m:mesh(d,[3,3,3,1]),n:d.length/10}}};
-return{kit,frame,stage,grid,PARTS,DRAW,spin(v){spinA+=v;spinV=v*30},hold(v){held=v},act(){act0=T-1.7}}};
+/* pravo staklo: tanka obla opna. Pozadina se vidi kroz nju, ivice su svetlije, a na oblini stoji odsjaj prozora.
+   blow(profil) pravi telo, glaze(lista, VP, oko) ga crta posle svega ostalog, a sjaj u alfa kanalu ne dira. */
+const blow=(L,n=56)=>{const d=[],N=L.map((q,j)=>{const a=L[max(0,j-1)],b=L[min(L.length-1,j+1)],l=hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[1]-a[1])/l,(a[0]-b[0])/l]}),v=(j,i)=>{const a=i/n*TAU,c=cos(a),s=sin(a);d.push(L[j][0]*c,L[j][1],L[j][0]*s,N[j][0]*c,N[j][1],N[j][0]*s)};for(let j=1;j<L.length;j++)for(let i=0;i<n;i++){v(j-1,i);v(j,i);v(j,i+1);v(j-1,i);v(j,i+1);v(j-1,i+1)}return{m:mesh(new Float32Array(d),[3,3]),n:d.length/6}};
+let gP=null;const glassP=()=>gP??=(()=>{const H='#version 300 es\nprecision highp float;',p=gl.createProgram(),u={};for(const[t,s]of[[gl.VERTEX_SHADER,H+'layout(location=0)in vec3 aP;layout(location=1)in vec3 aN;uniform mat4 uVP,uM;out vec3 w,n;void main(){vec4 q=uM*vec4(aP,1.);w=q.xyz;n=mat3(uM)*aN;gl_Position=uVP*q;}'],[gl.FRAGMENT_SHADER,H+`in vec3 w,n;out vec4 o;uniform vec3 uEye;uniform float uB;
+float bx(float x,float a,float b,float s){return smoothstep(a-s,a+s,x)*(1.-smoothstep(b-s,b+s,x));}
+void main(){vec3 N=normalize(n),v=normalize(uEye-w);float q=abs(dot(N,v)),f=pow(1.-q,2.4);if(uB>.5){o=vec4(vec3(.5,.72,.9)*f*.3,f*.12);return;}
+ float W=bx(N.x,-.66,-.3,.035)*bx(N.y,.02,.62,.04)*(1.-.8*bx(N.x,-.49,-.46,.012))*(1.-.8*bx(N.y,.3,.33,.012)),S=bx(N.x,.68,.8,.04)*bx(N.y,-.55,.45,.12);
+ vec3 k=vec3(.03,.045,.06)+vec3(.55,.78,.95)*f*.75+vec3(1.,.62,.28)*f*.45*smoothstep(.15,-.6,N.y)+vec3(1.,.96,.88)*(W*.55+S*.3);o=vec4(k,.05+f*.34+W*.38+S*.15);}`]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);for(const k of['uVP','uM','uEye','uB'])u[k]=gl.getUniformLocation(p,k);return{p,u}})();
+function glaze(list,VP,eye){if(!list.length)return;const{p,u}=glassP();gl.useProgram(p);gl.uniformMatrix4fv(u.uVP,false,VP);gl.uniform3fv(u.uEye,eye);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.ONE,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);gl.depthMask(false);gl.enable(gl.CULL_FACE);for(const b of[1,0]){gl.cullFace(b?gl.FRONT:gl.BACK);gl.uniform1f(u.uB,b);for(const[q,m]of list){gl.uniformMatrix4fv(u.uM,false,m);gl.bindVertexArray(q.m.a);gl.drawArrays(gl.TRIANGLES,0,q.n)}}gl.disable(gl.CULL_FACE);gl.depthMask(true)}
+const kit={tap,cyl,flat,paint,proj,cast,TN,blow,glaze,smoothL,make(f){const d=own(f);return{m:mesh(d,[3,3,3,1]),n:d.length/10}}};
+return{kit,frame,stage,/* zid važi samo dok je isti lik na sceni */hides:id=>id==lastId&&T-seenT<.001&&seenT>0?hideY:0,grid,PARTS,DRAW,spin(v){spinA+=v;spinV=v*30},hold(v){held=v},act(){act0=T-1.7}}};

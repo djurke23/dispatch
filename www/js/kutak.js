@@ -28,7 +28,10 @@ const barrel=(x,z,y=0)=>{cone(x,y-.05,z,.16,.24,8,WOOD,.2);cone(x,y+.19,z,.2,.24
 function wheel(x,y,z,r){for(let i=0;i<9;i++){const a=i/9*TAU;box(x,y+sin(a)*r-.02,z+cos(a)*r,.03,.09,.09,INK)}}
 function bike(x,z){wheel(x,.2,z-.32,.18);wheel(x,.2,z+.32,.18);const c=of(SH,11);box(x,.36,z,.035,.035,.52,c);box(x,.2,z-.12,.035,.2,.035,c);box(x,.2,z+.26,.035,.34,.035,c);box(x,.42,z-.12,.07,.04,.15,INK);box(x,.54,z+.26,.28,.03,.03,INK);box(x,.36,z+.38,.2,.13,.14,BR)}
 const crate=(x,y,z,s=.3)=>{box(x,y,z,s,s*.8,s,hex('#9a7044'));box(x,y+s*.3,z,s*1.05,s*.16,s*1.05,WOOD)};
-const bench=c=>{for(const x of[-.42,.42]){box(x,0,0,.06,.24,.3,INK);box(x,.24,-.13,.06,.3,.05,INK)}for(let i=0;i<3;i++)box(0,.24,-.1+i*.11,1.1,.04,.09,c);for(let i=0;i<2;i++)box(0,.34+i*.12,-.15,1.1,.08,.03,c)};
+/* klupa: livene stranice sa nogama i rukohvatom, letvice prate oblinu sedišta i naslona */
+const bench=(c,x=0,z=0,y=0)=>{const o=(a,b,d)=>Pt(x+a,y+b,z+d),bar=(X,A,B,w,t,q)=>{/* gredica u ravni stranice, od A do B [visina,dubina] */const l=hypot(B[0]-A[0],B[1]-A[1])||1,m=-(B[1]-A[1])/l*t,n=(B[0]-A[0])/l*t,L=[[A[0]+m,A[1]+n],[B[0]+m,B[1]+n],[B[0]-m,B[1]-n],[A[0]-m,A[1]-n]],C=o(X,(A[0]+B[0])/2,(A[1]+B[1])/2);for(let i=0;i<4;i++){const u=L[i],v=L[(i+1)%4];quad(o(X-w,...u),o(X+w,...u),o(X+w,...v),o(X-w,...v),q,0,C)}for(const s of[-1,1])quad(...L.map(u=>o(X+s*w,...u)),q,0,C)};
+ for(const X of[-.46,.46])for(const[A,B]of[[[0,.2],[.13,.15]],[[.13,.15],[.24,.17]],[[0,-.2],[.13,-.13]],[[.13,-.13],[.26,-.15]],[[.23,.18],[.23,-.15]],[[.24,-.15],[.68,-.27]],[[.24,.15],[.4,.17]],[[.4,.19],[.42,-.18]]])bar(X,A,B,.022,.018,INK);
+ const d=c.map(v=>v*.82);[[.262,.17],[.268,.095],[.262,.02],[.262,-.055],[.275,-.125]].forEach(([h,g],i)=>bar(0,[h,g-.031],[h+(i==4?.012:0),g+.031],.55,.014,i%2?c:d));[[.36,-.165],[.45,-.19],[.54,-.215],[.63,-.24]].forEach(([h,g],i)=>bar(0,[h-.034,g+.009],[h+.034,g-.009],.55,.013,i%2?c:d))};
 /* stvari pored ulične svetiljke; z+ gleda ka putu */
 const P=[[
  ()=>bench(hex('#8a5a34')),()=>{barrel(-.2,0);barrel(.25,-.08);crate(.02,.42,-.04,.26)},()=>{box(0,0,0,.08,.55,.08,INK);box(0,.55,0,.34,.42,.24,RED);box(0,.97,0,.38,.05,.28,INK);pan(0,.78,.12,.2,.04,0,INK)},
@@ -42,6 +45,6 @@ const P=[[
 /* put: niz svetiljki [x,y,ugao,strana] */
 function street(ls,tn,ok){ls.forEach(([x,y,a],i)=>{const u=x+cos(a)*7,v=y+sin(a)*7;if(ok(u,v)){at(u,v,-a+PI);const f=P[tn];f[(i*5+tn)%f.length]()}
  /* sijalice preko ulice */
- if(i%6==2&&tn<2){const nx=-sin(a),ny=cos(a),X=x-nx*0,Y=y-ny*0,X2=x+K.over(a,x,y)[0]*16,Y2=y+K.over(a,x,y)[1]*16;if(!ok(X2,Y2,1))return;at(X,Y,0);const h0=pos()[2]+2.55,x0=pos()[0],z0=pos()[1];box(0,1.7,0,.06,.95,.06,INK);at(X2,Y2,0);const h1=pos()[2]+2.55,x1=pos()[0],z1=pos()[1];box(0,0,0,.08,2.65,.08,INK);
+ if(i%6==2&&tn<2){const nx=-sin(a),ny=cos(a),X=x-nx*0,Y=y-ny*0,X2=x+K.over(a,x,y)[0]*16,Y2=y+K.over(a,x,y)[1]*16;if(!ok(X2,Y2,1))return;at(X,Y,0);const h0=pos()[2]+2.55,x0=pos()[0],z0=pos()[1];box(0,2,0,.045,.65,.045,INK);at(X2,Y2,0);const h1=pos()[2]+2.55,x1=pos()[0],z1=pos()[1];box(0,0,0,.08,2.65,.08,INK);
   const c=[WARM[0],[1,.35,.2],[.45,.85,.6],[.5,.7,1]];at(X,Y,0,0);const bx=pos()[0],bz=pos()[1];let pr=null;for(let k=0;k<=10;k++){const t=k/10,q=[x0+(x1-x0)*t-bx,h0+(h1-h0)*t-sin(t*PI)*.42,z0+(z1-z0)*t-bz];if(pr)quad(Pt(pr[0],pr[1],pr[2]),Pt(...q),Pt(q[0],q[1]+.03,q[2]),Pt(pr[0],pr[1]+.03,pr[2]),INK,0,null,1);if(k&&k<10){const e=c[(k+i)%4];box(q[0],q[1]-.15,q[2],.1,.13,.1,e,.87);dot(q[0],q[1]-.1,q[2],e);if(k==5)lamp(q[0],q[1]-.1,q[2],[1,.6,.3],.45)}pr=q}}})}
-return{trim,house,street}};
+return{trim,house,street,bench}};

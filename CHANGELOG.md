@@ -2,6 +2,15 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.89.0: Pravo staklo i brži grad
+- Nedeljni izazov: peščanik ima pravo, oblo staklo sa odsjajem, a pesak prati njegov oblik. Isto staklo ima i mali peščanik na početnom stolu.
+- Radoje sada objasni i ono što je do sada preskakao, čim se prvi put pojavi: karticu ishoda, zadatke za noć, vreme, eho, plimu, nagnuto nebo, Vuleta kao zver i prevlačenje lika na poziv.
+- U „Kako se igra“ ima novih kartica: nedeljni izazov, tvoja noć i kartica dolazaka.
+- Nasukani brod u Suvom Zatonu ima pravi trup, dimnjake, jarbole i rupu u boku.
+- Nove ulične lampe i klupe od livenog gvožđa u sva tri sveta. Prsten na postolju u Timu je od tamnog, starog mesinga.
+- Devet pozivalaca ima naslikanu siluetu, a Nona i deda Vedran nova lica za razgovor i radost.
+- Prvi grad, baza i trafika crtaju se brže, a izgledaju isto. Kad telefon uspori, oštrina se sama smanji i kad je baš sporo.
+
 ## 0.88.0: Osma, Dubina i Svraka
 - Teta Osma i Barba Dubina imaju svoje lice za radost, tugu i ljutnju: posle uspeha, posle promašaja, u razgovorima i u foto-režimu. Imaju i svoju sliku za moć na delu.
 - Svraka u trafici reaguje: priča dok nudi robu, raduje se kad nešto kupiš, a namršti se kad ti fali novčića. Njen portret je veći.

@@ -4,12 +4,12 @@
 window.SetsOf=(K,{tap,cyl})=>{
 const{gl,mesh,own,box,cone,quad,Pt,hex,px,M,mul}=K,{sin,cos,min,max,abs,PI,sqrt}=Math,TAU=PI*2,mix=(a,b,t)=>a+(b-a)*t;
 const RD=window.RoundOf(K),blob=(...a)=>RD.blob(...a);
-const WD=hex('#7a4f30'),DW=hex('#4a2f1d'),BR=hex('#d9a441'),RED=hex('#b5382b'),CR=hex('#eadcb8'),INK=hex('#2a2430'),ST=hex('#8d8f9a'),LT=[1,.72,.32],GRN=hex('#4c7a45');
+const WD=hex('#7a4f30'),DW=hex('#4a2f1d'),BR=hex('#d9a441'),RIM=K.mt(hex('#8a6a3e'),1),RED=hex('#b5382b'),CR=hex('#eadcb8'),INK=hex('#2a2430'),ST=hex('#8d8f9a'),LT=[1,.72,.32],GRN=hex('#4c7a45');
 const R=2.35,Z=x=>-(sqrt(max(0,1-(x/R)**2))*1.76+.2)+.05;
 /* zid u pet traka boje, viši u sredini */
 function wall([a,b,c],h=3.1,m=4){/* m: 3 daske, 8 kamen, 4 platno koje pada u naborima */const N=m==4?72:36,Y=14,col=k=>{const u=k/(Y-1);return u<.5?c.map((v,i)=>mix(v,b[i],u*2)):b.map((v,i)=>mix(v,a[i],u*2-1))},p=(i,k)=>{const t=-.12+(PI+.24)*i/N;const f=m==4?1+.012*cos(i*PI/3):1;return Pt(cos(t)*R*f,h*(.74+.26*sin(max(0,min(PI,t))))*k/Y-.12,-(sin(t)*1.76*f+.2))},tn=i=>m==4?1:m==3?.84+.3*((sin((i>>1)*12.99)*437.5%1+1)%1):.94,e=m==3?-.031:-.01*m;
  for(let i=0;i<N;i++)for(let k=0;k<Y;k++)quad(p(i,k),p(i+1,k),p(i+1,k+1),p(i,k+1),col(k).map(v=>v*tn(i)),e,Pt(0,1.4,-30));
- for(let i=0;i<N;i++){const q=p(i,Y),r=p(i+1,Y),f=(v,y,z)=>[v[0],v[1]+y,v[2]+z];quad(f(q,-.03,.05),f(r,-.03,.05),f(r,.07,.05),f(q,.07,.05),BR,0,Pt(0,1.4,-30));quad(f(q,.07,.05),f(r,.07,.05),f(r,.07,-.05),f(q,.07,-.05),BR,0,null,1)}}
+ for(let i=0;i<N;i++){const q=p(i,Y),r=p(i+1,Y),f=(v,y,z)=>[v[0],v[1]+y,v[2]+z];quad(f(q,-.03,.05),f(r,-.03,.05),f(r,.07,.05),f(q,.07,.05),RIM,0,Pt(0,1.4,-30));quad(f(q,.07,.05),f(r,.07,.05),f(r,.07,-.05),f(q,.07,-.05),RIM,0,null,1)}}
 /* greda koja prati luk zida */
 const beam=(y,h,c,d=.07)=>{const N=28,p=(i,q,k)=>{const t=.12+(PI-.24)*i/N;return Pt(cos(t)*(R-q),y+k,-(sin(t)*(1.76-q)+.2))},o=Pt(0,y,-30);for(let i=0;i<N;i++){quad(p(i,d,0),p(i+1,d,0),p(i+1,d,h),p(i,d,h),c,0,o);quad(p(i,d,h),p(i+1,d,h),p(i+1,-.02,h),p(i,-.02,h),c,0,null,1)}};
 const shelf=(x,y,w,c=WD)=>{const z=Z(x)+.14;box(x,y,z,w,.05,.3,c);for(const s of[-1,1])box(x+s*w*.38,y-.13,z-.06,.05,.13,.12,DW);return z+.02};

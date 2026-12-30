@@ -38,7 +38,7 @@ const kindTag=c=>{const k=kindOf(c.k);return`<span class="knd" style="--k:${KIND
 /* ---------- siluete: ko zove i ko je osumnjičen ----------
    Crne siluete su nacrtane ovde. Kad stigne naslikana, ide u img/<id>.webp, a njen id u SHOTS.
    Black silhouettes are drawn here. A painted one goes to img/<id>.webp and its id into SHOTS. */
-const SHOTS=['c_dara','c_sreten','c_dete','c_ilija','c_gospa','s_perka','s_kazimir','s_zozo','s_bukvic','s_cveta','s_mileva'];
+const SHOTS=['c_dara','c_sreten','c_dete','c_ilija','c_gospa','s_perka','s_kazimir','s_zozo','s_bukvic','s_cveta','s_mileva','z_covek','z_kapa','z_slem','z_pundja','z_uniforma','z_kapetan','z_vuna','z_brada','z_baka'];
 const bust=(w,y=80,n=9)=>`<path d="M${50-w} 101C${50-w} ${y+6} ${50-w*.62} ${y+1} ${50-n} ${y-4}V${y-18}H${50+n}V${y-4}C${50+w*.62} ${y+1} ${50+w} ${y+6} ${50+w} 101z"/>`;
 /* glava iz profila, gleda udesno; n je koliko je nos dug */
 const prof=(n=5,x='')=>`<path d="M40 66C33 59 30 50 31 40 32 26 42 18 53 18 64 18 70 26 70 35c0 3-.8 4 .2 6L${70+n} 49c1 2-1 3-3 3l-1 3 .8 2.500-1 2.500.4 3c-.5 4.500-4 5-9 4L56 76H40z"/>${x}`;

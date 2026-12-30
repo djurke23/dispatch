@@ -15,6 +15,7 @@ function cardTick(dt){const e=$('#back');if(!G||G.over||G.prac){if(cardOn||cards
  /* dok je otvoren neki prozor, kartica čeka ispod */
  if(V.t){return}
  if(cardOn&&cardW>0){cardW-=dt;const w=cwOf(cardOn);if(cardW>0)cardBall(cardOn,1-cardW/w);else cardShow(cardOn);return}
+ /* dok Radoje objašnjava karticu, ona ne odlazi */if(cardOn&&guide()?.k=='l_card')return;
  if(cardOn){cardT-=dt;if(cardT<=.35)e.classList.remove('on');if(cardT<=0)cardOn=null;return}
  if(cards.length&&cutT<=0){const R=cardOn=cards.shift();cardT=cards.length?CARDT*.6:CARDT;e.classList.remove('on','shown');cardW=cwOf(R);if(cardW)e.innerHTML=cardAsk(R);else cardShow(R);e.offsetWidth;e.classList.add('on');return}
  if(lvWait.length&&cutT<=0&&!cutQ.length)lvShow(lvWait.splice(0))}
