@@ -2,6 +2,13 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.93.0: Licem u lice
+- U bazi sada razgovaraš sa pravim likom, izbliza. Usta prate glas, ruke se pomeraju, a lice se promeni čim odgovoriš.
+- Ekipa pamti tvoj odgovor i podseti te na njega sledeći put.
+- Nov početak igre: telefon zvoni, u gradu se pale prozori, a kamera sa grada siđe na tvoj sto.
+- Nova ikonica: crveni telefon sa rogovima, koji te gleda.
+- Dugme za pogled na grad više ne pokriva slušalicu, natpisi u bazi staju u dugmad, a put na mapi smena sija blaže.
+
 ## 0.92.0: Hemija
 - Hemija: ko često radi zajedno, sve bolje se slaže, i to se vidi u šansi. Kad se dvoje dovoljno zbliže, popričaju u bazi i dobiju zajednički potez, jednom u smeni.
 - Neki parovi se ne podnose i u početku smetaju jedno drugom. Posle nekoliko zajedničkih uspeha mogu da se pomire, a ti biraš šta će im reći Radoje.

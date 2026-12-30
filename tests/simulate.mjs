@@ -530,7 +530,7 @@ problems.push(...shapes);
 // the offline copy: every file is on the list with the right stamp, and everything the page and the manifest ask for is there
 { const sw = readFileSync(at('sw.js'), 'utf8'), list = JSON.parse(/const FILES=(\{[^}]*\})/.exec(sw)[1]), html = readFileSync(at('index.html'), 'utf8'), man = JSON.parse(readFileSync(at('manifest.webmanifest'), 'utf8'));
   for (const p in list) if (!existsSync(at(p)) || createHash('sha256').update(readFileSync(at(p))).digest('hex').slice(0, 12) != list[p]) problems.push('offline copy is out of date: ' + p);
-  const js = /for\(const f of \[([^\]]*)\]/.exec(html)[1].match(/[a-z]+/g).map(f => `js/${f}.js`), refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(m => m[1]);
+  const js = /F=\[([^\]]*)\]/.exec(html)[1].match(/[a-z]+/g).map(f => `js/${f}.js`), refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(m => m[1]).filter(r => r[0] != "#");
   for (const p of ['index.html', ...js, ...refs, ...man.icons.map(i => i.src), ...images.map(i => `img/${i}.webp`)]) if (!list[p]) problems.push('missing offline: ' + p);
   if (!existsSync(at('img/share.jpg'))) problems.push('no picture for the shared link'); }
 for (const i of images) if (!existsSync(at(`img/${i}.webp`))) problems.push('missing image: ' + i);

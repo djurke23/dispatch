@@ -355,12 +355,13 @@ const spin=(p,a)=>new Float32Array([cos(a),sin(a),0,0,-sin(a),cos(a),0,0,0,0,1,0
 
 /* ---------- šejderi / shaders ---------- */
 const H='#version 300 es\nprecision highp float;precision highp int;\n';
-const VS=H+`layout(location=0)in vec3 aP;layout(location=1)in vec3 aN;layout(location=2)in vec3 aC;layout(location=3)in float aE;uniform mat4 uVP,uM,uL,uL2;uniform vec4 uMo;out vec3 w,n,c,l,ln;out float e;out vec4 s,s2;
+const VS=H+`layout(location=0)in vec3 aP;layout(location=1)in vec3 aN;layout(location=2)in vec3 aC;layout(location=3)in float aE;uniform mat4 uVP,uM,uL,uL2;uniform vec4 uMo;uniform float uJaw;out vec3 w,n,c,l,ln;out float e;out vec4 s,s2;
 /* izraz lica: uMo = osmeh, tuga, ljutnja, visina usta. Pomera uglove usta, obraze, obrve i kapke vajanih glava */
 vec3 mien(vec3 p){if(uMo.w<=0.||p.z<.04)return p;float a=abs(p.x),d=p.y-uMo.w,J=uMo.x,S=uMo.y,A=uMo.z,z=smoothstep(.07,.13,p.z),
  m=exp(-d*d/.0011)*z*smoothstep(.012,.055,a)*(1.-smoothstep(.075,.13,a)),y=p.y-uMo.w+.138,ck=exp(-((a-.1)*(a-.1)+(y-.235)*(y-.235))/.0019)*z,b=smoothstep(.383,.405,y)*(1.-smoothstep(.43,.5,y))*z,i=1.-smoothstep(.03,.12,a),l=exp(-(y-.366)*(y-.366)/.0002)*z*(1.-smoothstep(.12,.15,a)),lo=exp(-(y-.302)*(y-.302)/.0003)*z*(1.-smoothstep(.12,.15,a));
  p.y+=m*(J*.034-S*.028-A*.022)+ck*(J*.018-S*.004)+b*(J*.02+S*mix(-.014,.034,i)+A*mix(.018,-.034,i))+l*(S*mix(-.011,.002,i)-A*mix(.0,.012,i))+lo*(J*.014+A*.006);
- p.x+=sign(p.x)*(m*(J*.013-S*.004)+ck*J*.004)-sign(p.x)*b*i*A*.006;p.z+=ck*J*.009-m*J*.005+b*i*A*.006;return p;}
+ p.x+=sign(p.x)*(m*(J*.013-S*.004)+ck*J*.004)-sign(p.x)*b*i*A*.006;p.z+=ck*J*.009-m*J*.005+b*i*A*.006;
+ /* vilica: donja usna i brada se spuste kad lik govori */if(uJaw>0.){float q=(1.-smoothstep(-.012,.003,d))*smoothstep(-.17,-.085,d)*smoothstep(.05,.14,p.z)*(1.-smoothstep(.05,.13,a));p.y-=q*uJaw*.03;p.z-=q*uJaw*.006;}return p;}
 void main(){vec4 p=uM*vec4(mien(aP),1.);w=p.xyz;n=mat3(uM)*aN;c=aC;e=aE;l=aP;ln=aN;s=uL*p;s2=uL2*p;gl_Position=uVP*p;}`;
 const FS=H+`precision highp sampler2DShadow;in vec3 w,n,c,l,ln;in float e;in vec4 s,s2;out vec4 o;uniform sampler2DShadow uS,uS2;uniform float uDy;uniform vec2 uDof;uniform sampler2D uLM;uniform vec3 uEye,uMoon,uMC,uSky,uGnd,uFog;uniform float uF0,uT,uPow,uFD,uMist,uWhite;uniform vec4 uD[10];uniform vec3 uDC[10];uniform int uN;uniform float uSh,uSea,uWin,uWet;
 float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
@@ -483,7 +484,7 @@ const beastMesh=k=>BM[k]??=Object.fromEntries(Object.entries(BE[k].parts).map(([
 const FOEM=new Set(['zmaj','kara','rak','sedma','ovan','sat','ala','obrad','voz','kvar']),BC={},BIG5=new Float32Array([5,0,0,0,0,5,0,0,0,0,5,0,0,0,0,1]);
 const foeParts=(k,L)=>{const b=beastMesh(k),o=BC[k];if(o===undefined&&FOEM.has(k)&&room?.foe){BC[k]=0;room.foe(k).then(o=>BC[k]=o,e=>console.warn('model',k,e))}const out=[];for(const[n,m]of L){const c=o&&o[n];if(!c){out.push([b[n].m,b[n].n,m]);continue}const q=mul(m,BIG5);out.push([c.m,c.n,q]);const e=o[n+'_e'];if(e)out.push([e.m,e.n,q])}return out};
 /* mere protivnika za dosije: [poluširina, dno, vrh], iz oblika u BE */const foeAt=k=>CALL[k+'1'].loc,foeSize=k=>{let x=0,a=99,b=-99;const P={};for(const[n,m]of BE[k].pose(1,0,0,foeAt(k))){const d=P[n]??=own(BE[k].parts[n]);for(let i=0;i<d.length;i+=10){const p=[0,1,2].map(j=>m[j]*d[i]+m[4+j]*d[i+1]+m[8+j]*d[i+2]+m[12+j]);x=max(x,abs(p[0]),abs(p[2])*.8);a=min(a,p[1]);b=max(b,p[1])}}return[x,a,b]};
-/* izraz lica putuje uz matricu glave (room.js, mo) */const MO0=[0,0,0,0],moodTo=(U,m)=>{if(m.mo||U.mo)gl.uniform4fv(U('uMo'),m.mo||MO0);U.mo=!!m.mo};
+/* izraz lica putuje uz matricu glave (room.js, mo) */const MO0=[0,0,0,0],moodTo=(U,m)=>{if(m.mo||U.mo)gl.uniform4fv(U('uMo'),m.mo||MO0);U.mo=!!m.mo;const j=m.jaw||0;if(j!=(U.jaw||0)){gl.uniform1f(U('uJaw'),j);U.jaw=j}};
 /* svetlosni snop svetionika */
 function beam(p){const c=[1,.86,.5];px(p,c,0,5);px(p,c,0,2.2);for(const o of[0,Math.PI]){const a=(calm3?.6:T*.55)+o,d=[cos(a),sin(a)],q=(k,y)=>[p[0]+d[0]*26-d[1]*k,p[1]+y,p[2]+d[1]*26+d[0]*k];ft([p,c,.42],[q(-3.4,-2),c,0],[q(3.4,-2),c,0]);ft([p,c,.42],[q(0,-4.6),c,0],[q(0,1.4),c,0])}}
 let calm3=false;
@@ -564,7 +565,7 @@ function frame(dt,s){if(!ok||lost)return;/* na dobar udarac slika na trenutak st
  if(s.wx=='bura'&&!calm){const r=min(60,cam.d);for(let i=0;i<54;i++){const v=.5+(i%7)*.09,u=(T*v+i*.618)%1,x=c.x+((i*37%54)/54-.5)*r*1.8-u*r*.35,y=max(sea,0)+1+(i*13%17)*.5+sin(u*7+i)*.4,z=c.z+(u-.6)*r*1.7,a=.2*sin(u*Math.PI),q=[.8,.88,1],l=2.2+(i%5)*.7;ft([[x,y,z],q,0],[[x-l*.35-.05,y+.05,z+l],q,a],[[x-l*.35+.05,y-.05,z+l],q,a])}}
  for(let i=bursts.length;i--;){const b=bursts[i];b.t+=dt;if(b.t>b.l){bursts.splice(i,1);continue}b.v[1]-=dt*b.g;for(let a=0;a<3;a++)b.p[a]+=b.v[a]*dt;const f=1-b.t/b.l;px(b.p,b.c.map(v=>v*f*1.5),0,b.s*(.5+f))}
  /* put kroz sve smene: tačkice od mesta do mesta */
- if(s.road)s.road.keys.forEach((k,i,a)=>{if(!i)return;const[x0,y0]=LOC[a[i-1]],[x1,y1]=LOC[k],n=Math.round(hypot(x1-x0,y1-y0)/9),on=i<=s.road.done;for(let j=1;j<n;j++){const u=j/n,x=mix(x0,x1,u),y=mix(y0,y1,u)+14,X=(x-500)/10,Z=(y-320)/10,q=on?.65+.5*sin(T*3-j*.5-i*3):.3;px([X,max(flr(X,Z),0)+1.4+sin(u*Math.PI)*1.6,Z],on?[1.5*q,.9*q,.3*q]:[.5*q,.65*q,1.1*q],0,(on?2.1:1.7)*c.d/90)}});
+ if(s.road)s.road.keys.forEach((k,i,a)=>{if(!i)return;const[x0,y0]=LOC[a[i-1]],[x1,y1]=LOC[k],n=Math.round(hypot(x1-x0,y1-y0)/9),on=i<=s.road.done;for(let j=1;j<n;j++){const u=j/n,x=mix(x0,x1,u),y=mix(y0,y1,u)+14,X=(x-500)/10,Z=(y-320)/10,q=on?.3+.2*sin(T*3-j*.5-i*3):.2;px([X,max(flr(X,Z),0)+1.4+sin(u*Math.PI)*1.6,Z],on?[1.5*q,.9*q,.3*q]:[.5*q,.65*q,1.1*q],0,(on?2.1:1.7)*c.d/90)}});
  sprites(VP,cv.height/2/t);if(s.desk||s.stage)gl.disable(gl.SCISSOR_TEST);
  if(s.desk||s.stage||s.stall||s.gad||s.dio||s.foes){pt.length=fx.length=0;if(s.foes)foes.frame(dt,{...s.foes,calm},w,h,cv);else if(s.dio)dio.frame(dt,{...s.dio,calm},w,h,cv);else if(s.gad)api.cells=gadget.frame(dt,{...s.gad,mx,my,calm},w,h,cv);else if(s.stall)api.cells=stall.frame(dt,{...s.stall,mx,calm},w,h,cv);else if(s.desk)api.cells=desk.frame(dt,{...s.desk,calm},w,h,cv);else desk.stage(dt,{...s.stage,calm},w,h,cv)}
  post.end({glow:s.desk?.13:s.stage?.07:s.foes?.2:s.stall||s.dio?.12:s.gad?.3:dof?.24:.36,hi:s.desk||s.stage||s.stall||s.gad||s.dio||s.foes?0:(dof?.7:.4)*(1-wx.white*.85),blur:dof,vig:s.desk?.12:s.film?.42:.3,grade:1,ao:fine<2?1:0})}

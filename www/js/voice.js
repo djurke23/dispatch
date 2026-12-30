@@ -48,8 +48,12 @@ function syl(C,id,ch,t,up=0,loud=1,long=1){const a=VOICE[id],[f1,f2]=VOW[ch]||VO
  for(const o of on){o.start(t);o.stop(t+d+.02)}return d}
 const canTalk=id=>VOICE[id]&&S.vv>0&&AC?.state=='running';
 /* dok se tekst ispisuje: svaki samoglasnik je mogući slog, a pitanje i uzvik dižu ton na kraju */
-function babble(id,s,from,to){if(!canTalk(id))return;const a=VOICE[id],now=AC.currentTime;for(let i=from;i<to;i++){const c=s[i]?.toLowerCase();if(!VOW[c]||c=='r'&&/[aeiou]/i.test((s[i-1]||'')+(s[i+1]||'')))continue;if(now<vAt)return;
-  const e=/[.!?]/.exec(s.slice(i)),m=e?.index<9?e[0]:'';try{syl(AC,id,c,now+.01,m=='?'?5-e.index*.4:m=='!'?2:m?-1.5:0,m=='!'?1.3:1)}catch(x){}vAt=now+a.gap*(.85+Math.random()*.3);return}}
+/* usta prate glas: svaki samoglasnik ih otvori drugačije. Rade i kad su glasovi isključeni, samo po satu umesto po zvuku.
+   lipNow(id) vraća 0 do 1, a koristi ga room.js preko room.lips */
+const LIPA={a:1,e:.74,o:.86,i:.44,u:.5,r:.32,y:.42};let lipId='',lipV=0,lipT=0,lipD=1,lipAt=0;
+const lipNow=id=>{const u=(performance.now()-lipT)/lipD;return id!=lipId||u<0||u>=1?0:lipV*Math.sin(Math.PI*u**.75)};
+function babble(id,s,from,to){const a=VOICE[id];if(!a)return;const on=canTalk(id),now=on?AC.currentTime:performance.now()/1000;for(let i=from;i<to;i++){const c=s[i]?.toLowerCase();if(!VOW[c]||c=='r'&&/[aeiou]/i.test((s[i-1]||'')+(s[i+1]||'')))continue;if(now<(on?vAt:lipAt))return;
+  const e=/[.!?]/.exec(s.slice(i)),m=e?.index<9?e[0]:'';if(on)try{syl(AC,id,c,now+.01,m=='?'?5-e.index*.4:m=='!'?2:m?-1.5:0,m=='!'?1.3:1)}catch(x){}lipId=id;lipV=LIPA[c]||.5;lipT=performance.now();lipD=a.len*1350;const nx=now+a.gap*(.85+Math.random()*.3);if(on)vAt=nx;else lipAt=nx;return}}
 /* kratko javljanje kad nekoga izabereš, i glasnije kad upali moć */
 function hey(id,n=2,loud=.9){if(!canTalk(id))return;const a=VOICE[id],w=(NPC[id]||HERO[id].n)[S.lang=='en'?1:0].toLowerCase().match(/[aeiou]/g)||['a'];let t=AC.currentTime+.01;try{for(let i=0;i<n;i++){syl(AC,id,w[i%w.length],t,i==n-1?2:0,loud);t+=a.gap*1.05}}catch(e){}vAt=t+.05}
 function shout(id){if(!canTalk(id))return;if(id!='drekavka')return hey(id,3,1.5);
