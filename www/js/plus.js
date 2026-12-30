@@ -37,7 +37,7 @@ const newIn=()=>Object.keys(OPENS).find(k=>opened(k)&&!S.int.includes(k))||'';
 /* samo prva sledeća zaključana stvar stoji na stolu, pod krpom */
 const nextIn=()=>ONDESK.find(k=>!opened(k))||'';
 const introDone=k=>{if(k&&!S.int.includes(k)){S.int.push(k);save()}};
-const introHTML=()=>{const k=newIn();return k?`<div class="nju" role="status">${photo('radoje','','talk')}<div><b>${tr(OPENN[k])}</b><p>${tr(INTRO[k])}</p></div><button class="btn go" data-a="introk">${_('Jasno','Got it')}</button></div>`:''};
+const introHTML=()=>{const k=desky()?'':newIn();/* sa stolom to radi vodic.js */return k?`<div class="nju" role="status">${photo('radoje','','talk')}<div><b>${tr(OPENN[k])}</b><p>${tr(INTRO[k])}</p></div><button class="btn go" data-a="introk">${_('Jasno','Got it')}</button></div>`:''};
 /* šta je ispod krpe */
 const covHTML=()=>vn('radoje',_(`Ispod krpe je „${tr(OPENN[V.k])}“. Skidam je čim preživiš ${OPENS[V.k]+1}. smenu.`,`Under the cloth is “${tr(OPENN[V.k])}”. It comes off once you survive shift ${OPENS[V.k]+1}.`),B('back','Dobro','All right','go'),'','row');
 const OPENN={shifts:['Sve smene','All shifts'],team:['Tim','Team'],base:['Baza','Base'],album:['Album','Album'],shop:['Svrakina trafika','The Magpie’s Kiosk'],daily:['Dnevna smena','Daily Shift'],endless:['Beskrajna noć','Endless Night'],out:['Izlasci sa timom','Outings with the team'],inv:['Istraga','Investigation'],cri:['Krizna noć','Crisis Night'],week:['Nedeljni izazov','Weekly Challenge'],own:['Napravi svoju noć','Build Your Own Night'],base2:['Još četiri prostorije u bazi','Four more rooms at the base']};

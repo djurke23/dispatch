@@ -121,7 +121,7 @@ function paint(list,floorN,cv,VP,eye,sh,lights,t,moon,amb,fog){
 const proj=(L,as,ox,oy)=>{const n=.5,f=160;K.post.eye=[n,f,TN*as,TN,ox,oy];return mul(new Float32Array([1/(TN*as),0,0,0,0,1/TN,0,0,-ox,-oy,-(f+n)/(f-n),-1,0,0,-2*f*n/(f-n),0]),L.m)};
 /* s: items [vrsta...] (prvi je telefon), hot, top, calm. Vraća ćelije u pikselima. */
 let dropK='',dT0=9;const fall=x=>x<.5?3.4*(1-(x/.5)**2):x<.86?.34*(1-((x-.68)/.18)**2):x<1.06?.09*(1-((x-.96)/.1)**2):0;/* nova stvar padne na sto i odskoči */
-function frame(dt,s,w,h,cv){T+=dt;if((s.drop||'')!=dropK){dropK=s.drop||'';dT0=-.35}else dT0+=dt;if(s.calm)dT0=9;const t=s.calm?1:T,D=20,c={x:0,y:0,z:0,d:D,p:w<h?.86:.8,a:0},eye=eyeOf(c),L=look(eye,[0,0,0]),as=w/h,upx=D*2*TN/h,VP=proj(L,as,0,0);
+function frame(dt,s,w,h,cv){T+=dt;if((s.drop||'')!=dropK){dropK=s.drop||'';dT0=-.35}else dT0+=dt;if(s.calm)dT0=9;const t=s.calm?1:T,D=20,c={x:0,y:0,z:0,d:D,p:w<h?.86:.8,a:0},eye=eyeOf(c),L=look(eye,[0,0,0]),as=w/h,upx=D*2*TN/h,VP=proj(L,as,0,-(s.slide||0)/h*2);/* slide: koliko je sto spušten */
  const ray=(X,Y)=>{const a=(X/w*2-1)*TN*as,b=(1-Y/h*2)*TN,d=[0,1,2].map(i=>L.f[i]+L.r[i]*a+L.u[i]*b),k=-eye[1]/d[1];return[eye[0]+d[0]*k,0,eye[2]+d[2]*k,k/D]};
  cells=grid(s.items.length-1,w,h,s.top);const zb=ray(w/2,s.top-h*.012)[2],list=[[part('desk'),model([0,0,zb],0)]],solo=[];panes=[];
  cells.forEach(([X,Y,cw,ch],i)=>{const k=s.items[i],hot=s.hot==k?1:0;up[k]=mix(up[k]||0,hot,1-Math.exp(-dt*14));const g=up[k],side=min(cw*.98,ch*(i?.76:.8)),p=ray(X,Y+ch*(i?{glass:.1,radio:.06,album:.06,cal:.06,ship:.04}[k]||.02:.04)),S=side*upx*p[3]*({team:.68,glass:.74,map:.62,house:.68,radio:.68}[k]||.72),B=model([p[0],g*.12*S,p[2]],-p[0]*.05,S*(1+g*.06));const dy=s.drop==k?fall(dT0):0;if(dy)B[13]+=dy*S;DRAW[k](t+i*1.3,g,(q,m)=>solo.push([part(q),mul(B,m)]),solo,B);if(i==0){const r=sin(t*1.35)>.4;if(r&&!s.calm)for(let j=0;j<2;j++){const u=(t*1.6+j*.5)%1;K.ring(p[0],.03,p[2],S*(.7+u*.5),.12*S,[1,.45,.2],.35*(1-u))}}});
@@ -131,7 +131,7 @@ function frame(dt,s,w,h,cv){T+=dt;if((s.drop||'')!=dropK){dropK=s.drop||'';dT0=-
  const cx=ray(w/2,s.top+(h-s.top)*.45),lamp=[pl[0]-1.1,2.6,pl[2]+.9];
  paint(list,0,cv,VP,eye,sh,[[lamp,[1,.74,.4],2.6,.05],[[cx[0]-1.5,4.5,cx[2]],[1,.7,.42],1.5,.045],[[cx[0],3.6,cx[2]+3.5],[1,.78,.55],1,.05]],t,[.5,.42,.4],[.2,.19,.26]);
  glaze(panes,VP,eye);px([lamp[0]+.1,1.55*q*.95,lamp[2]-.6],[.7,.45,.18],0,3.4);if(!s.calm&&(!tall||h>760))for(let i=0;i<4;i++){const u=(t*.25+i/4)%1,a=.13*sin(u*PI);px([pm[0]+.35+sin(t+i*2)*.06,.5+u*.9,pm[2]+.2],[a,a,a],a*.5,.3+u*.6)}
- flush(VP,cv.height/2/TN);return cells}
+ flush(VP,cv.height/2/TN);return s.slide?cells.map(c=>[c[0],c[1]+s.slide,c[2],c[3]]):cells}
 /* postolje: s.id lik, rect gde treba da stane */
 /* dokle odozgo viri grad iznad kulisa, u tačkama ekrana; ispod toga ga zid potpuno zaklanja, pa world.js taj deo ne crta. 0 znači da se crta ceo. */
 let hideY=0;function wallTop(VP,w,h){let a=null,b=null,px=null;for(let i=0;i<=30;i++){const t=-.12+(PI+.24)*i/30,x=cos(t)*2.35,y=3.1*(.74+.26*sin(max(0,min(PI,t))))-.12,z=-(sin(t)*1.76+.2),q=k=>VP[k]*x+VP[4+k]*y+VP[8+k]*z+VP[12+k],o=q(3),p=[(q(0)/o*.5+.5)*w,(.5-q(1)/o*.5)*h];

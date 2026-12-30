@@ -4,10 +4,10 @@ const TOUCH=(()=>{
  const $1=q=>document.querySelector(q),P=new Map();let map0=null,hold=0,hold0=null,drag=null,lastTap=0,tapAt=[0,0],glide=null;
  /* dodir posle prevlačenja ne sme ništa da pritisne */
  const eat=()=>{const f=e=>{e.stopPropagation();e.preventDefault()};addEventListener('click',f,true);setTimeout(()=>removeEventListener('click',f,true),80)};
- const free=()=>!V.t&&G&&!G.over&&W3?.ok&&!guide()?.stop;
+ const free=()=>panoOpen()?W3?.ok:!V.t&&G&&!G.over&&W3?.ok&&!guide()?.stop;
 
  /* ---- grad ---- */
- const onMap=t=>!t.closest('#roster,#calls,#log,#tut,#ctl,#ov,#home');
+ const onMap=t=>panoOpen()?!t.closest('button')&&!panoD:!t.closest('#roster,#calls,#log,#tut,#ctl,#ov,#home');
  const mid=()=>{const a=[...P.values()];return[a.reduce((s,p)=>s+p.x,0)/a.length,a.reduce((s,p)=>s+p.y,0)/a.length,a.length>1?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0]};
  function mapDown(e){glide=null;P.set(e.pointerId,{x:e.clientX,y:e.clientY});const m=mid();map0={x:m[0],y:m[1],d:m[2],two:P.size>1,far:map0?.far||0,vx:0,vy:0,at:performance.now()};W3.view.hold(1)}
  function mapMove(e){const p=P.get(e.pointerId);if(!p||!map0)return;p.x=e.clientX;p.y=e.clientY;const[x,y,d]=mid(),dx=x-map0.x,dy=y-map0.y,n=performance.now(),q=Math.max(12,n-map0.at);

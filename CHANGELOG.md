@@ -2,6 +2,14 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.90.0: Zvono, grad iza stola i vođenje
+- Nova mini-igra za Suvi Zaton: ronilačko zvono. Drži prst tamo gde zvono treba da ide, pokupi do tri stvari sa stena i sa dna i izvuci ih pre nego što nestane vazduha. Meduze odnose vazduh, a Barba Dubina ga donosi više. Do nje vode tri poziva, a ima je i u vežbi.
+- Iza početnog stola sada stoji grad u kom si stao sa pričom. Prevuci sto nadole i grad se vidi preko celog ekrana: možeš da ga pomeraš, uvećaš i da strelicama pređeš u drugi otključan svet.
+- Kad se posle smene nešto otključa, dugme „Vidi šta je novo“ vodi pravo tamo: ekran se zatamni, a nova stvar na stolu zasija.
+- Prvi ulazak u Tim, trafiku, bazu, smene, album, istragu, posebne noći i karticu dolazaka dobija kratak obilazak koji pokaže šta je gde. Može da se preskoči, a ponovo se uključuje u „Kako se igra“.
+- Kartica dolazaka: umesto crnog kruga, otkucan dan dobija crveni pečat.
+- Novo dostignuće: Suv kao barut.
+
 ## 0.89.0: Pravo staklo i brži grad
 - Nedeljni izazov: peščanik ima pravo, oblo staklo sa odsjajem, a pesak prati njegov oblik. Isto staklo ima i mali peščanik na početnom stolu.
 - Radoje sada objasni i ono što je do sada preskakao, čim se prvi put pojavi: karticu ishoda, zadatke za noć, vreme, eho, plimu, nagnuto nebo, Vuleta kao zver i prevlačenje lika na poziv.
