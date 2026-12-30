@@ -2,6 +2,10 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.88.0: Osma, Dubina i Svraka
+- Teta Osma i Barba Dubina imaju svoje lice za radost, tugu i ljutnju: posle uspeha, posle promašaja, u razgovorima i u foto-režimu. Imaju i svoju sliku za moć na delu.
+- Svraka u trafici reaguje: priča dok nudi robu, raduje se kad nešto kupiš, a namršti se kad ti fali novčića. Njen portret je veći.
+
 ## 0.87.0: Šta je novo
 - Podešavanja, stanica Ostalo: „Šta je novo“. Sveska sa svim verzijama, od prve do današnje, na oba jezika. Lista se prstom, a jezičci vode pravo na starije verzije.
 - Kad stigne nova verzija, crveni broj na radiju u glavnom meniju javlja da ima nečeg novog.
