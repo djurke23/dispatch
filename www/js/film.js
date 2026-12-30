@@ -85,7 +85,7 @@ const FILM={
   {d:4.4,at:'jezero',c:[-.5,.14,11,2],c1:[-.1,.17,8.5,2.2],x:['Led na jezeru je pukao uz jedan dug, zadovoljan uzdah.','The ice on the lake cracked with one long, contented sigh.'],snd:'wind'},
   {d:4,at:'@zicara',c:[.5,.18,5,1.4],c1:[.1,.15,4,1.4],crew:'wave',x:['Mahali su joj svi. Neki obema rukama.','Everyone waved to her. Some with both hands.'],snd:'win'}]},
  k_vrata:{n:['Čovek sa kašikom','The Man with the Spoon'],town:3,foe:'kuca',tod:.5,s:[
-  {d:4.4,at:'okno',b:1,c:[.08,.1,11,3.4],c1:[.24,.12,9.8,3.6],men:[['radoje','raise',2.2,5.2]],w:'radoje',x:['Dobro veče. Izvini što kasnim. Preselili smo se.','Good evening. Sorry I’m late. We moved house.'],snd:'bell'},
+  {d:4.4,at:'okno',b:1,c:[.08,.1,11,3.4],c1:[.24,.12,9.8,3.6],men:[['radoje','raise',2.2,5.2]],w:'radoje',x:['Dobro veče. Izvini što kasnim. Preselili smo se.','Good evening. Sorry I’m late. We moved house.'],snd:'knock'},
   {d:4.2,at:'@okno',c:[.45,.16,3.4,1.3],c1:[.12,.14,2.7,1.3],men:[['radoje','cheer',0,.6],['luca','look',-1.3,.2],['rovko','wave',1.3,.3]],x:['Kucali su do jutra. Niko nije tražio da prestanu.','They knocked until morning. Nobody asked them to stop.'],snd:'win'}]},
  k_linija:{n:['Lokal broj tri','Extension Three'],town:3,foe:'kuca',tod:.5,s:[
   {d:4.4,at:'okno',b:1,c:[.5,.12,12,3.9],c1:[.2,.14,11,4],x:['Slušalica velika kao kazan. Prvi put u životu ne mora da se saginje.','A receiver the size of a cauldron. For the first time in his life he doesn’t have to stoop.'],snd:'bell'},
@@ -128,10 +128,10 @@ const newFilm=k=>filmOn()&&FILM[k]&&!S.film[k]&&(!FILM[k].if||FILM[k].if());
 /* then(ok) se zove na kraju; ok je true ako je brz pritisak uspeo, null ako ga nije bilo */
 function playFilm(k,then,x={}){if(!x.again&&!newFilm(k))return then(null);S.film[k]=1;save();show({t:'film',k,i:0,u:0,ok:null,then,wx:FILM[k].wx||'',...x});shotIn()}
 const shotOf=()=>FILM[V.k].s[V.i],shotTx=()=>{const s=shotOf();return V.ok?s.ok||s.x:s.no||s.x};
-const SND={wind:()=>sfx('wind',.45,0,1.1),boom:()=>{sfx('thunder',.7);sfx('thud',.6);buzz('shock')},hit:()=>[147,196,294,392].forEach((f,n)=>beep(f,.7,n*.05)),bell:()=>{beep(330,1.8);beep(494,1.4,.02);beep(330,1.8,1.1)},owl:()=>{beep(392,.28);beep(349,.5,.4)},tick:()=>[0,.25,.5,.75,1].forEach((t,n)=>beep(700+n*40,.05,t)),howl:()=>howlNow(),ring:()=>{ring();buzz('ring')},win:()=>[392,494,587,784].forEach((f,n)=>beep(f,.3,n*.1))};
+const SND={knock:()=>kucni(.6),wind:()=>sfx('wind',.45,0,1.1),boom:()=>{sfx('thunder',.7);sfx('thud',.6);buzz('shock')},hit:()=>[147,196,294,392].forEach((f,n)=>beep(f,.7,n*.05)),bell:()=>{beep(330,1.8);beep(494,1.4,.02);beep(330,1.8,1.1)},owl:()=>{beep(392,.28);beep(349,.5,.4)},tick:()=>[0,.25,.5,.75,1].forEach((t,n)=>beep(700+n*40,.05,t)),howl:()=>howlNow(),ring:()=>{ring();buzz('ring')},win:()=>[392,494,587,784].forEach((f,n)=>beep(f,.3,n*.1))};
 /* tiha podloga ispod kadra */
 function pad(){if(!AC||S.nomusic)return;const r=[73.4,82.4,65.4,87.3][V.i%4]*(FILM[V.k].tod>.9?1.5:1),t=AC.currentTime+.02;try{[1,1.5,2,2.4].forEach((q,i)=>note(r*q,3.6,t+i*.09,.05-i*.008,'triangle'))}catch(e){}}
-function shotIn(){const s=shotOf();V.cut=1;V.u=0;V.q=s.q?{t:0,r:null}:null;pad();SND[s.snd]?.();if(s.sh&&!calm)W3.shake(s.sh);if(s.a)W3.beast?.(s.a=='hit'?'hit':'atk',1);if(s.fl)buzz('tap')}
+function shotIn(){const s=shotOf();V.cut=1;V.u=0;V.q=s.q?{t:0,r:null}:null;pad();{const f=FILM[V.k].foe,big=f&&s.b&&s.snd=='boom';f=='kuca'&&big&&!s.a?kucni(.8):SND[s.snd]?.();if(big||f&&s.a)cry(f,s.a=='hit'?.3:.45,f=='kuca'&&big&&!s.a?1.5:.35)}if(s.sh&&!calm)W3.shake(s.sh);if(s.a)W3.beast?.(s.a=='hit'?'hit':'atk',1);if(s.fl)buzz('tap')}
 function shotNext(){if(V.t!='film')return;if(V.q&&V.q.r==null)return;if(V.i+1>=FILM[V.k].s.length)return filmEnd();V.i++;show();shotIn()}
 function filmEnd(){if(V.t!='film')return;typeEnd();const f=V.then,ok=V.ok;V={t:''};f(ok)}
 /* krug se skuplja; dobro je kad se poklopi sa dugmetom. Bez vremenskog ograničenja svaki pritisak uspeva. */

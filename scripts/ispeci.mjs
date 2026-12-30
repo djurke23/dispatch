@@ -1,6 +1,7 @@
 // Peče vajane likove u www/models/<id>.bin: igra ih samo učita. Pokreće se posle izmena u vajar.js ili glina.js: npm run likovi
 // Bakes the sculpted figures into www/models/<id>.bin; the game only loads them.
 // Oblik: u32 dužina zaglavlja, JSON {k, w, ..., p:{deo:[prvi, tačaka, uglova]}}, pa tačke po 16 bajtova (i16 x y z slobodno, i8 normala, i8 slobodno, u8 boja, u8 vrsta), pa u32 uglovi.
+import { tidy } from './spakuj.mjs';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import vm from 'node:vm';
@@ -44,10 +45,11 @@ for (const [end, opt, keep] of SIZE) { const makes = lib(opt); for (const id of 
     }
     for (const n of J) ib.push(first + n); head.p[k] = [start, ib.length - start];
   }
-  head.nv = nv; head.ni = ib.length; let js = JSON.stringify(head); while ((js.length + 4) % 4) js += ' ';
+  const [z, jb] = tidy(Buffer.concat(vb), ib, head.p, id[1] == '_'); nv = z.length / 16;
+  head.nv = nv; head.ni = jb.length; let js = JSON.stringify(head); while ((js.length + 4) % 4) js += ' ';
   const l = Buffer.alloc(4); l.writeUInt32LE(js.length);
-  /* razlike umesto brojeva: bolje se sabijaju */ const z = Buffer.concat(vb), q = Buffer.alloc(z.length); for (let c = 0; c < 16; c++) for (let i = 0; i < nv; i++) q[c * nv + i] = z[i * 16 + c] - (i ? z[i * 16 - 16 + c] : 0) & 255;
-  const di = Buffer.alloc(ib.length * 4); for (let i = 0; i < ib.length; i++) di.writeInt32LE(ib[i] - (i ? ib[i - 1] : 0), i * 4);
+  /* razlike umesto brojeva: bolje se sabijaju */ const q = Buffer.alloc(z.length); for (let c = 0; c < 16; c++) for (let i = 0; i < nv; i++) q[c * nv + i] = z[i * 16 + c] - (i ? z[i * 16 - 16 + c] : 0) & 255;
+  const di = Buffer.alloc(jb.length * 4); for (let i = 0; i < jb.length; i++) di.writeInt32LE(jb[i] - (i ? jb[i - 1] : 0), i * 4);
   const g = gzipSync(Buffer.concat([l, Buffer.from(js), q, di]), { level: 9 }); writeFileSync(new URL(id + end + '.bin', out), g);
   console.log(id + end, raw, '->', ib.length / 3, 'triangles', nv, 'points', (g.length / 1024 | 0) + ' KB');
 } }

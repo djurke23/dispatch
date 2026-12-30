@@ -127,7 +127,7 @@ function waveQ(){const w=G.wave,gap=Math.max(4.5,10.5-w*.8),n=Math.min(16,6+w);l
  if(w>2)tieClash(.45);G.t=0;G.jams=G.forks=0;G.ch={};G.hm={};G.trn=0;if(w>1)G.rash=1e9;G.dur=n*gap+14;G.evt=w>1?G.dur*(.2+Math.random()*.5):0;if(w>1)mission();if(w>1)G.rash=G.dur*(.3+Math.random()*.5);G.wx=w>1&&Math.random()<.6?pickR(far()>=10?['magla','sneg','struja','eho']:['magla','sneg','struja']):'';G.off=w>2?G.dur*(.3+Math.random()*.3):0}
 function spawn(q){const k=q.k,C=CALL[k];if(G.calls.some(c=>CALL[c.k].loc==C.loc)||!pairFree(q))return false;
  const w=(q.rush?1.3:1)*(own(k)?60:C.n>2?34:G.mode==3?25:28)*G.mods.wait*memWait(C.loc)*(G.mode==1?Math.max(.6,1-G.wave*.04):1);
- G.calls.push({id:G.n++,k,echo:q.echo,due:q.due,jam:q.jam,vs:q.vs,rush:q.rush,s:'wait',t:w,T:w,team:[],roll:q.roll,tel:q.rush?null:telFor(k,q),mini:q.mini??(!C.ch&&(G.mode||G.lvl>0)&&Math.random()<.3)});clueFor(G.calls.at(-1));{const c=G.calls.at(-1),o=mate(c);if(o)c.t=c.T=o.t=o.T=Math.max(c.t,o.t)}if(V.t==''&&(!G.cu||S.film[foeOf(k)])&&(PIC(k)&&(k.endsWith('1')||PIC(k)=='rak')||k=='kvar1')){const id=G.n-1;playFilm(foeOf(k),ok=>{if(ok){hold(8);toast(_('Ljudi su sklonjeni: pozivi čekaju duže','People are safe: the calls will wait longer'))}show({t:'boss',id})})}ring();buzz('ring');return true}
+ G.calls.push({id:G.n++,k,echo:q.echo,due:q.due,jam:q.jam,vs:q.vs,rush:q.rush,s:'wait',t:w,T:w,team:[],roll:q.roll,tel:q.rush?null:telFor(k,q),mini:q.mini??(!C.ch&&(G.mode||G.lvl>0)&&Math.random()<.3)});clueFor(G.calls.at(-1));{const c=G.calls.at(-1),o=mate(c);if(o)c.t=c.T=o.t=o.T=Math.max(c.t,o.t)}if(V.t==''&&(!G.cu||S.film[foeOf(k)])&&(PIC(k)&&(k.endsWith('1')||PIC(k)=='rak')||k=='kvar1')){const id=G.n-1;playFilm(foeOf(k),ok=>{if(ok){hold(8);toast(_('Ljudi su sklonjeni: pozivi čekaju duže','People are safe: the calls will wait longer'))}show({t:'boss',id})})}/* Kucalo ne zove, on pokuca */foeOf(k)=='kuca'?kucni(.6):ring();buzz('ring');return true}
 function hero(i,s,T){Object.assign(G.h[i],{s,t:T,T})}
 function mood(i,d){const h=G.h[i];h.mood=clamp(h.mood+(i=='todorac'&&d<0&&!up(i)?d*1.5:d),0,100);if(h.mood<18)h.no=1;else if(h.mood>42)h.no=0}
 const restT=(i,x=1)=>11*x*G.mods.rest*(G.h[i].daze?1.5:1)*(G.h[i].tea?.7:1)*(item(i)=='termos'?.7:1)*(i=='osma'?up(i)?.3:.5:1)*(i=='soljana'&&G.h[i].wet&&!up(i)?2:1);
@@ -209,7 +209,7 @@ function finish(win){G.over=1;/* iscrpljen tim to pamti */if(!G.mode)for(const i
  else if(G.mode==2){if(win)G.score+=G.trust*50;G.rec=!(S.daily.d==G.day)||G.score>S.daily.s;if(G.rec)S.daily={d:G.day,s:G.score,ok:G.ok,bad:G.bad};S.dailies++}
  else if(G.mode==3){if(win){st=G.city>=70?3:G.city>=40?2:1;G.score+=Math.round(G.city)*10;G.coins+=25*Math.max(0,st-S.cri[G.lvl]);G.rec=st>S.cri[G.lvl];S.cri[G.lvl]=Math.max(S.cri[G.lvl],st)}}
  else if(!win)S.flop={l:G.lvl,n:S.flop.l==G.lvl?S.flop.n+1:1};else{G.first=!S.stars[G.lvl];S.flop={l:-1,n:0};st=p>=.85&&G.trust>=Math.min(4,ngCap())?3:p>=.6?2:1;G.coins+=20*Math.max(0,st-S.stars[G.lvl]);S.stars[G.lvl]=Math.max(S.stars[G.lvl],st);if(G.lvl<SEA)S.lv=Math.max(S.lv,Math.min(LAST,G.lvl+1));if(G.lvl==9&&S.kv){S.kv=0;S.loy=60}}
- S.mob=Math.max(S.mob||0,G.moB||0);goalTick(1,win||G.mode==1);const ngp=G.mode?0:ngPay()/100;G.coins=Math.round(G.coins*(1+ngp)*(G.mods.pay||1));if(win&&G.mode!=2)meUp(Math.round(5*(1+ngp)));if(G.mode!=2){S.night=[];newNight(win)}S.coins+=G.coins;achieve();S.issue++;if(win){dueSave();sagaEnd();if(!G.mode)S.nx=G.nx||[]}if(G.mode!=2)noteLeave();S.chat.who=[];G.paper=makePaper(win);reelGo(win,st,()=>{show({t:'news',win,st});if(win)buzz('shock');win?[523,659,784].forEach((f,i)=>beep(f,.2,i*.13)):beep(150,.6)});save()}
+ S.mob=Math.max(S.mob||0,G.moB||0);goalTick(1,win||G.mode==1);const ngp=G.mode?0:ngPay()/100;G.coins=Math.round(G.coins*(1+ngp)*(G.mods.pay||1));if(win&&G.mode!=2)meUp(Math.round(5*(1+ngp)));if(G.mode!=2){S.night=[];newNight(win)}S.coins+=G.coins;achieve();S.issue++;if(win){dueSave();sagaEnd();if(!G.mode)S.nx=G.nx||[]}if(G.mode!=2)noteLeave();S.chat.who=[];G.paper=makePaper(win);reelGo(win,st,()=>{show({t:'news',win,st});if(win)buzz('shock');win?sfx('fanf',.42):sfx('flop',.45)});save()}
 /* dostignuća: beleže se čim se ispune, natpis čeka da se ishod vidi, a nagradu igrač kupi u albumu */
 let popQ=[],popT=0;
 function achieve(){if(real)return[];const n=ACH.filter(a=>!S.ach.includes(a[0])&&a[4](S)>=a[3]).map(a=>a[0]);S.ach.push(...n);popQ.push(...n);if(G)(G.ach??=[]).push(...n);return n}
@@ -504,7 +504,7 @@ const grade=(x,c,w)=>{const d=Math.abs(x-c);return d<w*.15?2:d<w/2?1:0};
 const duelCall=()=>G.calls.find(c=>c.id==V.id);
 function aim(i){const c=duelCall();if(!c||V.st!='pick'||!c.team.includes(i))return;const w=zone(skill(c,i,V.mv[V.r][0]));aimAt(i,w,FOE[foeOf(c.k)].trick,+c.k.slice(-1));beep(620,.06);show()}
 function aimAt(i,w,trick,part){let c,f=null;if(trick=='fake'){w=Math.min(w,.4);c=w/2+.02+Math.random()*(.46-w);f=c+.5;if(Math.random()<.5)[c,f]=[f,c]}else{if(trick=='hop')w=Math.min(w,.42);c=w/2+.06+Math.random()*(.88-w)}
- Object.assign(V,{st:'aim',who:i,w,w0:w,c,c0:c,f,x:0,tt:0,el:0,dir:1,flip:.7+Math.random(),hop:1.3,left:7,trick,pw:[0,.7,1,1.3][part]*(calm?.6:1)})}
+ Object.assign(V,{st:'aim',who:i,w,w0:w,c,c0:c,f,x:0,tt:0,el:0,kn:-1,dir:1,flip:.7+Math.random(),hop:1.3,left:7,trick,pw:[0,.7,1,1.3][part]*(calm?.6:1)})}
 function trickTick(dt){const e=V.el+=dt,p=V.pw;let v=1,dim=1;
  if(V.trick=='burn')V.w=V.w0*Math.max(.45,1-.13*p*e);
  else if(V.trick=='wind')V.c=clamp(V.c0+Math.sin(e*1.5)*.15*p,V.w/2,1-V.w/2);
@@ -516,13 +516,13 @@ function trickTick(dt){const e=V.el+=dt,p=V.pw;let v=1,dim=1;
  /* nebo vuče na svoju stranu: jedan smer je brz, drugi spor, pa se smene */
  else if(V.trick=='sway')v=1+Math.sin(e*1.1)*V.dir*.55*p;
  /* tri udarca: kazaljka se tri puta ukoči, a posle svakog se trgne */
- else if(V.trick=='knock'){const q=e%2.7;v=q<1.14?(q%.38<.15+.05*p?.1:1.45+.25*p):1+.12*p}
+ else if(V.trick=='knock'){const q=e%2.7;v=q<1.14?(q%.38<.15+.05*p?.1:1.45+.25*p):1+.12*p;const n=q<1.14?q/.38|0:-1;if(n!=V.kn){V.kn=n;if(n>=0)sfx('knock',.45,0,1-n*.03)}}
  else if(V.trick=='dark')dim=e%1.7<.45+.35*p&&e>.8?0:1;
  /* pre skoka polje zatreperi, pa pređe na drugu polovinu */
  else if(V.trick=='hop'){V.hop-=dt;if(V.hop<=0){const lo=V.w/2,hi=1-V.w/2,far=V.c<.5?[Math.min(hi,V.c+.22),hi]:[lo,Math.max(lo,V.c-.22)];V.c=far[0]+Math.random()*(far[1]-far[0]);V.hop=(1+Math.random()*.7)/p}dim=V.hop<.24?.35:1}
  const z=$('#zn'),f=$('#fz');if(z){z.style.left=(V.c-V.w/2)*100+'%';z.style.width=V.w*100+'%';z.style.opacity=dim}if(f)f.style.opacity=clamp(1-(e-1.1*p)*2,0,1);
  return v*V.dir}
-function strike(){const c=duelCall();if(!c||V.st!='aim')return;const q=grade(V.x,V.c,V.w);V.res.push(q);sfx('thud',[.3,.5,.75][q],0,q?1:.8);c.bonus+=PTS[q];if(!q)mood(V.who,-6);if(q==2)cutQ.unshift([V.who,['Savršen udarac','Perfect strike'],'duel']);V.st='after';V.left=1.7;if(V.r>1)duelEnd(foeOf(c.k),V.res.reduce((a,x)=>a+x,0));{const v=V.who,b=()=>W3?.beast(q?'hit':'atk',q==2);if(q&&!calm&&W3?.ok){W3.strike(v);setTimeout(b,230)}else b()}
+function strike(){const c=duelCall();if(!c||V.st!='aim')return;const q=grade(V.x,V.c,V.w);V.res.push(q);q==2?sfx('slam',.75):sfx('thud',[.3,.5][q],0,q?1:.8);cry(foeOf(c.k),q?.2:.5,q?.32:.12);c.bonus+=PTS[q];if(!q)mood(V.who,-6);if(q==2)cutQ.unshift([V.who,['Savršen udarac','Perfect strike'],'duel']);V.st='after';V.left=1.7;if(V.r>1)duelEnd(foeOf(c.k),V.res.reduce((a,x)=>a+x,0));{const v=V.who,b=()=>W3?.beast(q?'hit':'atk',q==2);if(q&&!calm&&W3?.ok){W3.strike(v);setTimeout(b,230)}else b()}
  buzz(['miss','hit','perfect'][q]);if(q)beep(q==2?990:700,.15),q==2&&beep(1320,.2,.1);else beep(120,.35);show()}
 function duelNext(){const c=duelCall();if(!c)return close();V.used[V.who]=(V.used[V.who]||0)+1;if(V.r<2){V.r++;V.st='pick';V.who=null;return show()}
  S.duels++;foeLog(foeOf(c.k),V.res);if(V.res.every(q=>q==2)){S.ace++;c.ace=1}achieve();save();if(CALL[c.k].ch){c.s='ask';c.t=c.T=14;openPin(c.id)}else show(resolve(c))}
@@ -662,7 +662,7 @@ function show(v){stir();if(v)V=v;delete V.dk;const top=ov.firstElementChild?.scr
  if(same&&ov.firstElementChild){ov.firstElementChild.style.animation='none';ov.firstElementChild.scrollTop=top}else if(V.t){ov.focus();MOTION.enter()}
  if(V.t=='news')fitNews();if(V.t=='call')fitCall();if(V.t=='menu')giftAuto();coinShow();rollSet();typeOn(ov.querySelector('[data-ty]'));
  if(V.t=='mini')$('#freq').focus();
- if(V.t=='res'){const v=V,still=v.seen||v.show||calm,hit=()=>{if(v.hit)return;v.hit=1;W3?.burst(CALL[v.k].loc,v.win);buzz(v.win?'win':'miss');v.win?(beep(660,.12,.1),beep(990,.2,.2)):beep(150,.4,.1)},end=()=>{const o=$('#out');if(V==v&&o){o.classList.add('go');fateEnd(v);if(!v.seen){beep(95,.22);hit()}v.seen=1}};
+ if(V.t=='res'){const v=V,still=v.seen||v.show||calm,hit=()=>{if(v.hit)return;v.hit=1;W3?.burst(CALL[v.k].loc,v.win);buzz(v.win?'win':'miss');v.win?sfx('strum',.42,.08):sfx('flop',.38,.08)},end=()=>{const o=$('#out');if(V==v&&o){o.classList.add('go');fateEnd(v);if(!v.seen){beep(95,.22);hit()}v.seen=1}};
   if(still){v.fate.t=1;end()}else{/* prvo samo veliki petougao, pa pečat preko njega, pa se vidi teren, i tek onda se otvara izveštaj */const sh=ov.firstElementChild,at=(f,ms)=>{clearTimeout(v.tm);v.tm=setTimeout(()=>{if(V==v&&!v.seen)f()},ms)},
    go=()=>{removeEventListener('pointerdown',tap,true);clearTimeout(v.tm);ov.classList.remove('peek','tight');if(V!=v||v.seen)return;sh.classList.remove('away','run');end()},
    look=()=>{ov.classList.remove('tight');if(!W3?.ok)return go();v.show=1;sh.classList.add('away');ov.classList.add('peek');at(go,2300)},

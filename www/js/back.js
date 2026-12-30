@@ -10,7 +10,7 @@ const cardLine=R=>{const s=tr(CALL[R.k].x[R.win?2:3]),m=s.match(/^.{20,}?[.!?](?
 const cardHTML=R=>`<button class="bk ${R.win?'ok':'no'}" data-rep="1" aria-label="${_('Ceo izveštaj','Full report')}"><span class="bkc">${R.crew.map(i=>photo(i,'',won(i,R.win))).join('')}</span><span class="bkt"><b>${tr(CALL[R.k].x[0])}</b><small>${cardLine(R)}</small></span><span class="stamp ${R.win?'ok':'no'}">${R.win?_('Rešeno!','Solved!'):_('Nije uspelo','It didn’t work')}</span>${R.lv.length?`<em>${_('Novi nivo','Level up')}: ${R.lv.map(i=>nm(i)).join(', ')}</em>`:''}<i></i></button>`;
 /* prvo petougao sa lopticom, bez ishoda */
 const cardAsk=R=>`<button class="bk ask" data-rep="1"><span class="bkc">${pent0(R)}</span><span class="bkt"><b>${tr(CALL[R.k].x[0])}</b><small>${_('Šansa','Chance')} ${pct(R.ch)}%</small></span></button>`;
-function cardShow(R){const e=$('#back');cardW=0;e.innerHTML=cardHTML(R);e.classList.add('shown');W3?.burst(CALL[R.k].loc,R.win);floatUp(R);react(R);buzz(R.win?'win':'miss');if(R.win){beep(660,.12);beep(990,.2,.1)}else{beep(220,.2);beep(165,.35,.14)}}
+function cardShow(R){const e=$('#back');cardW=0;e.innerHTML=cardHTML(R);e.classList.add('shown');W3?.burst(CALL[R.k].loc,R.win);floatUp(R);react(R);buzz(R.win?'win':'miss');sfx(R.win?'strum':'flop',R.win?.3:.28)}
 function cardTick(dt){const e=$('#back');if(!G||G.over||G.prac){if(cardOn||cards.length||lvWait.length){cards=[];cardOn=null;lvWait=[]}e.classList.remove('on');return}
  /* dok je otvoren neki prozor, kartica čeka ispod */
  if(V.t){return}

@@ -2,6 +2,13 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.97.0: Svako ima svoj glas
+- Svaki veliki protivnik ima svoj glas: zmaj bukti, voz pišti, rak klopoće oklopom.
+- Kucalo ne zove telefonom. On pokuca, tri puta, a u obračunu čuješ svaki udarac pre nego što kazaljka skoči.
+- Pobeda i poraz zvuče kao tambura, a ne kao pištanje. Savršen udarac ima svoj zvuk.
+- U gradu se u pozadini i dalje čuje samo kiša, a na moru i more.
+- Igra je manja za 3 MB.
+
 ## 0.96.0: Donja Varoš
 - Otvoren je četvrti svet: Donja Varoš, grad ispod Tmurovca. Pet smena, 26 poziva i dva kraja. Ulazi se kad završiš priču o ovnu u Krivom Nebu.
 - Dole nema meseca, samo jedan zrak koji šeta po varoši. Gde padne, posao ide lakše; u mraku ide teže.
