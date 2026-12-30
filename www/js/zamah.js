@@ -16,7 +16,7 @@ function moDraw(){const e=$('#mo');if(!e)return;const on=moOn()&&G.mo>0,n=on?G.m
 /* ---------- špic ----------
    Jednom u smeni sledeća tri obična poziva stignu odjednom. Čekaju duže i vrede duplo, a posle njih je mirno. */
 function rushInit(){G.rush=!G.mode&&G.lvl>3?{at:G.dur*(.3+Math.random()*.25),s:0,n:0,ok:0,no:0}:null}
-const rushQ=()=>G.queue.filter(q=>!q.vs&&!q.echo&&!q.jam&&!BOSS.test(q.k)&&!own(q.k)&&q.k!='kvar1');
+const rushQ=()=>G.queue.filter(q=>!q.vs&&!SAGK[q.k]&&!q.echo&&!q.jam&&!BOSS.test(q.k)&&!own(q.k)&&q.k!='kvar1');
 function rushStep(){const R=G.rush;if(!R||R.s>1)return;
  if(!R.s){if(G.t<R.at||!/^(bot)?$/.test(V.t)||G.calls.length>2||G.calls.some(c=>BOSS.test(c.k)))return;const s=new Set(G.calls.map(c=>CALL[c.k].loc)),l=[];for(const q of rushQ()){const p=CALL[q.k].loc;if(!s.has(p)&&l.length<3){s.add(p);l.push(q)}}
   if(l.length<3||G.t>G.dur*.8){R.s=3;return}R.s=1;R.n=3;l.forEach((q,i)=>{q.at=G.t+1.2+i*2.2;q.rush=1});G.queue.sort((a,b)=>a.at-b.at);R.show=1;return}}

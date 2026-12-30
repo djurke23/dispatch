@@ -97,6 +97,9 @@ const THING={
  torta(){box(0,0,0,1.4,.8,.9,W);box(0,.8,0,1.5,.06,1,PA);cyl(0,.86,0,.36,.28,10,hex('#f0b8c0'));cyl(0,1.14,0,.22,.22,10,W);for(let i=0;i<4;i++)box(-.5+i*.34,.86,.3,.08,.24,.08,i%2?RED:TE)},
  knjiga(){tap(0,0,0,.9,.14,.7,.9,.7,hex('#7a3a2c'));box(-.21,.14,0,.4,.06,.6,W);box(.21,.14,0,.4,.06,.6,W);for(let i=0;i<4;i++)box(.21,.2,-.2+i*.13,.28,.012,.03,INK)},
  /* tragovi u gradu: postolje, zastavice i štete */
+ /* pas od krede: bela linija koja hoda */pas(){const c=hex('#f4f1e6'),p=[.62,.78,.95];tap(0,.42,0,.4,.4,.9,.36,.84,c);for(const x of[-.14,.14])for(const z of[-.32,.32])box(x,0,z,.1,.46,.11,c);blob(0,1.02,.52,.25,.48,9,c);box(0,.88,.78,.18,.15,.22,c);box(0,.95,.9,.09,.08,.05,INK);for(const x of[-.2,.2])tap(x,.94,.48,.09,.32,.16,.12,.1,p,x*.3);for(const x of[-.09,.09])box(x,1.06,.74,.05,.08,.03,INK);tap(0,.72,-.44,.08,.42,.08,.05,.05,c,0,-.24);for(const[x,z]of[[.21,.1],[-.21,-.16],[.2,-.26]])blob(x,.62,z,.09,.14,6,p);tap(0,.76,.4,.42,.09,.3,.4,.28,RED)},
+ /* cipela broj šezdeset */cipela(){const c=hex('#3a2a4a'),s=hex('#7a4e30');tap(0,0,.35,.95,.16,2.5,.92,2.4,s);tap(0,0,-.72,.86,.3,.6,.86,.62,s);tap(0,.16,.95,.9,.5,1.2,.6,.8,c,0,-.1);tap(0,.16,-.4,.88,1.15,1.3,.8,1.05,c,0,-.1);box(0,1.3,-.5,.66,.03,.86,INK);tap(0,.55,.4,.5,.62,.9,.4,.2,hex('#5a4470'),0,-.36);for(let i=0;i<4;i++)box(0,.76+i*.15,.72-i*.15,.62,.05,.06,W);for(const x of[-.3,.3])box(x,1.34,.02,.26,.07,.07,W);for(const q of[-1,1])box(q*.455,.24,.2,.03,.08,2,BR)},
+ cvece(){for(let i=0;i<11;i++){const x=-.26+(i%4)*.18,z=-.86+(i*5%7)*.12,h=.3+(i%3)*.16;box(x,1.28,z,.035,h,.035,GR);blob(x,1.32+h,z,.11,.18,7,[RED,BR,W,[.75,.45,.9]][i%4]);tap(x+.06,1.34,z,.12,.12,.05,.04,.03,GR,.06)}},
  postolje(){box(0,0,0,1.3,.18,1.3,STONE);tap(0,.18,0,1,.62,1,.86,.86,hex('#b9ad99'));box(0,.8,0,1.02,.1,1.02,STONE);box(0,.36,.5,.5,.24,.06,BR)},
  leja(){tap(0,0,0,1.5,.2,.7,1.4,.6,WOOD);for(let i=0;i<9;i++){const x=-.56+i*.14,z=i%2?.14:-.12;box(x,.18,z,.04,.2,.04,GR);blob(x,.44,z,.09,.16,6,[RED,BR,W,[.75,.45,.9]][i%4])}},
  zastavice(){for(const x of[-1.5,1.5])cyl(x,0,0,.06,2.3,6,WOOD);for(let i=0;i<11;i++){const u=i/10,x=-1.5+u*3,y=2.25-Math.sin(u*PI)*.55;if(i%2)blob(x,y-.06,0,.09,.18,6,LIT,2);else tap(x,y-.3,0,.02,.3,.03,.26,.03,[RED,W,TE][i/2%3])}},
@@ -117,6 +120,10 @@ const MS={},thing=k=>MS[k]??=(()=>{const d=own(THING[k]);return{m:mesh(d,[3,3,3,
    a: t vreme, h faza koja se puni dok ima haosa, m haos (1 niko nije stigao, 0 rešeno, 1.6 propalo), win, lose.
    put(šta,[x,y,z],okret,nagib,naklon,veličina), man(ko,poza,[x,z],okret,y). */
 const ACTS={
+ /* živi tragovi: šetnja u krug sa zastojima, lagano okretanje i kruženje */
+ seta(a,w,o={}){const n=o.n||1,R=o.R||1.9,v=o.v||1;for(let i=0;i<n;i++){const q=a.t*.16*v+i*(TAU/n)*.7,s=q%1,u=(Math.floor(q)+(s<.72?s/.72:1))*1.9+i*.9,mv=s<.72?1:0,X=cos(u)*R,Z=sin(u)*R*.8;a.put(w,[X+(o.x||0),mv*abs(sin(a.t*7+i))*.07,Z+(o.z||0)],Math.atan2(-sin(u),cos(u)*.8),mv?sin(a.t*7+i)*.05:.16*max(0,sin(s*22)),0,o.k||1)}},
+ vrti(a,w,o={}){a.put(w,[0,o.y||0,0],a.t*.6,0,0,o.k||1)},
+ kruzi(a,w,o={}){const n=o.n||5;for(let i=0;i<n;i++){const u=a.t*.55+i/n*TAU,R=1.5+i%3*.3;a.put(w,[cos(u)*R,(o.y||1.5)+i%4*.32+sin(a.t*1.4+i*2)*.14,sin(u)*R*.8],-u+PI,0,sin(a.t*8+i)*.12,o.k||1)}},
  skace(a,w,o={}){const k=o.k||1,q=abs(sin(a.h*3.4));a.put(w,[sin(a.h*1.3)*.5*a.m,q*(o.h||.7)*a.m,0],(o.r||0)+sin(a.h*2)*.5*a.m,0,sin(a.h*3.4)*.16*a.m,k)},
  juri(a,w,o={}){const n=o.n||1,R=(o.R||1.5)*min(1,.3+a.m);for(let i=0;i<n;i++){const u=-a.h*(o.v||1.7)+i/n*TAU;a.put(w,[cos(u)*R,abs(sin(a.h*6+i))*.1*a.m,sin(u)*R*.8],-u+(o.r||0)+(o.v<0?PI:0),0,-.1*a.m,o.k||1);if(a.m>.4)a.dust(cos(u+.35)*R,sin(u+.35)*R*.8,i)}},
  jato(a,w,o={}){const n=o.n||8;for(let i=0;i<n;i++){const u=a.h*(1.1+i%3*.25)+i*2.4,R=.6+i%4*.36,c=min(1,a.m*1.3),y=(o.y||1.2)+i%5*.34+sin(a.h*3+i)*.2;a.put(w,[cos(u)*R*(.4+.6*c),mix(.06+(i%3)*.05,y,c),sin(u)*R*(.4+.6*c)],-u,sin(a.t*9+i)*.4*c,cos(a.t*7+i)*.3*c,o.k||1)}},
@@ -172,13 +179,17 @@ const D={/* dosije: [ponašanje, šta, podešavanja] */
  neon:[['trese','ormaric',{i:1}],['svetla',[1,.3,.6],{n:9}]],fenjeri:[['jato','fenjer',{n:7,y:.9}],['stoji','barka',{x:-1,r:.5}]],temelj:[['stoji','vrata',{}],['svetla',[.6,.8,1],{n:6}]],signal:[['svetla',[1,.85,.5],{n:12}],['svet',['f4','f3'],{do:'wave',p:[[-.5,0],[.6,-.2]],r:0}]],bazen:[['voda','val',{k:.95,R:1.9}],['svet',['f2'],{do:'talk'}]],sanduce:[['stoji','ormaric',{}],['jato','list',{n:11}]],
  tragovi:[['svetla',[.5,.7,.9],{n:5}],['svet',['doll'],{do:'dance',p:[[0,0]],r:0}],['voda','lopta',{R:1.6}]],potpalublje:[['trese','vrata',{k:1.2}]],igranka:[['kolo',['spook','bride','f4','f2','spook']],['stoji','orkestar',{z:-2}]],sidro:[['trese','sidro',{k:1.3,r:.4}],['svet',['f1','f0'],{do:'haul'}]],ronilac:[['svet',['diver'],{do:'argue',p:[[0,.2]],r:0}],['svetla',[.3,.6,.8],{n:6}]],pitanja:[['svetla',[.3,.5,.9],{n:9}],['lebdi','list',{n:3,d:.7,y:1.2,k:1.2}],['svet',['f3','f0','f2'],{do:'sad',R:1.9}]],
  klapa:[['svet',['f4','f1','pirate','f0'],{do:'raise',w:2.6,r:0}]],dizalica:[['lebdi','barka',{y:2.2}],['svet',['f3','f1'],{do:'scare'}]],razglednice:[['stoji','kiosk',{}],['jato','list',{n:9}]],bova:[['skace','bova',{h:.8}]],ispovest:[['voda','duh',{R:1.7,k:.8}],['svet',['f4'],{do:'scare'}]],
+ /* pozivi u nastavcima */
+ kreda1:[['juri','pas',{R:1.6,v:1.9,k:1.1}],['svet',['doll'],{do:'raise',p:[[0,0]],r:0}]],kreda2a:[['juri','pas',{n:3,R:1.5,v:.9}],['jato','ptica',{n:3,y:.4}],['svet',['f3','f1'],{R:2}]],kreda2b:[['raste','pas',{k:2.6}],['svet',['doll','f0'],{do:'raise',p:[[-1.7,.7],[1.7,.7]]}]],kreda3a:[['oblak',{}],['juri','pas',{n:2,R:1.2,v:1.6}],['svet',['doll','f3'],{do:'haul',p:[[-1.6,.6],[1.6,.6]]}]],kreda3b:[['stoji','pas',{z:.3,r:.4,k:1.15}],['svet',['doll'],{do:'sad',p:[[-1.2,-.3]],r:.8}]],
+ cipela1:[['voda','cipela',{R:2.3,k:1.25}],['svet',['f1'],{do:'haul',p:[[1.8,.6]],r:-1.4}]],cipela2a:[['stoji','vrata',{z:-1.2,k:1.1}],['svet',['f3'],{do:'scare',p:[[-1.5,.4]]}],['svetla',[.4,.6,.9],{n:5}]],cipela2b:[['skace','cipela',{h:.7,k:1.1}],['svet',['f0','f4'],{do:'scare',R:2.1}]],cipela3a:[['stoji','orkestar',{z:-1.5}],['skace','cipela',{h:.3,k:1.15}],['svet',['f2','f1'],{do:'dance',p:[[-1.7,.5],[1.7,.5]]}]],cipela3b:[['voda','barka',{n:3,R:2.4,k:.7}],['stoji','cipela',{z:.2,k:.9}],['svet',['f3'],{do:'scare',p:[[1.9,.6]]}]],
+ zvezdica1:[['trese','cev',{k:1.9}],['lebdi','palazvezda',{y:2.6,k:.8,g:[1,.85,.45]}],['svet',['f1'],{do:'scare',p:[[-1.5,.6]]}]],zvezdica2a:[['lebdi','palazvezda',{y:1.5,k:.9,g:[1,.85,.45]}],['stoji','tele',{x:1.6,k:.9}],['svet',['f4'],{do:'wave',p:[[-1.4,.4]],r:0}]],zvezdica2b:[['stoji','kazan',{k:1.2}],['svet',['f1','f3','f0'],{do:'bow',R:1.8}]],zvezdica3a:[['raste','palazvezda',{k:1.7}],['svetla',[1,.85,.45],{n:9}],['svet',['f2','f4'],{do:'push',p:[[-1.4,.4],[1.4,.4]]}]],zvezdica3b:[['jato','palazvezda',{n:7,y:1.3,k:.6}],['svetla',[1,.9,.6],{n:10}],['svet',['f1'],{do:'scare',p:[[0,.6]],r:0}]],
  p_osma:[['trese','vrata',{}],['jato','list',{n:7}]],p_dubina:[['stoji','vrata',{}],['svet',['spook'],{do:'sad',p:[[.3,.7]],r:0}]],p_strmka:[['lebdi','skijas',{y:2.3,k:1.1}],['svet',['f2','f4','f0','f1'],{do:'raise',w:2.6}],['svetla',[.7,.85,1],{n:8}]],p_hush:[['stoji','vrata',{k:1.25}],['stoji','ormar',{x:-1.7,z:-.5,k:.7}],['svet',['f3'],{do:'wave',p:[[1.2,-.2]],r:0}]],p_soljana:[['stoji','solkip',{k:1.2}],['stoji','knjiga',{x:1.1,z:.5}]]};
 
 const live={},SC=.8;let list=[];
 /* jobs: {id,k,loc,st:'wait'|'work'|'done'|'win'|'lose',team,foe}. Vraća [mreža, matrica] za crtanje. */
 function frame(jobs,t,dt,calm){list=[];const on={};
- for(const j of jobs){on[j.id]=1;const l=live[j.id]??={m:1,h:0,at:t,p:{}},goal={wait:1,work:.75,done:.45,win:0,lose:1.6}[j.st];l.m=mix(l.m,goal,1-Math.exp(-dt*(j.st=='win'?3.2:5)));l.h+=calm?0:dt*l.m;
-  const b=K.site(j),S=SC*(l.g=min(1,(l.g||0)+dt*2.2)),win=j.st=='win',lose=j.st=='lose',tt=calm?1.2:t;
+ for(const j of jobs){on[j.id]=1;const l=live[j.id]??={m:1,h:0,at:t,p:{}},goal={trag:.25,wait:1,work:.75,done:.45,win:0,lose:1.6}[j.st];l.m=mix(l.m,goal,1-Math.exp(-dt*(j.st=='win'?3.2:5)));l.h+=calm?0:dt*l.m;
+  if(j.st=='trag'&&!l.x){l.x=1;l.m=.25}const b=K.site(j),S=SC*(j.z||1)*(l.g=min(1,(l.g||0)+dt*2.2)),win=j.st=='win',lose=j.st=='lose',tt=calm?1.2:t;
   const gr=(x,z)=>ground(b[0]+x*SC,b[2]+z*SC)-b[1],P=(x,y,z)=>[b[0]+x*SC,b[1]+(y+gr(x,z)/SC)*SC,b[2]+z*SC];
   const a={t:tt,h:l.h,m:l.m,win,lose,put:(w,[x,y,z],r=0,xr=0,zr=0,k=1)=>list.push([thing(w),mul(model(P(x,y,z),0,S),M([0,0,0],r,xr,zr,k))]),
    man:(id,md,[x,z],r=0,y=0,i=0)=>shade(P(x,.06,z),.55*S)||room.figure(id,tt+i*1.37,md,model(P(x,y,z),r,S),list),
@@ -186,7 +197,7 @@ function frame(jobs,t,dt,calm){list=[];const on={};
    dust:(x,z,i)=>{for(let n=0;n<2;n++){const u=(tt*1.6+n*.5+i*.3)%1;px(P(x,.15+u*.4,z),[.16*(1-u),.14*(1-u),.12*(1-u)],.2*(1-u),.5+u)}},
    sparks:(x,y,z,m,c=[1,.8,.35])=>{for(let i=0;i<9;i++){const u=(tt*1.9+i*.111)%1,q=i*2.4+Math.floor(tt*1.9+i*.111)*1.7;px(P(x+cos(q)*u*.9,y+u*.7-u*u*1.8,z+sin(q)*u*.9),c.map(v=>v*(1-u)*min(1.2,m)),0,.28)}},
    pool:R=>{const c=[.12,.3,.42];ring(...P(0,.1,0),R*.6,R*.62,c,.9);ring(...P(0,.12,0),R*(.5+(tt*.3)%1*.5),.2,[.4,.6,.7],.5*(1-(tt*.3)%1))}};
-  if(!j.foe)for(const[f,...x]of D[j.k]||[['svet',['f0','f3']]])ACTS[f](a,...x);
+  if(!j.foe)for(const[f,...x]of j.d||D[j.k]||[['svet',['f0','f3']]])ACTS[f](a,...x);
   /* tim: iskoči iz kombija, zauzme mesto i radi svoje */
   const n=j.team.length;j.team.forEach((id,i)=>{const p=l.p[id]??={at:t+i*.18},u=calm?1:min(1,max(0,(t-p.at)/.7)),e=1-(1-u)**3,q=j.foe?[[-3.1,1.5],[3.1,1.5],[-1.7,3],[1.9,3]][i%4]:n<2?[-1.75,1.15]:[[-1.95,.85],[1.95,.85],[-.75,2],[.95,2]][i%4],v=j.van||[0,3],x=mix(v[0],q[0],e),z=mix(v[1],q[1],e),ry=Math.atan2(-x,-z),face=win||j.st=='done'?K.face():ry,md=u<1?'walk':win?'cheer':lose?'sad':j.st=='done'?'wave':room.TRADE[id]||'stand';
    if(u<=0)return;a.man(id,md,[x,z],u<1?ry:face,sin(u*PI)*.7,i*.9);
@@ -194,7 +205,7 @@ function frame(jobs,t,dt,calm){list=[];const on={};
     if(id=='drekavka'&&sin((tt+i*.9*1.37)*1.5)>.1)for(let k=0;k<3;k++){const w=(tt*1.6+k/3)%1;ring(...P(x,1.2,z),.3+w*1.8,.18,[.8,.5,1],.5*(1-w))}
     if(id=='kvar')a.sparks(x+bx*.8,1.1,z+bz*.8,.8);if(id=='moruna'||id=='soljana')for(let k=0;k<6;k++){const w=tt*1.7+k;px(P(x+bx*.7+cos(w)*.5,1.4+sin(w*1.3)*.4,z+bz*.7+sin(w)*.4),id=='moruna'?[.2,.55,.6]:[.6,.6,.7],0,.32)}}});
   if(win&&!calm)for(let i=0;i<14;i++){const u=(tt*.55+i*.071)%1;px(P(sin(i*7.3+tt)*2.1,3.6-u*3.4,cos(i*4.1)*1.6),[[1,.75,.25],[.5,1,.6],[1,.4,.35],[.5,.7,1]][i%4].map(v=>v*sin(u*PI)*.8),0,.26)}
-  if(j.st!='wait'||n)light([b[0],b[1]+3.4,b[2]+2.4],[1,.86,.66],1.1,.07)}
+  if(j.st!='wait'&&j.st!='trag'||n)light([b[0],b[1]+3.4,b[2]+2.4],[1,.86,.66],1.1,.07)}
  for(const k in live)if(!on[k])delete live[k];return list}
 /* tragovi: spomenici oko mesta, cveće i zastavice kad te vole, šteta kad si zakazao, i ljudi koji mašu kombiju */
 const SPOTS=[[-3.1,-.5],[3.1,-.4],[-3.3,1.7]],SCARAT=[3.2,1.8],OWN={reka:[[-3.1,-.5],[-3.3,1.7],[-4.9,.7],[-2,3.9]]},FANS=['f0','f1','f2','f3','f4'];

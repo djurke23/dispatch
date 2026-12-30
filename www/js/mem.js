@@ -28,7 +28,7 @@ const memRepair=()=>Object.values(S.mem).filter(m=>m.s).length,memCount=()=>Obje
 /* red na listu poziva */
 const memRow=c=>{if(daily())return'';const l=CALL[c.k].loc,m=memOf(l);return(m.s?`<small class="soft">${tr(scarOf(l)[1])} ${_('Poziv čeka 10% kraće. Uspeh popravlja štetu.','This call waits 10% less. Success repairs the damage.')}</small>`:'')+(memL(l)?`<small class="soft ok">${tr(MEMN[memL(l)])}: ${_('pozivi čekaju 10% duže','calls wait 10% longer')}${memL(l)>1?', +3%':''}.</small>`:'')};
 /* knjiga grada, u albumu */
-const memTown=()=>Object.keys(LOC).filter(l=>S.mem[l]||!LOC[l][3]||past(9));
+const memTown=()=>Object.keys(LOC).filter(l=>LOC[l][3]!=W4&&(S.mem[l]||!LOC[l][3]||past(9)));
 function memHTML(){const ls=memTown().sort((a,b)=>!!memOf(b).s-!!memOf(a).s||memOf(b).n-memOf(a).n);
  return`<p>${_('Svaki rešen poziv dobija spomenik na mapi, a neuspeh ostavlja štetu koju popravlja sledeći rešen poziv na istom mestu.','Every solved call gets a monument on the map, and a failure leaves damage that the next solved call at the same place repairs.')}</p><div class="town">${ls.map(l=>{const m=memOf(l),L=memL(l),to=[MEMK,MEMT,MEMT][L];return`<div class="tw ${m.s?'bad':''} ${m.n?'':'no'}"><b>${tr(LOC[l][2])}</b><small class="${L?'ok':''}">${tr(MEMN[L])}</small><div class="pg"><u><i style="width:${Math.min(100,100*m.n/to)}%"></i></u><small>${L>1?m.n:m.n+' / '+to}</small></div>${m.g.length?`<ul>${m.g.map(k=>`<li>${tr(caseOf(k))}</li>`).join('')}</ul>`:''}${m.s?`<small class="soft">${tr(scarOf(l)[1])}</small>`:''}</div>`}).join('')}</div>`}
 /* šta 3D grad crta */

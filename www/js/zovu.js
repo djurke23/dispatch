@@ -10,7 +10,23 @@ Object.assign(SIL,{
  z_vuna:bust(42,79,14)+prof(5)+'<circle cx="49" cy="8" r="7"/><path d="M28 38C25 20 36 12 51 12s23 9 21 23l-2 6H30z"/><path d="M26 34h47v9H27z"/><path class="l" d="M32 35v7M39 35v7M46 35v7M53 35v7M60 35v7M67 35v7"/><path d="M30 72q20 12 42 0l3 11q-23 12-47 0z"/>',
  z_brada:bust(40,82,12)+prof(8)+'<path d="M30 42C26 24 38 13 54 14c10 0 16 6 16 13-9-4-19-2-25 4-4 4-3 9-6 12z"/><path d="M40 50c-4 16 2 33 17 38 9-2 14-12 14-24-6 4-11 2-15-3z"/>',
  z_baka:bust(38,82,11)+prof(8)+'<path d="M62 16C42 8 24 20 25 43c0 13 4 22 9 28l27 7 4-7c-10-2-16-9-17-18-1-12 5-22 16-28z"/><path class="l" d="M60 19c-12 7-16 18-14 33"/>'});
+Object.assign(SIL,{z_dete:'<path d="M22 92c1-16 9-24 26-25 18 1 27 9 28 25z"/>'+'<circle cx="49" cy="42" r="23"/><path d="M25 44C22 20 36 12 50 12s27 9 24 31c-7-9-15-13-24-13s-18 5-25 14z"/><circle cx="18" cy="34" r="9"/><circle cx="81" cy="34" r="9"/><path class="e" d="M22 30l7 4-6 6zM77 30l-7 4 6 6z"/>'});
 const ZOVE={
+kreda1:['z_dete','Mila, osam godina','Mila, Aged Eight','Nacrtala sam psa i on je otišao. Zove se Pas.','I drew a dog and he left. His name is Dog.'],
+kreda2a:['z_dete','Mila, osam godina','Mila, Aged Eight','Nacrtala sam mu društvo. Jedan je konj. Mislim.','I drew him some friends. One’s a horse. I think.'],
+kreda2b:['z_dete','Mila, osam godina','Mila, Aged Eight','Niko nije došao, pa sam nacrtala većeg. Mnogo većeg.','Nobody came, so I drew a bigger one. A lot bigger.'],
+kreda3a:['z_dete','Mila, osam godina','Mila, Aged Eight','Rekli su kiša. On ne zna šta je to. Nisam mu rekla.','They said rain. He doesn’t know what that is. I didn’t tell him.'],
+kreda3b:['z_dete','Mila, osam godina','Mila, Aged Eight','Hoće u reku. Ja ne plačem. Samo zovem.','He wants to go in the river. I’m not crying. I’m just calling.'],
+cipela1:['z_kapa','Obućar Bepo','Bepo the Cobbler','Imam cipelu. Imam i pitanje: gde je druga?','I’ve got a shoe. I’ve also got a question: where’s the other one?'],
+cipela2a:['z_kapa','Obućar Bepo','Bepo the Cobbler','Našao sam vlasnika. Ispod mola je. Nosi ga kao kapu.','I’ve found the owner. He’s under the pier. He’s wearing it as a hat.'],
+cipela2b:['z_kapa','Obućar Bepo','Bepo the Cobbler','Cipela mi je pokucala na vrata. Ima lep korak.','The shoe knocked on my door. It has a lovely step.'],
+cipela3a:['z_kapa','Obućar Bepo','Bepo the Cobbler','Hoće da igra! Podigao sam mu petu za dva prsta.','He wants to dance! I’ve raised his heel by two fingers.'],
+cipela3b:['z_kapa','Obućar Bepo','Bepo the Cobbler','Došao je po cipelu. Uglancao sam je. Nije pomoglo.','He’s come for his shoe. I polished it. It didn’t help.'],
+zvezdica1:['z_vuna','Domar planinarskog doma','The Lodge Keeper','Zvezda mi je u dimnjaku. Kija. Svaki put svane.','There’s a star in my chimney. When she sneezes, it’s morning.'],
+zvezdica2a:['z_vuna','Domar planinarskog doma','The Lodge Keeper','Piše kući treptanjem. Ja joj držim ogledalo.','She’s writing home by blinking. I’m holding the mirror.'],
+zvezdica2b:['z_vuna','Domar planinarskog doma','The Lodge Keeper','Stavio sam šerpu. Pogrešio sam. Mrak je, dođite.','I used a saucepan. That was a mistake. It’s dark, please come.'],
+zvezdica3a:['z_vuna','Domar planinarskog doma','The Lodge Keeper','Ide kući. Spakovao sam joj sendvič. Izgoreo je.','She’s going home. I packed her a sandwich. It burnt.'],
+zvezdica3b:['z_vuna','Domar planinarskog doma','The Lodge Keeper','Stigla joj je rodbina. Cela. Imam šest kreveta.','Her family’s here. All of it. I’ve got six beds.'],
 koza:['z_kapa','Prodavac paprike','The Pepper Seller','Popela se gore i kaže da mi je paprika preskupa. Koza!','She’s up there saying my peppers cost too much. The goat!'],
 ormar:['z_covek','Gospodin Lazić','Mr Lazić','Ormar neće ni gore ni dole. A ja sam iza njega.','The wardrobe won’t go up or down. And I’m behind it.'],
 duh:['z_pundja','Dežurna nastavnica','The Teacher on Duty','Upravo mi je ispravio datum u dnevniku. Crvenom kredom!','He has just corrected the date in my register. In red chalk!'],

@@ -19,20 +19,21 @@ const SIGN={
  hack:sg('<path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/>'),
  duel:sg('<path d="m4 3 12 13M20 3 8 16M13.500 18.500l5-5M5.500 13.500l5 5M17 17l3.500 3.500M7 17l-3.500 3.500"/>'),
  jam:sg('<path d="M12 2.500 1.800 21h20.400zM12 9v6M12 18v.1"/>'),
+ fork:sg('<path d="M12 21.500v-8L5 6M12 13.500 19 6M4.500 11V5.500H10M14 5.500h5.500V11"/>'),
  done:sg('<path d="m4 12.500 5.500 5.500L20 6.500"/>'),echo:sg('<path d="M4 4v6h6M4.500 10a8 8 0 1 1-.4 5"/>')};
 /* vrsta: [ime, boja oznake na listu, koji pozivi] */
 const KINDS={
  napad:[['Napad','Attack'],'#a4301d','macka vukbes sajam top riba oluja gusari bazen skampi rudar pipak krovovi grudve strop ledolom svece'],
- spas:[['Spasavanje','Rescue'],'#1f6f6a','ormar lift kamen most2 led podrum splav brana dimnjacar krevet lavirint ringispil stepenice senjak spomenik barke potpalublje sidro ronilac autobus selo nevesta kisasoli snesko signal fratar mesecari stolovi nadjeno nagib skakac balvani pecaros mesec3 sanke lavina nanos klupko'],
+ spas:[['Spasavanje','Rescue'],'#1f6f6a','kreda3a zvezdica1 zvezdica3a ormar lift kamen most2 led podrum splav brana dimnjacar krevet lavirint ringispil stepenice senjak spomenik barke potpalublje sidro ronilac autobus selo nevesta kisasoli snesko signal fratar mesecari stolovi nadjeno nagib skakac balvani pecaros mesec3 sanke lavina nanos klupko'],
  kvar:[['Kvar','Breakdown'],'#8a5a12','zvono kazan trafo semafori kamere automat kvasac cevi razglas mlin projektor dizalica temelj meduze struja koral crnilo crnaso hrkanje gondola izvor curi testera'],
- svadja:[['Razgovor','Talk'],'#2f4f8a','koza svadba vodenjak hor vuk predstava porez racun straza tetka aplauz konj zdravica pogled galeb macke sednica klapa pitanja ispovest utakmica igranka novine vetrokaz bova prsten trube delegacija klavir kornjaca jodl turisti gostoblak medvedica klizaci sneskovi rano mecava trka3'],
- potera:[['Potera','Chase'],'#8c3f7a','paket trka lopov golub postar jaje brkovi neon fenjeri kostimi mlada frula sanduce bicikli ves ajkula regata flase sir karte duga'],
- cudo:[['Čudo','Mystery'],'#5a3f8c','duh trava mrak sufler fenjer sijalice dvojnik govornica odjek vasar87 kisa jutro kipovi zvonik publika tragovi razglednice san zvonjava pecat zvezde koferi zvezdabanja ovce teleskop reci kopito zvonce pahulja'],
+ svadja:[['Razgovor','Talk'],'#2f4f8a','kreda2a kreda3b cipela2a cipela3a cipela3b zvezdica2b zvezdica3b koza svadba vodenjak hor vuk predstava porez racun straza tetka aplauz konj zdravica pogled galeb macke sednica klapa pitanja ispovest utakmica igranka novine vetrokaz bova prsten trube delegacija klavir kornjaca jodl turisti gostoblak medvedica klizaci sneskovi rano mecava trka3'],
+ potera:[['Potera','Chase'],'#8c3f7a','kreda1 kreda2b cipela2b paket trka lopov golub postar jaje brkovi neon fenjeri kostimi mlada frula sanduce bicikli ves ajkula regata flase sir karte duga'],
+ cudo:[['Čudo','Mystery'],'#5a3f8c','cipela1 zvezdica2a duh trava mrak sufler fenjer sijalice dvojnik govornica odjek vasar87 kisa jutro kipovi zvonik publika tragovi razglednice san zvonjava pecat zvezde koferi zvezdabanja ovce teleskop reci kopito zvonce pahulja'],
  licna:[['Lična misija','Personal mission'],'#8a5a12','']};
 const KIND={};for(const k in KINDS)for(const c of KINDS[k][2].split(' '))if(c)KIND[c]=k;
 const kindOf=k=>k.startsWith('p_')?'licna':BOSS.test(k)?'napad':KIND[k]||'cudo';
 /* znak u krugu na mapi */
-const signOf=c=>c.s=='hack'&&SLED[c.k]?'sled':c.s=='hack'&&DIVE[c.k]?'dive':c.s=='wait'?c.echo?'echo':kindOf(c.k):c.s=='help'?'go':c.s;
+const signOf=c=>c.s=='hack'&&SLED[c.k]?'sled':c.s=='hack'&&DIVE[c.k]?'dive':c.s=='wait'?c.echo?'echo':kindOf(c.k):c.s=='help'?c.h?'go':'work':c.s=='jam'&&c.jam.f?'fork':c.s;
 /* oznaka na listu poziva */
 const kindTag=c=>{const k=kindOf(c.k);return`<span class="knd" style="--k:${KINDS[k][1]}">${SIGN[k]}${tr(KINDS[k][0])}</span>`};
 

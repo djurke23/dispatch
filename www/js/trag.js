@@ -1,0 +1,59 @@
+// Živi tragovi: ono što si rešio ostaje u gradu i živi dalje. Vidi se u smeni, na mapi i kad spustiš sto u meniju.
+// Living traces: what you solved stays in the town and gets on with its life.
+/* [id, koji pozivi ga donose, mesto, [sr, en], slojevi kao u D (deeds.js)] */
+const TRAG=[
+ ['koza',['koza'],'pijaca',['Koza je ostala na pijaci. Svaki dan šeta trgom i proverava cene.','The goat stayed at the market. She walks the square every day, checking the prices.'],[['seta','koza',{R:1.2,k:1.3,x:-1.9,z:1}]]],
+ ['most',['most2'],'most',['Most je popravljen i ne pomera se. Pokušao je jednom, ali su ga svi gledali.','The bridge is mended and stays put. It tried once, but everyone was looking.'],[['stoji','zastavice',{z:-1.1,k:1.35}],['stoji','zastavice',{z:1.3,k:1.35}],['svetla',[1,.75,.35],{n:7}]]],
+ ['pas',['kreda3a','kreda3b'],'skola',['Pas od krede čuva školu. Kad pada kiša, čuva je ispod strehe.','The chalk dog guards the school. When it rains, he guards it from under the eaves.'],[['seta','pas',{R:1.9,v:1.5}],['svet',['doll'],{do:'wave',p:[[0,-.2]],r:0}]]],
+ ['macka',['macka'],'suma',['Mačka veličine teleta sada spava na ivici šume. Šuma ide na prstima.','The calf-sized cat now sleeps at the edge of the wood. The wood goes on tiptoe.'],[['raste','macka',{k:1.5}]]],
+ ['fenjeri',['fenjer'],'groblje',['Fenjerdžija iz 1890. i dalje pali fenjere. Niko mu nije rekao za sijalicu.','The lamplighter from 1890 still lights the lanterns. Nobody has told him about bulbs.'],[['lebdi','fenjer',{n:4,d:1.1,y:1.3,g:[1,.7,.3]}],['svet',['spook'],{do:'walk',p:[[0,.7]],r:.5}]]],
+ ['konj',['konj'],'rudnik',['Rudarski konj je izašao na svetlo. Pase, i pravi se da mu je svejedno.','The pit horse came out into the light. He grazes, and pretends not to care.'],[['seta','konj',{R:2,v:.6,k:1.1}],['stoji','trava',{z:-.2}]]],
+ ['autobus',['autobus','led'],'stanica',['Autobus za prošlu sredu sad ide samo sredom. Stiže tačno.','The bus to last Wednesday now runs on Wednesdays only. It’s always on time.'],[['stoji','autobus',{r:1.2,k:.95}]]],
+ ['kazan',['kazan'],'kafana',['Kazan i dalje krčka, ali polako. Porcija je besplatna za one iz centrale.','The cauldron is still simmering, but gently. A bowl is free for anyone from the dispatch office.'],[['stoji','kazan',{k:1.15}],['svet',['f1','f4'],{do:'raise',p:[[-1.5,.3],[1.5,.3]]}]]],
+ ['ringispil',['ringispil'],'vetrenjaca',['Ringišpil je sleteo i ostao. Vrti se nisko, kako je obećao.','The carousel came down and stayed. It spins low, as promised.'],[['vrti','ringispil',{k:1.05}]]],
+ ['golubovi',['golub'],'crkva',['Golubovi opet nose pošte kome treba. Jedan vodi evidenciju.','The pigeons carry post to the right people again. One of them keeps the records.'],[['kruzi','ptica',{n:7,y:1.7}],['stoji','kiosk',{k:.9}]]],
+ ['zmaj',['zmaj3'],'toplana',['Zmaj greje toplanu, a deca mu crtaju čestitke. Papirni leti mesto njega.','The dragon heats the works, and children draw him cards. A paper one flies on his behalf.'],[['lebdi','zmajcic',{y:3,k:1.1}],['svet',['f0','f2'],{do:'raise',p:[[-.5,.2],[.7,.5]]}]]],
+ ['splav',['splav'],'reka',['Orkestar je zadržao splav. Sviraju na vodi, svakog petka i kad im dođe.','The band kept the raft. They play on the water every Friday, and whenever they feel like it.'],[['voda','splav',{R:2.2}],['svet',['f1','f4'],{do:'dance',p:[[-.35,.1],[.4,.4]],r:0,y:.3}]]],
+ ['top',['top'],'tvrdjava',['Top je dobio cveće i penziju. Knedle sada služe na tanjiru.','The cannon got flowers and a pension. The dumplings are now served on a plate.'],[['stoji','top',{x:-.3,r:.7}],['stoji','leja',{x:1.2,z:1}]]],
+ ['bina',['predstava','aplauz'],'pozoriste',['Letnja bina je ostala. Glumac se klanja i kad nema publike.','The open-air stage has stayed. The actor bows even when there’s no audience.'],[['stoji','bina',{z:-.8}],['svet',['f4'],{do:'bow',p:[[0,-.7]],r:0,y:.35}]]],
+ ['ponoc',['sat3'],'sat',['Ponoć je ostavila malo zvezda na trgu, za svaki slučaj.','Midnight left a few stars on the square, just in case.'],[['kruzi','palazvezda',{n:5,y:1.6,k:.4}],['svetla',[.6,.75,1],{n:9}]]],
+ ['ormar',['ormar'],'soliteri',['Ormar nikad nije stigao na peti sprat. Sada je biblioteka u prizemlju.','The wardrobe never made it to the fifth floor. It’s the ground-floor library now.'],[['stoji','ormar',{r:.2}],['stoji','knjiga',{x:1.3,z:.4}],['svet',['f2'],{do:'talk',p:[[1.4,1.2]],r:3.14}]]],
+
+ ['cipela',['cipela3a','cipela3b'],'riva',['Cipela broj šezdeset stoji na rivi, puna cveća. Leva je.','The size-sixty shoe stands on the seafront, full of flowers. It’s the left one.'],[['stoji','cipela',{r:.35,k:1.1}],['stoji','cvece',{r:.35,k:1.1}]]],
+ ['barke',['barke','fenjeri'],'luka',['Barke su opet u redu i svaka ima svoj fenjer.','The boats are back in line, and each has its own lantern.'],[['lebdi','fenjer',{n:5,d:1,y:1.5,g:[1,.7,.3]}],['stoji','bova',{x:1.6,z:.6,k:.8}]]],
+ ['macke',['macke'],'ribarnica',['Mačke su potpisale ugovor. Šetaju u smenama.','The cats have signed a contract. They stroll in shifts.'],[['seta','macka',{n:2,R:1.5,k:.6,v:.8,z:-2.1}]]],
+ ['kornjaca',['kornjaca'],'solana',['Kornjača se i dalje parkira. Sada uredno, između linija.','The turtle still parks here. Neatly now, between the lines.'],[['raste','kornjaca',{k:1.05}]]],
+ ['neon',['neon','pogled'],'hotel',['Neon je vraćen, a jedno slovo trepće gostima.','The neon sign is back, and one letter winks at the guests.'],[['stoji','ekran',{z:-.5,k:.95}],['svetla',[1,.35,.65],{n:7}]]],
+ ['nevesta',['nevesta'],'kapela',['Mlada je dočekala svoju barku. Svake noći mašu zajedno.','The bride’s boat came in. They wave together every night.'],[['stoji','barka',{x:1.2,z:-.5,r:.6}],['svet',['bride','f0'],{do:'wave',p:[[-.9,.2],[-.1,.3]],r:0}]]],
+ ['gusari',['gusari'],'bedem',['Gusari su dobili dozvolu za boravak. Karte igraju na buretu.','The pirates have been given residence permits. They play cards on a barrel.'],[['stoji','bure',{y:.45}],['svet',['pirate','pirate'],{do:'talk',p:[[-1.1,0],[1.1,0]]}]]],
+ ['film',['publika','projektor','san'],'kino',['Bioskop opet prikazuje filmove, a ne gledaoce.','The cinema shows films again, not the audience.'],[['stoji','ekran',{z:-1,k:1.3}],['svet',['f0','f2'],{do:'clap',p:[[-.7,.8],[.7,.8]],r:3.14}]]],
+ ['regata',['regata','nadjeno'],'ulica',['Barka na točkovima vozi red vožnje. Karta važi i na suvom.','The boat on wheels runs to a timetable. Tickets are valid on dry land.'],[['seta','barka',{R:1.8,k:.7,v:.9}]]],
+ ['bova',['bova'],'sidra',['Bova ima društvo. Druga bova se preselila zbog nje.','The buoy has company. Another buoy moved here to be with it.'],[['lebdi','bova',{n:2,d:1.7,y:.15}]]],
+ ['ronilac',['ronilac'],'jama',['Ronilac iz 1936. sada vodi obilaske. Traje dok ima vazduha.','The diver from 1936 gives tours now. They last as long as the air does.'],[['svet',['diver'],{do:'wave',p:[[0,.2]],r:0}],['lebdi','meduza',{n:2,d:2.6,y:.9,k:.6}]]],
+
+ ['zvezdica',['zvezdica3a','zvezdica3b'],'dom',['Jedno ćoše zvezde svetli nad domom. Domar kaže da štedi struju.','One corner of the star shines over the lodge. The keeper says it saves on electricity.'],[['lebdi','palazvezda',{y:2.1,k:.9,g:[1,.85,.45]}],['svet',['f1'],{do:'raise',p:[[-1.2,.7]],r:.8}]]],
+ ['ovce',['ovce'],'katun',['Ovce su prestale da broje ljude. Čobanin sad spava, a one šetaju.','The sheep have stopped counting people. The shepherd sleeps now, and they stroll.'],[['seta','ovca',{n:3,R:2.1,v:.7}]]],
+ ['klizaci',['klizaci'],'jezero',['Par ispod leda sada igra iznad leda. Nedeljom i valcer.','The couple under the ice now dances on top of it. On Sundays, a waltz.'],[['kolo',['spook','bride'],{R:1}],['svetla',[.6,.8,1],{n:6}]]],
+ ['skakac',['skakac'],'skakaonica',['Skakač je sleteo. Skače ponovo svake noći, ali se javi kad stigne.','The jumper landed. He jumps again every night, but he calls when he’s down.'],[['lebdi','skijas',{y:2.2,k:1}],['svet',['f2','f0'],{do:'raise',p:[[-1,.6],[1,.6]]}]]],
+ ['gondola',['gondola','mesec3'],'zicara',['Stara gondola je umirovljena. U njoj se čeka nova.','The old gondola has retired. You wait inside it for the new one.'],[['stoji','gondola',{k:1.05,r:.3}],['svet',['f3'],{do:'wave',p:[[1.5,.5]],r:-.4}]]],
+ ['izvor',['izvor','zvezdabanja'],'banja',['Topli izvor se vratio kući i doneo suvenire.','The hot spring came home, and brought souvenirs.'],[['voda','so',{R:1.8,k:1.2}],['svetla',[.4,.85,.8],{n:7}]]],
+ ['nebo',['turisti','curi','duga'],'vidikovac',['Na vidikovcu piše „Pazi, nebo“. Turisti se slikaju ispod natpisa.','A sign at the lookout says “Mind the sky”. Tourists take pictures under it.'],[['stoji','tele',{k:1.1}],['svet',['f0','f2'],{do:'wave',p:[[-1.2,.5],[1.2,.5]],r:0}]]],
+ ['sanke',['sanke','nanos','trka3'],'greben',['Osam baka je ostavilo sanke, za sledeću zimu. Ne dirati.','The eight grannies left their sledge for next winter. Hands off.'],[['stoji','sanke',{k:1.1,r:.4}],['stoji','sneg',{x:-1.4,z:-.7,k:.7}]]],
+ ['balvani',['balvani','testera'],'pilana',['Balvani opet idu nizbrdo. Slažu se sami, iz navike.','The logs roll downhill again. They stack themselves, out of habit.'],[['stoji','balvan',{k:1}],['stoji','balvan',{z:.9,r:.15,k:.9}]]],
+ ['medved',['medvedica','teleskop'],'zvezdarnica',['Velika Medvedica ponekad svrati po med. Ostavi zvezdu na šanku.','The Great Bear drops in for honey now and then. She leaves a star on the counter.'],[['kruzi','palazvezda',{n:7,y:1.5,k:.38}],['stoji','kazan',{k:.7}]]]];
+const tragT=t=>LOC[t[2]][3]||0,tragOn=t=>t[1].some(k=>S.solved[k]>0),tragOf=w=>TRAG.filter(t=>tragT(t)==w&&tragOn(t));
+/* za 3D: tragovi stoje na mestu poziva, pa se sklone dok tamo neko zove */
+const TRJ=Object.fromEntries(TRAG.map(t=>[t[0],{id:'tr_'+t[0],k:'',loc:t[2],st:'trag',team:[],d:t[4]}]));
+const tragJobs=(w,jobs)=>{const b=new Set(jobs.map(j=>j.loc));return tragOf(w).filter(t=>!b.has(t[2])).map(t=>TRJ[t[0]])};
+/* koje noći je rešen: smena priče čiji spisak ima taj poziv */
+const nightOf=k=>{const s=SAGK[k];const i=s?-1:LEVEL.findIndex(l=>{const a=typeof l.list=='function'?l.list(S.flags):l.list;return a.includes(k)});return i};
+const tragFrom=t=>{const k=t[1].find(k=>S.solved[k]>0),n=nightOf(k);return tr(CALL[k].x[0])+(n>=0?`, ${_('noć','night')} ${n+1}`:'')};
+/* u panorami: tačke koje se dodiruju, i kartica sa pričom */
+const tragPins=w=>tragOf(w).map(t=>`<button class="trg" data-trg="${t[0]}" aria-label="${tr(LOC[t[2]][2])}"><i></i></button>`).join('');
+const tragCount=w=>{const a=TRAG.filter(t=>tragT(t)==w);return`${_('Grad pamti','The town remembers')} ${a.filter(tragOn).length} / ${a.length}`};
+/* kad se tačka dodirne, kamera priđe tom mestu; dodir bilo gde drugde je vraća */
+let tragAt='';function tragOut(){if(!tragAt)return;tragAt='';const e=ov.querySelector('.trc');if(e){e.dataset.k='';e.hidden=true}ov.querySelectorAll('.trg.on').forEach(b=>b.classList.remove('on'));ov.classList.remove('trz')}
+document.addEventListener('click',e=>{if(tragAt&&V.t=='menu'&&!e.target.closest?.('.trg'))tragOut()});
+function tragTap(id){const t=TRAG.find(t=>t[0]==id),e=ov.querySelector('.trc');if(!t||!e)return;const same=e.dataset.k==id;buzz('tap');if(same)return tragOut();ov.querySelectorAll('.trg.on').forEach(b=>b.classList.remove('on'));W3?.view?.home();tragAt=t[2];ov.classList.add('trz');beep(620,.06);e.dataset.k=id;ov.querySelector(`[data-trg="${id}"]`)?.classList.add('on');e.innerHTML=`<b>${tr(LOC[t[2]][2])}</b><p>${tr(t[3])}</p><small>${tragFrom(t)}</small>`;e.hidden=false}
+/* tačke prate grad */
+function tragMove(){if(V.t!='menu'||!panoOpen()){if(tragAt)tragOut();return}const low=deskTop()+panoSlide()-30;ov.querySelectorAll('.trg').forEach(e=>{const t=e.t||=TRAG.find(t=>t[0]==e.dataset.trg),l=LOC[t[2]],p=W3.screen(l[0],l[1]+30,4.6),out=p[0]<14||p[0]>innerWidth-14||p[1]<96||p[1]>low;e.style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`;e.classList.toggle('off',out)})}

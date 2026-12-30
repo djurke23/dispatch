@@ -2,6 +2,13 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.91.0: Grad koji pamti
+- Tim sada javlja prepreku usred posla: zaključana vrata, gužva, mrak, visina, gusan ili uplašen svedok. Biraš da li da krenu na silu ili da sačekaju, a ko ume baš to, nudi svoj siguran način.
+- Pozivi u nastavcima: u svakom svetu jedan isti pozivalac zove tri noći. Priča ide drugačije ako uspeš, ako ne uspeš ili ako ga odbiješ. Na kraju čeka 150 novčića.
+- Grad pamti: posle rešenog poziva nešto ostane u gradu. Koza šeta pijacom, most ostaje popravljen, mačke šetaju u smenama. Ukupno 37 mesta u tri sveta.
+- Kad spustiš sto i gledaš grad, dodirni svetlu tačku: kamera priđe i piše odakle je to ostalo.
+- Svet 4, Donja Varoš: grad pod zemljom, sa gljivama, kristalima i jezerom. Za sada samo mapa, uskoro i smene.
+
 ## 0.90.0: Zvono, grad iza stola i vođenje
 - Nova mini-igra za Suvi Zaton: ronilačko zvono. Drži prst tamo gde zvono treba da ide, pokupi do tri stvari sa stena i sa dna i izvuci ih pre nego što nestane vazduha. Meduze odnose vazduh, a Barba Dubina ga donosi više. Do nje vode tri poziva, a ima je i u vežbi.
 - Iza početnog stola sada stoji grad u kom si stao sa pričom. Prevuci sto nadole i grad se vidi preko celog ekrana: možeš da ga pomeraš, uvećaš i da strelicama pređeš u drugi otključan svet.

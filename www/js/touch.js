@@ -65,7 +65,7 @@ const TOUCH=(()=>{
 
  /* prevlačenje levo ili desno menja svet na putu kroz smene */
  let wl=null;document.addEventListener('touchstart',e=>{wl=V.t=='shifts'&&e.touches.length==1&&!e.target.closest('.sheet,header')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
- document.addEventListener('touchend',e=>{if(!wl||V.t!='shifts')return;const t=e.changedTouches[0],x=t.clientX-wl[0],y=t.clientY-wl[1];wl=null;if(Math.abs(x)<60||Math.abs(x)<Math.abs(y)*1.4)return;const n=roadOf().ch+(x<0?1:-1);if(ROAD[n]){eat();buzz('tap');show({...V,ch:n,n:null})}});
+ document.addEventListener('touchend',e=>{if(!wl||V.t!='shifts')return;const t=e.changedTouches[0],x=t.clientX-wl[0],y=t.clientY-wl[1];wl=null;if(Math.abs(x)<60||Math.abs(x)<Math.abs(y)*1.4)return;const n=roadOf().ch+(x<0?1:-1);if(n>=0&&n<=W4){eat();buzz('tap');show({...V,ch:n,n:null})}});
 
  return{tick(dt){if(glide){const k=dt*1000;W3.view.pan(glide[0]*k,glide[1]*k);const f=Math.exp(-dt*5);glide[0]*=f;glide[1]*=f;if(Math.hypot(...glide)<.02||!free())glide=null}
    if(drag?.on&&(!G||V.t))drop(0);const n=!!(G&&!V.t&&W3?.ok&&W3.view.moved());if(n!=TOUCH.was){TOUCH.was=n;$1('#home').hidden=!n;document.body.classList.toggle('near',n)}},
