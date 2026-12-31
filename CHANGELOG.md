@@ -2,6 +2,9 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.98.2: Luča priča
+- Luča sada ima i naslikanu sliku dok priča, pa je njena galerija potpuna.
+
 ## 0.98.1: Nove slike za Donju Varoš
 - Luča, upravnik Rovko i Kucalo sada imaju prave naslikane slike umesto snimaka iz 3D-a.
 - Luča ima nov mali portret i treptanje, a svako njeno raspoloženje ima svoju sliku.
