@@ -1,7 +1,7 @@
 // Checks the content, then plays the whole campaign with a good, an average and a careless bot.
 // Runs the real game scripts in Node with a stand-in page, so no browser is needed. Run: npm test
 import vm from 'node:vm';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 const at = p => new URL('../www/' + p, import.meta.url);
@@ -555,6 +555,7 @@ problems.push(...shapes);
   for (const p of ['index.html', ...js, ...refs, ...man.icons.map(i => i.src), ...images.map(i => `img/${i}.webp`)]) if (!list[p]) problems.push('missing offline: ' + p);
   if (!existsSync(at('img/share.jpg'))) problems.push('no picture for the shared link'); }
 for (const i of images) if (!existsSync(at(`img/${i}.webp`))) problems.push('missing image: ' + i);
+for (const f of readdirSync(at('img'))) if (/-(joy|sad|mad|low|talk|act|pow)\.webp$/.test(f) && !images.includes(f.slice(0, -5))) problems.push('picture nobody shows: ' + f);
 
 const result = run(() => {
   const best = c => {

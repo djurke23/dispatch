@@ -1,9 +1,8 @@
 # Closed eyes for the portraits on the cards: the skin above each eye is stretched down over it, with a dark line of lashes.
-# Run: python3 scripts/trepni.py   (needs Pillow). A new hero needs a row: [x, y, half width, half height, tilt] in the 384 px portrait,
+# Run: python3 scripts/trepni.py [id ...]   (needs Pillow; no id = everyone). A new hero needs a row: [x, y, half width, half height, tilt] in the 384 px portrait,
 # and where that square sits in the big picture (<id>-full.webp, 640x800): CROP = [size, x, y].
 from PIL import Image, ImageDraw, ImageFilter
-import math, os
-# luca is not in EYES: her closed eyes (luca-zmur.webp) come straight from the 3D figure
+import math, os, sys
 EYES = {
  'todorac': [[156, 153, 21, 12, 0], [40, 171, 9, 11, 0]], 'promaja': [[159, 158, 18, 9, 0], [241, 153, 17, 9, 0]],
  'roga': [[203, 208, 18, 9, 3], [269, 212, 17, 9, 0]], 'ajvar': [[176, 197, 23, 10, -3], [92, 210, 15, 10, 0]],
@@ -12,10 +11,12 @@ EYES = {
  'bezimeni': [[150, 194, 12, 8, 0], [205, 196, 12, 8, 0]], 'vule': [[86, 236, 19, 15, 8], [196, 222, 25, 18, -4]],
  'osma': [[175, 188, 18, 10, -14], [265, 159, 18, 10, -14]], 'dubina': [[195, 177, 19, 10, -8], [116, 195, 15, 9, -8]],
  'soljana': [[122, 166, 18, 10, 14], [195, 186, 15, 9, 14]], 'hush': [[177, 140, 17, 9, 6], [257, 152, 15, 9, 6]],
+ 'luca': [[133, 230, 19, 10, 0], [203, 229, 19, 10, 0]],
  'strmka': [[129, 200, 18, 10, 0], [204, 197, 18, 10, 0]], 'vule-wolf': [[199, 129, 13, 9, 14], [256, 140, 12, 8, 14]]}
-CROP = {'todorac': [492, 136, 0], 'promaja': [454, 78, 32], 'roga': [482, 68, 0], 'ajvar': [456, 90, 0], 'drekavka': [546, 46, 36], 'moruna': [502, 122, 12], 'mrak': [508, 110, 60], 'kvar': [454, 96, 28], 'bezimeni': [436, 150, 4], 'vule': [492, 86, 8], 'osma': [512, 0, 20], 'dubina': [512, 64, 0], 'soljana': [512, 76, 0], 'hush': [500, 82, 0], 'strmka': [512, 68, 24]}
+CROP = {'todorac': [492, 136, 0], 'promaja': [454, 78, 32], 'roga': [482, 68, 0], 'ajvar': [456, 90, 0], 'drekavka': [546, 46, 36], 'moruna': [502, 122, 12], 'mrak': [508, 110, 60], 'kvar': [454, 96, 28], 'bezimeni': [436, 150, 4], 'vule': [492, 86, 8], 'osma': [512, 0, 20], 'dubina': [512, 64, 0], 'soljana': [512, 76, 0], 'hush': [500, 82, 0], 'strmka': [512, 68, 24], 'luca': [456, 98, 8]}
 img = os.path.join(os.path.dirname(__file__), '..', 'www', 'img')
 for i, eyes in EYES.items():
+    if len(sys.argv) > 1 and i not in sys.argv[1:]: continue
     f = f'{img}/{i}-full.webp'; a = Image.open(f if os.path.exists(f) else f'{img}/{i}.webp').convert('RGB'); out = Image.new('RGBA', a.size, (0, 0, 0, 0))
     z, X, Y = CROP.get(i, [0, 0, 0]); kx, ky = (z / 384, z / 384) if z else (a.size[0] / 384, a.size[1] / 384)
     for x, y, w, h, t, *more in eyes:

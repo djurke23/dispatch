@@ -2,6 +2,10 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.98.1: Nove slike za Donju Varoš
+- Luča, upravnik Rovko i Kucalo sada imaju prave naslikane slike umesto snimaka iz 3D-a.
+- Luča ima nov mali portret i treptanje, a svako njeno raspoloženje ima svoju sliku.
+
 ## 0.98.0: Dvorište, terasa i priče
 - Baza raste sa ekipom: kad vas bude devet, otvara se dvorište, a kad vas bude dvanaest, terasa. Deo tima se seli tamo, pa u sobi više nije tesno.
 - Dvorište i terasa se sređuju u tri koraka: vatra, dugačak sto, ljuljaška i jezerce, pa teleskop, čaj, gramofon i krug za ples. Dvorište usporava pad volje, a terasa brže gradi poverenje.
