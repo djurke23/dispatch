@@ -77,4 +77,4 @@ function frame(dt,s,w,h,cv){T+=dt;const t=s.calm?1.4:T,R=s.rect,fr=T-last>.4,k=s
  if(pay){const u=min(1,max(0,hop-.75)/.8);if(u>0&&u<1)for(let i=0;i<14;i++){const a=i*2.4;px([1.58+cos(a)*u*.7,1.25+abs(sin(a))*u*.8,.8],[1,.8,.3].map(v=>v*(1-u)),0,.12)}}
  if(s.got&&!s.calm&&hop>.9&&hop<1.8){const u=(hop-.9)/.9;for(let i=0;i<18;i++){const a=i*2.4;px([hero[0]+cos(a)*u*1.1,hero[1]+.35+sin(a)*u*.9,hero[2]],[1,.85,.4].map(v=>v*(1-u)),0,.13)}}
  flush(VP,cv.height/2/TN);return cells}
-return{frame,PARTS:{...PARTS,...Object.fromEntries(Object.entries(goods.G).map(([k,f])=>['g_'+k,f]))}}};
+return{frame,goods,PARTS:{...PARTS,...Object.fromEntries(Object.entries(goods.G).map(([k,f])=>['g_'+k,f]))}}};

@@ -93,5 +93,5 @@ function invHTML(){const i=inv(),C=caseNo(i),p=V.pick,cl=V.cl!=null?i.got[V.cl]:
  <div class="row">${B('back','Zatvori','Close',i.end?'':'go')}${i.end?B('nextcase','Otvori sledeći slučaj','Open the next case','go'):''}</div></div>`}
 /* ishod optužbe */
 function invrHTML(){const i=S.inv,s=SUS[V.k],C=caseNo(i);return`<div class="vn tel"><div class="vnp">${person(s,1)}</div><div class="vnb"><b>${tr(s.n)}</b><small class="where">${V.ok?_('Priznanje','A confession'):_('Pogrešna osoba','The wrong person')}</small><p data-ty="${s.id}">${tr(V.ok?C.c[V.k]:s.no)}</p><p class="up">${V.ok?_(`Slučaj je rešen: +${i.pay} novčića i +2% za svaki poziv ubuduće.`,`Case solved: +${i.pay} coins and +2% on every call from now on.`):i.end?_('Dok je trajalo izvinjenje, krivac je nestao. Bio je to ','During the apology, the culprit vanished. It was ')+tr(SUS[i.who].n)+'.':_('Izvinjenje košta 15 novčića. Imaš još jedan pokušaj.','The apology costs 15 coins. You have one more try.')}</p><div class="vna row">${B('board','Nazad na tablu','Back to the board','go')}</div></div></div>`}
-const IVIEW={inv:invHTML,invr:invrHTML};
+const IVIEW={inv:()=>shOn()?inv3():invHTML(),invr:invrHTML};
 const invTx=()=>{const i=inv();return i.end?_('zatvoren slučaj','case closed'):i.nw?_('nov trag','new clue'):_('tragovi ','clues ')+i.got.length+' / '+TRAIT.length};

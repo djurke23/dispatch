@@ -103,17 +103,25 @@ const FILM={
   {d:4.4,at:[505,335],c:[-.6,.34,40,3],c1:[-.2,.4,30,2],x:['Donja Varoš. Sve što je Tmurovac ikad izgubio, uredno složeno.','Underlow. Everything Gloomford ever lost, neatly put away.'],snd:'owl'},
   {d:4,at:'@krtice',c:[.4,.16,4.2,1.3],c1:[.05,.14,3.4,1.3],men:[['rovko','bow',0,.6]],w:'rovko',x:['Dobro došli. Pazite na glavu, mi već trista godina ne pazimo.','Welcome. Mind your heads. We haven’t, for three hundred years.'],snd:'win'}]},
  k_zajedno:{n:['Trinaest kolona','Thirteen Columns'],tod:1.15,s:[
-  {d:4,at:'@hq',c:[.6,.2,6,1.4],c1:[.1,.16,4.6,1.4],crew:'win',x:['Raspored ima trinaest kolona. Nijedna nije prazna.','The rota has thirteen columns. None of them is empty.'],snd:'win'},
-  {d:4,at:[480,360],c:[.1,.34,20,3],c1:[.4,.22,34,4],T:['Trinaesta smena','The Thirteenth Shift'],snd:'bell'}]},
+  {d:4,at:'@hq',c:[.5,.12,3.4,1.3],c1:[.15,.12,2.8,1.4],men:[['radoje','talk',0,.4]],w:'radoje',x:['Prva noć je moja. Ne raspravljam se, već sam upisao.','The first night is mine. No arguing, I have already written it down.'],snd:'tick'},
+  {d:4.2,at:'@hq',c:[.6,.2,6,1.4],c1:[.1,.16,4.6,1.4],crew:'win',x:['Raspored ima trinaest kolona. Nijedna nije prazna.','The rota has thirteen columns. None of them is empty.'],snd:'win'},
+  {d:4,at:'sat',c:[-.3,.05,5,6],c1:[.05,.05,4.4,7.6],x:['Otkucalo je trinaest. Javili su se na prvo zvono.','It struck thirteen. They answered on the first ring.'],snd:'bell'},
+  {d:4.2,at:[480,360],c:[.1,.34,20,3],c1:[.4,.22,34,4],T:['Trinaesta smena','The Thirteenth Shift'],snd:'win'}]},
  k_jutro:{n:['Prvo pravo jutro','The First Real Morning'],tod:1.2,s:[
+  {d:3.8,at:'@sat',c:[.5,.1,4,1.6],c1:[.2,.12,3.2,1.5],men:[['mrak','look',-.6,.5],['kvar','fix',.7,.4]],x:['Vrata su se zatvorila bez škripe. Katanac je škljocnuo jednom.','The door closed without a creak. The padlock clicked once.'],snd:'knock'},
   {d:4,at:'sat',c:[-.3,.06,5,6],c1:[.05,.05,4.2,8],x:['Kazaljka je preskočila trinaest i nije se okrenula.','The hand skipped thirteen and did not look back.'],snd:'bell'},
+  {d:4,at:'@pijaca',c:[.5,.18,5,1.4],c1:[.1,.15,4,1.4],crew:'wave',x:['Pijaca se otvorila u šest. Ne u trinaest do šest.','The market opened at six. Not at thirteen to six.'],snd:'win'},
   {d:4.2,at:[480,360],c:[.1,.3,20,3],c1:[.4,.22,34,4],x:['Grad se probudio na vreme. Niko nije znao šta da radi sa tim.','The town woke up on time. Nobody knew what to do about it.'],snd:'win'}]},
  k_tisina:{n:['Ugašeno svetlo','Lights Out'],tod:1.05,wx:'magla',s:[
-  {d:4,at:'@hq',c:[.4,.18,4.6,1.3],c1:[.1,.2,6,1.4],men:[['radoje','sad',0,.6]],x:['Radoje je zaključao centralu. Pa se vratio da proveri telefon.','Radoje locked the office. Then he went back to check the phone.'],snd:'wind'},
-  {d:3.8,at:[480,360],c:[.1,.3,18,3],c1:[.3,.24,32,4],x:['Niko nije zvao. Bilo je baš tiho.','Nobody called. It was very quiet.'],snd:'wind'}]},
- k_stolica:{n:['Jedan upaljen prozor','One Window Lit'],tod:.5,wx:'eho',s:[
-  {d:4,at:[480,360],c:[.3,.3,30,3],c1:[.1,.34,18,3],x:['Grad je zaspao prvi put bez straha.','For the first time, the town fell asleep without fear.'],snd:'wind'},
-  {d:4.2,at:'sat',c:[-.2,.06,5,6],c1:[.05,.04,3.4,8],x:['Samo jedan prozor nije ugašen. Tu se neko javlja.','Only one window stayed lit. Somebody answers there.'],snd:'ring'}]},
+  {d:3.8,at:'sat',c:[.3,.05,4.4,7],c1:[.1,.05,5,6.4],x:['Sat je zaključan. Iznutra je neko kucnuo, pa odustao.','The hour is locked. Somebody inside knocked, then gave up.'],snd:'knock'},
+  {d:4,at:'@hq',c:[.4,.18,4.6,1.3],c1:[.1,.2,6,1.4],men:[['radoje','sad',0,.6]],x:['Radoje je zaključao centralu. Pa se vratio da proveri telefon.','Radoje locked the office. Then he went back to check the phone.'],snd:'knock'},
+  {d:3.8,at:'@pijaca',c:[-.4,.2,5.4,1.6],c1:[-.1,.22,6.6,1.8],x:['Svako je otišao svojom ulicom. Ulice su to jedva primetile.','Everybody went home by their own street. The streets hardly noticed.'],snd:'tick'},
+  {d:3.8,at:[480,360],c:[.1,.3,18,3],c1:[.3,.24,32,4],x:['Niko nije zvao. Bilo je baš tiho.','Nobody called. It was very quiet.']}]},
+ k_stolica:{n:['Svetlo na kuli','A Light in the Tower'],tod:.5,wx:'eho',s:[
+  {d:3.8,at:'@sat',c:[.3,.12,4.6,1.5],c1:[.1,.1,3.6,1.6],crew:'sad',x:['Ispratili su te do vrata kojih nema na brojčaniku.','They walked you to the door that isn’t on any dial.'],snd:'bell'},
+  {d:4,at:[480,360],c:[.3,.3,30,3],c1:[.1,.34,18,3],x:['Grad je zaspao prvi put bez straha.','For the first time, the town fell asleep without fear.']},
+  {d:4.2,at:'sat',c:[-.2,.06,5,6],c1:[.05,.04,3.4,8],x:['Na vrhu kule svetlo više niko ne gasi. Tu se neko javlja.','At the top of the tower nobody turns the light off any more. Somebody answers there.'],snd:'ring'},
+  {d:4,at:'@sat',c:[-.5,.12,4.4,1.5],c1:[-.15,.12,3.6,1.5],crew:'wave',T:['Molim, sačekajte','Please Hold'],snd:'win'}]},
  k_olupina:{n:['Kula na steni','The Tower on Its Rock'],town:1,tod:1.15,tower:1,s:[
   {d:4,at:'lanterna',c:[-.4,.12,9,4.6],c1:[0,.14,8,5],x:['Kula je opet na svojoj steni. Skoro pravo.','The tower is back on its rock. Almost straight.'],snd:'bell'},
   {d:4,at:'@riva',c:[.5,.18,5,1.4],c1:[.1,.15,4,1.4],crew:'win',x:['More se vratilo, tiho, kao neko ko je zaboravio ključeve.','The sea came back, quietly, like someone who had forgotten their keys.'],snd:'win'}]},

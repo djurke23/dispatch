@@ -11,13 +11,13 @@ const TOUR={
  base:[['.bs .nk[data-nook="dnevna"],.bs .nk',['Svaka pločica je jedna prostorija. Dodirni je da je središ za novčiće, a sobu prevuci prstom da vidiš ostatak.','Every sign is a room. Tap it to do it up for coins, and drag the picture with a finger to see the rest.']],
   ['.bs .ph',['Ovo su ljudi. Dodirni nekoga da popričate: ko ti više veruje, bolje radi.','These are your people. Tap someone for a chat: the more they trust you, the better they work.']]],
  shifts:[['.rd .nd.on',['Svaki broj je jedna noć. Možeš da je ponoviš kad god hoćeš, a računa se bolji rezultat.','Each number is one night. You can replay it whenever you like, and the better result counts.']]],
- album:[['.alb>.tabs',['Album ima više strana: dostignuća, rešene slučajeve, mesta u gradu i protivnike.','The album has several pages: achievements, solved cases, places in town and foes.']],
-  ['.alb .mdl',['Svaka medalja je jedno dostignuće. Dodirni je da vidiš šta traži, a kad zasija, čekaju te novčići.','Every medal is one achievement. Tap it to see what it asks for, and when it shines there are coins waiting.']]],
- inv:[['.ivb .evs',['Ovde stižu tragovi, po jedan iz svakog rešenog poziva sa lupom.','Clues arrive here, one from every solved call with a magnifier.']],
-  ['.ivb .sus',['Šest osumnjičenih. Dodirni nekoga da uporediš tragove. Pazi, jedna izjava može da bude lažna.','Six suspects. Tap one to compare the clues. Careful, one statement may be false.']]],
+ album:[['.alb>.tabs,.shw .tabs',['Album ima više strana: dostignuća, rešene slučajeve, mesta u gradu i protivnike.','The album has several pages: achievements, solved cases, places in town and foes.']],
+  ['.alb .mdl,.shw .shd',['Svaka medalja je jedno dostignuće. Dodirni je da vidiš šta traži, a kad zasija, čekaju te novčići.','Every medal is one achievement. Tap it to see what it asks for, and when it shines there are coins waiting.']]],
+ inv:[['.ivb .evs,.shw .shb[data-cl="0"],.shw .shd',['Ovde stižu tragovi, po jedan iz svakog rešenog poziva sa lupom.','Clues arrive here, one from every solved call with a magnifier.']],
+  ['.ivb .sus,.shw .shb[data-sus="1"]',['Šest osumnjičenih. Dodirni nekoga da uporediš tragove. Pazi, jedna izjava može da bude lažna.','Six suspects. Tap one to compare the clues. Careful, one statement may be false.']]],
  nights:[['.nv .dst',['U peščaniku stoje posebne noći. Prevuci ga u stranu, ili dodirni strelicu, da vidiš sledeću.','Special nights live in the hourglass. Swipe it sideways, or tap the arrow, to see the next one.']],
   ['.nv .nvs',['Ovde pišu pravila i tvoj najbolji rezultat. Ove noći ne menjaju priču, pa slobodno probaj.','The rules and your best result are here. These nights don’t change the story, so try them freely.']]],
- card:[['.tcd .tck',['Jednom dnevno otkucaš karticu i uzmeš poklon. Ko dolazi češće, dobija i garderobu, a propušten dan ne kvari ništa.','Punch the card once a day and take a gift. Regulars also get clothes, and a missed day spoils nothing.']]]};
+ card:[['.tcd .tck,.shw .shd',['Jednom dnevno otkucaš karticu i uzmeš poklon. Ko dolazi češće, dobija i garderobu, a propušten dan ne kvari ništa.','Punch the card once a day and take a gift. Regulars also get clothes, and a missed day spoils nothing.']]]};
 let tourV='',tourN=0,tourAt=0;
 const shown=q=>{for(const e of ov.querySelectorAll(q)){const r=e.getBoundingClientRect();if(r.width>4&&r.left>-r.width*.4&&r.right<innerWidth+r.width*.4&&r.top<innerHeight-20&&r.bottom>0)return e}return null};
 function tour(){if(V.t!=tourV){tourV=V.t;tourN=0;tourAt=performance.now()}if(real||typeof ov=='undefined')return null;

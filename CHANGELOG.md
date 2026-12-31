@@ -2,6 +2,13 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.102.0: Pun ormar
+- Oprema sada stoji u pravom ormaru: izvadi stvar, okreći je prstom i daj je liku, pa vidi kako mu stoji u ruci.
+- Medalje su u vitrini, a istraga na tabli od plute, sa čiodama i crvenim koncem.
+- Karticu dolazaka ubacuješ u pravi aparat, a hemiju pokazuje dvoje koje izabereš.
+- Poslednju odluku donosiš u centrali, a svaki kraj priče ima svoj duži film.
+- Nedeljni izazov i Moje noći imaju svoje makete.
+
 ## 0.101.0: Sat sa kule
 - Nova igra plus ima pravi 3D sat: gradska kula sa zupčanicima, klatnom i staklom.
 - Šest lampica na satu pali teža pravila, a kad vratiš kazaljku za pun krug, brojevi se otkinu i vreme krene ispočetka.
