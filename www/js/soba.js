@@ -153,4 +153,5 @@ const SHD=[.1,.06,.032],shade=()=>{const k=SHD,P=(L)=>{const o=smoothL(L,5),m=[0
 
 /* jedan komad sobe: tačke mreže i ono što u njemu svetli */
 const take=f=>{blink=[];lights=[];steam=[];const d=smooth(own(f));return{d,blink,lights,steam}};
-return{shell,base,CORNER,tub,cat,shade,shArm,take}};
+const AREA=window.DvorOf({B0,box,tap,ell,lathe,lz,lx,rope,smoothL,pil,quad,Pt,pan,disc,S,sub,q,hex,c,light,halo,glow,dot,puff,flatY,fan,leaf,pot,plant,leg,stool,hoop3,mug,book,jar,crate,knob,pillow,tyre,W1,W2,W3,W4,CREAM,BRASS,MINT,MUST,LEAF,BULB,BL,INK});
+return{AREA,shell,base,CORNER,tub,cat,shade,shArm,take}};

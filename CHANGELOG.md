@@ -2,6 +2,14 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.98.0: Dvorište, terasa i priče
+- Baza raste sa ekipom: kad vas bude devet, otvara se dvorište, a kad vas bude dvanaest, terasa. Deo tima se seli tamo, pa u sobi više nije tesno.
+- Dvorište i terasa se sređuju u tri koraka: vatra, dugačak sto, ljuljaška i jezerce, pa teleskop, čaj, gramofon i krug za ples. Dvorište usporava pad volje, a terasa brže gradi poverenje.
+- Likovi sada pričaju i međusobno: 22 razgovora koje možeš da čuješ u bazi, najviše jedan po noći. Možeš da kažeš nešto ili samo da slušaš.
+- Tvoje odluke se čuju i u sledećem svetu: 13 novih noćnih događaja zavisi od toga šta je ranije odlučeno.
+- Tri stara poznanika dolaze za tobom u novi svet i zovu pomoć, ako je u njihovom svetu sve prošlo dobro.
+- Dok dvoje pričaju, stoje jedno pored drugog i gledaju se.
+
 ## 0.97.0: Svako ima svoj glas
 - Svaki veliki protivnik ima svoj glas: zmaj bukti, voz pišti, rak klopoće oklopom.
 - Kucalo ne zove telefonom. On pokuca, tri puta, a u obračunu čuješ svaki udarac pre nego što kazaljka skoči.

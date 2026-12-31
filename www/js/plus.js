@@ -64,7 +64,7 @@ const PRIZE=['kazaljka','slusalica','mesec'];
 /* krug je završen kad se izabere kraj priče */
 function ngDone(){const n=S.ng;if(!n.n||n.fin)return null;n.fin=1;n.ok++;n.top=Math.max(n.top,n.r.length);const k=PRIZE.find(k=>!S.items.includes(k));if(k)S.items.push(k);else S.coins+=300;return k||'nova'}
 const plusOn=()=>!!S.end&&S.stars[LAST]>0;
-function plusGo(r){if(!plusOn())return;const f=fresh(),n=S.ng;Object.assign(S,{ng:{...n,n:n.n+1,r:[...r],st:starry(S),fin:0},lv:0,stars:f.stars,saga:{},nx:[],scn:{},gone:{},part:{},plea:{},off:{},came:[],decs:{},end:'',kv:0,run:null,flags:S.flags.vuk>0?{vuk:1}:{}});
+function plusGo(r){if(!plusOn())return;const f=fresh(),n=S.ng;Object.assign(S,{ng:{...n,n:n.n+1,r:[...r],st:starry(S),fin:0},lv:0,stars:f.stars,saga:{},gost:{},ev:S.ev.filter(k=>EVT[k]?.od==null),duet:{d:-1,k:Object.fromEntries(Object.keys(S.duet.k).filter(k=>DUET[k]&&!DUET[k].if).map(k=>[k,1]))},nx:[],scn:{},gone:{},part:{},plea:{},off:{},came:[],decs:{},end:'',kv:0,run:null,flags:S.flags.vuk>0?{vuk:1}:{}});
  for(const i of ALL)if(S.bond[i]<50)S.bond[i]=50;S.loy=Math.max(50,S.loy);save();buzz('shock');[784,659,523,392,330].forEach((q,i)=>beep(q,.3,i*.13));prev=[];start(0,0)}
 const NGIN=()=>[['radoje','Sat na kuli je otkucao trinaest, pa se vratio na početak. Kalendar kaže: prva noć. Svi se ponašaju kao da se tek upoznajemo.','The tower clock struck thirteen, then went back to the start. The calendar says first night. Everyone acts as if we’ve only just met.'],
  ...(nearEnd()?[[S.near.who,'Čudno. Prvi put smo u istoj sobi, a znam kako piješ kafu.','Strange. We’re in the same room for the first time, and I know how you take your coffee.']]:[]),
