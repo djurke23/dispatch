@@ -2,6 +2,11 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.101.0: Sat sa kule
+- Nova igra plus ima pravi 3D sat: gradska kula sa zupčanicima, klatnom i staklom.
+- Šest lampica na satu pali teža pravila, a kad vratiš kazaljku za pun krug, brojevi se otkinu i vreme krene ispočetka.
+- Kad te čeka novi krug, sat stoji i na tvom stolu, umesto telefona.
+
 ## 0.100.2: Kraći početak
 - Obilasci novih delova igre su upola kraći, pa posle prve noći brže stižeš do druge.
 - Baza se na telefonu otvara kod prvih prostorija koje možeš da središ.
