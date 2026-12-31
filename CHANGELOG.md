@@ -2,6 +2,13 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.100.0: Trofeji i slavlje
+- Svaki pobeđeni veliki protivnik ostavi trofej u bazi, dvorištu ili na terasi: dodirni ga i saznaj šta je
+- Baza živi: likovi šetaju, sednu zajedno, igraju karte, plešu i peku na roštilju
+- Posle pobede nad velikim protivnikom ceo tim slavi do sledeće smene. Nazdravi sa njima!
+- U dosijeu protivnika piše gde stoji njegov trofej
+- Strana o privatnosti: igra ne prikuplja nikakve podatke
+
 ## 0.99.0: Četiri grada, jedna noć
 - Donja Varoš ima nastavak: četiri nove smene, od 39. do 42, i novo mesto pod korenom
 - Novi veliki protivnik, Koren, onaj što drži, sa svojim potezom, muzikom, filmom i dva kraja

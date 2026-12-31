@@ -8,7 +8,7 @@ Radiš u noćnoj centrali izmišljenog balkanskog gradića. Telefon zvoni: koza 
 
 **[Igraj u pregledaču](https://djurke23.github.io/dispatch/www/)**, na telefonu ili računaru. Posle prvog otvaranja radi i bez interneta, a dugme „Instaliraj“ je dodaje na početni ekran telefona.
 
-**Verzija 0.99.0 (probna).** Šta je novo piše u [CHANGELOG.md](CHANGELOG.md).
+**Verzija 0.100.0 (probna).** Šta je novo piše u [CHANGELOG.md](CHANGELOG.md).
 
 ## Kako se igra
 1. Zazvoni poziv na mapi. Pročitaj opis, jer on otkriva koje su osobine potrebne.
@@ -21,21 +21,21 @@ Prva smena te vodi korak po korak, a ostalo se otvara postepeno. Igra počinje n
 
 ## Šta sve ima
 **Priča**
-- 33 smene u tri sveta: Tmurovac (na engleskom Gloomford), gradić iz kog je otišlo more i planina nad kojom nebo visi nakrivo
+- 42 smene u četiri sveta: Tmurovac (na engleskom Gloomford), gradić iz kog je otišlo more, planina nad kojom nebo visi nakrivo i varoš pod zemljom
 - Zamah za rešene pozive zaredom, špic jednom u noći i snimak cele noći na kraju smene
 - Izbor 30, 60, 120 ili neograničeno slika u sekundi i štednja baterije
-- Dosije protivnika u albumu: deset velikih protivnika na 3D postolju, zaključani dok ih ne sretneš
-- četiri različita kraja glavne priče, četiri na moru i dva na planini, zavisno od tvojih odluka
+- Dosije protivnika u albumu: dvanaest velikih protivnika na 3D postolju, zaključani dok ih ne sretneš
+- četiri različita kraja glavne priče, a i ostali svetovi se završavaju zavisno od tvojih odluka
 - filmske scene, razgovori između smena i jutarnje novine koje pišu o tvojoj noći
 
 **Tim**
-- 14 likova, svako sa svojim glasom, moćima, talentima i ličnom misijom
+- 17 likova, svako sa svojim glasom, moćima, talentima i ličnom misijom
 - poverenje: ko ti ne veruje, može i da ode
 - izlasci posle smene i jedna osoba koja ti postane najbliža
-- 3D baza koju unapređuješ i u kojoj ekipa živi
+- 3D baza sa dvorištem i terasom, u kojoj ekipa živi, čuva trofeje i slavi velike pobede
 
 **Smena**
-- preko 130 poziva, svaki sa svojom 3D scenom
+- preko 250 poziva, svaki sa svojom 3D scenom
 - veliki protivnici sa svojim trikovima i svojom muzikom
 - razgovor sa onim ko zove: neko preteruje, a neko se samo šali
 - istraga kroz više noći: šest osumnjičenih, tragovi i moguća laž
@@ -50,9 +50,9 @@ Prva smena te vodi korak po korak, a ostalo se otvara postepeno. Igra počinje n
 - **Napravi svoju noć:** složiš pozive, vreme, protivnika i tim, pa drugaru pošalješ kod
 
 **I još**
-- garderoba: kape, šalovi i boje odela za svih 13 likova
+- garderoba: kape, šalovi i boje odela za ceo tim
 - foto-režim: izabereš mesto, ekipu, poze i svetlo, pa sliku pošalješ drugarima
-- 53 dostignuća u vitrini, trafika sa opremom i nova igra plus sa težim pravilima
+- 64 dostignuća u vitrini, trafika sa opremom i nova igra plus sa težim pravilima
 - tri težine, veličina slova, paleta za daltoniste, manje pokreta i igra bez vremenskog pritiska
 - radi bez interneta, bez naloga i bez reklama
 - napredak se čuva sam, pa i usred smene
@@ -95,6 +95,12 @@ Prvu komandu pokrećeš samo jednom.
 
 ## Provera
 `npm run check` i `npm test`. Test proverava sadržaj i pušta automatske igrače kroz sve smene. Pregledač nije potreban.
+
+## Slike za prodavnicu
+`node scripts/prodavnica.mjs` pravi slike za App Store na oba jezika, a `node scripts/prodavnica.mjs <folder> video` kratak video. Potrebni su Playwright-ov Chromium i ffmpeg.
+
+## Privatnost
+Igra ne prikuplja podatke. Ceo tekst je na strani [privatnost.html](https://djurke23.github.io/dispatch/www/privatnost.html).
 
 ## Fontovi
 Zilla Slab, Figtree i Courier Prime, pod licencama koje su u folderu `www/fonts`.
