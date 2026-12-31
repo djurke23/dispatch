@@ -2,6 +2,12 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.103.0: Sto za noći
+- Kartica sa ishodom poziva više ne ostaje preko mini-igara i drugih ekrana. Ako nije stigla da se pročita, vrati se posle.
+- Napravi svoju noć ima 3D sto: za svaki poziv nikne kuća, vidiš vreme koje biraš, tim stoji ispred, a protivnik iza stola.
+- Beskrajna noć je nova planeta sa morem, brdima, mlinom i oblacima.
+- Krizna noć je raspukao trg nad žarom, sa olujom, telefonima koji zvone i meračem strpljenja.
+
 ## 0.102.1: Brži ormar
 - Ormar, vitrina, tabla, aparat, hemija i poslednja odluka rade brže i manje troše bateriju.
 - Na iPadu, kad ga držiš uspravno, novi ekrani koriste celu širinu.

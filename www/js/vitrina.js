@@ -18,7 +18,7 @@ function nightTo(n){const l=nkList();n=clamp(n,0,l.length-1);if(n==V.n)return;bu
 if(typeof document!='undefined'){document.addEventListener?.('pointerdown',e=>{if(V.t=='nights'&&e.target.closest?.('.dst')&&!e.target.closest('button'))dioX={x:e.clientX,d:0}});
  document.addEventListener?.('pointermove',e=>{if(dioX)dioX.d=(e.clientX-dioX.x)/innerWidth*1.3});
  for(const n of['pointerup','pointercancel'])document.addEventListener?.(n,()=>{if(!dioX)return;const d=dioX.d;dioX=null;if(V.t=='nights'&&Math.abs(d)>.16)nightTo(V.n-Math.sign(d))})}
-const dioScene=()=>{const b=ov.querySelector('.dst')?.getBoundingClientRect(),o=V.t!='nights'&&V.t;if(o&&!V.dr){V.dr=1;W3.dio.reset()}return b&&o&&dioOn()?{dio:{ks:[o],i:0,drag:0,left:weekLeft(),rect:{x:b.x,y:b.y,w:b.width,h:b.height}},menu:true}:b&&{dio:{ks:nkList(),i:V.n||0,drag:dioX?.d||0,left:weekLeft(),rect:{x:b.x,y:b.y,w:b.width,h:b.height}},menu:true}};
+const dioScene=()=>{const b=ov.querySelector('.dst')?.getBoundingClientRect(),o=V.t!='nights'&&V.t;if(o&&!V.dr){V.dr=1;W3.dio.reset()}return b&&o&&dioOn()?{dio:{ks:[o=='mk'?'own':o],mk:o=='mk'?{w:V.o.w,p:V.o.p,f:CFOE[V.o.f],n:V.o.calls.length,team:V.o.team}:null,i:0,drag:0,left:weekLeft(),rect:{x:b.x,y:b.y,w:b.width,h:b.height}},menu:true}:b&&{dio:{ks:nkList(),i:V.n||0,drag:dioX?.d||0,left:weekLeft(),rect:{x:b.x,y:b.y,w:b.width,h:b.height}},menu:true}};
 
 /* ---------- vitrina: medalje na policama, dodir okreće ---------- */
 function achCase(){const free=unpaid();return`${free.length?`<div class="claim"><b>${_('Čekaju te nagrade','Rewards are waiting')}</b><button class="btn go" data-claim="all">${_('Pokupi sve','Collect all')}: ${cash(free.reduce((a,x)=>a+ACHPAY[x[5]],0))}</button></div>`:''}
