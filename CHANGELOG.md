@@ -2,6 +2,10 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.100.1: Ljiljak i Koren na platnu
+- Ljiljak i Koren sada imaju prave naslikane slike umesto snimaka iz 3D-a
+- Ljiljak ima nov mali portret i treptanje, a svako njegovo raspoloženje ima svoju sliku
+
 ## 0.100.0: Trofeji i slavlje
 - Svaki pobeđeni veliki protivnik ostavi trofej u bazi, dvorištu ili na terasi: dodirni ga i saznaj šta je
 - Baza živi: likovi šetaju, sednu zajedno, igraju karte, plešu i peku na roštilju
