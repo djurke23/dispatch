@@ -2,6 +2,11 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.100.2: Kraći početak
+- Obilasci novih delova igre su upola kraći, pa posle prve noći brže stižeš do druge.
+- Baza se na telefonu otvara kod prvih prostorija koje možeš da središ.
+- Dugme za razgovor dvoje iz tima više ne prekriva uputstvo u bazi.
+
 ## 0.100.1: Ljiljak i Koren na platnu
 - Ljiljak i Koren sada imaju prave naslikane slike umesto snimaka iz 3D-a
 - Ljiljak ima nov mali portret i treptanje, a svako njegovo raspoloženje ima svoju sliku
