@@ -2,6 +2,10 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.102.1: Brži ormar
+- Ormar, vitrina, tabla, aparat, hemija i poslednja odluka rade brže i manje troše bateriju.
+- Na iPadu, kad ga držiš uspravno, novi ekrani koriste celu širinu.
+
 ## 0.102.0: Pun ormar
 - Oprema sada stoji u pravom ormaru: izvadi stvar, okreći je prstom i daj je liku, pa vidi kako mu stoji u ruci.
 - Medalje su u vitrini, a istraga na tabli od plute, sa čiodama i crvenim koncem.
