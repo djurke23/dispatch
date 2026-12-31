@@ -72,7 +72,7 @@ const NEWS={
 
 /* prva rečenica ide u naslov, ostatak u tekst; „1804.“ nije kraj rečenice */
 const twoOf=s=>{const m=/^(.*?[^\d\s][.!?])\s+(.+)$/s.exec(s);return m?[m[1],m[2]]:[s,'']},duo=(p,f)=>p.map(f),joinP=(...a)=>[0,1].map(l=>a.filter(p=>p&&p[l]).map(p=>p[l]).join(' '));
-const headOf=p=>duo(p,s=>twoOf(s)[0].replace(/\.$/,'')),restOf=p=>duo(p,s=>twoOf(s)[1]),caseOf=k=>duo(CALL[k].x[0],s=>s.replace(/, (prvi|drugi|treći) deo$|, part (one|two|three)$/,''));
+const headOf=p=>duo(p,s=>twoOf(s)[0].replace(/\.$/,'')),restOf=p=>duo(p,s=>twoOf(s)[1]),caseOf=k=>duo(CALL[k].x[0],s=>s.replace(/, (prvi|drugi|treći|poslednji) deo$|, (part (one|two|three)|final part)$/,''));
 const nameP=i=>[0,1].map(l=>(HERO[i].s||HERO[i].n)[l]),namesP=t=>[t.map(i=>nameP(i)[0]).join(', ').replace(/, ([^,]*)$/,' i $1'),t.map(i=>nameP(i)[1]).join(', ').replace(/, ([^,]*)$/,' and $1')];
 /* ceo broj, sve na oba jezika, pa može da se promeni jezik dok je otvoren */
 function makePaper(win){const sea=world(),r=rng(S.issue+'/'+G.mode+G.lvl+G.score),one=a=>a[r()*a.length|0],seenK={},rep=[];

@@ -11,7 +11,7 @@ function devTap(){const n=Date.now();devN=n-devT<1500?devN+1:1;devT=n;beep(300+d
 function devFull(){const s=fresh(),all=o=>Object.fromEntries(Object.keys(o).map(k=>[k,1]));
  for(const k of KEEP)s[k]=S[k];
  s.nv=VER;s.tut=1;s.lv=LAST;s.sea=SEAIDS.length;s.stars=LEVEL.map(()=>3);s.coins=9999;s.ops=Object.keys(OPENS);s.int=[...s.ops];s.tips={...Object.fromEntries(LESSON.map(l=>[l[0],1])),...all(TIP),...Object.fromEntries(Object.keys(TOUR).map(k=>['t_'+k,1]))};s.film=all(FILM);for(const x of SCN)s.scn[x.id]=[0,0];
- s.end='zajedno';s.ends=Object.keys(ENDS);s.flags={istina:1,posten:1,ustava:1,vuk:1,rak:1,rak3:1,sestra:1,sedma3:1,rog:1,ovan3:1,zmaj3:1,trka3:1,kuc:1,kuca3:1};
+ s.end='zajedno';s.ends=Object.keys(ENDS);s.flags={istina:1,posten:1,ustava:1,vuk:1,rak:1,rak3:1,sestra:1,sedma3:1,rog:1,ovan3:1,zmaj3:1,trka3:1,kuc:1,kuca3:1,koren:1,koren3:1};LEVEL.forEach((L,i)=>{if(L.dec){s.decs[i]=L.dec.o[0][2];s.flags[L.dec.o[0][2]]=1}});
  s.known=Object.keys(CALL);for(const k of s.known)if(!/^p_/.test(k))s.solved[k]=1;s.mem=memFrom(s.solved);for(const k of FOEK)s.foe[k]={n:3,p:1,b:0,v:2};
  for(const k in s.base)s.base[k]=3;s.items=Object.keys(ITEM);s.trin=Object.keys(TRINK);s.wown=Object.keys(WEAR);s.ach=ACH.map(a=>a[0]);s.paid=[...s.ach];s.cri=[3,3,3];s.loy=90;s.cat=2;s.me={xp:0,l:MEMAX,sk:[3,3,3]};
  for(const i of ALL){s.bond[i]=90;const h=s.h[i];h.l=MLVL;for(let n=1;n<MLVL;n++){const k=h.st.reduce((a,v,j)=>v<9&&(a<0||v>h.st[a])?j:a,-1);h.st[k]++}s.tal[i]=0}

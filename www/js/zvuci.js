@@ -42,7 +42,9 @@ Object.assign(WAVES,{
  /* ovan: dubok glas i praporac */
  f_ovan:[0,()=>{const a=glide(1.25,(t,u)=>176-26*u+11*zsin(t*T2*8.5),[.4,.55,.5,.38,.26,.18,.1],(t,u)=>Math.min(1,t*16)*(1-u)**.8*(.7+.3*zsin(t*T2*8.5)));for(const t of[.1,.34,.62])for(const[f,v]of[[1480,.12],[2230,.09],[3170,.05]])ping(a,t,f,.05,v);return level(gate(a),.8)}],
  /* Kucalo: težak dah kroz nos i udarac */
- f_kuca:[0,()=>{const a=buf(1.2),n=highp(lowp(hiss(.8*Z|0),1100),120);for(let i=0;i<n.length;i++)a[i]=n[i]*1.5*zsin(i/n.length*3.14)**2*(.8+.2*zsin(i/Z*T2*17));stone(a,.72,.9);return level(gate(a),.9)}]});
+ f_kuca:[0,()=>{const a=buf(1.2),n=highp(lowp(hiss(.8*Z|0),1100),120);for(let i=0;i<n.length;i++)a[i]=n[i]*1.5*zsin(i/n.length*3.14)**2*(.8+.2*zsin(i/Z*T2*17));stone(a,.72,.9);return level(gate(a),.9)}],
+ /* Koren: spor uzdah kroz drvo i tri škripe, kao stara kuća */
+ f_koren:[0,()=>{const a=buf(1.9),n=highp(lowp(hiss(1.6*Z|0),420),60);for(let i=0;i<n.length;i++)a[i]=n[i]*2.2*zsin(i/n.length*3.14)**1.6;for(const[t,f,l]of[[.12,74,.5],[.62,62,.55],[1.15,53,.6]]){let p=0;for(let i=0;i<l*Z;i++){const u=i/l/Z;p+=T2*(f*(1+.35*Math.sin(u*9))*(1-.25*u))/Z;const j=(t*Z|0)+i;if(j<a.length)a[j]+=Math.max(0,zsin(p))**9*zsin(u*3.14)*.9}}return level(gate(a),.85)}]});
 /* k protivnik, v jačina, w za koliko sekundi */
 const cry=(k,v=.45,w=0)=>{if(WAVES['f_'+k])sfx('f_'+k,v,w,.96+Math.random()*.08)};
 /* pristojno: tri udarca, pa tišina */

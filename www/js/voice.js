@@ -20,6 +20,7 @@ const VOICE={
  obrad:{f:128,o:'triangle',q:.88,len:.16,gap:.15,j:1,g:-1,n:.1,two:.35,fx:'tel',v:3.1},
  svraka:{f:345,o:'square',q:1.32,len:.055,gap:.07,j:6,g:5,n:.08,v:.45},
  nona:{f:192,o:'sawtooth',q:1.02,len:.12,gap:.105,j:4,g:-2.5,n:.1,vib:[7,.5],v:.95},
+ ljiljak:{f:176,o:'triangle',q:.96,len:.095,gap:.085,j:2.2,g:1.3,n:.42,vib:[4.5,.3],v:.78},
  luca:{f:236,o:'triangle',q:1.06,len:.115,gap:.11,j:2.5,g:1.5,n:.1,vib:[6,.45],v:1.05},
  rovko:{f:148,o:'square',q:.98,len:.075,gap:.085,j:5,g:2,n:.16,fx:'cave',v:.5},
  strmka:{f:212,o:'sawtooth',q:1.12,len:.062,gap:.062,j:5,g:3,n:.12,v:.85},

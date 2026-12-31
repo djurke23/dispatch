@@ -2,6 +2,14 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.99.0: Četiri grada, jedna noć
+- Donja Varoš ima nastavak: četiri nove smene, od 39. do 42, i novo mesto pod korenom
+- Novi veliki protivnik, Koren, onaj što drži, sa svojim potezom, muzikom, filmom i dva kraja
+- Novi član tima: Ljiljak, šaptač iz opere
+- Veliko finale: poslednja smena vodi kroz sva četiri grada, a stari protivnici sada dolaze da pomognu
+- Knjiga odluka u albumu: šta je izabrano u svakom svetu i šta je iz toga ispalo
+- Deset novih poziva, tri nove scene, dva noćna događaja i tri nova dostignuća
+
 ## 0.98.2: Luča priča
 - Luča sada ima i naslikanu sliku dok priča, pa je njena galerija potpuna.
 

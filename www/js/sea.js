@@ -1,6 +1,6 @@
 // Treće poglavlje: Suvi Zaton, grad iz kog more noću ode / chapter three: the town the sea leaves at night
 // Učitava se posle data.js i samo dopunjava njegove tabele. IDS i LAST namerno ostaju stari tim i kraj Obradove priče.
-const SEA=LEVEL.length,SEAMID=SEA+4,SEAEND=SEA+9,SEAIDS=['osma','dubina','soljana','hush','strmka','luca'],ALL=[...IDS,...SEAIDS],SEATS=5;
+const SEA=LEVEL.length,SEAMID=SEA+4,SEAEND=SEA+9,SEAIDS=['osma','dubina','soljana','hush','strmka','luca','ljiljak'],ALL=[...IDS,...SEAIDS],SEATS=5;
 /* mesta: četvrti broj je grad (1 = Suvi Zaton), a BED su mesta koja postoje samo dok mora nema */
 Object.assign(LOC,{luka:[640,368,['Luka','Harbour'],1],riva:[400,378,['Riva','Seafront'],1],ribarnica:[288,388,['Ribarnica','Fish Market'],1],hotel:[806,336,['Hotel „Jugo“','Hotel Scirocco'],1],solana:[106,424,['Solana','Salt Works'],1],kapela:[236,196,['Kapela na litici','Chapel on the Cliff'],1],bedem:[500,206,['Gradske zidine','Town Walls'],1],kino:[712,214,['Letnje kino','Open-air Cinema'],1],lanterna:[950,476,['Stena svetionika','Lighthouse Rock'],1],
  ulica:[318,530,['Potopljena ulica','Sunken Street'],1],olupina:[548,560,['Olupina','The Wreck'],1],sidra:[744,520,['Polje sidara','Field of Anchors'],1],jama:[876,604,['Modra jama','The Blue Hole'],1]});

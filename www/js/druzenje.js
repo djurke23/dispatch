@@ -5,7 +5,7 @@
 /* ---------- prostori napolju ---------- */
 Object.assign(BASE,{dvor:[['Dvorište','Yard'],['Volja tima opada 10% sporije','The team loses heart 10% more slowly']],terasa:[['Terasa','Terrace'],['Kad razgovor u bazi legne kako treba, poverenje raste za 1 više','When a talk at the base goes well, trust grows by 1 more']]});
 for(const k of['dvor','terasa'])NOBASE[k]=0;
-const AREAK=['dvor','terasa'],/* ko se gde preseli */AREAP={dvor:['vule','todorac','hush','strmka','bezimeni'],terasa:['luca','dubina','promaja','drekavka','soljana']},/* koliko ljudi treba da soba postane tesna */AREAN={dvor:9,terasa:12},AREAC={dvor:[120,160,220],terasa:[160,220,300]};
+const AREAK=['dvor','terasa'],/* ko se gde preseli */AREAP={dvor:['vule','todorac','hush','strmka','bezimeni'],terasa:['luca','ljiljak','dubina','promaja','drekavka','soljana']},/* koliko ljudi treba da soba postane tesna */AREAN={dvor:9,terasa:12},AREAC={dvor:[120,160,220],terasa:[160,220,300]};
 const bcost=k=>(AREAC[k]||BCOST)[S.base[k]],areaCan=k=>S.base[k]>0||mine().length>=AREAN[k];
 const areaOf=i=>AREAK.find(k=>S.base[k]>0&&AREAP[k].includes(i))||'soba';
 let arNow='soba';

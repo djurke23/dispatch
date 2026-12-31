@@ -93,6 +93,13 @@ soljana:[
  [['Svi me mole za prstohvat, za supu. Niko ne pita da li me to boli.','Everyone asks me for a pinch, for the soup. Nobody asks whether it hurts.'],
   [['Da li boli?','Does it hurt?'],6,['Ne. Ali sada, kad je neko pitao, supa će biti bolja.','No. But now that somebody has asked, the soup will be better.']],
   [['Reći ću im da kupe so.','I’ll tell them to buy salt.'],4,['Kaži im i da je vrate gde su je našli. Šalim se. Malo.','Tell them to put it back where they found it, too. I’m joking. A little.']]]],
+ljiljak:[
+ [['Vaša rečenica je „Dobro veče, kako si?“. Moja je „Hvala, nikad bolje“. Hoćemo li da probamo bez suflera?','Your line is “Good evening, how are you?” Mine is “Never better, thank you.” Shall we try it without a prompter?'],
+  [['Dobro veče. Kako si stvarno?','Good evening. How are you really?'],6,['... To nije u tekstu. Malo umoran. Malo srećan. Hvala na izmeni.','... That isn’t in the script. A little tired. A little happy. Thank you for the rewrite.']],
+  [['Hvala, nikad bolje.','Never better, thank you.'],3,['Uzeto je moje mesto u komadu! Dobro je izvedeno, moram priznati.','That was my line! Well delivered, I have to say.']]],
+ [['Čujem sve. Mačka sanja miša. Čajnik razmišlja da zvizne. A tebi srce lupa kad zazvoni telefon, svaki put. I posle toliko noći.','I hear everything. The cat is dreaming of a mouse. The kettle is considering a whistle. And your heart jumps when the telephone rings, every time. Even after so many nights.'],
+  [['To je zato što mi je stalo.','That’s because I care.'],6,['Znam. Tako lupa i publici, pred kraj trećeg čina. Nemoj da te prođe.','I know. An audience’s does the same, near the end of act three. Don’t let it wear off.']],
+  [['Molim te, nikome ne govori.','Please don’t tell anyone.'],4,['Trideset godina ćutim o tremi drugih ljudi. Tvoja je kod mene na sigurnom.','For thirty years I’ve kept quiet about other people’s stage fright. Yours is safe with me.']]]],
 luca:[
  [['Ugasila sam vam svetlo u hodniku. Pa sam ga upalila. Pa opet ugasila. Dugme je čudna stvar, ne vidi se kome svetliš.','I turned off the light in your corridor. Then I turned it on. Then off again. A switch is a strange thing, you can’t see who you’re lighting.'],
   [['Nama. Svima ovde.','Us. Everyone here.'],5,['Onda ga ostavljam upaljeno. Sve dok neko ne pita za račun.','Then I’ll leave it on. Until somebody asks about the bill.']],
@@ -128,6 +135,7 @@ vule:[['Mesec je večeras pun sebe.','The moon is full of itself tonight.'],['Kr
 osma:[['Linija dva te traži, a linija tri kaže da ne ideš.','Line two wants you, and line three says don’t go.'],['Sačekaj, dušo, imam punu ruku posla. Šestu.','One moment, dear, I have my hands full. The sixth.']],
 dubina:[['Barometar kaže lepo. Barometar laže.','The barometer says fair. The barometer lies.'],['Mirna noć, kapetane telefona.','A calm night, captain of telephones.']],
 soljana:[['Tiho je kao na dnu, samo suvo.','Quiet as the seabed, only dry.'],['Čuvam ti mesto pored peći.','I’m saving you a place by the stove.']],
+ljiljak:[['Psst. Sledeća rečenica je tvoja.','Psst. The next line is yours.'],['Ovde je akustika izvrsna. Čuje se kako čaj misli.','The acoustics here are excellent. You can hear the tea thinking.']],
 luca:[['Ako ti smeta, mogu malo da se prigušim.','If it bothers you, I can dim myself a little.'],['Kod vas mrak ima samo ćoškove. Kod nas ima i ime.','Your dark only has corners. Ours has a name.']],
 strmka:[['Jesam li ti pričala o ... Jesam. Dobro. Ispričaću ti ponovo, bolja je drugi put.','Have I told you about ... I have. Fine. I’ll tell you again, it’s better the second time.'],['Vežem čvor. Ovaj se zove „strpljenje“. Nikad ga nisam završila.','I’m tying a knot. This one’s called “patience”. I’ve never finished it.']],
 hush:[['Psst. Sve je u redu. Samo sam hteo da šapnem.','Psst. Everything’s fine. I just felt like whispering.'],['Zvono mi je puno vune. Da ne smeta.','My bell is stuffed with wool. So it won’t bother anyone.']],
