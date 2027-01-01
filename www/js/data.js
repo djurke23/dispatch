@@ -376,7 +376,7 @@ const TIP={moc:['Munja na slici znači da lik ima moć na dugme. Pritisni je kad
  mini:['Krug sa talasom: veza puca. Uhvati frekvenciju i tim dobija veću šansu.','A circle with a wave: the signal is breaking up. Find the frequency and the team gets better odds.'],
  hack:['Krug sa utikačem: treba spojiti žice. Okreći releje dok struja ne stigne do sijalice.','A circle with a plug: the wires need fixing. Turn the relays until power reaches the bulb.'],
  jam:['Krug sa trouglom: tim je u nevolji. Javi se brzo i reci im šta da rade.','A circle with a triangle: the team is in trouble. Answer quickly and tell them what to do.'],
- duel:['Krug sa mačevima: obračun. Izaberi ko odgovara i zaustavi kazaljku u zelenom.','A circle with swords: a showdown. Choose who answers and stop the needle in the green.']};
+ duel:['Krug sa mačevima: veliki protivnik. Otvori ga kad je tim spreman, a kako se bori piše čim uđeš.','A circle with swords: a major foe. Open it when the team is ready; how to fight is written there as soon as you go in.']};
 const SCN=[
  {id:'krov',at:0,loc:'hq',n:['Krov centrale','The office roof'],s:[
   ['roga','Sedi, dete. Ovde pijemo čaj kad grad utihne. To je do sada bilo dvaput.','Sit down, child. We have tea up here when the town goes quiet. That has happened twice.'],
@@ -700,7 +700,7 @@ const ACH=[
  ['talenti',['Skriveni darovi','Hidden Gifts'],['Izaberi pet talenata.','Choose five talents.'],5,s=>num(s.tal),2],
  ['majstor',['Majstorski ispit','Master’s Exam'],['Dovedi nekoga do nivoa 5.','Bring someone to level 5.'],5,s=>Math.max(...IDS.map(i=>s.h[i].l)),2],
  ['dispecer',['Glas centrale','Voice of the Switchboard'],['Dostigni svoj nivo 5.','Reach your own level 5.'],5,s=>s.me.l,2],
- ['obracun',['Tri u sredinu','Three Dead Centre'],['Zadaj tri savršena udarca u jednom obračunu.','Land three perfect strikes in one showdown.'],1,s=>s.ace,3],
+ ['obracun',['Tri u sredinu','Three Dead Centre'],['Prođi jedan obračun bez ijedne greške.','Get through a showdown without a single mistake.'],1,s=>s.ace,3],
  ['krug',['Još jedan krug','One More Round'],['Završi priču u novoj igri plus.','Finish the story in new game plus.'],1,s=>s.ng.ok,3,14],
  ['pravila',['Po mojim pravilima','My Rules'],['Završi krug sa bar tri teža pravila.','Finish a round with at least three harder rules.'],3,s=>s.ng.top,3,14],
  ['bliski',['Rame za rame','Shoulder to Shoulder'],['Izađi tri puta sa istom osobom.','Go out three times with the same person.'],3,s=>Math.max(0,...Object.values(s.near.l)),2],

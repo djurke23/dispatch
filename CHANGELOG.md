@@ -2,6 +2,14 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.108.0: Nova borba sa Zmajem
+- Nova borba sa Zmajem: prevuci prstom da se tim skloni iz vatre, a nagore da preskoči talas.
+- Kad se umori, na njemu zasvetle slaba mesta. Gađaj ih brzo i zaredom, pa udarci postaju jači.
+- Na pola snage se razbesni: koža mu puca u užarene pukotine, nebo pocrveni, a napadi stižu brže.
+- Na kraju svi udaraju zajedno. Nema točka sreće: borba sama odlučuje.
+- Svaka osobina tima nešto donosi: jači udarac, više vremena, slabiji bes, duže svetla mesta ili više srca.
+- Borbu možeš da probaš i u vežbaonici.
+
 ## 0.107.0: Dva mesta odjednom i novi plac
 - Dva mesta odjednom: dvanaest većih poziva deli tim na dve strane. Biraš ko ide gde i koga šalješ kao pojačanje iz centrale.
 - Ako jedna strana omane, drugoj je teže, ali jedan iz tima sme da pređe i pomogne.
