@@ -1,6 +1,6 @@
 {
   "name": "odd-hours",
-  "version": "0.104.0",
+  "version": "0.104.1",
   "private": true,
   "description": "Odd Hours: an original night dispatch management game",
   "scripts": {

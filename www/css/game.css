@@ -1086,3 +1086,5 @@ body.panoin .pgr,body.panoin .pnw,body.panoin .trs{opacity:0;pointer-events:none
 @media(max-height:700px),(max-height:560px){.nvb:has(.crr) .nkp{display:none}}
 @media(orientation:portrait){.rd.put .tabs{gap:4px}.rd.put .tabs .dts button{min-width:34px}}
 .radio .rf .gls i,.radio .rf .gls i.on{background:#b3200e;box-shadow:0 0 0 1px #5e1206;z-index:1}.radio .rf .gls i::after{display:none}.radio .rf .gls .on{color:#1c0d02;text-shadow:none;background:radial-gradient(closest-side,#fff3c4cc,#fff0)}
+/* prst koji krene sa trave takođe vuče put, a ne stranicu */
+#ov.rdv:has(.rd.put){touch-action:none}

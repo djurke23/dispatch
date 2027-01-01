@@ -2,6 +2,9 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.104.1: Mapa sluša prst
+- Mapa svih smena se na telefonu pomera i kad prst krene sa trave, ne samo sa broja.
+
 ## 0.104.0: Put kroz smene
 - Mapa svih smena je sada 3D put kroz svaki svet. Vučeš ga prstom, a uz njega stoje zvezdice i protivnici.
 - Žice, lavirint i radio imaju pravo staklo, bakar i varnice, a kad uspeš, dobiješ pečat Radi!
