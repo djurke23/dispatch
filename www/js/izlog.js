@@ -108,7 +108,7 @@ function shScene(){const k=shKind(),e=k&&ov.querySelector('.shd'),b=e?.getBoundi
  else if(k=='inv'){const i=inv(),cl=V.cl!=null?i.got[V.cl]:null;Object.assign(sh,{k,cork,foc:V.pick,cl:cl?cl.a:null,notes:TRAIT.map((_t,a)=>noteTex(a,i)),sus:SUS.map((_s,n)=>susTex(n,i,cl)),thr:cl?SUS.map((s,n)=>n).filter(n=>!i.out.includes(n)&&SUS[n].t[cl.a]==cl.v):null})}
  else if(k=='card'){const n=performance.now(),rd=giftReady();Object.assign(sh,{k,rd,card:karTex(S.gift.n,rd),u:shP?Math.min(1,(n-shP)/1330):null,got:V.got?.map(o=>o.k?{pic:{k:'wp'+o.k+picV,c:()=>cnv(256,256,x=>{const m=svgAt('w'+o.k,wpic(o.k));if(m)x.drawImage(m,0,0,256,256)})}}:{c:o.c}),gt:V.got?(n-shG)/1e3:null})}
  else if(k=='fin')Object.assign(sh,{k,sel:V.o||'',fin:shF?Math.min(1,(performance.now()-shF)/1900):0});
- else if(/^(kraj|zid|pauza)$/.test(k))krScene(k,sh);
+ else if(/^(kraj|zid|pauza|dva|grad)$/.test(k))krScene(k,sh);
  else{const m=mine(),me=m.includes(V.i)?V.i:m[0],q=V.p;Object.assign(sh,{k,a:me,b:q||'',kind:!q?'new':hemKn(me,q)?hemKind(me,q):'new'})}
  return{show:sh,menu:true}}
 /* dodiri; vraća 1 ako je dodir naš */

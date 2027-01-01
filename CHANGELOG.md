@@ -2,6 +2,12 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.107.0: Dva mesta odjednom i novi plac
+- Dva mesta odjednom: dvanaest većih poziva deli tim na dve strane. Biraš ko ide gde i koga šalješ kao pojačanje iz centrale.
+- Ako jedna strana omane, drugoj je teže, ali jedan iz tima sme da pređe i pomogne.
+- Novi plac u svakom svetu: kad ga završiš, biraš jednu od tri zgrade.
+- Zgrada zauvek ostaje na mapi i malo pomaže u svakoj smeni. Za već završene svetove plac čeka na putu kroz sve smene.
+
 ## 0.106.0: Hitna vožnja
 - Hitna vožnja: neki hitni pozivi imaju dugme „Vozi“. Sedaš u kombi i voziš tim kroz grad, zaobilaziš rupe, bare i radove.
 - Na raskrsnici biraš uzanu prečicu ili širok put. Ko stigne ranije, ima do 15% veću šansu.

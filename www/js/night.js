@@ -166,7 +166,7 @@ const noxBy=a=>a.sort((x,y)=>(y==S.near.who)-(x==S.near.who)||nearL(y)-nearL(x)|
 function noxTry(){if(daily()||G.prac||G.tut||V.t!=''||G.t<8)return;const n=G.nox&&G.nox.w==G.wave?G.nox:G.nox={w:G.wave,q:0,h:0,at:G.dur*(.3+Math.random()*.35)};
  if(!n.h){const hurt=G.team.filter(i=>G.h[i].hurt>20&&/^(ready|rest)$/.test(G.h[i].s)&&!G.h[i].beast);if(hurt.length){n.h=1;const me=noxBy(hurt.filter(noxOk)),o=noxBy(G.team.filter(i=>noxOk(i)&&can(i)&&!hurt.includes(i)));
    if(me&&!(o&&o==S.near.who))return noxShow({k:'h',id:me});if(o)return noxShow({k:'w',id:o,o:hurt[0]});n.h=0}}
- if(!n.q&&G.t>n.at&&G.t<G.dur*.9&&!G.calls.some(c=>c.s=='wait'&&c.t<9||/^(duel|jam|ask|mini|hack)$/.test(c.s))){n.q=1;const i=noxBy(G.team.filter(i=>noxOk(i)&&can(i)&&!S.near.q[i]&&!G.h[i].beast));if(i)return noxShow({k:'q',id:i})}}
+ if(!n.q&&G.t>n.at&&G.t<G.dur*.9&&!G.calls.some(c=>c.s=='wait'&&c.t<9||/^(duel|jam|ask|mini|hack|dva)$/.test(c.s))){n.q=1;const i=noxBy(G.team.filter(i=>noxOk(i)&&can(i)&&!S.near.q[i]&&!G.h[i].beast));if(i)return noxShow({k:'q',id:i})}}
 function noxShow(v){show({t:'nox',st:0,...v});beep(587,.1);beep(784,.16,.12)}
 const NOXA={h:[['Lezi. Snaći ćemo se.','Lie down. We’ll manage.'],['Povreda prolazi, ali odmor traje','The injury heals, but it takes a while'],['Treba mi još malo tvoje pomoći.','I need you a little longer.'],['Odmah može na teren, ali ostaje rana','Ready at once, but still hurt']],
  w:[['Samo ogrebotina. Javiću ti čim nešto znam.','Only a scratch. I’ll tell you the moment I know more.'],['Svi ostaju na poslu, volja raste','Everyone stays on duty, spirits rise'],['Idi u ambulantu. Pokrivam te.','Go to the sick bay. I’ll cover for you.'],['Povreda prolazi, a oboje se malo odmaraju','The injury heals, and both rest for a bit']]};

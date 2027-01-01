@@ -28,7 +28,7 @@ const BEAST=[3,2,-1,-2,3],TRMAX=3;
 const armed=()=>!!G&&!G.over&&(G.mode>0||G.lvl>0);
 const charges=i=>(G.ch??={})[i]??(1+(!daily()&&S.tr[i]>=TRMAX?1:0)+(item(i)=='osigurac'?1:0));
 const usable=i=>armed()&&!rule('goli')&&!!G.h[i]&&!!POWER[i]&&/ready|rest/.test(G.h[i].s)&&!G.h[i].no&&(i=='vule'?G.h.vule.s=='ready'&&G.h.vule.beast!=2&&!(G.h.vule.cd>0):charges(i)>0);
-const targets=i=>{const t=POWER[i].t;return G.calls.filter(c=>t=='work'?c.s=='work':t=='wait'?c.s=='wait'&&!(i=='kvar'&&BOSS.test(c.k)):t=='field'?/^(go|work|ask|mini|hack|jam|help|duel)$/.test(c.s)&&!(i=='strmka'?c.rope:c.cover):c.s!='done'&&!c.shadow)};
+const targets=i=>{const t=POWER[i].t;return G.calls.filter(c=>t=='work'?c.s=='work':t=='wait'?c.s=='wait'&&!(i=='kvar'&&BOSS.test(c.k)):t=='field'?/^(go|work|ask|mini|hack|jam|help|duel|dva)$/.test(c.s)&&!(i=='strmka'?c.rope:c.cover):c.s!='done'&&!c.shadow)};
 const ready4=i=>usable(i)&&(POWER[i].t=='self'?!!POWER[i].ok():targets(i).length>0);
 function usePower(i,c){const P=POWER[i];if(!ready4(i)||P.t!='self'&&!targets(i).includes(c))return false;const m=P.go(c);if(!m)return false;if(i=='mrak')c.shadow=1;if(i!='vule')G.ch[i]=charges(i)-1;S.pows++;G.npw=(G.npw||0)+1;achieve();save();
  cutQ.unshift(i=='vule'?[i,G.h.vule.beast?P.n:['Nazad u odelo','Back in the suit'],'',G.h.vule.beast?'morph':'suit']:[i,P.n,'','act']);if(i=='vule'&&G.h.vule.beast)howlNow();toast(tr(m));sig='';return true}

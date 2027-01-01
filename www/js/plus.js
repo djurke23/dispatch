@@ -16,7 +16,7 @@ const RULE={
    1 pozivi, odluka, releji; 2 moći, vođa, radio-veza; 3 zadaci, nevolja, hemija, veliki protivnik; 4 pozivalac na vezi, vreme, događaj;
    5 zamah, prepreke, lična misija; 6 špic, nastavci, ko krene sam, slobodan dan; 7 sukob poziva i izbori koji se osete sutra.
    Ko je smenu već prešao ili je stvar već upoznao, ne gubi je ni kad ponavlja rane smene. */
-const KREC={goal:[2,'l_goal'],hem:[2,'l_hem'],evt:[3],mo:[4,'l_mo'],fork:[4,'l_fork'],pm:[4],drv:[3,'l_drv'],rush:[5,'l_rush'],rash:[5],off:[5],vs:[6,'l_vs'],next:[6,'l_next']};
+const KREC={goal:[2,'l_goal'],hem:[2,'l_hem'],evt:[3],mo:[4,'l_mo'],fork:[4,'l_fork'],pm:[4],drv:[3,'l_drv'],dva:[2,'l_dva'],rush:[5,'l_rush'],rash:[5],off:[5],vs:[6,'l_vs'],next:[6,'l_next']};
 const krec=k=>!!G&&(G.mode>0||G.lvl>=KREC[k][0]||past(KREC[k][0])||!!S.tips[KREC[k][1]]);
 const OPENS={team:0,shop:0,base:1,shifts:1,album:2,out:2,inv:3,daily:3,endless:4,cri:5,base2:5,week:6,own:7};
 /* ko je igrao po starom rasporedu, zadržava sve što je već imao (S.ops) */

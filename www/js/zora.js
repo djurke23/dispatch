@@ -1,6 +1,6 @@
 // Kraj smene u svitanje, zid sa slikama i sto na pauzi: tri prizora koja se dodaju izložbi (izlozba.js).
 // The end of a shift at dawn, the picture wall and the desk during a pause: three more scenes for the show (izlozba.js).
-window.ZoraOf=(K,Q,{show,dio,put,room,desk})=>{
+window.ZoraOf=(K,Q,{deeds,show,dio,put,room,desk})=>{
 const{box,quad,pan,Pt,hex,M,mul,model,px,mt,INK}=K,{make,smoothL}=Q,R=window.RoundOf(K),{tap,cyl,lathe,lz,ell,rope,cone}=R,{sin,cos,min,max,abs,PI,floor:fl}=Math,TAU=PI*2,{view,go,SZ,at,shd,part,mix,ez,sm}=show.kit,P=show.PARTS,C=(h,m)=>mt(hex(h),m);
 const BR=C('#c08a36',1),ST=C('#8d95a2',1),WD=C('#6a4028',3),W2=C('#45281a',3),KAM=C('#6d6872',8),KAT=C('#4a4650',8),DK=C('#26222e',2),RED=C('#9c2618',5),CR=C('#c9b98e',5),LIT=[1,.74,.34];
 /* ---------- svitanje / dawn ---------- */
@@ -28,7 +28,7 @@ Object.assign(P,{zvz1:zvez(C('#d99a26',1),0),zvz0:zvez(C('#33364a',8),0),
  ograda(){for(let i=-2;i<3;i++)lathe(i*.7,0,0,[[.05,0],[.05,.5],[.07,.52],[.04,.62],[.005,.68]],8,W2);for(const y of[.18,.42])box(0,y,0,3,.05,.04,W2)},
  fenj(){lathe(0,0,0,[[.16,0],[.14,.08],[.05,.16],[.04,2.1]],12,INK);ell(0,2.28,0,.13,.17,.13,[1,.74,.36],1.9,2,14);lathe(0,2.1,0,[[.1,0],[.1,.04]],12,INK);lathe(0,2.42,0,[[.19,0],[.05,.14],[.01,.22]],14,INK)}});
 SV.forEach((s,i)=>{P['neb'+i]=nebo(i);P['brd'+i]=brda(i);P['tlo'+i]=tlo(i);P['zgr'+i]=zgrada(i)});
-const S=show.SCN;
+if(window.GradOf){const g=window.GradOf(K,R);for(const k in g)P['gr_'+k]=g[k]}const S=show.SCN;
 /* s: ch svet, win, st zvezdice (null bez zvezdica), team do pet likova (prvi je zvezda noći), key kad se promeni kreće iz početka, done preskoči */
 S.kraj=(dt,t,s,X)=>{const m=X.mem;if(m.key!=s.key){m.key=s.key;m.t=s.calm||s.done?99:0;m.hit=0}if(s.done)m.t=max(m.t,6);m.t+=s.calm?0:dt;const g=m.t,V=SV[s.ch],w=s.win,sun=w?ez((g-.2)/4.2):.12,tall=s.rect.h/s.rect.w,n=s.team.length,near=ez(g/2.4),c=view(s.rect,X.w,X.h,{w:5.5,h:s.st!=null?4.7:4.2,y:s.st!=null?2.2:1.95,p:.07,z:1+.5*(1-near),a:s.calm?0:sin(t*.16)*.05-(1-near)*.25});X.cam(c,[0,c.y,0]);
  const far=(k,z,y=0)=>X.list.push([part(k),M([0,y,z])]);X.list.push([part('neb'+s.ch),M([0,-9*(1-sun)-(w?0:5),-26])],[part('brd'+s.ch),M([0,0,-17])],[part('tlo'+s.ch),M([0,0,0])],[part('zgr'+s.ch),M([tall>.8?-1.35:-1.1,0,-6.2],.16,0,0,.92)]);
@@ -43,6 +43,45 @@ S.kraj=(dt,t,s,X)=>{const m=X.mem;if(m.key!=s.key){m.key=s.key;m.t=s.calm||s.don
  if(!w&&!s.calm)for(let i=0;i<40;i++){const a=i*7.3%1,x=((i*1.37)%8)-4,y=5-((t*6+i*.83)%5.2);px([x,y,1.5-(i%5)],[.1,.14,.2],0,.07)}
  if(w&&!s.calm&&g>2.4)for(let i=0;i<26;i++){const u=((g-2.4)*.16+i/26)%1,x=((i*2.17)%6.4)-3.2+sin(t+i)*.3,k=min(1,(1-u)*3)*.7;px([x,4.8-u*4.6,.9-(i%4)*.5],[[k,k*.3,k*.16],[k,k*.72,k*.2],[k*.25,k*.7,k*.75],[k*.8,k*.5,k*.9]][i%4],0,.1+.04*(i%3))}
  X.L=[[[5,4+sun*2,3.5],w?V.s.map(v=>mix(v,1,.25)):[.5,.6,.85],w?.9+1.5*sun:1.2,.035],[[-4,3.5,4.5],s.ch==3?[.7,.5,1]:[1,.84,.66],1.25,.07],[[-3.25,2.3,-.9],[1,.74,.4],1.3,.35],[[3.25,2.3,-.9],[1,.74,.4],1.3,.35],[[0,1.7,-1.9],[1,.7,.36],1.1,.3]];X.amb=w?[mix(.16,.34,sun),mix(.18,.3,sun),mix(.3,.36,sun)]:[.15,.17,.25];X.far=1};
+
+/* ---------- dva mesta odjednom ---------- */
+Object.assign(P,{
+ dvpl(){lathe(0,-.5,0,[[.9,-.5],[1.35,-.1],[1.62,.2],[1.72,.34],[1.72,.44],[1.6,.5],[.001,.5]],34,KAM);for(let i=0;i<15;i++){const a=i/15*TAU;ell(cos(a)*1.66,-.02,sin(a)*1.66,.2,.1,.16,i%2?KAT:KAM,0,3,8)}for(let r=0;r<4;r++)for(let i=0;i<5+r*5;i++){const a=i/(5+r*5)*TAU+r;ell(cos(a)*(.3+r*.34),.0,sin(a)*(.3+r*.34),.17,.03,.15,C(['#786a5a','#8d7e66','#6b6676'][(i+r)%3],8),0,3,7)}},
+ dvst(){lathe(0,0,0,[[.13,0],[.11,.08],[.045,.16],[.04,2.5]],12,INK);tap(0,2.45,0,.34,.46,.24,.34,.24,DK);lathe(0,2.9,0,[[.25,0],[.08,.12],[.01,.2]],12,INK)},
+ dv_led(){const q=C('#8fc4de',6);for(const[x,y,z,w,h]of[[0,0,0,1.5,1.5],[-.7,0,.3,.6,.8],[.75,0,.2,.7,1],[.2,1.3,-.1,.7,.6]])tap(x,y,z,w,h,w*.7,w*.7,w*.45,q);tap(0,.1,.5,.7,1.25,.1,.7,.08,C('#d8b04a',5));pan(0,1,.58,.5,.4,0,[.7,.85,1],1.3);for(let i=0;i<6;i++)cone(-.8+i*.32,0,.62+(i%2)*.1,.09,.35+(i%3)*.15,6,q)},
+ dv_vitlo(){for(const s of[-1,1]){rope([[s*.6,0,-.4],[s*.5,1.1,0]],.07,WD,8);rope([[s*.6,0,.4],[s*.5,1.1,0]],.07,WD,8)}rope([[-.75,1.05,0],[.75,1.05,0]],.06,ST,10);const L=[];for(let i=0;i<=60;i++){const a=i/60*TAU*6;L.push([-.4+i/60*.8,1.05+cos(a)*.25,sin(a)*.25])}rope(L,.05,C('#b59a62',4),7);rope([[.4,1.3,.1],[.9,1.6,.3],[1.3,2.3,.1]],.05,C('#b59a62',4),7);for(let i=0;i<4;i++){const a=i*PI/2;rope([[-.75,1.05,0],[-.75,1.05+cos(a)*.42,sin(a)*.42]],.035,BR,6)}},
+ dv_most(){const L=u=>[-1.2+u*2.4,.25+sin(u*PI)*.55,0];for(let i=0;i<12;i++){const a=L((i+.5)/12);tap(a[0],a[1]-.1,0,.19,.16,.9,.19,.9,i%2?KAM:KAT);for(const s of[-1,1])tap(a[0],a[1]+.05,s*.42,.16,.35,.1,.13,.1,KAT)}for(const s of[-1,1])tap(s*1.15,0,0,.4,.35,1,.34,.94,KAM);for(const s of[-1,1]){rope([[s*.9,.6,.45],[s*.9,1.5,.45]],.035,DK,7);ell(s*.9,1.6,.45,.1,.13,.1,LIT,1.8)}},
+ dv_post(){lathe(0,0,0,[[.16,0],[.14,.06],[.07,.1],[.07,.8]],14,DK);tap(0,.8,0,.86,.8,.6,.86,.56,RED);ell(0,1.58,0,.43,.16,.29,RED);box(0,1.34,.29,.5,.07,.04,DK);box(0,1.0,.3,.34,.2,.03,BR);for(const[x,y,z,r]of[[-.7,.03,.3,.4],[.75,.03,.35,-.5],[.5,.03,.75,.9],[-.4,.03,.8,-.2]])tap(x,y,z,.36,.03,.24,.36,.24,CR,r*.1);tap(.1,1.28,.36,.34,.03,.2,.34,.2,CR)},
+ dv_pisma(){tap(0,.74,0,1.5,.09,.8,1.5,.8,WD);for(const x of[-.64,.64])for(const z of[-.3,.3])tap(x,0,z,.09,.75,.09,.11,.11,W2);for(let i=0;i<5;i++)tap(-.45+hs2(i)*.1,.83+i*.045,-.05,.44,.04,.3,.44,.3,i%2?CR:C('#b9a77c',8));for(let i=0;i<3;i++)tap(.18+i*.13,.83+i*.012,.1+i*.05,.34,.014,.24,.34,.24,CR);lathe(.55,.83,-.2,[[.14,0],[.12,.03],[.03,.06],[.025,.4]],12,BR);lathe(.55,1.2,-.2,[[.2,0],[.1,.16],[.03,.18]],14,C('#2f6a5a',5));ell(.55,1.2,-.2,.08,.06,.08,LIT,2);lathe(-.05,.83,-.25,[[.06,0],[.07,.05],[.04,.1]],10,DK);rope([[-.05,.9,-.25],[.12,1.25,-.32]],.016,CR,5)},
+ dv_sto(){for(const[x,y,z,a]of[[-.45,0,0,0],[.5,.0,-.15,0],[.02,.8,-.05,0]]){tap(x,y+.62,z,1,.08,.72,1,.72,WD);for(const sx of[-.4,.4])for(const sz of[-.26,.26])tap(x+sx,y,z+sz,.07,.63,.07,.09,.09,W2)}tap(.95,0,.45,.44,.44,.42,.44,.42,C('#7a3a22',3));tap(.95,.44,.27,.44,.5,.06,.42,.05,C('#7a3a22',3));lathe(-.2,1.5,0,[[.12,0],[.16,.1],[.15,.1]],14,CR);lathe(.25,1.5,.1,[[.06,0],[.07,.14],[.06,.14]],10,C('#2b6a72',5))},
+ dv_balv(){for(const[x,y]of[[-.5,.24],[0,.24],[.5,.24],[-.25,.68],[.25,.68],[0,1.12]]){rope([[x,y,-.9],[x,y,.75]],.235,WD,14);lz(x,y,.75,[[.225,0],[.225,.02],[.16,.025],[.1,.022],[.001,.03]],16,C('#b08a5a',3))}for(const s of[-1,1])rope([[s*.82,0,.2],[s*.82,.7,.2]],.06,DK,7)},
+ dv_med(){lathe(0,0,0,[[.42,0],[.5,.06],[.55,.5],[.48,.95],[.4,1.05],[.42,1.12]],24,C('#c8811e',6));lathe(0,1.12,0,[[.46,0],[.48,.05],[.46,.2],[.4,.24],[.001,.25]],24,C('#7a2a1c',4));tap(0,.38,.5,.62,.36,.05,.6,.04,CR);ell(0,.55,.55,.12,.1,.03,C('#b8791f',5));rope([[.2,1.2,.3],[.75,1.55,.45]],.035,WD,7);ell(.16,1.16,.28,.09,.12,.09,C('#c8811e',5));for(let i=0;i<3;i++)ell(-.7+i*.2,1.5+sin(i*2)*.25,.3-i*.2,.06,.05,.05,BR)}});
+const hs2=n=>{const v=sin(n*91.7+2.1)*9758.5;return v-fl(v)};for(const k of['kiosk','kapija','autobus','vrata','barka','pipak','testera','gljiva','klavir','krevet','splav'])if(deeds?.THING?.[k])P['dt_'+k]=deeds.THING[k];
+const DVK={kiosk:.95,kapija:.92,autobus:.9,vrata:1,barka:1.05,pipak:.95,testera:1.1,gljiva:1.5,klavir:1.05,krevet:1,splav:1.05},DVM=[['push','haul'],['walk','raise'],['talk','wave'],['look','spell'],['guard','bow']];
+/* s: ch svet, props predmet po strani, st osobina, s ko je gde, r ishod, act strana koja upravo radi */
+S.dva=(dt,t,s,X)=>{const m=X.mem;if(m.id!=s.id){m.id=s.id;m.p={};m.g=[0,0]}const up=s.rect.h>s.rect.w*.86,D=1.85,c=go(view(s.rect,X.w,X.h,{w:7.2,h:up?4.9:4.1,y:up?1.35:1.2,p:.29,a:(s.calm?0:sin(t*.17)*.05)+(s.act>=0?s.act?-.1:.1:0)}),'dva',dt);X.cam(c,[0,c.y,0]);
+ X.list.push([part('neb'+s.ch),M([0,-11,-26])],[part('brd'+s.ch),M([0,-1,-17])],[part('tlo'+s.ch),M([0,-1.1,0])]);for(const[k,x,z,a,sc]of[['d00',-6.6,-6.4,.4,5],['d11',0,-8.4,0,5.4],['d21',6.7,-6.8,-.5,5.2]])X.list.push([dio.part(s.ch==3?'d210':k+(s.ch==2?1:0)),M([x,-1,z],a,0,0,sc)]);
+ for(let i=0;i<30;i++)px([(hs2(i)-.5)*30,4+hs2(i+50)*9,-20],[.5,.55,.7].map(v=>v*(.4+.5*hs2(i+9))),0,.12);
+ X.L=[[[0,5.5,5],[.66,.74,1],1.9,.03]];
+ for(const j of[0,1]){const x=j?D:-D,r=s.r[j],on=s.act==j,col=r==null?on?[1,.66,.16]:[1,.76,.4]:r?[.3,1,.45]:[1,.22,.12],q=m.g[j]=mix(m.g[j],on||r!=null?1:.55,1-Math.exp(-dt*5)),fl1=on&&!s.calm?.6+.4*abs(sin(t*7)):1;X.list.push([part('dvpl'),M([x,0,0])]);
+  /* lampa pokazuje kako ide */const lx=x+(j?1.28:-1.28);X.list.push([part('dvst'),M([lx,0,-.45])]);px([lx,2.68,-.3],col.map(v=>v*q*fl1),0,1.5);px([lx,2.68,-.28],col.map(v=>min(1,v*1.2)*fl1),0,.42);X.L.push([[lx*.86,2.5,.9],col,1.1+1.5*q*fl1,.2]);
+  const k=s.props[j],own1=k.startsWith('dv_'),sh=on&&!s.calm?sin(t*19)*.025:0;X.list.push([part(own1?k:'dt_'+k),M([x+sh,.0,-.72],r===0?.12:0,0,r===0?.06:0,(own1?1:DVK[k]||1)*1.16)]);if(r===0&&!s.calm)for(let i=0;i<4;i++){const u=(t*.35+i/4)%1;px([x+sin(i*3+t)*.25,1+u*1.9,-.5],[.16*(1-u),.15*(1-u),.18*(1-u)],0,.6+u)}
+  if(r&&!s.calm)for(let i=0;i<10;i++){const u=(t*.3+i/10)%1,a=i*2.4;px([x+cos(a)*(1+u*.3),.3+u*2.4,sin(a)*.7],[[.9,.7,.25],[.35,.9,.5]][i%2].map(v=>v*(1-u)),0,.09)}
+  X.cell('p'+j,[x,1,0],3.3,2.9);
+  const n=s.s[j].length;room.look=1;s.s[j].forEach((id,i)=>{const gap=min(.9,2.5/max(1,n)),tx=x+(i-(n-1)/2)*gap,tz=.98-(n>2&&i%2?.34:0),p=m.p[id]??=[tx,tz,0,tx];if(p[3]!=tx){p[3]=tx}const dx=tx-p[0],dz=tz-p[1],go1=Math.hypot(dx,dz),v=s.calm?1e9:min(go1,dt*5.2);if(go1>.001){p[0]+=dx/go1*min(go1,v);p[1]+=dz/go1*min(go1,v)}const run=go1>.06,gapY=run&&abs(p[0])<.45?sin((1-abs(p[0])/.45)*PI/2)*.5:0;const mv=run?'walk':r==null?on?DVM[s.st[j]][i%2]:'stand':r?['cheer','clap','dance'][i%3]:'sad';room.figure(id,t*(run?1.6:1)+i*.8,mv,M([p[0],.03+gapY,p[1]],run?(dx>0?1.3:-1.3):(j?-.14:.14),0,0,.92),X.list)});room.look=0}
+ for(const id in m.p)if(!s.s[0].includes(id)&&!s.s[1].includes(id))delete m.p[id];
+ /* veza između dva mesta: konopac sa sijalicama */for(let i=0;i<11;i++){const u=(i+.5)/11,x=mix(-D+1.28*-1,D+1.28,u),y=2.95-sin(u*PI)*.42;px([x,y,-.45],[.55,.38,.14].map(v=>v*(s.calm||sin(t*2+i*1.7)>-.7?1:.3)),0,.3)}
+ if(s.rain&&!s.calm)for(let i=0;i<36;i++){const x=((i*1.37)%9)-4.5,y=5-((t*6+i*.83)%5.6);px([x,y,1.6-(i%5)],[.1,.14,.2],0,.07)}X.amb=[.2,.22,.34];X.far=1};
+
+/* ---------- gradnja ---------- */
+/* s: ch svet, ks ključevi projekata, n izabrani, nu kad se upravo sagradilo, drag vuča prsta */
+S.grad=(dt,t,s,X)=>{const m=X.mem,one=s.ks.length==1,e=1-Math.exp(-dt*9);if(m.ch!=s.ch){m.ch=s.ch;m.x=s.n;m.nu=s.nu}m.x=mix(m.x,(one?0:s.n)-s.drag,s.drag?1:e);if(m.nu!=s.nu){m.nu=s.nu;m.g=s.calm?9:0;m.x=0}m.g=(m.g??9)+dt;const g=m.g,up=s.rect.h>s.rect.w*.8,c=go(view(s.rect,X.w,X.h,{w:up?5.9:6.6,h:up?5.6:5.3,y:up?1.75:1.8,p:.3,a:s.calm?0:sin(t*.2)*.05}),'grad',dt);X.cam(c,[0,c.y,0]);
+ X.list.push([part('neb'+s.ch),M([0,-10,-26])],[part('brd'+s.ch),M([0,-1,-17])],[part('tlo'+s.ch),M([0,-.62,0])]);for(let i=0;i<30;i++)px([(hs2(i)-.5)*30,4+hs2(i+50)*9,-20],[.5,.55,.7].map(v=>v*(.4+.5*hs2(i+9))),0,.12);
+ for(const[k,x,z,a,sc]of[['d00',-7.6,-7.4,.4,5.4],['d11',-2.4,-9.6,.1,5.4],['d21',3,-9.4,-.2,5.4],['d30',8,-7.2,-.5,5.6]])X.list.push([dio.part(s.ch==3?'d210':k+(s.ch==2?1:0)),M([x,-.6,z],a,0,0,sc)]);
+ s.ks.forEach((k,i)=>{const d=i-m.x,ad=min(1,abs(d));if(abs(d)>1.7)return;const x=d*5.4,z=-ad*2.2,sc=1-ad*.16,r=s.calm?-.22:-.22+sin(t*.35+i)*.28*(1-ad);if(one&&g<2.2){/* plac, pa zgrada raste iz prašine */const u=ez((g-.5)/1.3),B=M([0,0,0],-.22);if(u<.02)X.list.push([part('gr_plac'),B]);else{const q=mul(B,M([0,-(1-u)*3.4,0]));X.list.push([part('gr_'+k),q])}for(let j=0;j<26;j++){const a=j*2.4,v=(g*1.1+j*.13)%1,w=min(1,g*3)*(1-g/2.2);px([cos(a)*(1.9+v*1.2),.1+v*1.1,sin(a)*(1.5+v)],[.34*w*(1-v),.3*w*(1-v),.24*w*(1-v)],.25*w*(1-v),1+v*1.6)}}
+  else X.list.push([part('gr_'+k),M([x,0,z],r,0,0,sc)]);px([x,2.2*sc,z-3],[.22,.16,.07].map(v=>v*(1-ad*.6)),0,6);X.cell('g'+i,[x,1.6,z],4.4*sc,4*sc)});
+ if(one&&g>1.7&&g<7&&!s.calm)for(let i=0;i<34;i++){const u=(g-1.7)/5.3+hs2(i)*.25;if(u>1)continue;const x=(hs2(i+20)-.5)*6+sin(t+i)*.3,k=(1-u)*.9;px([x,5.2-u*5.6,1.4-(i%4)*.8],[[k,k*.3,k*.16],[k,k*.72,k*.2],[k*.25,k*.7,k*.75],[k*.8,k*.5,k*.9]][i%4],0,.11)}
+ X.L=[[[-3.5,5.5,5],[1,.84,.62],2.5,.035],[[4.5,4,4.5],[.5,.66,1],1.7,.045],[[0,2.4,3.4],[1,.78,.46],1.1,.12]];X.amb=[.22,.23,.33];X.far=1};
 
 /* ---------- zid sa slikama ---------- */
 const RAM=[[-.98,1.42,1.5,1.2,-.035],[.92,1.36,1.5,1.2,.03],[-.92,-.12,1.5,1.2,.03],[1.0,-.16,1.5,1.2,-.045],[.02,-1.62,1.5,1.2,.015]];

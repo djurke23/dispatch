@@ -49,7 +49,7 @@ function build(ways,road,hgt){
  /* trg pod rupom: kružna klupa i sat koji pokazuje samo „kasno“ */
  at(500,330);for(let i=0;i<3;i++)cone(0,-.4+i*.24,0,2.7-i*.45,.5,16,STONE,2.6-i*.45);cone(0,.5,0,.34,2.6,10,STONE,.24);cone(0,3.1,0,.6,.16,12,hex('#d9a441'),.6);disc(0,3.95,.2,.72,0,hex('#efe4c8'),2);disc(0,3.95,-.24,.72,1,hex('#d9a441'),0);for(let i=0;i<12;i++){const t=i/12*TAU;box(cos(t)*.8,3.86+sin(t)*.8,0,.2,.2,.4,hex('#d9a441'))}box(.1,3.95,.28,.34,.06,.04,INK);box(0,3.92,.28,.06,.44,.04,INK);lamp(0,2.6,2.2,[.7,.85,1],2.6);lamp(-2,1,2.6,[.7,.85,1],1.6);lamp(2,1,2.6,[.7,.85,1],1.6);
  for(const k of W4K)K.mark(k);
- K.seed(91);const lp=W4K.map(k=>LOC[k]),hs=[],shore=(x,y)=>hgt(x,y)<.3,free=(x,y,r,q=17)=>road(x,y)>11&&!shore(x,y)&&hypot(x-500,y-335)>48&&!lp.some(l=>hypot(x-l[0],(y-l[1]-8)*1.05)<r)&&!hs.some(h=>hypot(x-h[0],y-h[1])<q);
+ K.seed(91);const lp=W4K.map(k=>LOC[k]),hs=[],shore=(x,y)=>hgt(x,y)<.3,free=(x,y,r,q=17)=>hypot(x-LOTS[3][0],y-LOTS[3][1])>40&&road(x,y)>11&&!shore(x,y)&&hypot(x-500,y-335)>48&&!lp.some(l=>hypot(x-l[0],(y-l[1]-8)*1.05)<r)&&!hs.some(h=>hypot(x-h[0],y-h[1])<q);
  for(const p of ways)for(let s=2;s<p.length;s+=2)for(const d of[-1,1]){const a=p[s-1],b=p[s],l=hypot(b[0]-a[0],b[1]-a[1])||1,o=rr(23,28),x=b[0]-(b[1]-a[1])/l*o*d,y=b[1]+(b[0]-a[0])/l*o*d;if(x<90||x>930||y<176||road(x,y)<20||!free(x,y,60,34)||hs.length>44)continue;hs.push([x,y]);home(x,y,-Math.atan2(b[1]-a[1],b[0]-a[0])+(d>0?PI:0),rr(.95,1.25),floor(R()*12))}
  for(let i=0;i<500&&hs.length<58;i++){const x=rr(240,800),y=rr(230,520);if(road(x,y)<22||!free(x,y,60,36))continue;hs.push([x,y]);home(x,y,rr(-.5,.5),rr(.9,1.15),floor(R()*12))}
  /* šuma gljiva, kristali i stalagmiti */

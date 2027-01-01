@@ -372,6 +372,7 @@ const said=(id,n)=>(S.scn[id]||[])[n];
 /* objašnjenje kad se znak prvi put pojavi na mapi */
 const TIP={moc:['Munja na slici znači da lik ima moć na dugme. Pritisni je kad ti zatreba: radi jednom u smeni, dok je lik u centrali.','A bolt on a portrait means they have a power you can trigger. Tap it when you need it: it works once a shift, while they are at the desk.'],
  ask:['Krug sa upitnikom: tim traži tvoju odluku. Pritisni ga pre nego što vreme istekne, ili će odlučiti sami.','A circle with a question mark: the team needs a decision. Tap it before time runs out, or they will decide alone.'],
+ dva:['Krug sa dva kruga na grani: poziv se dešava na dva mesta. Podeli tim pre nego što vreme istekne.','A circle with two rings on a branch: the call is happening in two places. Split the team before time runs out.'],
  mini:['Krug sa talasom: veza puca. Uhvati frekvenciju i tim dobija veću šansu.','A circle with a wave: the signal is breaking up. Find the frequency and the team gets better odds.'],
  hack:['Krug sa utikačem: treba spojiti žice. Okreći releje dok struja ne stigne do sijalice.','A circle with a plug: the wires need fixing. Turn the relays until power reaches the bulb.'],
  jam:['Krug sa trouglom: tim je u nevolji. Javi se brzo i reci im šta da rade.','A circle with a triangle: the team is in trouble. Answer quickly and tell them what to do.'],

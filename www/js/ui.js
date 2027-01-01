@@ -2,7 +2,7 @@
 // Small things seen everywhere: icons on buttons, the coin, coins that fly to the purse, and the settings radio.
 
 /* ikonica stoji uz radnju (data-a), pa je svako dugme sa istom radnjom dobija samo */
-const BICO=(()=>{const l=(d,x='')=>`<path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>${x}`,f=d=>`<path fill="currentColor" fill-rule="evenodd" d="${d}"/>`;return{
+const BICO=(()=>{const l=(d,x='')=>`<path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>${x}`,f=d=>`<path fill="currentColor" fill-rule="evenodd" d="${d}"/>`;return{grad:l('M3 21h18M5 21V10l5-3.500v14.500M10 21V4l9 4v13M13 11h3M13 15h3'),
  play:f('M7 4.5v15l12.5-7.5z'),x:l('M6 6l12 12M18 6 6 18'),
  help:l('M4 5.5q4.5-1.5 8 1 3.5-2.5 8-1v13q-4.5-1.5-8 1-3.5-2.5-8-1zM12 6.5v13'),
  set:l('M4 7h9M17 7h3M4 17h3M11 17h9','<circle cx="15" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="9" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2.1"/>'),
