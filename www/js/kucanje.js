@@ -132,12 +132,7 @@ Object.assign(EVT,{
   [['Onima što odmaraju, u čaj','For those resting, in their tea'],['Svima raste raspoloženje','Everyone cheers up'],10,()=>{all(24);return['Čaj je imao ukus na kamen i na juče. Tražili su još.','The tea tasted of stone and of yesterday. They asked for more.']}]]}});
 
 /* ---------- obračun / showdown ---------- */
-FOE.kuca={n:['Kucalo, onaj što kuca','The Knocker'],trick:'knock',tr:['Tri kucaja: kazaljka zastane i trgne se na svaki udarac.','Three knocks: the needle stops and jumps at every blow.'],mv:[
-  [0,'Svod se spušta, kao kapak. Podmetni ramena, svi.','The roof is coming down like an eyelid. Shoulders under it, everyone.'],[0,'Šapa traži zid i našla je kombi. Zadrži kombi.','His paw is feeling for a wall, and it has found the van. Hold on to the van.'],
-  [1,'Sledeći udarac pada tačno tamo gde stojiš. Imaš tri, dva ...','The next knock lands exactly where you’re standing. You have three, two ...'],[1,'Kamenje se kotrlja niz okno. Trči ispred njega.','Rocks are rolling down the shaft. Run ahead of them.'],
-  [2,'Nakrivio je glavu. Sluša. Reci nešto, bilo šta, ali polako.','He has tilted his head. He’s listening. Say something, anything, but slowly.'],[2,'Misli da si samo odjek. Reci mu nešto što odjek ne bi rekao.','He thinks you’re only an echo. Tell him something an echo wouldn’t say.'],
-  [3,'Promenio je ritam: dva, pa jedan. Šta to znači?','He has changed the rhythm: two, then one. What does that mean?'],[3,'Pipa slova uklesana u kamen. Pročitaj ih pre njega.','He’s feeling the letters carved in the stone. Read them before he does.'],
-  [4,'Njuši te. Nos mu je veliki kao vrata, i vlažan. Ne mrdaj.','He’s sniffing you. His nose is as big as a door, and wet. Don’t move.'],[4,'Potpuni mrak. Čuješ kako diše, tik pored. Ostani tu.','Complete darkness. You can hear him breathing, right beside you. Stay where you are.']],
+FOE.kuca={n:['Kucalo, onaj što kuca','The Knocker'],trick:'knock',tr:['Tri kucaja: kazaljka zastane i trgne se na svaki udarac.','Three knocks: the needle stops and jumps at every blow.'],
   hit:['Kucalo je zastao. Sluša, celim telom.','The Knocker has paused. He’s listening with his whole body.'],miss:['Pokucao je u pod. Pod je odgovorio, na svoj način.','He knocked on the floor. The floor answered, in its own way.']};
 /* tri udarca i pauza, a iznad toga dečja pesmica */
 THEME.kuca={e:.16,r:73.4,o:'triangle',len:2.1,b:'0 0 0 . . . . . 0 0 0 . -4 . -2 .',m:'12 . . 15 . 14 12 . 7 . . . . . . . 12 . . 15 . 17 19 . 14 . . . . . . .',d:'k k k . s . . . k k k . s . h .',v:[-5,0,.45]};

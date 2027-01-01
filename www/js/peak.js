@@ -168,12 +168,7 @@ Object.assign(EVT,{
   [['Odnesi onima koji čekaju','Take them to those waiting'],['Pozivi čekaju još 10 sekundi','Calls wait 10 more seconds'],0,()=>{hold(10);return['Kad je čoveku toplo, ume da čeka. Zapisala sam to.','When people are warm, they know how to wait. I’ve made a note of that.']}]]}});
 
 /* ---------- obračun / showdown ---------- */
-FOE.ovan={n:['Nosač, ovan pod nebom','The Bearer, Ram Beneath the Sky'],trick:'sway',tr:['Nagib: kazaljka klizi brže na jednu stranu nego na drugu.','The tilt: the needle slides faster one way than the other.'],mv:[
-  [0,'Koleno mu popušta. Podmetni rame pod nešto veliko kao kuća.','His knee is giving way. Put your shoulder under something the size of a house.'],[0,'Nebo mu klizi sa roga. Uhvati kraj i vuci.','The sky is slipping off his horn. Grab the edge and pull.'],
-  [1,'Zatresao je glavom i zvezde padaju kao grad. Trči između.','He shook his head, and the stars are coming down like hail. Run between them.'],[1,'Kopito ide dole, sporo, ali baš tamo gde stojiš.','A hoof is coming down, slowly, but exactly where you’re standing.'],
-  [2,'Kaže da nije umoran. Pitaj ga još jednom.','He says he isn’t tired. Ask him again.'],[2,'Zažmurio je. Pričaj mu o bilo čemu, samo da ne zaspi.','He has closed his eyes. Talk to him about anything, just don’t let him fall asleep.'],
-  [3,'Mumla nešto na jeziku planine. Prevedi pre nego što se naljuti.','He is mumbling in the language of mountains. Translate it before he gets cross.'],[3,'Nebo se vrti za pola kruga. Koja je zvezda severna?','The sky has turned half a circle. Which star is north?'],
-  [4,'Udahnuo je, i sva svetla u dolini su se nagnula. Stoj pravo.','He breathed in, and all the lights in the valley leaned over. Stand straight.'],[4,'Spustio je oko do tebe. U njemu je cela noć. Ne skreći pogled.','He has lowered an eye to you. The whole night is in it. Don’t look away.']],
+FOE.ovan={n:['Nosač, ovan pod nebom','The Bearer, Ram Beneath the Sky'],trick:'sway',tr:['Nagib: kazaljka klizi brže na jednu stranu nego na drugu.','The tilt: the needle slides faster one way than the other.'],
   hit:['Nosač je stao čvršće. Nebo se za prst ispravilo.','The Bearer found his footing. The sky straightened by a finger.'],miss:['Uzdahnuo je. Kombi je odleteo tri metra i sleteo na točkove.','He sighed. The van flew three metres and landed on its wheels.']};
 /* pastirska uspavanka: dugi tonovi i spor korak */
 THEME.ovan={e:.17,r:82.4,o:'triangle',len:2.6,b:'0 . . 7 . . 0 . . 7 . . -2 . . 5 . . 0 . . 7 . .',m:'12 . . 10 . 7 . . 5 7 . . 10 . . 14 . 12 . . 10 7 . .',d:'k . . h . s',v:[-7,3,.4]};

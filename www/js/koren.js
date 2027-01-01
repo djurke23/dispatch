@@ -128,12 +128,7 @@ Object.assign(EVT,{
 const on7=()=>!!G&&G.lvl>DNOEND;
 
 /* ---------- obračun / showdown ---------- */
-FOE.koren={n:['Koren, onaj što drži','The Root'],trick:'heavy',tr:['Teret: zelena zona tone ka ivici, sve brže.','The weight: the green zone keeps sinking towards the edge, faster and faster.'],mv:[
-  [0,'Koleno mu klizi. Podmetnite leđa, svi, sada.','His knee is slipping. Put your backs under it, everyone, now.'],[0,'Grana debela kao most ide ka zemlji. Zadržite je u vazduhu.','A branch as thick as a bridge is on its way down. Hold it up.'],
-  [1,'Kamen je krenuo sa svoda. Protrči ispod i povuci ljude.','A boulder has come loose from the roof. Run underneath and pull the people out.'],[1,'Otvara prst po prst. Stigni do trećeg pre nego što se otvori.','He’s opening finger after finger. Get to the third one before it opens.'],
-  [2,'Oči mu se sklapaju. Pričaj mu nešto, bilo šta, samo da ne zaspi sada.','His eyes are closing. Tell him something, anything, just don’t let him fall asleep now.'],[2,'Kaže: „Samo na minut.“ Reci mu istinu, ali lepo.','He says: “Just for a minute.” Tell him the truth, but nicely.'],
-  [3,'Koji koren drži koji grad? Pogodi pre nego što povučeš.','Which root is holding which town? Work it out before you pull.'],[3,'Godovi su raspored. Pročitaj ko je bio na redu.','The rings are a rota. Read whose turn it was.'],
-  [4,'Četiri grada vise nad tobom. Stani ispod i ne gledaj gore.','Four towns are hanging over your head. Stand underneath and don’t look up.'],[4,'Tama škripi kao stara kuća. Ostani na mestu.','The dark is creaking like an old house. Stay where you are.']],
+FOE.koren={n:['Koren, onaj što drži','The Root'],trick:'heavy',tr:['Teret: zelena zona tone ka ivici, sve brže.','The weight: the green zone keeps sinking towards the edge, faster and faster.'],
   hit:['Koren je stegao prste. Drži još malo.','The Root has tightened his fingers. He’ll hold a little longer.'],miss:['Skliznulo je za jedan palac. Osetila su ga sva četiri grada.','It slipped by an inch. All four towns felt it.']};
 /* spor, dubok korak, a preko njega uspavanka */
 THEME.koren={e:.19,r:65.4,o:'sine',len:2.4,b:'0 . . . 0 . . . -2 . . . -5 . -3 .',m:'12 . . 10 . . 7 . 8 . . 7 . . 3 . 12 . . 10 . . 15 . 14 . . 12 . . . .',d:'k . . . h . . . k . s . h . . .',v:[-5,0,.4]};

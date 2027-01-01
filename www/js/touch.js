@@ -26,7 +26,7 @@ const TOUCH=(()=>{
   card.innerHTML=`${photo(i,'',worn(i))}<div><h2>${nm(i)}</h2>${stats(st)}<p><b>${_('Moć','Power')}:</b> ${tr(HERO[i].perk)}</p><p><b>${_('Mana','Flaw')}:</b> ${tr(HERO[i].flaw)}</p><p><b>${tr(POWER[i].n)}:</b> ${powTx(i)}</p>${h?`<small>${_('Raspoloženje','Mood')} ${Math.round(h.mood)}%${h.hurt?', '+_('povreda','hurt'):''}</small>`:''}</div>`;
   document.body.append(card);const w=card.offsetWidth,H=card.offsetHeight,x=clamp(r.left+r.width/2-w/2,10,innerWidth-w-10),y=r.top-H-14>8?r.top-H-14:Math.min(innerHeight-H-8,r.bottom+14);card.style.left=x+'px';card.style.top=y+'px';card.style.transformOrigin=`${r.left+r.width/2-x}px ${y<r.top?'100%':'0'}`;buzz('hit');hey(i,3)}
  function hideCard(){clearTimeout(hold);hold=0;hold0=null;if(card){card.remove();card=null;return true}return false}
- const who=t=>{const b=t.closest('[data-hero],[data-pick],[data-seat],[data-aim]');return b&&[b,b.dataset.hero||b.dataset.pick||b.dataset.seat||b.dataset.aim]};
+ const who=t=>{const b=t.closest('[data-hero],[data-pick],[data-seat]');return b&&[b,b.dataset.hero||b.dataset.pick||b.dataset.seat]};
 
  /* ---- lik se vuče na poziv ---- */
  const goals=()=>G.calls.filter(c=>c.s=='wait').flatMap(c=>[...document.querySelectorAll(`.pin[data-pin="${c.id}"],.tick[data-pin="${c.id}"]`)].map(e=>({c,e,pin:e.classList.contains('pin')})));

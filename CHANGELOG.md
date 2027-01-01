@@ -2,6 +2,14 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.109.0: Borba sa svima
+- Nova borba sada važi za svih dvanaest velikih protivnika. Svaki ima svoje napade, svoje borilište i svoj bes.
+- Voz juriša po stazi, Ponoć krade minut pa se crveno predomisli, a rak diže klešta i vuče more za sobom.
+- Nova pravila: preskoči ono što šiba sa strane, zapamti red kojim staze zasvetle, dodirni ono što leti, odupri se vetru ili stoj i ne mrdaj.
+- Kad se protivnik razbesni, tim uhvati dah i dobije nazad jedno srce.
+- Posle pobede u trećem delu i dalje odlučuješ šta će biti sa protivnikom.
+- Priručnik ima dve nove strane: kako teče obračun i kako se brani od svakog napada.
+
 ## 0.108.0: Nova borba sa Zmajem
 - Nova borba sa Zmajem: prevuci prstom da se tim skloni iz vatre, a nagore da preskoči talas.
 - Kad se umori, na njemu zasvetle slaba mesta. Gađaj ih brzo i zaredom, pa udarci postaju jači.

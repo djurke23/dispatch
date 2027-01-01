@@ -156,12 +156,7 @@ SCN.push(
   ['nona','Čuješ li? Zvecka. To su fenjeri. Nosi nam ih nazad.','Do you hear that? A rattle. Those are the lanterns. He’s bringing them back to us.']]});
 
 /* ---------- obračun / showdown ---------- */
-FOE.rak={n:['Mali, rak samac','Tiny, the Hermit Crab'],trick:'tide',tr:['Plima i oseka: zeleno polje se širi i skuplja.','Ebb and flow: the green zone swells and shrinks.'],mv:[
-  [0,'Klešta se zatvaraju oko kombija. Drži ih razmaknute.','A claw is closing round the van. Hold it open.'],[0,'Kula se naginje na vas. Podupri dvesta tona, na kratko.','The tower is leaning your way. Prop up two hundred tonnes, briefly.'],
-  [1,'Osam nogu kreće u osam pravaca. Trči između.','Eight legs set off in eight directions. Run between them.'],[1,'More je jurnulo za njim. Budi brži od mora.','The sea lunges after him. Be faster than the sea.'],
-  [2,'Uplašio se i uvukao u kulu. Pozovi ga, polako.','He took fright and pulled into the tower. Call him out, gently.'],[2,'Misli da mu neko uzima kuću.','He thinks you came for his house.'],
-  [3,'Trepće fenjerima, kratko i dugo. To je stara pomorska azbuka.','He is flashing lanterns, short and long. It’s the old sailors’ code.'],[3,'Zvecka po redosledu plime. Pogodi šta sledi.','He is rattling in tide order. Guess what comes next.'],
-  [4,'Svetlo sa kule ide pravo u oči. Ne okreći glavu.','The beam from the tower is coming straight at your eyes. Don’t look away.'],[4,'More stoji iza njega kao zid. Ostani na mestu.','The sea is standing behind him like a wall. Stay where you are.']],
+FOE.rak={n:['Mali, rak samac','Tiny, the Hermit Crab'],trick:'tide',tr:['Plima i oseka: zeleno polje se širi i skuplja.','Ebb and flow: the green zone swells and shrinks.'],
   hit:['Rak je spustio klešta za jedan sprat.','The crab lowered his claw by one storey.'],miss:['Bacio je na vas barku. Izvinjavao se kleštima.','He threw a boat at you. He made an apologetic gesture with the claw.']};
 /* barkarola u 6/8: talas gore, talas dole */
 THEME.rak={e:.15,r:92.5,o:'triangle',len:2.4,b:'0 . 7 . 4 . 0 . 7 . 4 . 2 . 9 . 5 . -1 . 5 . 2 .',m:'7 . 9 11 . 7 . 4 . 2 . . 9 . 11 12 . 9 . 5 . 2 . .',d:'k . h s . h',v:[-5,1,.45]};

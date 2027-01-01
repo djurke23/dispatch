@@ -111,12 +111,7 @@ Object.assign(EVT,{
   [['Odnesi komšijama','Take it to the neighbours'],['Grad ti više veruje','The town trusts you more'],0,()=>{trustUp();return['Podelila sam. Kažu da je dobra i pitaju šta je bilo ono što škripi.','I shared it out. They say it’s good, and they’re asking what the crunchy bit was.']}]]}});
 
 /* ---------- obračun / showdown ---------- */
-FOE.sedma={n:['Sedma, starija sestra','Septima, the Elder Sister'],trick:'grip',tr:['Pijavke: kazaljka se zalepi, pa se naglo otrgne.','Suckers: the needle sticks, then tears free.'],mv:[
-  [0,'Dve ruke vuku mol, a treća kombi. Vuci na svoju stranu.','Two arms are pulling the pier and a third has the van. Pull the other way.'],[0,'Spušta pečat veliki kao vrata. Podupri ga.','She is bringing down a stamp the size of a door. Prop it up.'],
-  [1,'Razbacuje pakete na sve strane. Hvataj ih u letu.','She is flinging parcels in every direction. Catch them in the air.'],[1,'Mastilo se širi po kaldrmi. Budi brži od mrlje.','Ink is spreading over the cobbles. Be faster than the stain.'],
-  [2,'Pita zašto joj niko nije pisao. Odgovori, i to iskreno.','She asks why nobody ever wrote to her. Answer, and honestly.'],[2,'Zaplakala je, a od toga raste plima. Uteši je.','She has started crying, and it’s raising the tide. Comfort her.'],
-  [3,'Traži obrazac osam, u tri primerka. Nađi ga u arhivi.','She wants form eight, in triplicate. Find it in the archive.'],[3,'Diktira adresu na jeziku pre poplave. Zapiši tačno.','She is dictating an address in the language from before the flood. Get it down right.'],
-  [4,'Pogledala te je izbliza. Oko joj je veće od vrata. Ne pomeraj se.','She is looking at you up close. Her eye is bigger than a door. Don’t move.'],[4,'Mastilom je ugasila sva svetla na obali. Ostani na mestu.','She has put out every light on the shore with ink. Stay where you are.']],
+FOE.sedma={n:['Sedma, starija sestra','Septima, the Elder Sister'],trick:'grip',tr:['Pijavke: kazaljka se zalepi, pa se naglo otrgne.','Suckers: the needle sticks, then tears free.'],
   hit:['Sedma je pustila jednu ruku. Ostalo je još šest.','Septima let go with one arm. Six to go.'],miss:['Zalepila je markicu na kombi. Overila ga je dvaput.','She stuck a stamp on the van. She cancelled it twice.']};
 /* poštanski tango: spor korak, pa nagli okret */
 THEME.sedma={e:.15,r:87.3,o:'triangle',len:1.9,b:'0 . . 0 3 . -5 . 0 . . 0 -1 . -5 .',m:'12 . 11 12 . 8 . 7 . . 3 . 5 . 7 . 8 . 7 8 . 5 . 3 . . 2 . -1 . 0 .',d:'k . . s k . s h',v:[-9,2,.4]};
