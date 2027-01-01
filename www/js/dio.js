@@ -120,4 +120,4 @@ function frame(dt,s,w,h,cv){T+=dt;dT=dt;const t=s.calm?2.2:T,r=s.rect;if(cur==nu
  paint(list,0,cv,VP,eye,sh,near=='week'?[[[3,4,3.6],a,4.2,.06],[[-3.6,2.8,1.6],b,3,.07],[[.4,2.6,5],[1,.9,.78],2.4,.06],[[0,1.1,.4],[1,.74,.4],1.3,.3]]:[[[3,4,3.6],near=='crisis'?[1,.72,.5]:a,3*dim,.06],[[-3.6,2.8,1.6],b,(near=='crisis'?1.2+2.4*si:2.6)*(.4+.6*dim),.07],[[.4,2.6,5],[1,.9,.78],1.9*dim,.06],near=='crisis'?[[0,.25,.2],[1,.26,.06],2.1,.5]:[[0,1.2,1.2],[1,.76,.44],.8*dim,.3],[[-1,4,-2.4],[.5,.62,1],1.5,.08],[[0,3.4,1],[.8,.86,1],bl*7,.1]],t,near=='week'?[.8,.76,.8]:[.62*dim+.1,.6*dim+.1,.64*dim+.12],near=='week'?[.2,.2,.31]:[.2,.2,.3]);
  glaze(panes,VP,eye);if(near=='crisis'){const a2=t*3.1,p=[-(cur-round(cur))*gap-.13,2.72,.05];for(const o of[0,PI])px([p[0]+cos(a2+o)*.5,p[1],p[2]+sin(a2+o)*.5],[.8,.12,.05],0,.95);px(p,[.9,.2,.08],0,1.05)}
  flush(VP,cv.height/2/TN)}
-return{frame,reset(){cur=null}}};
+return{frame,part,reset(){cur=null}}};

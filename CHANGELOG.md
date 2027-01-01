@@ -2,6 +2,13 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.104.0: Put kroz smene
+- Mapa svih smena je sada 3D put kroz svaki svet. Vučeš ga prstom, a uz njega stoje zvezdice i protivnici.
+- Žice, lavirint i radio imaju pravo staklo, bakar i varnice, a kad uspeš, dobiješ pečat Radi!
+- Grad je tokom smene bliži i svetliji: vidi se odakle zovu i kuda ide kombi, i kad nestane struje.
+- Posebne noći pokazuju rekord, najbolji tim i sledeću medalju sa nagradom.
+- Na radiju u podešavanjima igla više ne prelazi preko naziva.
+
 ## 0.103.0: Sto za noći
 - Kartica sa ishodom poziva više ne ostaje preko mini-igara i drugih ekrana. Ako nije stigla da se pročita, vrati se posle.
 - Napravi svoju noć ima 3D sto: za svaki poziv nikne kuća, vidiš vreme koje biraš, tim stoji ispred, a protivnik iza stola.

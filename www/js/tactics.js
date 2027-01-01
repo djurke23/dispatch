@@ -144,7 +144,7 @@ function mazeGo(d){if(!V.maze||V.end||V.mv.length)return;if(V.rev>0)d=opp(d);let
  for(let n=0;n<30;n++){p+=DV[d][0]+DV[d][1]*MW;V.mv.push(p);if(p==V.to||V.flip.includes(p)||V.key.includes(p)&&!V.got.includes(p))break;const o=[1,2,4,8].filter(x=>V.m[p]&x&&x!=opp(d));if(o.length!=1)break;d=o[0]}buzz('tap')}
 function mazeStep(dt){if(V.end)return;if(V.rev>0)V.rev-=dt;V.mt=V.mv.length?V.mt-dt:0;
  while(V.mv.length&&V.mt<=0&&!V.end){V.mt+=.055;V.at=V.mv.shift();V.trail.push(V.at);if(V.trail.length>14)V.trail.shift();if(V.key.includes(V.at)&&!V.got.includes(V.at)){V.got.push(V.at);beep(880,.09);beep(1180,.12,.08);buzz('perfect')}else if(V.flip.includes(V.at)){V.flip=V.flip.filter(x=>x!=V.at);V.rev=5;beep(300,.1);beep(180,.2,.1);buzz('shock')}else beep(300+V.trail.length*12,.02);
-  if(V.at==V.to&&V.got.length==V.key.length){V.end=1;V.ok=1;buzz('win');beep(660,.1);beep(880,.1,.1);beep(1320,.25,.2)}}
+  if(V.at==V.to&&V.got.length==V.key.length){V.end=1.4;V.ok=1;buzz('win');beep(660,.1);beep(880,.1,.1);beep(1320,.25,.2)}}
  if(V.bug>=0&&!V.end){V.bt-=dt;if(V.bt<=0){V.bt=.62;const w=mazeWay(V.m,V.bug,V.at);if(w.length)V.bug=w[0]}if(V.bug==V.at){/* ujed košta četiri sekunde, a buba beži na dalji kraj */V.left-=4;V.mv=[];V.bug=mazeWay(V.m,V.at,V.to).length>mazeWay(V.m,V.at,V.from).length?V.to:V.from;V.bt=4;beep(120,.3);W3?.shake(.3);buzz('shock')}}
  mazeDraw()}
 const mxy=p=>[p%MW*20+10,(p/MW|0)*20+10];

@@ -516,7 +516,7 @@ for (const id0 of /LKS=new Set\(\[([^\]]*)/.exec(readFileSync(at('js/room.js'), 
   if (!Array.isArray(h.at) || !(h.w > 0) || !(h.hs > 0)) throw new Error('sculpted figure without its joints: ' + id);
   if (b.length != Math.ceil((4 + n) / 4) * 4 + h.nv * 16 + h.ni * 4 && b.length != 4 + n + h.nv * 16 + h.ni * 4) throw new Error('a cut-off figure: ' + id);
 }
-for (const f of ['figura', 'dvor', 'soba', 'room', 'deeds', 'kulise', 'desk', 'roba', 'stall', 'gadget', 'street', 'kutak', 'dolina']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
+for (const f of ['figura', 'dvor', 'soba', 'room', 'deeds', 'kulise', 'desk', 'roba', 'stall', 'gadget', 'dio', 'put', 'street', 'kutak', 'dolina']) vm.runInContext(readFileSync(at(`js/${f}.js`), 'utf8'), ctx, { filename: f + '.js' });
 const shapes = run(() => {
   const bad = [], no = () => {}, m = () => new Float32Array(16), P = (...a) => { if (a.flat(3).some(v => typeof v == 'number' && !Number.isFinite(v))) throw Error('NaN'); return [0, 0, 0]; };
   const K = { hex: h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), mul: m, model: m, M: m, look: () => ({ m: m() }), eyeOf: no, own: f => (f(), new Float32Array(10)), mesh: no, set: no, box: P, cone: P, blob: P, quad: P, disc: P, pan: P, Pt: P, px: P, ring: P, ft: no, shade: no, light: no, ground: () => 0, face: () => 0, site: j => (j.van = [3, 3], [0, 0, 0]), WARM: [[1, 1, 1], [1, 1, 1], [1, 1, 1]], WOOD: [1, 1, 1], STONE: [1, 1, 1], INK: [0, 0, 0], mt: (c, m) => (c.m = m, c) };
@@ -528,6 +528,9 @@ const shapes = run(() => {
   { const st = window.StallOf(K, Y.kit), gd = window.GadgetOf(K, Y.kit); for (const [n, o] of [['stall', st], ['gadget', gd]]) for (const k in o.PARTS) try { o.PARTS[k](); } catch (e) { bad.push(n + ' part ' + k + ': ' + e.message); }
     for (const H of [3, 4]) for (let a = 0; a < H; a++) for (const f of [gd.cab(H, a, H - 1 - a), gd.live(H, a, 0, 0), gd.live(H, a, 0, 1), gd.walls(Array(49).fill(5))]) try { f(); } catch (e) { bad.push('cabinet: ' + e.message); }
     const tm = new Set([5, 3, 7]); for (const x of [8, 1, 4]) for (const y of [1, 4, 2]) if (x != y) tm.add(x | y); for (const x of tm) if (!gd.PARTS['p' + x] || !gd.PARTS['P' + x]) bad.push('no pipe ' + x); }
+  { // dioramas and the road through the shifts
+    const di = window.DioOf(K, Y.kit, Y.PARTS.desk), pu = window.PutOf(K, Y.kit, di); for (const k in pu.PARTS) try { pu.PARTS[k](); } catch (e) { bad.push('road part ' + k + ': ' + e.message); }
+    for (const [ch, n] of [[0, 15], [1, 10], [2, 8], [3, 9]]) try { const w = pu.svet(ch, n, Array.from({ length: n }, (_, i) => i == n - 1 ? 'zmaj' : '')); if (w.D.length < 20 || w.D.some(q => q.slice(1, 6).some(v => !Number.isFinite(v)))) bad.push('bare road ' + ch); } catch (e) { bad.push('road ' + ch + ': ' + e.message); } }
   { // small things in town: every prop, every kind of house, all numbers valid
     let px = 0, n = 0; const fin = (...a) => { n++; for (const v of a.flat(9)) if (typeof v == 'number' && !Number.isFinite(v)) throw Error('not a number'); }, hex = () => [.5, .5, .5];
     const kt = window.KutakOf({ at: (x, y, r) => { px = x; fin(x, y, r); }, Pt: (x, y, z) => { fin(x, y, z); return [x, y, z]; }, box: fin, cone: fin, pan: fin, quad: fin, tri: fin, roof: fin, lamp: fin, dot: fin, hex, pos: () => [px / 10, px / 7, 0], WARM: [hex(), hex(), hex()], INK: hex(), WOOD: hex(), STONE: hex(), over: () => [0, 1] });
@@ -542,6 +545,8 @@ const shapes = run(() => {
     S = load({ stars: [3, 3, 3, 3, 3], base: { centrala: 2 } }); if (S.base.centrala != 2 || ROOMS2.some(k => S.base[k] !== 0) || rooms().length != 8) bad.push('new rooms in an old save'); S = load({ stars: [3, 3, 3, 3] }); if (rooms().length != 4) bad.push('new rooms open too early');
     ROOMS2.forEach(k => S.base[k] = 3); newGame(0, 0); const m = G.mods; if (!(m.harm < 1 && m.pay > 1 && m.luck >= 3) || G.h[G.team[0]].mood != 100) bad.push('new rooms do nothing: ' + JSON.stringify(m)); newGame(2); if (G.mods.harm != 1 || G.mods.pay != 1) bad.push('new rooms change the daily shift');
     if ([5, 6, 7, 8, 9, 10].map(colsOf).join() != '5,3,4,4,5,5') bad.push('team rows'); S = s0; G = g0; V = v0; prev = p0; }
+  { const s0 = S, g0 = G; S = fresh(); G = { who: { roga: 3, mrak: 5, todorac: 1, vule: 2, kvar: 4 } }; bestTeam('e'); if (S.btm.e.join() != 'mrak,kvar,roga,vule') bad.push('best team: ' + S.btm.e); G = null; S.best = 900; S.wave = 6; S.ach = ['talas5']; S.cri = [2, 0, 0];
+    for (const l of ['sr', 'en']) { S.lang = l; for (const t of [nkTeam('e').join(''), nkPrize(['talas5', 'talas10']), nkPrize(['krizna']), nkTiles([nkTeam('e')])]) if (!t || /undefined|NaN/.test(t)) bad.push('special night box ' + l + ': ' + t); } if (!/6 \/ 10/.test(nkPrize(['talas5', 'talas10']))) bad.push('next medal'); S = load({ stars: [1] }); if (nkTeam('e')) bad.push('best team in an old save'); S = s0; G = g0; }
   ROAD.flat().forEach(k => { if (!LOC[k]) bad.push('road through an unknown place: ' + k); });
   for (const id of ALL) if (!K.room.MOVE[K.room.TRADE[id]]) bad.push('no work in the field: ' + id);
   for (const t of TRAG) try { for (let i = 0; i < 4; i++) if (!X.frame([{ ...TRJ[t[0]] }], i, .5, false).length) bad.push('empty trace: ' + t[0]); } catch (e) { bad.push(`trace ${t[0]}: ${e.message}`); }
