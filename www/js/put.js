@@ -55,4 +55,4 @@ function frame(dt,s,w,h,cv){T+=dt;const t=s.calm?2:T,N=s.on.length,S=SV[s.ch],W0
  const sh=cast(list.slice(1),max(6.5,d*.5),[-6,12,5]),L=[[[4,7,4],S.sun,1.15,.02],[[-5,6,-2],S.hem,1.35,.02],...lights.sort((a,b)=>a[0]-b[0]).slice(0,7).map(l=>l[1])];paint(list,0,cv,VP,eye,sh,L,t,S.moon,S.amb,[S.fog,d*1.02,.075]);
  if(!s.calm)for(let i=0;i<46;i++){const u=rnd(i),v=rnd(i+50);if(s.ch==2){const y=(v-t*.06*(1+u))%1;px([(u-.5)*9+sin(t*.5+i)*.3,(y<0?y+1:y)*4.5,rnd(i+99)*12-8],[.7,.8,1],0,.07)}else if(s.ch==3){const y=(v+t*.03*(1+u))%1;px([(u-.5)*9+sin(t*.4+i)*.3,y*3,rnd(i+99)*12-8],i%2?[.15,.6,.6]:[.5,.2,.7],0,.12)}else{const k=max(0,sin(t*1.4+i*2.3));px([(u-.5)*9+sin(t*.35+i)*.5,.35+v*.9,rnd(i+99)*12-8],s.ch?[.3*k,.45*k,.5*k]:[.55*k,.6*k,.16*k],0,.11)}}
  flush(VP,cv.height/2/TN);api.step=max(20,abs(to(0,0,0)[1]-to(0,0,-KOR)[1]));return cells}
-const api={frame,PARTS,step:90,svet,reset(){cur=null}};return api};
+const api={frame,PARTS,part,step:90,svet,reset(){cur=null}};return api};

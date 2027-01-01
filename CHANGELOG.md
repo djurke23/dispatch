@@ -2,6 +2,12 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.105.0: Svitanje
+- Smena se završava u svitanje: kombiji se vraćaju, tim izlazi pred centralu, a zvezdice padaju jedna po jedna. Detalji su na posebnom listu.
+- Dodirni lika tokom smene i videćeš ga u 3D-u, na njegovoj pozornici, sa petouglom i karticama koje listaš.
+- Zid sa slikama ima prave ramove i lampice, a slike prevlačiš iz rama u ram.
+- Na pauzi vidiš kako ide noć: vreme, rešene pozive, zadatke i ko je umoran.
+
 ## 0.104.1: Mapa sluša prst
 - Mapa svih smena se na telefonu pomera i kad prst krene sa trave, ne samo sa broja.
 
