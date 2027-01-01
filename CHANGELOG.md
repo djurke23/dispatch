@@ -2,6 +2,11 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.106.0: Hitna vožnja
+- Hitna vožnja: neki hitni pozivi imaju dugme „Vozi“. Sedaš u kombi i voziš tim kroz grad, zaobilaziš rupe, bare i radove.
+- Na raskrsnici biraš uzanu prečicu ili širok put. Ko stigne ranije, ima do 15% veću šansu.
+- Svaki svet ima svoje ulice: gradske, primorske, snežne i one u Donjoj Varoši. Vožnju možeš da probaš i u Vežbaonici.
+
 ## 0.105.0: Svitanje
 - Smena se završava u svitanje: kombiji se vraćaju, tim izlazi pred centralu, a zvezdice padaju jedna po jedna. Detalji su na posebnom listu.
 - Dodirni lika tokom smene i videćeš ga u 3D-u, na njegovoj pozornici, sa petouglom i karticama koje listaš.

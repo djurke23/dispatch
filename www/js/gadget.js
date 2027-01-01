@@ -62,10 +62,10 @@ const walls=m=>()=>{const w=C('#3d62a8',5),c=C('#8fb0e6',5),P=new Set(),W=(x,z,a
 /* iskre: kratko lete, padaju i gasnu */
 const SPK=[],spray=(p,n,c,v=2.6,g=6,s=.1)=>{for(let i=0;i<n&&SPK.length<160;i++){const a=Math.random()*TAU,b=Math.random()*PI-PI/2,k=v*(.35+Math.random());SPK.push({p:p.slice(),v:[cos(a)*cos(b)*k,sin(b)*k+v*.35,sin(a)*cos(b)*k],t:0,l:.35+Math.random()*.6,c,g,s:s*(.6+Math.random()*.8)})}},fly=dt=>{for(let i=SPK.length;i--;){const b=SPK[i];b.t+=dt;if(b.t>b.l){SPK.splice(i,1);continue}b.v[1]-=b.g*dt;for(let j=0;j<3;j++)b.p[j]+=b.v[j]*dt;const k=1-b.t/b.l;px(b.p,b.c.map(v=>v*k*1.3),0,b.s*(.6+k))}};
 const MS={},part=k=>MS[k]??=make(PARTS[k]),built={},form=(slot,key,f)=>{const b=built[slot];if(b?.key==key)return b.q;const q=make(f);built[slot]={key,q};return q};
-const sled=K.room&&window.SledOf?.(K,Q),dive=K.room&&window.DiveOf?.(K,Q);
+const sled=K.room&&window.SledOf?.(K,Q),dive=K.room&&window.DiveOf?.(K,Q),drive=K.room&&window.DriveOf?.(K,Q);
 let pear=null,cover=null,tube=null,T=0,tx=0,ty=0,ang=[],hot=[],got=0,who=null,sp=null,bg=null,ba=0,ga=0,won=0;
 /* s: v je stanje igre (V), rect prozor, zap 0..1, kind wires|maze|radio. Vraća ćelije releja u pikselima. */
-function frame(dt,s,w,h,cv){if(s.kind=='sled')return sled.frame(dt,s,w,h,cv);if(s.kind=='dive')return dive.frame(dt,s,w,h,cv);T+=dt;const v=s.v,t=s.calm?1.2:T,r=s.rect,q=h/(2*TN),e=1-Math.exp(-dt*16),id=v.id+s.kind+(v.m?.length||0)+(v.goal??'')+v.from+'_'+v.to;if(id!=who){who=id;ang=[];hot=[];got=0;SPK.length=0;sp=bg=null;ga=1;won=0}
+function frame(dt,s,w,h,cv){if(s.kind=='sled')return sled.frame(dt,s,w,h,cv);if(s.kind=='drive')return drive.frame(dt,s,w,h,cv);if(s.kind=='dive')return dive.frame(dt,s,w,h,cv);T+=dt;const v=s.v,t=s.calm?1.2:T,r=s.rect,q=h/(2*TN),e=1-Math.exp(-dt*16),id=v.id+s.kind+(v.m?.length||0)+(v.goal??'')+v.from+'_'+v.to;if(id!=who){who=id;ang=[];hot=[];got=0;SPK.length=0;sp=bg=null;ga=1;won=0}
  const first=!won&&v.ok;tx+=((s.mx||0)-tx)*(1-Math.exp(-dt*3));ty+=((s.my||0)-ty)*(1-Math.exp(-dt*3));const panes=[],sw=s.calm?0:1,zap=s.zap||0,list=[],cells=[];let bw,bh,c,li,VP,eye;
  const cam=(b,o,p,a,y=0,z=0)=>{bw=b;bh=o;const d=max(bh*q/r.h,bw*q/r.w)+.6;c={x:0,y,z,d,p,a};eye=eyeOf(c);const L=look(eye,[0,y,z]);VP=proj(L,w/h,(r.x+r.w/2)/w*2-1,1-(r.y+r.h/2)/h*2)};
  const to=(x,y,z)=>{const m=VP,W=m[3]*x+m[7]*y+m[11]*z+m[15];return[((m[0]*x+m[4]*y+m[8]*z+m[12])/W*.5+.5)*w,(.5-(m[1]*x+m[5]*y+m[9]*z+m[13])/W*.5)*h]};
