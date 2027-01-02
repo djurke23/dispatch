@@ -2,6 +2,12 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.110.0: Ukleta zemlja
+- Kad se na mapi pojavi veliki protivnik, zemlja oko njega popuca i zasvetli u njegovoj boji, a iz nje se diže žar.
+- Svaki od dvanaest protivnika ima svoju boju: Zmaj narandžastu, rak tirkiznu, Sedma ljubičastu.
+- Njegov krug je veći, ima bodlje i ime, a listić je taman, pa odmah znaš gde te čeka borba.
+- Kad ga pobediš ili ode, mesto se vrati u staro.
+
 ## 0.109.0: Borba sa svima
 - Nova borba sada važi za svih dvanaest velikih protivnika. Svaki ima svoje napade, svoje borilište i svoj bes.
 - Voz juriša po stazi, Ponoć krade minut pa se crveno predomisli, a rak diže klešta i vuče more za sobom.

@@ -1125,3 +1125,13 @@ body.panoin .pgr,body.panoin .pnw,body.panoin .trs{opacity:0;pointer-events:none
 .boj .acts{background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;position:static!important}.boj .acts::before,.boj .acts::after{display:none!important}
 .boj .hitmsg .q3{color:#ffb14d}.boj .hitmsg b{text-shadow:0 3px 0 #0b0f1c,0 0 3px #000,0 0 12px #000,0 0 26px #000c}.bwp.pr::before{box-shadow:0 0 0 3px #fff3c4,0 0 0 6px #0007}.bwp.pr i{box-shadow:inset 0 0 0 4px #ffd24d}.bwp.fk::before{box-shadow:0 0 0 4px #ff4630,0 0 0 7px #0008;background:linear-gradient(45deg,#0000 45%,#ff4630 45% 55%,#0000 55%),linear-gradient(-45deg,#0000 45%,#ff4630 45% 55%,#0000 55%)}.bwp.fk i{box-shadow:none}
 @media(max-width:359px){.svk .acts3 .btn{font-size:calc(12px*var(--z,1));padding-inline:4px;overflow-wrap:normal}}
+
+/* veliki protivnik na mapi: veći krug sa bodljama u njegovoj boji, ime iznad i taman listić */
+.pin.vlk{width:70px;height:70px;margin:-35px;box-shadow:0 0 0 3px #14080a,0 0 34px var(--fc),0 6px 14px #0009}
+.pin.vlk::before{content:"";position:absolute;inset:-13px;z-index:-1;background:var(--fc);clip-path:polygon(50% 0,57% 13%,69% 4%,72% 18%,85% 15%,83% 29%,96% 31%,88% 43%,100% 50%,88% 57%,96% 69%,83% 71%,85% 85%,72% 82%,69% 96%,57% 87%,50% 100%,43% 87%,31% 96%,28% 82%,15% 85%,17% 71%,4% 69%,12% 57%,0 50%,12% 43%,4% 31%,17% 29%,15% 15%,28% 18%,31% 4%,43% 13%);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 12px),#000 calc(100% - 11px));mask:radial-gradient(closest-side,#0000 calc(100% - 12px),#000 calc(100% - 11px));animation:turn 16s linear infinite}
+.pin.vlk span svg{width:36px;height:36px}.pin.vlk:not(.hot):not(.ok) span{background:radial-gradient(circle at 40% 30%,color-mix(in srgb,var(--fc) 45%,#3a1013),#1c0709)}
+.pin.vlk em{display:block;top:auto;bottom:calc(100% + 15px);width:max-content;max-width:108px;white-space:normal;text-align:center;text-wrap:balance;line-height:1.05;color:#fff3d4}
+.pin.vlk.hot::before{animation-duration:5s}.pin.vlk.edge em{display:none}
+.tick.vlk{color:#fff3d4;background:linear-gradient(100deg,color-mix(in srgb,var(--fc) 42%,#2a0f13),#1d0b10 75%)}.tick.vlk small{color:#e9c9a4}.tick.vlk .tki{color:var(--fc)}.tick.vlk>i{background:var(--fc)}
+@media(max-width:859px){.pin.vlk{width:62px;height:62px;margin:-31px}.pin.vlk span svg{width:31px;height:31px}.pin.vlk em{font-size:calc(13px*var(--z,1))}}
+@media(prefers-reduced-motion:reduce){.pin.vlk::before{animation:none}}
