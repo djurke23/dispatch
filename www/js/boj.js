@@ -175,6 +175,21 @@ if(typeof document!='undefined'){let sw=null;const live=()=>V.t=='duel'&&V.boj;
  document.addEventListener?.('pointerup',()=>sw=null);document.addEventListener?.('pointercancel',()=>sw=null)}
 const bojKey=(k,e)=>{if(V.st=='prep'&&(k=='Enter'||k==' ')){e.preventDefault();bojGo()}else if(k=='ArrowLeft'||k=='ArrowRight'){e.preventDefault();bojMove(k=='ArrowLeft'?-1:1)}else if(k=='ArrowUp'||k==' '){e.preventDefault();if(ptsOn()){const i=V.pts.findIndex(p=>ptOn(p)&&!p.f);i<0||e.repeat||bojTap(i)}else if(!e.repeat)bojJump()}};
 
+/* ---------- ukleta zemlja ----------
+   Dok je veliki protivnik u gradu, zemlja oko njega se širi dok god čeka (TURF: od, do, u jedinicama mape), a obični pozivi u njoj
+   su teži za TURFP. Meri se na polasku (c.tf), kao nagib i zrak. Ne važi u dnevnoj smeni, posebnim noćima, uvodu i vežbi.
+   Pre nego što stigne, zemlja zatrese (q.om), a posle pobede nad poslednjim delom ostaje trag sa zastavom (G.zas). */
+const TURF=[125,250],TURFP=8,OMEN=9,turfRule=()=>!!G&&G.mode!=2&&!G.prac&&!G.tut;
+const bossCall=()=>G&&!G.over?G.calls.find(c=>foeOf(c.k)&&c.s!='done'):null;
+const turfU=c=>c.s=='wait'?clamp(1-c.t/c.T,0,1):c.tu||0,turfR=c=>TURF[0]+(TURF[1]-TURF[0])*turfU(c);
+function inTurf(c){if(foeOf(c.k)||!turfRule())return false;if(c.s!='wait')return!!c.tf;const b=bossCall();if(!b)return false;const p=LOC[CALL[c.k].loc],q=LOC[CALL[b.k].loc];return Math.hypot(p[0]-q[0],p[1]-q[1])<turfR(b)}
+const omenQ=()=>G?.queue.find(q=>q.om&&foeOf(q.k));
+function turfStep(){const q=G.queue.find(q=>!q.om&&foeOf(q.k)&&q.k.endsWith('1')&&q.at-G.t<OMEN);
+ if(q){q.om=1;if(q.at-G.t>3&&!G.tut){toast(_('Zemlja podrhtava: ','The ground is shaking: ')+tr(LOC[CALL[q.k].loc][2])+_('. Sačuvaj dobar tim.','. Keep a good team ready.'));buzz('alarm');[58,49,41].forEach((f,i)=>beep(f*2,.7,i*.32));if(!calm)W3?.shake(.55)}}
+ if(!G.tfn&&S.tips.l_turf&&G.calls.some(c=>c.s=='wait'&&inTurf(c))){G.tfn=1;toast(_(`Ukleta zemlja se širi: pozivi u njoj su teži za ${TURFP}%`,`The cursed ground is spreading: calls inside it are ${TURFP}% harder`))}}
+/* muzika protivnika na mapi: tiha kad stigne, sve glasnija i bogatija kako vreme ističe */
+const bossMus=c=>{const u=c.s=='wait'?turfU(c):.6;return{v:.3+.55*u,r:u>.7?2:u>.35?1:0,e:1.3-.3*u,d:u>.35}};
+
 /* ---------- 3D ----------
    BojOf(K).frame postavlja protivnika iza borilišta, crta scenu, tim i napade; spot(p) vraća gde je slaba tačka ili ono što leti. */
 window.BojOf=K=>{const{px,ft,model,mul,M,own,mesh,box,cone,blob,hex,mt,ring,shade}=K,{sin,cos,PI,abs,min,max,atan2,floor:fl,sign}=Math,TAU=PI*2,LX=3,Z0=5.9,h1=n=>{const v=sin(n*127.1+3.7)*43758.5;return v-fl(v)},m={x:0,rg:0},mix=(a,b,t)=>a+(b-a)*t,cl=(v,a=0,b=1)=>max(a,min(b,v)),MS={};

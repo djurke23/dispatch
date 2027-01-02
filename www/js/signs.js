@@ -1,27 +1,29 @@
 /* Znakovi: svaki poziv ima vrstu, pa se na mapi odmah vidi šta je. Nov poziv mora da dobije vrstu u KIND.
    Signs: every call has a kind, so the map shows at a glance what it is. A new call needs a kind in KIND. */
 const sg=(p,f)=>`<svg class="sig" viewBox="0 0 24 24" width="26" height="26" ${f?'fill="currentColor"':'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true">${p}</svg>`;
+/* Dve boje: osnova je currentColor, a ukras --a2 (na mapi zlatan, na papiru iste boje). Rupe su prazne, pa znak radi na svakoj podlozi. */
+const A2='var(--a2,currentColor)',sf=p=>sg(p.replaceAll('@',A2),1),L2='fill="none" stroke-linecap="round" stroke-linejoin="round"';
 const SIGN={
- /* kandže */napad:sg('<path d="M9 1.500C8.500 9 6 15.500 1 21.500 8 18.500 12 11 9 1.500zM16 2c-.5 7.500-3 14-8 20C15 19 19 11.500 16 2zM22.500 4c-.5 6.500-2.500 12-7 17.500C21.500 18.500 25 12 22.500 4z"/>',1),
- /* pojas za spasavanje */spas:sg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.800"/><path d="m5.700 5.700 3.600 3.600M14.700 14.700l3.600 3.600M18.300 5.700l-3.600 3.600M9.300 14.700l-3.600 3.600"/>'),
- /* ključ za popravke */kvar:sg('<path d="M21 6.500a5.500 5.500 0 0 1-7.400 5.200L7 18.300A2.600 2.600 0 0 1 3.300 14.600L9.900 8A5.500 5.500 0 0 1 16.500 2.300l-3 3.200 1 3.100 3.100 1z"/>',1),
- /* oblačići */svadja:sg('<path d="M3 3h12v8H8l-3 3v-3H3zM17.500 8.500H21v8h-2v3l-3-3h-6v-2.500"/>'),
- /* trkač */potera:sg('<circle cx="15.500" cy="4" r="2.200" fill="currentColor"/><path d="M6 9.500 9.500 7l4 1-2.500 6 3.500 2.500-1 5M11 14l-2 3.500H4.500M13.500 8.500l2 3H19M1.500 6h3M1 12.500h3"/>'),
- /* oko */cudo:sg('<path d="M2 12c5-7.500 15-7.500 20 0-5 7.500-15 7.500-20 0z"/><circle cx="12" cy="12" r="3"/><path d="M12 1.500v1.800M4.500 3.800l1.200 1.400M19.500 3.800l-1.200 1.400"/>'),
- licna:sg('<path d="m12 1.800 3.100 6.500 7.100.9-5.200 4.900 1.300 7.100L12 17.700l-6.300 3.500L7 14.100 1.800 9.200l7.100-.9z"/>',1),
+ /* kandže */napad:sf('<path d="M8.600 1.200C9.400 9 6.600 16.200.8 22.600 9 19.600 13.400 10.600 8.600 1.200zM15.800 1.600c.5 8.200-2.600 15-8.400 21C16 19.800 20.600 11 15.800 1.600z"/><path fill="@" d="M22 4.200c.3 6.800-2.300 12.800-7.200 18 7.600-2.800 11.400-10 7.200-18z"/>'),
+ /* pojas za spasavanje */spas:sf(`<path fill-rule="evenodd" d="M12 1.500a10.500 10.500 0 1 0 0 21 10.500 10.500 0 0 0 0-21zm0 6.300a4.200 4.200 0 1 1 0 8.400 4.200 4.200 0 0 1 0-8.400z" opacity=".96"/><g ${L2} stroke="#ff7d4d" stroke-width="5.400" style="stroke-linecap:butt"><path d="M9.300 4.840a7.600 7.600 0 0 1 5.400 0M19.160 9.300a7.600 7.600 0 0 1 0 5.400M14.700 19.160a7.600 7.600 0 0 1-5.400 0M4.840 14.700a7.600 7.600 0 0 1 0-5.400"/></g>`),
+ /* ključ i zupčanik */kvar:sf('<path fill="@" fill-rule="evenodd" d="m5.400 1 .5 1.700 1.500.6 1.600-.8 1.500 1.500-.8 1.600.6 1.500 1.700.5v2.100l-1.700.5-.6 1.500.8 1.600L9 14.800l-1.600-.8-1.500.6-.5 1.700H3.300l-.5-1.700-1.500-.6L0 14.400V3l1.300.3 1.500-.6L3.300 1zM4.400 6.200a2.400 2.400 0 1 0 0 4.800 2.400 2.400 0 0 0 0-4.800z" transform="translate(.6 -.3)"/><path d="M22.900 7.300a5.700 5.700 0 0 1-7.600 5.500l-7.600 8.500a3 3 0 0 1-4.300-4.200l8.500-7.700a5.700 5.700 0 0 1 7.200-7.100l-3.300 3.400.9 3 3.100.9z"/>'),
+ /* oblačići */svadja:sf('<path fill="@" d="M11.500 8h9.200A2.300 2.300 0 0 1 23 10.300v5.400a2.300 2.300 0 0 1-2.300 2.300H20v4l-4.300-4h-4.200a2.300 2.300 0 0 1-2.300-2.300v-5.400A2.300 2.300 0 0 1 11.500 8z"/><path fill-rule="evenodd" d="M3.400 1.500h11a2.400 2.400 0 0 1 2.400 2.400v6.700a2.400 2.400 0 0 1-2.400 2.400H8.300L3.800 17v-4h-.4A2.400 2.400 0 0 1 1 10.600V3.900a2.400 2.400 0 0 1 2.400-2.400zm1.700 4.400a1.400 1.400 0 1 0 0 2.800 1.400 1.400 0 0 0 0-2.800zm3.800 0a1.400 1.400 0 1 0 0 2.800 1.400 1.400 0 0 0 0-2.800zm3.800 0a1.400 1.400 0 1 0 0 2.800 1.400 1.400 0 0 0 0-2.800z"/>'),
+ /* trkač */potera:sf(`<g ${L2} stroke="@" stroke-width="2.200"><path d="M1.300 7h4M.9 11.500h3.200M1.600 16h2.600"/></g><circle cx="16.400" cy="3.700" r="2.900"/><g ${L2} stroke="currentColor" stroke-width="3.300"><path d="m13.500 8.800-2.900 5.300 4 2.900-.9 5M10.600 14.200l-2.200 4.300H5M8 10.300l3-2.300 3 .8 2.300 3.200h3.900"/></g>`),
+ /* oko */cudo:sf(`<path fill-rule="evenodd" d="M.8 13.200C6.200 5 17.800 5 23.200 13.200 17.800 21.400 6.200 21.400.8 13.200zM12 8.700a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9z"/><circle fill="@" cx="12" cy="13.200" r="2.700"/><g ${L2} stroke="@" stroke-width="2.200"><path d="M12 1.400v2.300M4.900 3.400l1.300 2M19.100 3.400l-1.300 2"/></g>`),
+ licna:sf('<path d="m12 1 3.400 6.900 7.600 1.100-5.500 5.400 1.300 7.600L12 18.400 5.200 22l1.300-7.600L1 9l7.600-1.100z"/><path fill="@" d="M12 1v17.400L5.200 22l1.300-7.600L1 9l7.600-1.100z" opacity=".55"/>'),
  /* dok tim radi */
- go:sg('<path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"/><circle cx="7" cy="17.500" r="2"/><circle cx="17.500" cy="17.500" r="2"/>'),
- work:sg('<circle cx="12" cy="12" r="9"/><path d="M12 6.500V12l3.500 2.500"/>'),
- ask:sg('<path d="M8 8.500a4 4 0 1 1 5.800 3.600c-1.300.7-1.800 1.400-1.800 2.900M12 19.500v.1"/>'),
- dva:sg('<circle cx="6" cy="7" r="3.200"/><circle cx="18" cy="7" r="3.200"/><path d="M12 22v-5M12 17 6 13.500M12 17l6-3.500"/>'),
- mini:sg('<path d="M2 12c2-8 4-8 6 0s4 8 6 0 4-8 8 0"/>'),
- dive:sg('<path d="M12 2v4M5 17V13a7 7 0 0 1 14 0v4zM3.500 20h17M12 10.500a2.300 2.300 0 1 0 .01 0z"/>'),
- sled:sg('<path d="M3 18h14.500a3.500 3.500 0 0 0 3.500-3.500V13M6 18v-4M14 18v-4M3.500 14H17M7 14V9.500h6V14"/>'),
- hack:sg('<path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/>'),
- duel:sg('<path d="m4 3 12 13M20 3 8 16M13.500 18.500l5-5M5.500 13.500l5 5M17 17l3.500 3.500M7 17l-3.500 3.500"/>'),
- jam:sg('<path d="M12 2.500 1.800 21h20.400zM12 9v6M12 18v.1"/>'),
- fork:sg('<path d="M12 21.500v-8L5 6M12 13.500 19 6M4.500 11V5.500H10M14 5.500h5.500V11"/>'),
- done:sg('<path d="m4 12.500 5.500 5.500L20 6.500"/>'),echo:sg('<path d="M4 4v6h6M4.500 10a8 8 0 1 1-.4 5"/>')};
+ go:sf('<path fill-rule="evenodd" d="M2.600 5h11A1.600 1.600 0 0 1 15.200 6.600V7.500h3.300c.6 0 1.100.3 1.500.7l2.600 3.100c.3.300.4.700.4 1.100v4.100c0 .8-.6 1.400-1.400 1.400H2.400C1.600 17.900 1 17.300 1 16.500V6.600C1 5.700 1.700 5 2.600 5zm12.900 4.500v3.200h5.100l-2.500-3.200z"/><g fill="@"><circle cx="6.500" cy="18.300" r="2.900"/><circle cx="17.700" cy="18.300" r="2.900"/></g>'),
+ work:sf('<path fill="@" d="M9.300.8h5.400v2.600H9.300zM19.400 3.600l2 2-1.800 1.800-2-2z"/><path fill-rule="evenodd" d="M12 3.800a9.600 9.600 0 1 0 0 19.200 9.600 9.600 0 0 0 0-19.200zm-1.300 3.900h2.600v5.200l3.300 2.400-1.500 2.100-4.400-3.200z"/>'),
+ ask:sg('<path stroke-width="3.400" d="M7.500 8a4.600 4.600 0 1 1 6.800 4.100c-1.500.8-2.300 1.700-2.300 3.400"/><path stroke="var(--a2,currentColor)" stroke-width="4" d="M12 20.800v.1"/>'),
+ dva:sf(`<g ${L2} stroke="currentColor" stroke-width="2.800"><path d="M12 22.500v-5.300M12 17.200l-5.500-5M12 17.200l5.500-5"/></g><circle fill="@" cx="5.700" cy="6.800" r="4.300"/><circle fill="@" cx="18.300" cy="6.800" r="4.300"/>`),
+ mini:sg('<path stroke="var(--a2,currentColor)" d="M2 7.500c0-3 2-5 4-5M22 7.500c0-3-2-5-4-5"/><path stroke-width="3" d="M1.800 14c2-7.500 4.200-7.500 6.300 0s4.300 7.500 6.300 0 4.200-6.500 7.800-2"/>'),
+ dive:sf('<path fill="@" d="M10.700 1h2.600v4h-2.600zM2.500 19h19v3.200h-19z"/><path fill-rule="evenodd" d="M12 4.400a8 8 0 0 0-8 8V18h16v-5.600a8 8 0 0 0-8-8zm0 4.400a3.500 3.500 0 1 1 0 7 3.500 3.500 0 0 1 0-7z"/>'),
+ sled:sg('<path stroke="var(--a2,currentColor)" stroke-width="2.800" d="M2.500 19h15a4 4 0 0 0 4-4v-2"/><path stroke-width="2.800" d="M6 18.500V14M14 18.500V14M3 13.500h14.500M7 13V8.500h6.500V13"/>'),
+ hack:sf('<path fill="@" d="M7.600 1h2.900v6H7.600zM13.500 1h2.900v6h-2.900z"/><path d="M4.800 6.600h14.400v4.800a7.200 7.200 0 0 1-5.700 7V23h-3v-4.600a7.200 7.200 0 0 1-5.700-7z"/>'),
+ /* ukršteni mačevi */duel:sf('<path d="M1.500 1.500 6 2.300l11 11.900-2.700 2.700L2.400 5.900zM22.500 1.500 18 2.300 7 14.200l2.700 2.700L21.600 5.900z"/><path fill="@" d="m18.900 11.600 1.900 1.900-2.500 2.500 4 4-2.300 2.300-4-4-2.500 2.500-1.900-1.900zM5.100 11.600l-1.900 1.900L5.700 16l-4 4L4 22.300l4-4 2.500 2.500 1.900-1.900z"/>'),
+ jam:sf('<path fill="@" fill-rule="evenodd" d="M12 1.200c.8 0 1.500.4 1.900 1.100l9.300 16.800c.9 1.500-.2 3.400-1.900 3.400H2.700C1 22.500-.1 20.600.8 19.100L10.100 2.300c.4-.7 1.100-1.100 1.900-1.100zm-1.500 6.600.5 7h2l.5-7zM12 16.400a1.600 1.600 0 1 0 0 3.200 1.600 1.600 0 0 0 0-3.200z"/>'),
+ fork:sg('<path stroke-width="3" d="M12 22v-8L5.500 7M12 14l6.500-7"/><path stroke="var(--a2,currentColor)" stroke-width="3" d="M3.500 11V4.500H10M14 4.500h6.500V11"/>'),
+ done:sg('<path stroke-width="4" d="m4 12.800 5.300 5.300L20 6.500"/>'),echo:sg('<path stroke-width="2.800" d="M4.300 10.500a8 8 0 1 1-.3 4.500"/><path stroke="var(--a2,currentColor)" stroke-width="2.800" d="M3.800 3.800v6.700h6.700"/>')};
 /* vrsta: [ime, boja oznake na listu, koji pozivi] */
 const KINDS={
  napad:[['Napad','Attack'],'#a4301d','macka vukbes sajam top riba oluja gusari bazen skampi rudar pipak krovovi grudve strop ledolom svece'],

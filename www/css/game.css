@@ -528,7 +528,7 @@ body.cbl .rad .v.n circle{fill:#a85400;stroke:#ffc98a}body.cbl .rad .v.y circle{
 #cin{width:100%;padding:14px;border:0;border-radius:6px;background:#0a1122;color:var(--fg);font:600 calc(17px*var(--z,1))/1.4 "Courier Prime",monospace;box-shadow:inset 0 0 0 1.5px #ffffff30;resize:none;user-select:text;-webkit-user-select:text}
 /* znak vrste poziva i osoba na vezi */
 .pin span svg{width:27px;height:27px}.pin[data-sign=napad]:not(.hot) span{background:radial-gradient(circle at 40% 30%,#8a3426,#3a1013)}.pin[data-sign=licna]:not(.hot) span{background:radial-gradient(circle at 40% 30%,#ffe09a,#c9862a);color:#2a1b06}
-.pin.vox::after{content:"";position:absolute;left:-7px;top:-7px;width:22px;height:22px;border-radius:50%;border:2px solid #14100a;background:#ffe9b0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2314100a'%3E%3Cpath d='M6.200 2.600 9 2l2.200 5-2.500 2c.9 2.300 3 4.400 5.300 5.300l2-2.500 5 2.200-.6 2.800c-.4 2-2 3.200-4 3.200C9 20 4 15 3 7.600c-.2-2.200 1-4.600 3.200-5z'/%3E%3C/svg%3E") center/14px no-repeat}.drag .pin.vox::after{content:none}
+.pin.tlf::after{content:"";position:absolute;left:-7px;top:-7px;width:22px;height:22px;border-radius:50%;border:2px solid #14100a;background:#ffe9b0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2314100a'%3E%3Cpath d='M6.200 2.600 9 2l2.200 5-2.500 2c.9 2.300 3 4.400 5.300 5.300l2-2.500 5 2.200-.6 2.800c-.4 2-2 3.200-4 3.200C9 20 4 15 3 7.600c-.2-2.200 1-4.600 3.200-5z'/%3E%3C/svg%3E") center/14px no-repeat}.drag .pin.tlf::after{content:none}
 .tick .tki{float:right;margin:-1px -3px 0 6px;color:#7a5a2c}.tki svg{width:21px;height:21px;display:block}
 .knd{display:inline-flex;align-items:center;gap:6px;background:var(--k);margin:-8px 10px -4px -12px;padding:8px 11px 5px}.knd svg{width:17px;height:17px;margin-top:-3px}
 .who2{display:flex;align-items:center;gap:12px}.who2 .cll{width:62px;height:62px;flex:none;border-radius:5px;box-shadow:0 0 0 3px #fffaf0,0 4px 10px #0005;rotate:-2deg}.who2 p{margin:0}.who2 small,.who2 b{display:block}.who2 b{font:700 calc(18px*var(--z,1))/1.15 var(--slab)}
@@ -1132,6 +1132,26 @@ body.panoin .pgr,body.panoin .pnw,body.panoin .trs{opacity:0;pointer-events:none
 .pin.vlk span svg{width:36px;height:36px}.pin.vlk:not(.hot):not(.ok) span{background:radial-gradient(circle at 40% 30%,color-mix(in srgb,var(--fc) 45%,#3a1013),#1c0709)}
 .pin.vlk em{display:block;top:auto;bottom:calc(100% + 15px);width:max-content;max-width:108px;white-space:normal;text-align:center;text-wrap:balance;line-height:1.05;color:#fff3d4}
 .pin.vlk.hot::before{animation-duration:5s}.pin.vlk.edge em{display:none}
-.tick.vlk{color:#fff3d4;background:linear-gradient(100deg,color-mix(in srgb,var(--fc) 42%,#2a0f13),#1d0b10 75%)}.tick.vlk small{color:#e9c9a4}.tick.vlk .tki{color:var(--fc)}.tick.vlk>i{background:var(--fc)}
+.tick.vlk{color:#fff3d4;background:linear-gradient(100deg,color-mix(in srgb,var(--fc) 42%,#2a0f13),#1d0b10 75%)}.tick.vlk small{color:#e9c9a4}.tick.vlk>i{background:var(--fc)}
 @media(max-width:859px){.pin.vlk{width:62px;height:62px;margin:-31px}.pin.vlk span svg{width:31px;height:31px}.pin.vlk em{font-size:calc(13px*var(--z,1))}}
 @media(prefers-reduced-motion:reduce){.pin.vlk::before{animation:none}}
+
+/* ikonice poziva: emajlirana značka u boji vrste, zlatan ukras i sjaj odozgo */
+.pin{--a2:#ffcf6b;box-shadow:0 0 0 2px #1c1208,0 0 24px color-mix(in srgb,var(--c) 55%,#0000),0 7px 14px #000a}
+.pin:not(.hot):not(.ok):not(.snap) span{background:radial-gradient(70% 46% at 50% 12%,#ffffff4d,#fff0 72%),radial-gradient(circle at 42% 30%,color-mix(in srgb,var(--k,#2f4f8a) 88%,#fff),color-mix(in srgb,var(--k,#2f4f8a) 52%,#05070f) 88%);box-shadow:inset 0 0 0 2px #1c1208,inset 0 0 0 3.5px #ffe3a066,inset 0 -5px 9px #0007}
+.pin span{position:relative;color:#fff8e6}.pin span svg{width:30px;height:30px;overflow:visible;filter:drop-shadow(0 1.5px 0 #0009)}
+.pin.hot,.pin.ok{--a2:#fff3c4}.pin.ok{--a2:currentColor}.pin.ok span svg,.pin.snap span svg{filter:none}
+.pin[data-sign=licna]:not(.hot):not(.ok):not(.snap) span{background:radial-gradient(70% 46% at 50% 12%,#ffffff80,#fff0 72%),radial-gradient(circle at 42% 30%,#ffe7ac,#c07c1f 88%);color:#3a2206}.pin[data-sign=licna]{--a2:#8a4f0c}
+.tick .tki{display:grid;place-items:center;width:30px;height:30px;margin:-4px -5px 2px 6px;border-radius:50%;color:#fff8e6;--a2:#ffcf6b;background:radial-gradient(70% 46% at 50% 12%,#ffffff4d,#fff0 72%),color-mix(in srgb,var(--k) 86%,#1c1208);box-shadow:0 0 0 2px #1c1208,0 0 0 3px #c9963f}.tick .tki svg{width:19px;height:19px}
+.knd{--a2:#ffdf94}.tick.vlk .tki{background:radial-gradient(70% 46% at 50% 12%,#ffffff4d,#fff0 72%),color-mix(in srgb,var(--fc) 55%,#1c0709)}
+@media(max-width:859px){.pin span svg{width:27px;height:27px}}
+/* put smena: noć sa velikom borbom */
+.bst{display:flex;align-items:center;gap:8px;justify-self:start;padding:7px 13px 7px 9px;border-radius:9px;font-weight:700;color:#fff3d4;--a2:var(--fc);background:linear-gradient(100deg,color-mix(in srgb,var(--fc) 40%,#1d0b10),#1d0b10);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fc) 65%,#0000)}.bst b{font-weight:800}.bst b::after{content:":"}.bst svg{width:20px;height:20px;flex:none}
+.rd:not(.put) .nd.bos{box-shadow:0 4px 0 #0a1026,0 0 0 4px var(--fc),0 0 20px var(--fc)}
+/* običan poziv na ukletoj zemlji */
+.pin.ukl:not([data-vs])::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px dashed var(--fc);filter:drop-shadow(0 0 5px var(--fc));animation:turn 9s linear infinite}.pin.ukl[data-vs]{box-shadow:0 0 0 2px #1c1208,0 0 0 5px var(--fc),0 0 20px var(--fc)}
+@media(prefers-reduced-motion:reduce){.pin.ukl:not([data-vs])::before{animation:none}}
+.uks{display:inline-block;padding:1px 6px 0;border-radius:6px;background:#a4301d;color:#fff3d4}
+.tick.star{display:block}
+.omn{position:absolute;left:0;top:0;width:60px;height:60px;margin:-30px;will-change:transform}.omn i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;--a2:#ffe08a;background:radial-gradient(circle,color-mix(in srgb,var(--fc) 60%,#1c0709),#1c0709cc 62%,#0000 72%);filter:drop-shadow(0 0 12px var(--fc));animation:omn .5s ease-in-out infinite}.omn svg{width:34px;height:34px}@keyframes omn{0%,100%{translate:-2px 0;rotate:-5deg}25%{translate:2px -1px;rotate:4deg}50%{translate:-1px 1px;rotate:-2deg;scale:1.1}75%{translate:2px 1px;rotate:5deg}}
+@media(prefers-reduced-motion:reduce){.omn i{animation:none}}

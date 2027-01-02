@@ -2,6 +2,15 @@
 
 Najnovija verzija je na vrhu. Igra je još u izradi.
 
+## 0.111.0: Zemlja podrhtava
+- Na mapi svih smena noći sa velikom borbom sada imaju svoje polje: popucalu zemlju, trnje oko medaljona i svetlo u boji protivnika. Na listu piše i protiv koga je borba.
+- Ikonice poziva su nove: svaka vrsta ima svoju boju, a znaci su krupniji i u dve boje.
+- Ispravljeno: krug poziva na kom neko čeka na vezi bio je spljošten.
+- Najava: nekoliko sekundi pre velikog protivnika zemlja zadrhti i svetla zatrepere, pa stigneš da sačuvaš dobar tim.
+- Ukleta zemlja se širi dok protivnik čeka, a pozivi u njoj su teži za 8%. Kad pošalješ tim na njega, staje.
+- Dok je protivnik u gradu, čuje se njegova muzika, sve glasnija kako vreme ističe.
+- Kad pobediš poslednji deo, na tom mestu do kraja smene ostaju ugašene pukotine i zastava.
+
 ## 0.110.0: Ukleta zemlja
 - Kad se na mapi pojavi veliki protivnik, zemlja oko njega popuca i zasvetli u njegovoj boji, a iz nje se diže žar.
 - Svaki od dvanaest protivnika ima svoju boju: Zmaj narandžastu, rak tirkiznu, Sedma ljubičastu.

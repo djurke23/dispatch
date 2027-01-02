@@ -26,7 +26,7 @@ function memo(k,win){if(daily()||real)return null;const l=CALL[k].loc,m=S.mem[l]
 function memFrom(solved){const r={};for(const k in solved||{})if(CALL[k]&&solved[k]>0){const m=r[CALL[k].loc]??=newMem();m.n+=solved[k];m.g=[k,...m.g].slice(0,3)}return r}
 const memRepair=()=>Object.values(S.mem).filter(m=>m.s).length,memCount=()=>Object.values(S.mem).reduce((a,m)=>a+m.g.length,0);
 /* red na listu poziva */
-const memRow=c=>{if(daily())return'';const l=CALL[c.k].loc,m=memOf(l);return(m.s?`<small class="soft">${tr(scarOf(l)[1])} ${_('Poziv čeka 10% kraće. Uspeh popravlja štetu.','This call waits 10% less. Success repairs the damage.')}</small>`:'')+(memL(l)?`<small class="soft ok">${tr(MEMN[memL(l)])}: ${_('pozivi čekaju 10% duže','calls wait 10% longer')}${memL(l)>1?', +3%':''}.</small>`:'')};
+const memRow=c=>{if(daily())return'';const l=CALL[c.k].loc,m=memOf(l);return(c.s=='wait'&&inTurf(c)?`<small class="soft">${_(`Ukleta zemlja: šansa je manja za ${TURFP}% dok je veliki protivnik tu.`,`Cursed ground: the odds are ${TURFP}% lower while the major foe is here.`)}</small>`:'')+(m.s?`<small class="soft">${tr(scarOf(l)[1])} ${_('Poziv čeka 10% kraće. Uspeh popravlja štetu.','This call waits 10% less. Success repairs the damage.')}</small>`:'')+(memL(l)?`<small class="soft ok">${tr(MEMN[memL(l)])}: ${_('pozivi čekaju 10% duže','calls wait 10% longer')}${memL(l)>1?', +3%':''}.</small>`:'')};
 /* knjiga grada, u albumu */
 const memTown=()=>Object.keys(LOC).filter(l=>LOC[l][3]==W4?S.mem[l]||past(HILLEND):S.mem[l]||!LOC[l][3]||past(9));
 function memHTML(){const ls=memTown().sort((a,b)=>!!memOf(b).s-!!memOf(a).s||memOf(b).n-memOf(a).n);
